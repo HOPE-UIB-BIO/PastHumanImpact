@@ -1,391 +1,391 @@
 analysis,region,age,fraction,adjusted_r_squared
-temporal_spd_kk10,Europe,2000,pure_human,0.027724605202474217
-temporal_spd_kk10,Europe,2000,pure_climate,0.04744774287343745
-temporal_spd_kk10,Europe,2000,pure_space,0.07775869946582781
-temporal_spd_kk10,Europe,2000,shared,0.04596489281276672
-temporal_spd_kk10,Europe,2000,total_explained,0.1988959403545062
-temporal_spd_kk10,Europe,2000,unexplained,0.8011040596454938
-temporal_spd_kk10,Europe,2500,pure_human,0.02395708243246164
-temporal_spd_kk10,Europe,2500,pure_climate,0.04973036146181231
-temporal_spd_kk10,Europe,2500,pure_space,0.06753314350993311
-temporal_spd_kk10,Europe,2500,shared,0.0315413201960667
-temporal_spd_kk10,Europe,2500,total_explained,0.17276190760027377
-temporal_spd_kk10,Europe,2500,unexplained,0.8272380923997262
-temporal_spd_kk10,Europe,3000,pure_human,0.00502034058199341
-temporal_spd_kk10,Europe,3000,pure_climate,0.03587441879599207
-temporal_spd_kk10,Europe,3000,pure_space,0.08802499189688451
-temporal_spd_kk10,Europe,3000,shared,0.028226284993991935
-temporal_spd_kk10,Europe,3000,total_explained,0.15714603626886192
-temporal_spd_kk10,Europe,3000,unexplained,0.8428539637311381
-temporal_spd_kk10,Europe,3500,pure_human,6.527408321004291e-4
-temporal_spd_kk10,Europe,3500,pure_climate,0.05374761493554636
-temporal_spd_kk10,Europe,3500,pure_space,0.11339132575235333
-temporal_spd_kk10,Europe,3500,shared,0.015113520505981803
-temporal_spd_kk10,Europe,3500,total_explained,0.18290520202598193
-temporal_spd_kk10,Europe,3500,unexplained,0.8170947979740181
-temporal_spd_kk10,Europe,4000,pure_human,0.007125910105730937
-temporal_spd_kk10,Europe,4000,pure_climate,0.029158481636886835
-temporal_spd_kk10,Europe,4000,pure_space,0.11643095627347377
-temporal_spd_kk10,Europe,4000,shared,0.047506857309573824
-temporal_spd_kk10,Europe,4000,total_explained,0.20022220532566537
-temporal_spd_kk10,Europe,4000,unexplained,0.7997777946743346
-temporal_spd_kk10,Europe,4500,pure_human,0.004198704109390272
-temporal_spd_kk10,Europe,4500,pure_climate,0.036320950999440105
-temporal_spd_kk10,Europe,4500,pure_space,0.11114686820393271
-temporal_spd_kk10,Europe,4500,shared,0.0490820558332451
-temporal_spd_kk10,Europe,4500,total_explained,0.2007485791460082
-temporal_spd_kk10,Europe,4500,unexplained,0.7992514208539918
-temporal_spd_kk10,Europe,5000,pure_human,0.008610270269051368
-temporal_spd_kk10,Europe,5000,pure_climate,0.03750820844419778
-temporal_spd_kk10,Europe,5000,pure_space,0.10534725021708868
-temporal_spd_kk10,Europe,5000,shared,0.022289078060147016
-temporal_spd_kk10,Europe,5000,total_explained,0.17375480699048484
-temporal_spd_kk10,Europe,5000,unexplained,0.8262451930095152
-temporal_spd_kk10,Europe,5500,pure_human,0.007288729146207484
-temporal_spd_kk10,Europe,5500,pure_climate,0.05408561979339377
-temporal_spd_kk10,Europe,5500,pure_space,0.11941316748444963
-temporal_spd_kk10,Europe,5500,shared,0.02189343391054599
-temporal_spd_kk10,Europe,5500,total_explained,0.20268095033459688
-temporal_spd_kk10,Europe,5500,unexplained,0.7973190496654031
-temporal_spd_kk10,Europe,6000,pure_human,0.01802896961144096
-temporal_spd_kk10,Europe,6000,pure_climate,0.05456425600787285
-temporal_spd_kk10,Europe,6000,pure_space,0.08730915787375704
-temporal_spd_kk10,Europe,6000,shared,0.011107604819490025
-temporal_spd_kk10,Europe,6000,total_explained,0.17100998831256087
-temporal_spd_kk10,Europe,6000,unexplained,0.8289900116874391
-temporal_spd_kk10,Europe,6500,pure_human,0.03382443960320869
-temporal_spd_kk10,Europe,6500,pure_climate,0.033646861708561904
-temporal_spd_kk10,Europe,6500,pure_space,0.08909275181501808
-temporal_spd_kk10,Europe,6500,shared,0.01646516683691235
-temporal_spd_kk10,Europe,6500,total_explained,0.17302921996370102
-temporal_spd_kk10,Europe,6500,unexplained,0.826970780036299
-temporal_spd_kk10,Europe,7000,pure_human,0.02308726574233466
-temporal_spd_kk10,Europe,7000,pure_climate,0.04267981296571155
-temporal_spd_kk10,Europe,7000,pure_space,0.07856277576390092
-temporal_spd_kk10,Europe,7000,shared,0.02003302782144234
-temporal_spd_kk10,Europe,7000,total_explained,0.16436288229338947
-temporal_spd_kk10,Europe,7000,unexplained,0.8356371177066105
-temporal_spd_kk10,Europe,7500,pure_human,0.03187943374610325
-temporal_spd_kk10,Europe,7500,pure_climate,0.038489324720909934
-temporal_spd_kk10,Europe,7500,pure_space,0.06590965410851612
-temporal_spd_kk10,Europe,7500,shared,0.039322749261826107
-temporal_spd_kk10,Europe,7500,total_explained,0.1756011618373554
-temporal_spd_kk10,Europe,7500,unexplained,0.8243988381626446
-temporal_spd_kk10,Europe,8000,pure_human,0.014243133992389745
-temporal_spd_kk10,Europe,8000,pure_climate,0.06812353081167088
-temporal_spd_kk10,Europe,8000,pure_space,0.06805019323178796
-temporal_spd_kk10,Europe,8000,shared,0.008513157676008798
-temporal_spd_kk10,Europe,8000,total_explained,0.1589300157118574
-temporal_spd_kk10,Europe,8000,unexplained,0.8410699842881426
-temporal_spd_kk10,North America,2000,pure_human,2.876133652365276e-4
-temporal_spd_kk10,North America,2000,pure_climate,0.02322488921934429
-temporal_spd_kk10,North America,2000,pure_space,0.07808421547075062
-temporal_spd_kk10,North America,2000,shared,0.10421946356755918
-temporal_spd_kk10,North America,2000,total_explained,0.20581618162289061
-temporal_spd_kk10,North America,2000,unexplained,0.7941838183771094
-temporal_spd_kk10,North America,2500,pure_human,0.02927909473365098
-temporal_spd_kk10,North America,2500,pure_climate,0.04506735894706182
-temporal_spd_kk10,North America,2500,pure_space,0.07888307499897129
-temporal_spd_kk10,North America,2500,shared,0.06049956604782514
-temporal_spd_kk10,North America,2500,total_explained,0.21372909472750923
-temporal_spd_kk10,North America,2500,unexplained,0.7862709052724908
-temporal_spd_kk10,North America,3000,pure_human,0.017754502213405687
-temporal_spd_kk10,North America,3000,pure_climate,0.03626657089644081
-temporal_spd_kk10,North America,3000,pure_space,0.07069144316068854
-temporal_spd_kk10,North America,3000,shared,0.07379215914528026
-temporal_spd_kk10,North America,3000,total_explained,0.1985046754158153
-temporal_spd_kk10,North America,3000,unexplained,0.8014953245841847
-temporal_spd_kk10,North America,3500,pure_human,0.03902289550636584
-temporal_spd_kk10,North America,3500,pure_climate,0.03419267256667824
-temporal_spd_kk10,North America,3500,pure_space,0.06643390772623314
-temporal_spd_kk10,North America,3500,shared,0.051445282198783304
-temporal_spd_kk10,North America,3500,total_explained,0.19109475799806053
-temporal_spd_kk10,North America,3500,unexplained,0.8089052420019395
-temporal_spd_kk10,North America,4000,pure_human,0.031626299359883814
-temporal_spd_kk10,North America,4000,pure_climate,0.01838702727547481
-temporal_spd_kk10,North America,4000,pure_space,0.08231734581068184
-temporal_spd_kk10,North America,4000,shared,0.0629088618915703
-temporal_spd_kk10,North America,4000,total_explained,0.19523953433761077
-temporal_spd_kk10,North America,4000,unexplained,0.8047604656623892
-temporal_spd_kk10,North America,4500,pure_human,0.02935504003696887
-temporal_spd_kk10,North America,4500,pure_climate,0.02000549667022955
-temporal_spd_kk10,North America,4500,pure_space,0.0781877326049304
-temporal_spd_kk10,North America,4500,shared,0.07186816860435097
-temporal_spd_kk10,North America,4500,total_explained,0.19941643791647978
-temporal_spd_kk10,North America,4500,unexplained,0.8005835620835202
-temporal_spd_kk10,North America,5000,pure_human,0.02932840800009673
-temporal_spd_kk10,North America,5000,pure_climate,0.021275000895149332
-temporal_spd_kk10,North America,5000,pure_space,0.06823681361327083
-temporal_spd_kk10,North America,5000,shared,0.07458870283576591
-temporal_spd_kk10,North America,5000,total_explained,0.1934289253442828
-temporal_spd_kk10,North America,5000,unexplained,0.8065710746557172
-temporal_spd_kk10,North America,5500,pure_human,0.022346955228237486
-temporal_spd_kk10,North America,5500,pure_climate,0.03238040993939051
-temporal_spd_kk10,North America,5500,pure_space,0.05762844346700691
-temporal_spd_kk10,North America,5500,shared,0.05896171799458605
-temporal_spd_kk10,North America,5500,total_explained,0.17131752662922095
-temporal_spd_kk10,North America,5500,unexplained,0.828682473370779
-temporal_spd_kk10,North America,6000,pure_human,0.02122740192376127
-temporal_spd_kk10,North America,6000,pure_climate,0.03492119791362047
-temporal_spd_kk10,North America,6000,pure_space,0.07459478356172922
-temporal_spd_kk10,North America,6000,shared,0.05982808779756654
-temporal_spd_kk10,North America,6000,total_explained,0.1905714711966775
-temporal_spd_kk10,North America,6000,unexplained,0.8094285288033225
-temporal_spd_kk10,North America,6500,pure_human,0.0157715116454602
-temporal_spd_kk10,North America,6500,pure_climate,0.028215709366159802
-temporal_spd_kk10,North America,6500,pure_space,0.07836272134569022
-temporal_spd_kk10,North America,6500,shared,0.0714715269727868
-temporal_spd_kk10,North America,6500,total_explained,0.19382146933009703
-temporal_spd_kk10,North America,6500,unexplained,0.806178530669903
-temporal_spd_kk10,North America,7000,pure_human,0.014276765752401888
-temporal_spd_kk10,North America,7000,pure_climate,0.026624321765256642
-temporal_spd_kk10,North America,7000,pure_space,0.08331897572426528
-temporal_spd_kk10,North America,7000,shared,0.07139827557398082
-temporal_spd_kk10,North America,7000,total_explained,0.19561833881590462
-temporal_spd_kk10,North America,7000,unexplained,0.8043816611840954
-temporal_spd_kk10,North America,7500,pure_human,0.012614627870516149
-temporal_spd_kk10,North America,7500,pure_climate,0.0212682906732089
-temporal_spd_kk10,North America,7500,pure_space,0.0798676529745389
-temporal_spd_kk10,North America,7500,shared,0.06333058576646056
-temporal_spd_kk10,North America,7500,total_explained,0.1770811572847245
-temporal_spd_kk10,North America,7500,unexplained,0.8229188427152755
-temporal_spd_kk10,North America,8000,pure_human,0.004993284489481109
-temporal_spd_kk10,North America,8000,pure_climate,0.031147417279521195
-temporal_spd_kk10,North America,8000,pure_space,0.07751850424702156
-temporal_spd_kk10,North America,8000,shared,0.08086747652828463
-temporal_spd_kk10,North America,8000,total_explained,0.1945266825443085
-temporal_spd_kk10,North America,8000,unexplained,0.8054733174556915
-temporal_spd_kk10,Latin America,2000,pure_human,-9.79398554118327e-4
-temporal_spd_kk10,Latin America,2000,pure_climate,0.1404664495480522
+temporal_spd_kk10,Europe,2000,pure_human,0.017006123227628844
+temporal_spd_kk10,Europe,2000,pure_climate,0.04566200173449175
+temporal_spd_kk10,Europe,2000,pure_space,0.09259923272109627
+temporal_spd_kk10,Europe,2000,shared,0.05788845497648287
+temporal_spd_kk10,Europe,2000,total_explained,0.21315581265969974
+temporal_spd_kk10,Europe,2000,unexplained,0.7868441873403003
+temporal_spd_kk10,Europe,2500,pure_human,0.019148397437323328
+temporal_spd_kk10,Europe,2500,pure_climate,0.0466017844195985
+temporal_spd_kk10,Europe,2500,pure_space,0.07280162878791374
+temporal_spd_kk10,Europe,2500,shared,0.03814871897868688
+temporal_spd_kk10,Europe,2500,total_explained,0.17670052962352245
+temporal_spd_kk10,Europe,2500,unexplained,0.8232994703764775
+temporal_spd_kk10,Europe,3000,pure_human,0.0019488062807658801
+temporal_spd_kk10,Europe,3000,pure_climate,0.04011281035487535
+temporal_spd_kk10,Europe,3000,pure_space,0.08305747381342277
+temporal_spd_kk10,Europe,3000,shared,0.02712051850306052
+temporal_spd_kk10,Europe,3000,total_explained,0.15223960895212452
+temporal_spd_kk10,Europe,3000,unexplained,0.8477603910478755
+temporal_spd_kk10,Europe,3500,pure_human,0.0046522479597153055
+temporal_spd_kk10,Europe,3500,pure_climate,0.05184401181928233
+temporal_spd_kk10,Europe,3500,pure_space,0.12066755633140047
+temporal_spd_kk10,Europe,3500,shared,0.012942251017168505
+temporal_spd_kk10,Europe,3500,total_explained,0.1901060671275666
+temporal_spd_kk10,Europe,3500,unexplained,0.8098939328724334
+temporal_spd_kk10,Europe,4000,pure_human,0.004070120684473655
+temporal_spd_kk10,Europe,4000,pure_climate,0.06871042587262266
+temporal_spd_kk10,Europe,4000,pure_space,0.11340258611133669
+temporal_spd_kk10,Europe,4000,shared,0.009965428244447128
+temporal_spd_kk10,Europe,4000,total_explained,0.19614856091288013
+temporal_spd_kk10,Europe,4000,unexplained,0.8038514390871199
+temporal_spd_kk10,Europe,4500,pure_human,0.0015667268419743419
+temporal_spd_kk10,Europe,4500,pure_climate,0.05893921177746808
+temporal_spd_kk10,Europe,4500,pure_space,0.11935867886073348
+temporal_spd_kk10,Europe,4500,shared,0.028811379962514483
+temporal_spd_kk10,Europe,4500,total_explained,0.2086759974426904
+temporal_spd_kk10,Europe,4500,unexplained,0.7913240025573096
+temporal_spd_kk10,Europe,5000,pure_human,0.009998280813482197
+temporal_spd_kk10,Europe,5000,pure_climate,0.03515098783972159
+temporal_spd_kk10,Europe,5000,pure_space,0.09277027104911562
+temporal_spd_kk10,Europe,5000,shared,0.027477195431683588
+temporal_spd_kk10,Europe,5000,total_explained,0.165396735134003
+temporal_spd_kk10,Europe,5000,unexplained,0.834603264865997
+temporal_spd_kk10,Europe,5500,pure_human,0.009061106806998898
+temporal_spd_kk10,Europe,5500,pure_climate,0.04850150613815685
+temporal_spd_kk10,Europe,5500,pure_space,0.1105147617224913
+temporal_spd_kk10,Europe,5500,shared,0.018741790252024493
+temporal_spd_kk10,Europe,5500,total_explained,0.18681916491967154
+temporal_spd_kk10,Europe,5500,unexplained,0.8131808350803285
+temporal_spd_kk10,Europe,6000,pure_human,0.019193358425861007
+temporal_spd_kk10,Europe,6000,pure_climate,0.05130098842090913
+temporal_spd_kk10,Europe,6000,pure_space,0.09068741974605088
+temporal_spd_kk10,Europe,6000,shared,0.011983233297525153
+temporal_spd_kk10,Europe,6000,total_explained,0.17316499989034617
+temporal_spd_kk10,Europe,6000,unexplained,0.8268350001096538
+temporal_spd_kk10,Europe,6500,pure_human,0.03597867967646862
+temporal_spd_kk10,Europe,6500,pure_climate,0.033600125726161334
+temporal_spd_kk10,Europe,6500,pure_space,0.09146181999114777
+temporal_spd_kk10,Europe,6500,shared,0.013919174321385785
+temporal_spd_kk10,Europe,6500,total_explained,0.1749597997151635
+temporal_spd_kk10,Europe,6500,unexplained,0.8250402002848365
+temporal_spd_kk10,Europe,7000,pure_human,0.02065082531930784
+temporal_spd_kk10,Europe,7000,pure_climate,0.0416800431051203
+temporal_spd_kk10,Europe,7000,pure_space,0.0767087946342978
+temporal_spd_kk10,Europe,7000,shared,0.02086916863610988
+temporal_spd_kk10,Europe,7000,total_explained,0.15990883169483583
+temporal_spd_kk10,Europe,7000,unexplained,0.8400911683051642
+temporal_spd_kk10,Europe,7500,pure_human,0.03362760189486336
+temporal_spd_kk10,Europe,7500,pure_climate,0.045662249849811376
+temporal_spd_kk10,Europe,7500,pure_space,0.06558323769628238
+temporal_spd_kk10,Europe,7500,shared,0.029907495216949243
+temporal_spd_kk10,Europe,7500,total_explained,0.17478058465790636
+temporal_spd_kk10,Europe,7500,unexplained,0.8252194153420936
+temporal_spd_kk10,Europe,8000,pure_human,0.018109188638589235
+temporal_spd_kk10,Europe,8000,pure_climate,0.05627244878524462
+temporal_spd_kk10,Europe,8000,pure_space,0.08000714996837299
+temporal_spd_kk10,Europe,8000,shared,0.017010356946024152
+temporal_spd_kk10,Europe,8000,total_explained,0.171399144338231
+temporal_spd_kk10,Europe,8000,unexplained,0.828600855661769
+temporal_spd_kk10,North America,2000,pure_human,0.03373751191239438
+temporal_spd_kk10,North America,2000,pure_climate,0.024866246571191852
+temporal_spd_kk10,North America,2000,pure_space,0.07525347607961352
+temporal_spd_kk10,North America,2000,shared,0.070214606034667
+temporal_spd_kk10,North America,2000,total_explained,0.20407184059786676
+temporal_spd_kk10,North America,2000,unexplained,0.7959281594021332
+temporal_spd_kk10,North America,2500,pure_human,0.03133282870541698
+temporal_spd_kk10,North America,2500,pure_climate,0.04221677952703351
+temporal_spd_kk10,North America,2500,pure_space,0.0768688235241749
+temporal_spd_kk10,North America,2500,shared,0.061823872760010556
+temporal_spd_kk10,North America,2500,total_explained,0.21224230451663595
+temporal_spd_kk10,North America,2500,unexplained,0.787757695483364
+temporal_spd_kk10,North America,3000,pure_human,0.028780769661996275
+temporal_spd_kk10,North America,3000,pure_climate,0.024929894213150616
+temporal_spd_kk10,North America,3000,pure_space,0.06298535736803146
+temporal_spd_kk10,North America,3000,shared,0.07535421647089835
+temporal_spd_kk10,North America,3000,total_explained,0.1920502377140767
+temporal_spd_kk10,North America,3000,unexplained,0.8079497622859233
+temporal_spd_kk10,North America,3500,pure_human,0.01839780827650539
+temporal_spd_kk10,North America,3500,pure_climate,0.03327192122702727
+temporal_spd_kk10,North America,3500,pure_space,0.07832764593719832
+temporal_spd_kk10,North America,3500,shared,0.07063310333525652
+temporal_spd_kk10,North America,3500,total_explained,0.2006304787759875
+temporal_spd_kk10,North America,3500,unexplained,0.7993695212240125
+temporal_spd_kk10,North America,4000,pure_human,0.03244573460693445
+temporal_spd_kk10,North America,4000,pure_climate,0.016986350276251172
+temporal_spd_kk10,North America,4000,pure_space,0.08014912732702417
+temporal_spd_kk10,North America,4000,shared,0.06435060077155597
+temporal_spd_kk10,North America,4000,total_explained,0.19393181298176576
+temporal_spd_kk10,North America,4000,unexplained,0.8060681870182342
+temporal_spd_kk10,North America,4500,pure_human,0.030010508577380413
+temporal_spd_kk10,North America,4500,pure_climate,0.019136279375828957
+temporal_spd_kk10,North America,4500,pure_space,0.07443295298161301
+temporal_spd_kk10,North America,4500,shared,0.07246512127872995
+temporal_spd_kk10,North America,4500,total_explained,0.19604486221355233
+temporal_spd_kk10,North America,4500,unexplained,0.8039551377864477
+temporal_spd_kk10,North America,5000,pure_human,0.029554022914054734
+temporal_spd_kk10,North America,5000,pure_climate,0.02050291963819728
+temporal_spd_kk10,North America,5000,pure_space,0.07037709629929012
+temporal_spd_kk10,North America,5000,shared,0.07430413140620906
+temporal_spd_kk10,North America,5000,total_explained,0.1947381702577512
+temporal_spd_kk10,North America,5000,unexplained,0.8052618297422488
+temporal_spd_kk10,North America,5500,pure_human,0.028636670153999955
+temporal_spd_kk10,North America,5500,pure_climate,0.021324381888661703
+temporal_spd_kk10,North America,5500,pure_space,0.06590912573318886
+temporal_spd_kk10,North America,5500,shared,0.06568686280136515
+temporal_spd_kk10,North America,5500,total_explained,0.18155704057721567
+temporal_spd_kk10,North America,5500,unexplained,0.8184429594227843
+temporal_spd_kk10,North America,6000,pure_human,0.027934232057970965
+temporal_spd_kk10,North America,6000,pure_climate,0.026726896685404178
+temporal_spd_kk10,North America,6000,pure_space,0.07176729555866024
+temporal_spd_kk10,North America,6000,shared,0.06573428824196026
+temporal_spd_kk10,North America,6000,total_explained,0.19216271254399564
+temporal_spd_kk10,North America,6000,unexplained,0.8078372874560044
+temporal_spd_kk10,North America,6500,pure_human,0.016035411830563007
+temporal_spd_kk10,North America,6500,pure_climate,0.027599606533232124
+temporal_spd_kk10,North America,6500,pure_space,0.0786643166684029
+temporal_spd_kk10,North America,6500,shared,0.07345113711349882
+temporal_spd_kk10,North America,6500,total_explained,0.19575047214569685
+temporal_spd_kk10,North America,6500,unexplained,0.8042495278543031
+temporal_spd_kk10,North America,7000,pure_human,0.016218716867186123
+temporal_spd_kk10,North America,7000,pure_climate,0.028515422159595127
+temporal_spd_kk10,North America,7000,pure_space,0.08497587692898845
+temporal_spd_kk10,North America,7000,shared,0.06625765834130537
+temporal_spd_kk10,North America,7000,total_explained,0.19596767429707507
+temporal_spd_kk10,North America,7000,unexplained,0.8040323257029249
+temporal_spd_kk10,North America,7500,pure_human,0.012786043464439567
+temporal_spd_kk10,North America,7500,pure_climate,0.01874631044542585
+temporal_spd_kk10,North America,7500,pure_space,0.07973018938973608
+temporal_spd_kk10,North America,7500,shared,0.06372076830883644
+temporal_spd_kk10,North America,7500,total_explained,0.17498331160843794
+temporal_spd_kk10,North America,7500,unexplained,0.8250166883915621
+temporal_spd_kk10,North America,8000,pure_human,0.014287585384474832
+temporal_spd_kk10,North America,8000,pure_climate,0.025573470793039288
+temporal_spd_kk10,North America,8000,pure_space,0.08061857160480468
+temporal_spd_kk10,North America,8000,shared,0.07515304794408273
+temporal_spd_kk10,North America,8000,total_explained,0.19563267572640153
+temporal_spd_kk10,North America,8000,unexplained,0.8043673242735985
+temporal_spd_kk10,Latin America,2000,pure_human,-0.0017590830752082232
+temporal_spd_kk10,Latin America,2000,pure_climate,0.1366639155331535
 temporal_spd_kk10,Latin America,2000,pure_space,0
-temporal_spd_kk10,Latin America,2000,shared,0.015334222555937749
-temporal_spd_kk10,Latin America,2000,total_explained,0.15482127354987163
-temporal_spd_kk10,Latin America,2000,unexplained,0.8451787264501284
-temporal_spd_kk10,Latin America,2500,pure_human,0.01322800861364326
-temporal_spd_kk10,Latin America,2500,pure_climate,0.13928174611193322
+temporal_spd_kk10,Latin America,2000,shared,0.016139258362186104
+temporal_spd_kk10,Latin America,2000,total_explained,0.15104409082013137
+temporal_spd_kk10,Latin America,2000,unexplained,0.8489559091798686
+temporal_spd_kk10,Latin America,2500,pure_human,0.012683325789828559
+temporal_spd_kk10,Latin America,2500,pure_climate,0.13255153597470126
 temporal_spd_kk10,Latin America,2500,pure_space,0
-temporal_spd_kk10,Latin America,2500,shared,0.00770053657119818
-temporal_spd_kk10,Latin America,2500,total_explained,0.16021029129677467
-temporal_spd_kk10,Latin America,2500,unexplained,0.8397897087032253
-temporal_spd_kk10,Latin America,3000,pure_human,0.0018890275858010064
-temporal_spd_kk10,Latin America,3000,pure_climate,0.15990115234481417
+temporal_spd_kk10,Latin America,2500,shared,0.006893197906114312
+temporal_spd_kk10,Latin America,2500,total_explained,0.15212805967064413
+temporal_spd_kk10,Latin America,2500,unexplained,0.8478719403293559
+temporal_spd_kk10,Latin America,3000,pure_human,6.286646515606398e-4
+temporal_spd_kk10,Latin America,3000,pure_climate,0.15909622789635103
 temporal_spd_kk10,Latin America,3000,pure_space,0
-temporal_spd_kk10,Latin America,3000,shared,0.010698258652547477
-temporal_spd_kk10,Latin America,3000,total_explained,0.17248843858316265
-temporal_spd_kk10,Latin America,3000,unexplained,0.8275115614168373
-temporal_spd_kk10,Latin America,4000,pure_human,0.01757287524490614
-temporal_spd_kk10,Latin America,4000,pure_climate,0.09648689660909449
-temporal_spd_kk10,Latin America,4000,pure_space,0.02901172873982516
-temporal_spd_kk10,Latin America,4000,shared,0.09364699241517749
-temporal_spd_kk10,Latin America,4000,total_explained,0.23671849300900327
-temporal_spd_kk10,Latin America,4000,unexplained,0.7632815069909967
-temporal_spd_kk10,Latin America,4500,pure_human,0.03900480341106716
-temporal_spd_kk10,Latin America,4500,pure_climate,0.18657771791347721
-temporal_spd_kk10,Latin America,4500,pure_space,0
-temporal_spd_kk10,Latin America,4500,shared,-0.00295371071148387
-temporal_spd_kk10,Latin America,4500,total_explained,0.2226288106130605
-temporal_spd_kk10,Latin America,4500,unexplained,0.7773711893869395
-temporal_spd_kk10,Latin America,5000,pure_human,0.07915595868759251
-temporal_spd_kk10,Latin America,5000,pure_climate,0.19535605356005636
-temporal_spd_kk10,Latin America,5000,pure_space,0.028486293960779285
-temporal_spd_kk10,Latin America,5000,shared,-0.06158645788085426
-temporal_spd_kk10,Latin America,5000,total_explained,0.2414118483275739
-temporal_spd_kk10,Latin America,5000,unexplained,0.7585881516724261
-temporal_spd_kk10,Latin America,5500,pure_human,0.035832490232811876
-temporal_spd_kk10,Latin America,5500,pure_climate,0.15720201376072107
-temporal_spd_kk10,Latin America,5500,pure_space,0
-temporal_spd_kk10,Latin America,5500,shared,-0.01340877884505387
-temporal_spd_kk10,Latin America,5500,total_explained,0.17962572514847908
-temporal_spd_kk10,Latin America,5500,unexplained,0.8203742748515209
-temporal_spd_kk10,Latin America,6000,pure_human,0.020941391695180833
-temporal_spd_kk10,Latin America,6000,pure_climate,0.15726529267656897
-temporal_spd_kk10,Latin America,6000,pure_space,0
-temporal_spd_kk10,Latin America,6000,shared,-0.014355138923260902
-temporal_spd_kk10,Latin America,6000,total_explained,0.1638515454484889
-temporal_spd_kk10,Latin America,6000,unexplained,0.8361484545515111
-temporal_spd_kk10,Latin America,6500,pure_human,0.009142289869025655
-temporal_spd_kk10,Latin America,6500,pure_climate,0.12313673781178225
-temporal_spd_kk10,Latin America,6500,pure_space,0.016776745611276622
-temporal_spd_kk10,Latin America,6500,shared,0.014726278707853924
-temporal_spd_kk10,Latin America,6500,total_explained,0.16378205199993845
-temporal_spd_kk10,Latin America,6500,unexplained,0.8362179480000616
-temporal_spd_kk10,Latin America,7000,pure_human,0.011314273387562968
-temporal_spd_kk10,Latin America,7000,pure_climate,0.056459185086802144
-temporal_spd_kk10,Latin America,7000,pure_space,0.03367268405753099
-temporal_spd_kk10,Latin America,7000,shared,0.060342775805137916
-temporal_spd_kk10,Latin America,7000,total_explained,0.16178891833703402
-temporal_spd_kk10,Latin America,7000,unexplained,0.838211081662966
-temporal_spd_kk10,Latin America,7500,pure_human,0.022577535325389975
-temporal_spd_kk10,Latin America,7500,pure_climate,0.12459871156772684
-temporal_spd_kk10,Latin America,7500,pure_space,0.011678935271023705
-temporal_spd_kk10,Latin America,7500,shared,-0.027827477982435456
-temporal_spd_kk10,Latin America,7500,total_explained,0.13102770418170506
-temporal_spd_kk10,Latin America,7500,unexplained,0.8689722958182949
-temporal_spd_kk10,Latin America,8000,pure_human,0.048116980070302295
-temporal_spd_kk10,Latin America,8000,pure_climate,0.142002040070494
-temporal_spd_kk10,Latin America,8000,pure_space,0
-temporal_spd_kk10,Latin America,8000,shared,-0.020930286740566628
-temporal_spd_kk10,Latin America,8000,total_explained,0.16918873340022966
-temporal_spd_kk10,Latin America,8000,unexplained,0.8308112665997703
-temporal_spd_kk10,Latin America,3500,pure_human,0.03262990637619767
-temporal_spd_kk10,Latin America,3500,pure_climate,0.17389450697695985
+temporal_spd_kk10,Latin America,3000,shared,0.01175368274167543
+temporal_spd_kk10,Latin America,3000,total_explained,0.1714785752895871
+temporal_spd_kk10,Latin America,3000,unexplained,0.8285214247104129
+temporal_spd_kk10,Latin America,3500,pure_human,0.022021925991972724
+temporal_spd_kk10,Latin America,3500,pure_climate,0.17621591134062253
 temporal_spd_kk10,Latin America,3500,pure_space,0
-temporal_spd_kk10,Latin America,3500,shared,-0.01058945706138259
-temporal_spd_kk10,Latin America,3500,total_explained,0.19593495629177493
-temporal_spd_kk10,Latin America,3500,unexplained,0.8040650437082251
-temporal_spd_kk10,Oceania,2000,pure_human,0.03968127411082922
-temporal_spd_kk10,Oceania,2000,pure_climate,0.03956046370658861
+temporal_spd_kk10,Latin America,3500,shared,-0.009963839909649108
+temporal_spd_kk10,Latin America,3500,total_explained,0.18827399742294615
+temporal_spd_kk10,Latin America,3500,unexplained,0.8117260025770539
+temporal_spd_kk10,Latin America,4000,pure_human,0.05754743285129171
+temporal_spd_kk10,Latin America,4000,pure_climate,0.165856959037743
+temporal_spd_kk10,Latin America,4000,pure_space,0
+temporal_spd_kk10,Latin America,4000,shared,-0.019625585105403465
+temporal_spd_kk10,Latin America,4000,total_explained,0.20377880678363125
+temporal_spd_kk10,Latin America,4000,unexplained,0.79622119321636875
+temporal_spd_kk10,Latin America,4500,pure_human,0.04145538669451354
+temporal_spd_kk10,Latin America,4500,pure_climate,0.19244628998840596
+temporal_spd_kk10,Latin America,4500,pure_space,0
+temporal_spd_kk10,Latin America,4500,shared,-0.004369062193411488
+temporal_spd_kk10,Latin America,4500,total_explained,0.229532614489508
+temporal_spd_kk10,Latin America,4500,unexplained,0.770467385510492
+temporal_spd_kk10,Latin America,5000,pure_human,0.06364329841665262
+temporal_spd_kk10,Latin America,5000,pure_climate,0.18734450788687185
+temporal_spd_kk10,Latin America,5000,pure_space,0
+temporal_spd_kk10,Latin America,5000,shared,-0.02538179491616721
+temporal_spd_kk10,Latin America,5000,total_explained,0.22560601138735725
+temporal_spd_kk10,Latin America,5000,unexplained,0.7743939886126427
+temporal_spd_kk10,Latin America,5500,pure_human,0.0387748048993517
+temporal_spd_kk10,Latin America,5500,pure_climate,0.15975128925573157
+temporal_spd_kk10,Latin America,5500,pure_space,0
+temporal_spd_kk10,Latin America,5500,shared,-0.014302920550579024
+temporal_spd_kk10,Latin America,5500,total_explained,0.18422317360450424
+temporal_spd_kk10,Latin America,5500,unexplained,0.8157768263954958
+temporal_spd_kk10,Latin America,6000,pure_human,0.020326916880481827
+temporal_spd_kk10,Latin America,6000,pure_climate,0.14335841876821287
+temporal_spd_kk10,Latin America,6000,pure_space,0
+temporal_spd_kk10,Latin America,6000,shared,-0.009393716094967641
+temporal_spd_kk10,Latin America,6000,total_explained,0.15429161955372706
+temporal_spd_kk10,Latin America,6000,unexplained,0.845708380446273
+temporal_spd_kk10,Latin America,6500,pure_human,-0.0010673620431200792
+temporal_spd_kk10,Latin America,6500,pure_climate,0.05396824069404449
+temporal_spd_kk10,Latin America,6500,pure_space,0.02286699786131341
+temporal_spd_kk10,Latin America,6500,shared,0.09641158069877487
+temporal_spd_kk10,Latin America,6500,total_explained,0.1721794572110127
+temporal_spd_kk10,Latin America,6500,unexplained,0.8278205427889873
+temporal_spd_kk10,Latin America,7000,pure_human,0.005358611497059074
+temporal_spd_kk10,Latin America,7000,pure_climate,0.0609184362637073
+temporal_spd_kk10,Latin America,7000,pure_space,0.0260844492376332
+temporal_spd_kk10,Latin America,7000,shared,0.07192177284283696
+temporal_spd_kk10,Latin America,7000,total_explained,0.16428326984123653
+temporal_spd_kk10,Latin America,7000,unexplained,0.8357167301587635
+temporal_spd_kk10,Latin America,7500,pure_human,0.024979217158158207
+temporal_spd_kk10,Latin America,7500,pure_climate,0.13185451098906842
+temporal_spd_kk10,Latin America,7500,pure_space,0.01376686758994572
+temporal_spd_kk10,Latin America,7500,shared,-0.031248878239563793
+temporal_spd_kk10,Latin America,7500,total_explained,0.13935171749760855
+temporal_spd_kk10,Latin America,7500,unexplained,0.8606482825023914
+temporal_spd_kk10,Latin America,8000,pure_human,0.053601454867965415
+temporal_spd_kk10,Latin America,8000,pure_climate,0.14610024856233161
+temporal_spd_kk10,Latin America,8000,pure_space,0
+temporal_spd_kk10,Latin America,8000,shared,-0.025371249194111378
+temporal_spd_kk10,Latin America,8000,total_explained,0.17433045423618565
+temporal_spd_kk10,Latin America,8000,unexplained,0.8256695457638143
+temporal_spd_kk10,Oceania,2000,pure_human,0.03535960323756049
+temporal_spd_kk10,Oceania,2000,pure_climate,0.054758038420641975
 temporal_spd_kk10,Oceania,2000,pure_space,0
-temporal_spd_kk10,Oceania,2000,shared,0.03580199601700229
-temporal_spd_kk10,Oceania,2000,total_explained,0.11504373383442013
-temporal_spd_kk10,Oceania,2000,unexplained,0.8849562661655799
-temporal_spd_kk10,Oceania,2500,pure_human,0.03370711873415799
-temporal_spd_kk10,Oceania,2500,pure_climate,0.16925129731830446
+temporal_spd_kk10,Oceania,2000,shared,0.05332101886851437
+temporal_spd_kk10,Oceania,2000,total_explained,0.14343866052671683
+temporal_spd_kk10,Oceania,2000,unexplained,0.8565613394732832
+temporal_spd_kk10,Oceania,2500,pure_human,0.02274422045349822
+temporal_spd_kk10,Oceania,2500,pure_climate,0.16133939738309055
 temporal_spd_kk10,Oceania,2500,pure_space,0
-temporal_spd_kk10,Oceania,2500,shared,0.008365238891454019
-temporal_spd_kk10,Oceania,2500,total_explained,0.21132365494391647
-temporal_spd_kk10,Oceania,2500,unexplained,0.7886763450560835
-temporal_spd_kk10,Oceania,3000,pure_human,0.03765267170417874
-temporal_spd_kk10,Oceania,3000,pure_climate,0.22125824244255343
+temporal_spd_kk10,Oceania,2500,shared,0.013956783618917612
+temporal_spd_kk10,Oceania,2500,total_explained,0.1980404014555064
+temporal_spd_kk10,Oceania,2500,unexplained,0.8019595985444936
+temporal_spd_kk10,Oceania,3000,pure_human,0.029694629960827723
+temporal_spd_kk10,Oceania,3000,pure_climate,0.20410228228012184
 temporal_spd_kk10,Oceania,3000,pure_space,0
-temporal_spd_kk10,Oceania,3000,shared,0.00436072706860946
-temporal_spd_kk10,Oceania,3000,total_explained,0.26327164121534163
-temporal_spd_kk10,Oceania,3000,unexplained,0.7367283587846584
-temporal_spd_kk10,Oceania,3500,pure_human,0.02320602690865703
-temporal_spd_kk10,Oceania,3500,pure_climate,0.2866174078916567
+temporal_spd_kk10,Oceania,3000,shared,0.010837014538584877
+temporal_spd_kk10,Oceania,3000,total_explained,0.24463392677953444
+temporal_spd_kk10,Oceania,3000,unexplained,0.7553660732204656
+temporal_spd_kk10,Oceania,3500,pure_human,0.026832112330730462
+temporal_spd_kk10,Oceania,3500,pure_climate,0.28205325363914024
 temporal_spd_kk10,Oceania,3500,pure_space,0
-temporal_spd_kk10,Oceania,3500,shared,-0.02258690334144764
-temporal_spd_kk10,Oceania,3500,total_explained,0.2872365314588661
-temporal_spd_kk10,Oceania,3500,unexplained,0.7127634685411339
-temporal_spd_kk10,Oceania,4000,pure_human,0.009215199405343433
-temporal_spd_kk10,Oceania,4000,pure_climate,0.22261563772763293
+temporal_spd_kk10,Oceania,3500,shared,-0.025925630554880175
+temporal_spd_kk10,Oceania,3500,total_explained,0.28295973541499053
+temporal_spd_kk10,Oceania,3500,unexplained,0.7170402645850095
+temporal_spd_kk10,Oceania,4000,pure_human,0.009908477131544746
+temporal_spd_kk10,Oceania,4000,pure_climate,0.21931217053222773
 temporal_spd_kk10,Oceania,4000,pure_space,0
-temporal_spd_kk10,Oceania,4000,shared,-0.026436087620596904
-temporal_spd_kk10,Oceania,4000,total_explained,0.20539474951237946
-temporal_spd_kk10,Oceania,4000,unexplained,0.7946052504876205
-temporal_spd_kk10,Oceania,4500,pure_human,-0.013120286770904044
-temporal_spd_kk10,Oceania,4500,pure_climate,0.21924741988334784
+temporal_spd_kk10,Oceania,4000,shared,-0.025571854963830853
+temporal_spd_kk10,Oceania,4000,total_explained,0.20364879269994163
+temporal_spd_kk10,Oceania,4000,unexplained,0.7963512073000584
+temporal_spd_kk10,Oceania,4500,pure_human,-0.01137137334511229
+temporal_spd_kk10,Oceania,4500,pure_climate,0.21741687496682882
 temporal_spd_kk10,Oceania,4500,pure_space,0
-temporal_spd_kk10,Oceania,4500,shared,0.004579351131865139
-temporal_spd_kk10,Oceania,4500,total_explained,0.21070648424430893
-temporal_spd_kk10,Oceania,4500,unexplained,0.7892935157556911
-temporal_spd_kk10,Oceania,5000,pure_human,-0.014967404027322773
-temporal_spd_kk10,Oceania,5000,pure_climate,0.16576362395632183
+temporal_spd_kk10,Oceania,4500,shared,0.003408036496847733
+temporal_spd_kk10,Oceania,4500,total_explained,0.20945353811856426
+temporal_spd_kk10,Oceania,4500,unexplained,0.7905464618814357
+temporal_spd_kk10,Oceania,5000,pure_human,-0.01395606248498149
+temporal_spd_kk10,Oceania,5000,pure_climate,0.15510588272162262
 temporal_spd_kk10,Oceania,5000,pure_space,0
-temporal_spd_kk10,Oceania,5000,shared,-4.2622620000232203e-4
-temporal_spd_kk10,Oceania,5000,total_explained,0.15036999372899673
-temporal_spd_kk10,Oceania,5000,unexplained,0.8496300062710033
-temporal_spd_kk10,Oceania,5500,pure_human,-0.004926895612957116
-temporal_spd_kk10,Oceania,5500,pure_climate,0.15487339742840245
+temporal_spd_kk10,Oceania,5000,shared,0.0024406444243468828
+temporal_spd_kk10,Oceania,5000,total_explained,0.14359046466098802
+temporal_spd_kk10,Oceania,5000,unexplained,0.856409535339012
+temporal_spd_kk10,Oceania,5500,pure_human,-0.011873281921109258
+temporal_spd_kk10,Oceania,5500,pure_climate,0.13609041285868306
 temporal_spd_kk10,Oceania,5500,pure_space,0
-temporal_spd_kk10,Oceania,5500,shared,0.024053447914976545
-temporal_spd_kk10,Oceania,5500,total_explained,0.17399994973042188
-temporal_spd_kk10,Oceania,5500,unexplained,0.8260000502695781
-temporal_spd_kk10,Oceania,6000,pure_human,0.0053826858073559025
-temporal_spd_kk10,Oceania,6000,pure_climate,0.13495698832096914
+temporal_spd_kk10,Oceania,5500,shared,0.022671603094359116
+temporal_spd_kk10,Oceania,5500,total_explained,0.14688873403193292
+temporal_spd_kk10,Oceania,5500,unexplained,0.8531112659680671
+temporal_spd_kk10,Oceania,6000,pure_human,-0.0011726672660287152
+temporal_spd_kk10,Oceania,6000,pure_climate,0.11738750130476538
 temporal_spd_kk10,Oceania,6000,pure_space,0
-temporal_spd_kk10,Oceania,6000,shared,0.00695509312769349
-temporal_spd_kk10,Oceania,6000,total_explained,0.14729476725601853
-temporal_spd_kk10,Oceania,6000,unexplained,0.8527052327439815
-temporal_spd_kk10,Oceania,7000,pure_human,-0.02050044113964522
-temporal_spd_kk10,Oceania,7000,pure_climate,0.058613191979225654
-temporal_spd_kk10,Oceania,7000,pure_space,0
-temporal_spd_kk10,Oceania,7000,shared,0.023911779525855437
-temporal_spd_kk10,Oceania,7000,total_explained,0.06202453036543587
-temporal_spd_kk10,Oceania,7000,unexplained,0.9379754696345641
-temporal_spd_kk10,Oceania,7500,pure_human,0.003991039239294225
-temporal_spd_kk10,Oceania,7500,pure_climate,0.17873038176757783
-temporal_spd_kk10,Oceania,7500,pure_space,0.07026530497171846
-temporal_spd_kk10,Oceania,7500,shared,-0.10522039906518743
-temporal_spd_kk10,Oceania,7500,total_explained,0.14776632691340308
-temporal_spd_kk10,Oceania,7500,unexplained,0.8522336730865969
-temporal_spd_kk10,Asia,2000,pure_human,0.01395495553693693
-temporal_spd_kk10,Asia,2000,pure_climate,0.1110579287129102
-temporal_spd_kk10,Asia,2000,pure_space,0
-temporal_spd_kk10,Asia,2000,shared,0.0373934790105368
-temporal_spd_kk10,Asia,2000,total_explained,0.16240636326038393
-temporal_spd_kk10,Asia,2000,unexplained,0.8375936367396161
-temporal_spd_kk10,Asia,2500,pure_human,0.001675537601785293
-temporal_spd_kk10,Asia,2500,pure_climate,0.1682537245065392
-temporal_spd_kk10,Asia,2500,pure_space,0
-temporal_spd_kk10,Asia,2500,shared,0.002932185150741229
-temporal_spd_kk10,Asia,2500,total_explained,0.17286144725906571
-temporal_spd_kk10,Asia,2500,unexplained,0.8271385527409343
-temporal_spd_kk10,Asia,3000,pure_human,0.0028036052756167384
-temporal_spd_kk10,Asia,3000,pure_climate,0.185446981134475
-temporal_spd_kk10,Asia,3000,pure_space,0
-temporal_spd_kk10,Asia,3000,shared,-0.0017601151772730361
-temporal_spd_kk10,Asia,3000,total_explained,0.1864904712328187
-temporal_spd_kk10,Asia,3000,unexplained,0.8135095287671813
-temporal_spd_kk10,Asia,3500,pure_human,0.004924513366753258
-temporal_spd_kk10,Asia,3500,pure_climate,0.17036524677120013
-temporal_spd_kk10,Asia,3500,pure_space,0
-temporal_spd_kk10,Asia,3500,shared,0.003560713919280478
-temporal_spd_kk10,Asia,3500,total_explained,0.17885047405723387
-temporal_spd_kk10,Asia,3500,unexplained,0.8211495259427661
-temporal_spd_kk10,Asia,4000,pure_human,0.014201913717160952
-temporal_spd_kk10,Asia,4000,pure_climate,0.11764972069218771
-temporal_spd_kk10,Asia,4000,pure_space,0.01845910737650569
-temporal_spd_kk10,Asia,4000,shared,0.04242515437903238
-temporal_spd_kk10,Asia,4000,total_explained,0.19273589616488673
-temporal_spd_kk10,Asia,4000,unexplained,0.8072641038351133
-temporal_spd_kk10,Asia,4500,pure_human,3.414585828759309e-4
-temporal_spd_kk10,Asia,4500,pure_climate,0.12452322184032982
-temporal_spd_kk10,Asia,4500,pure_space,0
-temporal_spd_kk10,Asia,4500,shared,0.03289144486311191
-temporal_spd_kk10,Asia,4500,total_explained,0.15775612528631766
-temporal_spd_kk10,Asia,4500,unexplained,0.8422438747136823
-temporal_spd_kk10,Asia,5000,pure_human,-0.007475532397728579
-temporal_spd_kk10,Asia,5000,pure_climate,0.11772037901581345
-temporal_spd_kk10,Asia,5000,pure_space,0
-temporal_spd_kk10,Asia,5000,shared,0.03771186958109263
-temporal_spd_kk10,Asia,5000,total_explained,0.1479567161991775
-temporal_spd_kk10,Asia,5000,unexplained,0.8520432838008225
-temporal_spd_kk10,Asia,5500,pure_human,-0.0034387510927000875
-temporal_spd_kk10,Asia,5500,pure_climate,0.11368611056361733
-temporal_spd_kk10,Asia,5500,pure_space,0
-temporal_spd_kk10,Asia,5500,shared,0.028429164178610966
-temporal_spd_kk10,Asia,5500,total_explained,0.1386765236495282
-temporal_spd_kk10,Asia,5500,unexplained,0.8613234763504718
-temporal_spd_kk10,Asia,6000,pure_human,-0.0017214007065001757
-temporal_spd_kk10,Asia,6000,pure_climate,0.08926253774226889
-temporal_spd_kk10,Asia,6000,pure_space,0
-temporal_spd_kk10,Asia,6000,shared,0.06182691620970471
-temporal_spd_kk10,Asia,6000,total_explained,0.14936805324547342
-temporal_spd_kk10,Asia,6000,unexplained,0.8506319467545266
-temporal_spd_kk10,Asia,6500,pure_human,-0.005696742939928834
-temporal_spd_kk10,Asia,6500,pure_climate,0.0892359971987805
-temporal_spd_kk10,Asia,6500,pure_space,0
-temporal_spd_kk10,Asia,6500,shared,0.03383884147041116
-temporal_spd_kk10,Asia,6500,total_explained,0.11737809572926283
-temporal_spd_kk10,Asia,6500,unexplained,0.8826219042707372
-temporal_spd_kk10,Asia,7000,pure_human,0.013535542136144274
-temporal_spd_kk10,Asia,7000,pure_climate,0.08105250365445282
-temporal_spd_kk10,Asia,7000,pure_space,0
-temporal_spd_kk10,Asia,7000,shared,0.0447373153769377
-temporal_spd_kk10,Asia,7000,total_explained,0.1393253611675348
-temporal_spd_kk10,Asia,7000,unexplained,0.8606746388324652
-temporal_spd_kk10,Asia,7500,pure_human,0.0024557329450877186
-temporal_spd_kk10,Asia,7500,pure_climate,0.10085979907605913
-temporal_spd_kk10,Asia,7500,pure_space,0
-temporal_spd_kk10,Asia,7500,shared,0.04216569223389954
-temporal_spd_kk10,Asia,7500,total_explained,0.1454812242550464
-temporal_spd_kk10,Asia,7500,unexplained,0.8545187757449536
-temporal_spd_kk10,Asia,8000,pure_human,-4.369085256289429e-4
-temporal_spd_kk10,Asia,8000,pure_climate,0.12105482106870102
-temporal_spd_kk10,Asia,8000,pure_space,0
-temporal_spd_kk10,Asia,8000,shared,0.03685842192937361
-temporal_spd_kk10,Asia,8000,total_explained,0.1574763344724457
-temporal_spd_kk10,Asia,8000,unexplained,0.8425236655275543
-temporal_spd_kk10,Oceania,6500,pure_human,-0.006372661271174307
-temporal_spd_kk10,Oceania,6500,pure_climate,0.1355208563864445
+temporal_spd_kk10,Oceania,6000,shared,0.013685444246216427
+temporal_spd_kk10,Oceania,6000,total_explained,0.1299002782849531
+temporal_spd_kk10,Oceania,6000,unexplained,0.8700997217150469
+temporal_spd_kk10,Oceania,6500,pure_human,-0.008391019421987833
+temporal_spd_kk10,Oceania,6500,pure_climate,0.13602059287267299
 temporal_spd_kk10,Oceania,6500,pure_space,0
-temporal_spd_kk10,Oceania,6500,shared,0.0048625149027533565
-temporal_spd_kk10,Oceania,6500,total_explained,0.13401071001802356
-temporal_spd_kk10,Oceania,6500,unexplained,0.8659892899819764
-temporal_spd_kk10,Oceania,8000,pure_human,0.033832769218585024
-temporal_spd_kk10,Oceania,8000,pure_climate,0.17884036713434426
-temporal_spd_kk10,Oceania,8000,pure_space,0.020124527135376602
-temporal_spd_kk10,Oceania,8000,shared,-0.0836468132238134
-temporal_spd_kk10,Oceania,8000,total_explained,0.14915085026449248
-temporal_spd_kk10,Oceania,8000,unexplained,0.8508491497355075
+temporal_spd_kk10,Oceania,6500,shared,0.003513023869830212
+temporal_spd_kk10,Oceania,6500,total_explained,0.13114259732051536
+temporal_spd_kk10,Oceania,6500,unexplained,0.8688574026794846
+temporal_spd_kk10,Oceania,7000,pure_human,-0.01535583484298264
+temporal_spd_kk10,Oceania,7000,pure_climate,0.06146669540667493
+temporal_spd_kk10,Oceania,7000,pure_space,0
+temporal_spd_kk10,Oceania,7000,shared,0.01896012652686574
+temporal_spd_kk10,Oceania,7000,total_explained,0.06507098709055803
+temporal_spd_kk10,Oceania,7000,unexplained,0.934929012909442
+temporal_spd_kk10,Oceania,7500,pure_human,0.008136968885619211
+temporal_spd_kk10,Oceania,7500,pure_climate,0.17933090079071912
+temporal_spd_kk10,Oceania,7500,pure_space,0.0706591983075111
+temporal_spd_kk10,Oceania,7500,shared,-0.10489437115175615
+temporal_spd_kk10,Oceania,7500,total_explained,0.15323269683209328
+temporal_spd_kk10,Oceania,7500,unexplained,0.8467673031679067
+temporal_spd_kk10,Asia,2000,pure_human,0.012337634452297297
+temporal_spd_kk10,Asia,2000,pure_climate,0.11264226996822158
+temporal_spd_kk10,Asia,2000,pure_space,0
+temporal_spd_kk10,Asia,2000,shared,0.03840520611369902
+temporal_spd_kk10,Asia,2000,total_explained,0.1633851105342179
+temporal_spd_kk10,Asia,2000,unexplained,0.8366148894657821
+temporal_spd_kk10,Asia,2500,pure_human,0.002485869011845554
+temporal_spd_kk10,Asia,2500,pure_climate,0.16765220054619734
+temporal_spd_kk10,Asia,2500,pure_space,0
+temporal_spd_kk10,Asia,2500,shared,0.0025220025128847023
+temporal_spd_kk10,Asia,2500,total_explained,0.1726600720709276
+temporal_spd_kk10,Asia,2500,unexplained,0.8273399279290724
+temporal_spd_kk10,Asia,3000,pure_human,0.004997918837347237
+temporal_spd_kk10,Asia,3000,pure_climate,0.18696288081630708
+temporal_spd_kk10,Asia,3000,pure_space,0
+temporal_spd_kk10,Asia,3000,shared,-4.5842828484954357e-4
+temporal_spd_kk10,Asia,3000,total_explained,0.19150237136880477
+temporal_spd_kk10,Asia,3000,unexplained,0.8084976286311952
+temporal_spd_kk10,Asia,3500,pure_human,0.004512416965303245
+temporal_spd_kk10,Asia,3500,pure_climate,0.16746732407649523
+temporal_spd_kk10,Asia,3500,pure_space,0
+temporal_spd_kk10,Asia,3500,shared,0.005096104656789668
+temporal_spd_kk10,Asia,3500,total_explained,0.17707584569858814
+temporal_spd_kk10,Asia,3500,unexplained,0.8229241543014119
+temporal_spd_kk10,Asia,4000,pure_human,0.011153407622784273
+temporal_spd_kk10,Asia,4000,pure_climate,0.11141494039595967
+temporal_spd_kk10,Asia,4000,pure_space,0.015317288202587265
+temporal_spd_kk10,Asia,4000,shared,0.04823346558073294
+temporal_spd_kk10,Asia,4000,total_explained,0.18611910180206415
+temporal_spd_kk10,Asia,4000,unexplained,0.8138808981979359
+temporal_spd_kk10,Asia,4500,pure_human,-3.81264015612226e-4
+temporal_spd_kk10,Asia,4500,pure_climate,0.10160341233172376
+temporal_spd_kk10,Asia,4500,pure_space,0.009065903989570634
+temporal_spd_kk10,Asia,4500,shared,0.06047296053736928
+temporal_spd_kk10,Asia,4500,total_explained,0.17076101284305145
+temporal_spd_kk10,Asia,4500,unexplained,0.8292389871569485
+temporal_spd_kk10,Asia,5000,pure_human,-8.571663924608064e-4
+temporal_spd_kk10,Asia,5000,pure_climate,0.07146578699350292
+temporal_spd_kk10,Asia,5000,pure_space,0.01148032528541132
+temporal_spd_kk10,Asia,5000,shared,0.08686138312911174
+temporal_spd_kk10,Asia,5000,total_explained,0.16895032901556517
+temporal_spd_kk10,Asia,5000,unexplained,0.8310496709844348
+temporal_spd_kk10,Asia,5500,pure_human,-0.0034107797860630784
+temporal_spd_kk10,Asia,5500,pure_climate,0.09880820246567101
+temporal_spd_kk10,Asia,5500,pure_space,0.015443228391699648
+temporal_spd_kk10,Asia,5500,shared,0.050691448800890826
+temporal_spd_kk10,Asia,5500,total_explained,0.1615320998721984
+temporal_spd_kk10,Asia,5500,unexplained,0.8384679001278016
+temporal_spd_kk10,Asia,6000,pure_human,0.0019064433680853199
+temporal_spd_kk10,Asia,6000,pure_climate,0.06510899491225286
+temporal_spd_kk10,Asia,6000,pure_space,0.009058856778693891
+temporal_spd_kk10,Asia,6000,shared,0.08428478651447113
+temporal_spd_kk10,Asia,6000,total_explained,0.1603590815735032
+temporal_spd_kk10,Asia,6000,unexplained,0.8396409184264968
+temporal_spd_kk10,Asia,6500,pure_human,-0.003988080930601434
+temporal_spd_kk10,Asia,6500,pure_climate,0.09207432924915304
+temporal_spd_kk10,Asia,6500,pure_space,0
+temporal_spd_kk10,Asia,6500,shared,0.03314977032465005
+temporal_spd_kk10,Asia,6500,total_explained,0.12123601864320166
+temporal_spd_kk10,Asia,6500,unexplained,0.8787639813567983
+temporal_spd_kk10,Asia,7000,pure_human,0.012391340312214116
+temporal_spd_kk10,Asia,7000,pure_climate,0.07778876956436931
+temporal_spd_kk10,Asia,7000,pure_space,0
+temporal_spd_kk10,Asia,7000,shared,0.043823166613214615
+temporal_spd_kk10,Asia,7000,total_explained,0.13400327648979804
+temporal_spd_kk10,Asia,7000,unexplained,0.865996723510202
+temporal_spd_kk10,Asia,7500,pure_human,0.0018390541981953001
+temporal_spd_kk10,Asia,7500,pure_climate,0.10033114703403201
+temporal_spd_kk10,Asia,7500,pure_space,0
+temporal_spd_kk10,Asia,7500,shared,0.04292204152175583
+temporal_spd_kk10,Asia,7500,total_explained,0.14509224275398314
+temporal_spd_kk10,Asia,7500,unexplained,0.8549077572460169
+temporal_spd_kk10,Asia,8000,pure_human,-6.59426932023921e-4
+temporal_spd_kk10,Asia,8000,pure_climate,0.12238479105945
+temporal_spd_kk10,Asia,8000,pure_space,0
+temporal_spd_kk10,Asia,8000,shared,0.0381522421928886
+temporal_spd_kk10,Asia,8000,total_explained,0.15987760632031467
+temporal_spd_kk10,Asia,8000,unexplained,0.8401223936796853
+temporal_spd_kk10,Oceania,8000,pure_human,0.03700250540157546
+temporal_spd_kk10,Oceania,8000,pure_climate,0.18258420964680477
+temporal_spd_kk10,Oceania,8000,pure_space,0.01957816668979595
+temporal_spd_kk10,Oceania,8000,shared,-0.08350441773428952
+temporal_spd_kk10,Oceania,8000,total_explained,0.15566046400388667
+temporal_spd_kk10,Oceania,8000,unexplained,0.8443395359961133

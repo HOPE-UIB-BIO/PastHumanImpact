@@ -1,31 +1,31 @@
 analysis,region,value,dataset_count,line_colour,figure_profile
-spatial_events,North America,0.09083546992541547,25,#D7E0E0,climate_unique_adjusted_r2
-spatial_events,Latin America,0.058360990082495845,31,#E1E7E6,climate_unique_adjusted_r2
-spatial_events,Europe,0.052102911015168174,79,#E3E8E8,climate_unique_adjusted_r2
-spatial_events,Asia,0.006382022340507776,31,#F0F1F1,climate_unique_adjusted_r2
-spatial_events,Oceania,0.02553067365886086,21,#EBEDED,climate_unique_adjusted_r2
-spatial_events,North America,0.03231087708865188,25,#F1EEE9,human_unique_adjusted_r2
-spatial_events,Latin America,-0.008479741132084273,31,#F0F0F0,human_unique_adjusted_r2
-spatial_events,Europe,0.05651701869348469,79,#F0EBE3,human_unique_adjusted_r2
-spatial_events,Asia,0.023896451469328617,31,#F1EFEC,human_unique_adjusted_r2
-spatial_events,Oceania,0.05561539841663976,21,#F0EBE3,human_unique_adjusted_r2
-spatial_events,North America,0.04168555789130368,25,#E7E6EE,time_unique_adjusted_r2
-spatial_events,Latin America,0.06056605649927915,31,#E2E0EB,time_unique_adjusted_r2
-spatial_events,Europe,0.04568242402051503,79,#E6E5ED,time_unique_adjusted_r2
-spatial_events,Asia,0.005063841533663793,31,#F1F0F1,time_unique_adjusted_r2
-spatial_events,Oceania,0.025474711721281462,21,#EBEAEF,time_unique_adjusted_r2
-spatial_events,North America,0.2084,25,#9EBAB9,climate_untruncated_hierarchical_contribution
-spatial_events,Latin America,0.1699,31,#ADC4C3,climate_untruncated_hierarchical_contribution
-spatial_events,Europe,0.1746,79,#ABC3C2,climate_untruncated_hierarchical_contribution
-spatial_events,Asia,0.1516,31,#B4C9C8,climate_untruncated_hierarchical_contribution
-spatial_events,Oceania,0.1675,21,#AEC5C4,climate_untruncated_hierarchical_contribution
-spatial_events,North America,0.0704,25,#EFE5D7,human_untruncated_hierarchical_contribution
-spatial_events,Latin America,0.0324,31,#F1ECE6,human_untruncated_hierarchical_contribution
-spatial_events,Europe,0.1472,79,#EBD7BB,human_untruncated_hierarchical_contribution
-spatial_events,Asia,0.0938,31,#EEE1CF,human_untruncated_hierarchical_contribution
-spatial_events,Oceania,0.1297,21,#ECDBC1,human_untruncated_hierarchical_contribution
-spatial_events,North America,0.1604,25,#B6B1DA,time_untruncated_hierarchical_contribution
-spatial_events,Latin America,0.1555,31,#B8B3DA,time_untruncated_hierarchical_contribution
-spatial_events,Europe,0.1772,79,#B0ABD7,time_untruncated_hierarchical_contribution
-spatial_events,Asia,0.1526,31,#B9B4DB,time_untruncated_hierarchical_contribution
-spatial_events,Oceania,0.1656,21,#B4AFD9,time_untruncated_hierarchical_contribution
+spatial_events,North America,0.09230037106385292,25,#D7E0E0,climate_unique_adjusted_r2
+spatial_events,Latin America,0.061758400317070805,31,#E0E6E6,climate_unique_adjusted_r2
+spatial_events,Europe,0.059756549234163625,84,#E0E6E6,climate_unique_adjusted_r2
+spatial_events,Asia,-0.001979485539167547,32,#F2F2F2,climate_unique_adjusted_r2
+spatial_events,Oceania,0.030614167767052725,21,#E9ECEC,climate_unique_adjusted_r2
+spatial_events,North America,0.03206759904552137,25,#F1EEE9,human_unique_adjusted_r2
+spatial_events,Latin America,0.002266257310816866,31,#F2F2F1,human_unique_adjusted_r2
+spatial_events,Europe,0.0566361764001127,84,#F0EBE3,human_unique_adjusted_r2
+spatial_events,Asia,0.02555862886591348,32,#F1EFEB,human_unique_adjusted_r2
+spatial_events,Oceania,0.05569095141411118,21,#F0EBE3,human_unique_adjusted_r2
+spatial_events,North America,0.035211894260442356,25,#E9E8EE,time_unique_adjusted_r2
+spatial_events,Latin America,0.05017575562844512,31,#E5E3ED,time_unique_adjusted_r2
+spatial_events,Europe,0.052134184950637485,84,#E4E3EC,time_unique_adjusted_r2
+spatial_events,Asia,0.0036338882784611726,32,#F1F1F2,time_unique_adjusted_r2
+spatial_events,Oceania,0.026462784957328678,21,#EBEAEF,time_unique_adjusted_r2
+spatial_events,North America,0.1977,25,#A2BDBC,climate_untruncated_hierarchical_contribution
+spatial_events,Latin America,0.1757,31,#ABC2C2,climate_untruncated_hierarchical_contribution
+spatial_events,Europe,0.15515,84,#B3C8C7,climate_untruncated_hierarchical_contribution
+spatial_events,Asia,0.1433,32,#B8CBCB,climate_untruncated_hierarchical_contribution
+spatial_events,Oceania,0.1698,21,#ADC4C3,climate_untruncated_hierarchical_contribution
+spatial_events,North America,0.0689,25,#EFE5D8,human_untruncated_hierarchical_contribution
+spatial_events,Latin America,0.0325,31,#F1ECE6,human_untruncated_hierarchical_contribution
+spatial_events,Europe,0.14129999999999998,84,#EBD8BD,human_untruncated_hierarchical_contribution
+spatial_events,Asia,0.09185,32,#EEE1CF,human_untruncated_hierarchical_contribution
+spatial_events,Oceania,0.105,21,#EDDFCB,human_untruncated_hierarchical_contribution
+spatial_events,North America,0.1823,25,#AEA9D6,time_untruncated_hierarchical_contribution
+spatial_events,Latin America,0.1393,31,#BEB9DD,time_untruncated_hierarchical_contribution
+spatial_events,Europe,0.1714,84,#B2ADD8,time_untruncated_hierarchical_contribution
+spatial_events,Asia,0.13635,32,#BFBBDD,time_untruncated_hierarchical_contribution
+spatial_events,Oceania,0.1554,21,#B8B3DA,time_untruncated_hierarchical_contribution

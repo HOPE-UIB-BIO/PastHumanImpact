@@ -1,235 +1,235 @@
 analysis,region,climatezone,climatezone_label,value,dataset_count,summary_colour,panel_label,panel_x,figure_profile
-spatial_spd,North America,Polar,POL,0.09658898616654732,36,#D9E1E1,POL,0.5,climate_unique_adjusted_r2
-spatial_spd,North America,Cold - Cold Summer,CCS,0.0732206051884316,136,#DFE5E5,CCS,0.5,climate_unique_adjusted_r2
-spatial_spd,North America,Cold - Warm Summer,CWS,0.07426842514085014,190,#DFE5E5,CWS,0.5,climate_unique_adjusted_r2
-spatial_spd,North America,Cold - Hot Summer,CHS,0.07759306591099618,52,#DEE5E5,CHS,0.5,climate_unique_adjusted_r2
-spatial_spd,North America,Cold - Dry Summer,CDS,0.05114409065529257,49,#E5E9E9,CDS,0.5,climate_unique_adjusted_r2
-spatial_spd,North America,Temperate,TMP,0.08862682701959124,39,#DBE3E3,TMP,0.5,climate_unique_adjusted_r2
-spatial_spd,North America,Temperate - Dry Summer,TDS,0.03246360871870402,17,#EAECEC,TDS,0.5,climate_unique_adjusted_r2
-spatial_spd,North America,Arid,ARD,0.03645555555378488,17,#E9ECEC,ARD,0.5,climate_unique_adjusted_r2
-spatial_spd,Latin America,Polar,POL,0.12318359139631596,23,#D3DDDD,POL,0.5,climate_unique_adjusted_r2
-spatial_spd,Latin America,Cold - Dry Summer,CDS,-0.012013836062467198,2,#F0F0F0,CDS,0.5,climate_unique_adjusted_r2
-spatial_spd,Latin America,Temperate,TMP,0.13706626153204815,15,#CFDBDA,TMP,0.5,climate_unique_adjusted_r2
-spatial_spd,Latin America,Temperate - Dry Winter,TDW,0.0750017442751621,2,#DFE5E5,TDW,0.5,climate_unique_adjusted_r2
-spatial_spd,Latin America,Temperate - Dry Summer,TDS,0.11646866418176904,8,#D4DEDE,TDS,0.5,climate_unique_adjusted_r2
-spatial_spd,Latin America,Tropical,TRO,0.05679853038089544,15,#E3E8E8,TRO,0.5,climate_unique_adjusted_r2
-spatial_spd,Latin America,Arid,ARD,0.016535144735804197,5,#EEEFEF,ARD,0.5,climate_unique_adjusted_r2
-spatial_spd,Europe,Polar,POL,0.048236534755485505,29,#E6EAEA,POL,0.5,climate_unique_adjusted_r2
-spatial_spd,Europe,Cold - Cold Summer,CCS,0.08851632521836461,90,#DBE3E3,CCS,0.5,climate_unique_adjusted_r2
-spatial_spd,Europe,Cold - Warm Summer,CWS,0.06737514763901903,140,#E1E6E6,CWS,0.5,climate_unique_adjusted_r2
-spatial_spd,Europe,Cold - Dry Summer,CDS,0.041968437109138446,1,#E7EBEB,CDS,0.5,climate_unique_adjusted_r2
-spatial_spd,Europe,Temperate,TMP,0.11018928615914203,85,#D6DFDF,TMP,0.5,climate_unique_adjusted_r2
-spatial_spd,Europe,Temperate - Dry Summer,TDS,0.11055167928797593,14,#D6DFDF,TDS,0.5,climate_unique_adjusted_r2
-spatial_spd,Europe,Arid,ARD,0.09608650166204413,7,#D9E2E1,ARD,0.5,climate_unique_adjusted_r2
-spatial_spd,Asia,Polar,POL,0.05555382163486128,10,#E4E8E8,POL,0.5,climate_unique_adjusted_r2
-spatial_spd,Asia,Cold - Cold Summer,CCS,0.15548507387137578,8,#CAD8D7,CCS,0.5,climate_unique_adjusted_r2
-spatial_spd,Asia,Cold - Warm Summer,CWS,0.04375189892861764,13,#E7EAEA,CWS,0.5,climate_unique_adjusted_r2
-spatial_spd,Asia,Cold - Hot Summer,CHS,-0.044885891389306876,1,#E9E9E9,CHS,0.5,climate_unique_adjusted_r2
-spatial_spd,Asia,Cold - Dry Winter,CDW,0.03423508681213139,21,#E9ECEC,CDW,0.5,climate_unique_adjusted_r2
-spatial_spd,Asia,Cold - Dry Summer,CDS,0.01739048031789464,4,#EEEFEF,CDS,0.5,climate_unique_adjusted_r2
-spatial_spd,Asia,Temperate,TMP,0.04557767438655436,8,#E6EAEA,TMP,0.5,climate_unique_adjusted_r2
-spatial_spd,Asia,Temperate - Dry Winter,TDW,0.07310836827175149,7,#DFE5E5,TDW,0.5,climate_unique_adjusted_r2
-spatial_spd,Asia,Temperate - Dry Summer,TDS,0.0025815110633163885,4,#F1F2F2,TDS,0.5,climate_unique_adjusted_r2
-spatial_spd,Asia,Arid,ARD,0.07816535891358711,18,#DEE5E4,ARD,0.5,climate_unique_adjusted_r2
-spatial_spd,Oceania,Cold - Cold Summer,CCS,-0.018641559585633072,1,#EEEEEE,CCS,0.5,climate_unique_adjusted_r2
-spatial_spd,Oceania,Cold - Warm Summer,CWS,0.08479122584868037,2,#DCE3E3,CWS,0.5,climate_unique_adjusted_r2
-spatial_spd,Oceania,Temperate,TMP,0.1187588642501905,22,#D4DEDD,TMP,0.5,climate_unique_adjusted_r2
-spatial_spd,Oceania,Temperate - Dry Winter,TDW,-0.018203288730696987,1,#EFEFEF,TDW,0.5,climate_unique_adjusted_r2
-spatial_spd,Oceania,Temperate - Dry Summer,TDS,0.14515537816414925,1,#CDD9D9,TDS,0.5,climate_unique_adjusted_r2
-spatial_spd,Oceania,Tropical,TRO,-0.010169638191378283,4,#F0F0F0,TRO,0.5,climate_unique_adjusted_r2
-spatial_spd,Oceania,Arid,ARD,0.08607367578444147,1,#DCE3E3,ARD,0.5,climate_unique_adjusted_r2
-spatial_spd,North America,Polar,POL,-0.011086520310453207,36,#F0F0F0,POL,0.5,human_unique_adjusted_r2
-spatial_spd,North America,Cold - Cold Summer,CCS,1.6712254647432978e-4,136,#F2F2F2,CCS,0.5,human_unique_adjusted_r2
-spatial_spd,North America,Cold - Warm Summer,CWS,0.0035940499014842087,190,#F2F2F1,CWS,0.5,human_unique_adjusted_r2
-spatial_spd,North America,Cold - Hot Summer,CHS,0.0014573460831868723,52,#F2F2F2,CHS,0.5,human_unique_adjusted_r2
-spatial_spd,North America,Cold - Dry Summer,CDS,4.8298114182410146e-4,49,#F2F2F2,CDS,0.5,human_unique_adjusted_r2
-spatial_spd,North America,Temperate,TMP,-6.076690193241863e-4,39,#F2F2F2,TMP,0.5,human_unique_adjusted_r2
-spatial_spd,North America,Temperate - Dry Summer,TDS,0.10932254883182069,17,#EFE6D8,TDS,0.5,human_unique_adjusted_r2
-spatial_spd,North America,Arid,ARD,0.024298225836813403,17,#F1EFEC,ARD,0.5,human_unique_adjusted_r2
-spatial_spd,Latin America,Polar,POL,0.018226268268030643,23,#F2F0EE,POL,0.5,human_unique_adjusted_r2
-spatial_spd,Latin America,Cold - Dry Summer,CDS,0.06235721130109778,2,#F0EBE3,CDS,0.5,human_unique_adjusted_r2
-spatial_spd,Latin America,Temperate,TMP,0.012860317170192537,15,#F2F1EF,TMP,0.5,human_unique_adjusted_r2
-spatial_spd,Latin America,Temperate - Dry Winter,TDW,0.04469252456874662,2,#F1EDE7,TDW,0.5,human_unique_adjusted_r2
-spatial_spd,Latin America,Temperate - Dry Summer,TDS,-0.009426071292217453,8,#F0F0F0,TDS,0.5,human_unique_adjusted_r2
-spatial_spd,Latin America,Tropical,TRO,0.007560532534187869,15,#F2F1F0,TRO,0.5,human_unique_adjusted_r2
-spatial_spd,Latin America,Arid,ARD,0.05364124523364977,5,#F1ECE5,ARD,0.5,human_unique_adjusted_r2
-spatial_spd,Europe,Polar,POL,0.03084633170703799,29,#F1EEEB,POL,0.5,human_unique_adjusted_r2
-spatial_spd,Europe,Cold - Cold Summer,CCS,0.0041550657832090665,90,#F2F2F1,CCS,0.5,human_unique_adjusted_r2
-spatial_spd,Europe,Cold - Warm Summer,CWS,0.0036387579457303754,140,#F2F2F1,CWS,0.5,human_unique_adjusted_r2
-spatial_spd,Europe,Cold - Dry Summer,CDS,0.01247941684262499,1,#F2F1EF,CDS,0.5,human_unique_adjusted_r2
-spatial_spd,Europe,Temperate,TMP,0.017996605321052295,85,#F2F0EE,TMP,0.5,human_unique_adjusted_r2
-spatial_spd,Europe,Temperate - Dry Summer,TDS,0.035417337115665415,14,#F1EEEA,TDS,0.5,human_unique_adjusted_r2
-spatial_spd,Europe,Arid,ARD,1.8140142184253083e-4,7,#F2F2F2,ARD,0.5,human_unique_adjusted_r2
-spatial_spd,Asia,Polar,POL,0.005288310652031891,10,#F2F1F1,POL,0.5,human_unique_adjusted_r2
-spatial_spd,Asia,Cold - Cold Summer,CCS,0.0012774429610589166,8,#F2F2F2,CCS,0.5,human_unique_adjusted_r2
-spatial_spd,Asia,Cold - Warm Summer,CWS,-0.003642669217205463,13,#F1F1F1,CWS,0.5,human_unique_adjusted_r2
-spatial_spd,Asia,Cold - Hot Summer,CHS,0.03764896054239253,1,#F1EEE9,CHS,0.5,human_unique_adjusted_r2
-spatial_spd,Asia,Cold - Dry Winter,CDW,0.01827261147667736,21,#F2F0EE,CDW,0.5,human_unique_adjusted_r2
-spatial_spd,Asia,Cold - Dry Summer,CDS,-0.004584154939430041,4,#F1F1F1,CDS,0.5,human_unique_adjusted_r2
-spatial_spd,Asia,Temperate,TMP,-0.007612081653866842,8,#F1F1F1,TMP,0.5,human_unique_adjusted_r2
-spatial_spd,Asia,Temperate - Dry Winter,TDW,0.0532965294317328,7,#F1ECE5,TDW,0.5,human_unique_adjusted_r2
-spatial_spd,Asia,Temperate - Dry Summer,TDS,0.004900865325273229,4,#F2F1F1,TDS,0.5,human_unique_adjusted_r2
-spatial_spd,Asia,Arid,ARD,0.004849057027944248,18,#F2F1F1,ARD,0.5,human_unique_adjusted_r2
-spatial_spd,Oceania,Cold - Cold Summer,CCS,-0.014035246118535571,1,#EFEFEF,CCS,0.5,human_unique_adjusted_r2
-spatial_spd,Oceania,Cold - Warm Summer,CWS,0.09380379995982224,2,#F0E7DC,CWS,0.5,human_unique_adjusted_r2
-spatial_spd,Oceania,Temperate,TMP,0.014433439733135711,22,#F2F0EF,TMP,0.5,human_unique_adjusted_r2
-spatial_spd,Oceania,Temperate - Dry Winter,TDW,0.05560767357435137,1,#F1ECE5,TDW,0.5,human_unique_adjusted_r2
-spatial_spd,Oceania,Temperate - Dry Summer,TDS,0.009217038938841182,1,#F2F1F0,TDS,0.5,human_unique_adjusted_r2
-spatial_spd,Oceania,Tropical,TRO,-0.00813165020504475,4,#F0F0F0,TRO,0.5,human_unique_adjusted_r2
-spatial_spd,Oceania,Arid,ARD,0.06014819946487293,1,#F1EBE4,ARD,0.5,human_unique_adjusted_r2
-spatial_spd,North America,Polar,POL,0.0802313782376809,36,#DFDDEA,POL,0.5,time_unique_adjusted_r2
-spatial_spd,North America,Cold - Cold Summer,CCS,0.06451396392730152,136,#E3E1EC,CCS,0.5,time_unique_adjusted_r2
-spatial_spd,North America,Cold - Warm Summer,CWS,0.018115396646904924,190,#EEEDF0,CWS,0.5,time_unique_adjusted_r2
-spatial_spd,North America,Cold - Hot Summer,CHS,0.06168532630253648,52,#E4E2EC,CHS,0.5,time_unique_adjusted_r2
-spatial_spd,North America,Cold - Dry Summer,CDS,0.024075314140173276,49,#ECECF0,CDS,0.5,time_unique_adjusted_r2
-spatial_spd,North America,Temperate,TMP,0.07010338255343118,39,#E2E0EB,TMP,0.5,time_unique_adjusted_r2
-spatial_spd,North America,Temperate - Dry Summer,TDS,0.1829848807209954,17,#C8C3E1,TDS,0.5,time_unique_adjusted_r2
-spatial_spd,North America,Arid,ARD,-0.0035554931909153042,17,#F1F1F1,ARD,0.5,time_unique_adjusted_r2
-spatial_spd,Latin America,Polar,POL,0.04845515584300408,23,#E7E5ED,POL,0.5,time_unique_adjusted_r2
-spatial_spd,Latin America,Cold - Dry Summer,CDS,0.02145120332364886,2,#EDECF0,CDS,0.5,time_unique_adjusted_r2
-spatial_spd,Latin America,Temperate,TMP,0.1541573759568584,15,#CECBE3,TMP,0.5,time_unique_adjusted_r2
-spatial_spd,Latin America,Temperate - Dry Winter,TDW,0.12017697945836203,2,#D6D3E7,TDW,0.5,time_unique_adjusted_r2
-spatial_spd,Latin America,Temperate - Dry Summer,TDS,0.08337693871295915,8,#DFDDEA,TDS,0.5,time_unique_adjusted_r2
-spatial_spd,Latin America,Tropical,TRO,0.07358042577157475,15,#E1DFEB,TRO,0.5,time_unique_adjusted_r2
-spatial_spd,Latin America,Arid,ARD,0.17369986573499774,5,#CAC6E2,ARD,0.5,time_unique_adjusted_r2
-spatial_spd,Europe,Polar,POL,0.0829461858695989,29,#DFDDEA,POL,0.5,time_unique_adjusted_r2
-spatial_spd,Europe,Cold - Cold Summer,CCS,0.10232506531197488,90,#DAD8E8,CCS,0.5,time_unique_adjusted_r2
-spatial_spd,Europe,Cold - Warm Summer,CWS,0.11964391363913479,140,#D6D3E7,CWS,0.5,time_unique_adjusted_r2
-spatial_spd,Europe,Cold - Dry Summer,CDS,0.025973538709013644,1,#ECEBF0,CDS,0.5,time_unique_adjusted_r2
-spatial_spd,Europe,Temperate,TMP,0.08457637735559487,85,#DEDCEA,TMP,0.5,time_unique_adjusted_r2
-spatial_spd,Europe,Temperate - Dry Summer,TDS,0.14618302819308493,14,#D0CDE4,TDS,0.5,time_unique_adjusted_r2
-spatial_spd,Europe,Arid,ARD,0.06120554395914424,7,#E4E2EC,ARD,0.5,time_unique_adjusted_r2
-spatial_spd,Asia,Polar,POL,0.03301011364001655,10,#EAE9EF,POL,0.5,time_unique_adjusted_r2
-spatial_spd,Asia,Cold - Cold Summer,CCS,0.05280651063233949,8,#E6E4ED,CCS,0.5,time_unique_adjusted_r2
-spatial_spd,Asia,Cold - Warm Summer,CWS,0.05662161341956018,13,#E5E3ED,CWS,0.5,time_unique_adjusted_r2
-spatial_spd,Asia,Cold - Hot Summer,CHS,0.04777322363962533,1,#E7E6EE,CHS,0.5,time_unique_adjusted_r2
-spatial_spd,Asia,Cold - Dry Winter,CDW,0.0586063801380694,21,#E4E3EC,CDW,0.5,time_unique_adjusted_r2
-spatial_spd,Asia,Cold - Dry Summer,CDS,0.0721493145890309,4,#E1DFEB,CDS,0.5,time_unique_adjusted_r2
-spatial_spd,Asia,Temperate,TMP,0.022011901051225136,8,#EDECF0,TMP,0.5,time_unique_adjusted_r2
-spatial_spd,Asia,Temperate - Dry Winter,TDW,0.0762352247880913,7,#E0DEEB,TDW,0.5,time_unique_adjusted_r2
-spatial_spd,Asia,Temperate - Dry Summer,TDS,0.07317841188341395,4,#E1DFEB,TDS,0.5,time_unique_adjusted_r2
-spatial_spd,Asia,Arid,ARD,0.035528141094577026,18,#EAE9EF,ARD,0.5,time_unique_adjusted_r2
-spatial_spd,Oceania,Cold - Cold Summer,CCS,0.1192874934194793,1,#D6D3E7,CCS,0.5,time_unique_adjusted_r2
-spatial_spd,Oceania,Cold - Warm Summer,CWS,0.42673932168295237,2,#8E88C9,CWS,0.5,time_unique_adjusted_r2
-spatial_spd,Oceania,Temperate,TMP,0.020099067805453508,22,#EDEDF0,TMP,0.5,time_unique_adjusted_r2
-spatial_spd,Oceania,Temperate - Dry Winter,TDW,0.04723056849868479,1,#E7E6EE,TDW,0.5,time_unique_adjusted_r2
-spatial_spd,Oceania,Temperate - Dry Summer,TDS,0.07993881969900718,1,#E0DDEA,TDS,0.5,time_unique_adjusted_r2
-spatial_spd,Oceania,Tropical,TRO,0.01852919085934035,4,#EEEDF0,TRO,0.5,time_unique_adjusted_r2
-spatial_spd,Oceania,Arid,ARD,0.09609481004580767,1,#DCD9E9,ARD,0.5,time_unique_adjusted_r2
-spatial_spd,North America,Polar,POL,0.2087,36,#B5CAC9,POL,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,North America,Cold - Cold Summer,CCS,0.20505,136,#B6CACA,CCS,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,North America,Cold - Warm Summer,CWS,0.19540000000000002,190,#B9CCCC,CWS,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,North America,Cold - Hot Summer,CHS,0.18165,52,#BDCFCE,CHS,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,North America,Cold - Dry Summer,CDS,0.1463,49,#C7D6D5,CDS,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,North America,Temperate,TMP,0.1293,39,#CCD9D8,TMP,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,North America,Temperate - Dry Summer,TDS,0.1089,17,#D2DDDC,TDS,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,North America,Arid,ARD,0.0866,17,#D9E1E1,ARD,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Latin America,Polar,POL,0.2494,23,#AAC2C1,POL,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Latin America,Cold - Dry Summer,CDS,0.1426,2,#C8D6D6,CDS,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Latin America,Temperate,TMP,0.1851,15,#BCCECE,TMP,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Latin America,Temperate - Dry Winter,TDW,0.19385000000000002,2,#BACCCC,TDW,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Latin America,Temperate - Dry Summer,TDS,0.2131,8,#B4C9C8,TDS,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Latin America,Tropical,TRO,0.1792,15,#BECFCF,TRO,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Latin America,Arid,ARD,0.1049,5,#D3DEDD,ARD,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Europe,Polar,POL,0.1774,29,#BED0CF,POL,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Europe,Cold - Cold Summer,CCS,0.1876,90,#BBCECD,CCS,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Europe,Cold - Warm Summer,CWS,0.17845,140,#BECFCF,CWS,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Europe,Cold - Dry Summer,CDS,0.2842,1,#A0BBBB,CDS,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Europe,Temperate,TMP,0.1954,85,#B9CCCC,TMP,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Europe,Temperate - Dry Summer,TDS,0.17195,14,#C0D1D0,TDS,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Europe,Arid,ARD,0.2138,7,#B4C9C8,ARD,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Asia,Polar,POL,0.1691,10,#C1D1D1,POL,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Asia,Cold - Cold Summer,CCS,0.23570000000000002,8,#AEC4C4,CCS,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Asia,Cold - Warm Summer,CWS,0.1746,13,#BFD0D0,CWS,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Asia,Cold - Hot Summer,CHS,0.0499,1,#E3E8E8,CHS,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Asia,Cold - Dry Winter,CDW,0.1732,21,#C0D0D0,CDW,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Asia,Cold - Dry Summer,CDS,0.19374999999999998,4,#BACCCC,CDS,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Asia,Temperate,TMP,0.27275,8,#A3BDBD,TMP,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Asia,Temperate - Dry Winter,TDW,0.1671,7,#C1D2D1,TDW,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Asia,Temperate - Dry Summer,TDS,0.13695000000000002,4,#CAD7D7,TDS,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Asia,Arid,ARD,0.18105,18,#BDCFCE,ARD,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Oceania,Cold - Cold Summer,CCS,0.03,1,#E9ECEC,CCS,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Oceania,Cold - Warm Summer,CWS,0.13069999999999998,2,#CCD9D8,CWS,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Oceania,Temperate,TMP,0.24435,22,#ABC3C2,TMP,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Oceania,Temperate - Dry Winter,TDW,0.0898,1,#D8E0E0,TDW,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Oceania,Temperate - Dry Summer,TDS,0.1304,1,#CCD9D8,TDS,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Oceania,Tropical,TRO,0.14615,4,#C7D6D5,TRO,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,Oceania,Arid,ARD,0.174,1,#BFD0D0,ARD,0.5,climate_untruncated_hierarchical_contribution
-spatial_spd,North America,Polar,POL,0.0148,36,#F2F0EE,POL,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,North America,Cold - Cold Summer,CCS,0.047549999999999995,136,#F1ECE5,CCS,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,North America,Cold - Warm Summer,CWS,0.08225,190,#F0E7DC,CWS,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,North America,Cold - Hot Summer,CHS,0.07005,52,#F0E9DF,CHS,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,North America,Cold - Dry Summer,CDS,0.0423,49,#F1ECE7,CDS,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,North America,Temperate,TMP,0.0835,39,#F0E7DB,TMP,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,North America,Temperate - Dry Summer,TDS,0.1033,17,#EFE5D6,TDS,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,North America,Arid,ARD,0.0756,17,#F0E8DE,ARD,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Latin America,Polar,POL,0.0483,23,#F1ECE5,POL,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Latin America,Cold - Dry Summer,CDS,0.028200000000000003,2,#F1EEEA,CDS,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Latin America,Temperate,TMP,0.0106,15,#F2F1EF,TMP,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Latin America,Temperate - Dry Winter,TDW,0.08925,2,#EFE6DA,TDW,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Latin America,Temperate - Dry Summer,TDS,-0.01395,8,#EFEFEF,TDS,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Latin America,Tropical,TRO,0.0977,15,#EFE5D8,TRO,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Latin America,Arid,ARD,0.0359,5,#F1EDE8,ARD,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Europe,Polar,POL,0.0474,29,#F1ECE5,POL,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Europe,Cold - Cold Summer,CCS,0.035699999999999996,90,#F1EDE8,CCS,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Europe,Cold - Warm Summer,CWS,0.0288,140,#F1EEEA,CWS,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Europe,Cold - Dry Summer,CDS,-0.0118,1,#EFEFEF,CDS,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Europe,Temperate,TMP,0.0927,85,#EFE6D9,TMP,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Europe,Temperate - Dry Summer,TDS,0.026750000000000003,14,#F1EFEB,TDS,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Europe,Arid,ARD,-0.001,7,#F2F2F2,ARD,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Asia,Polar,POL,0.04145,10,#F1EDE7,POL,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Asia,Cold - Cold Summer,CCS,0.00745,8,#F2F1F0,CCS,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Asia,Cold - Warm Summer,CWS,0.0136,13,#F2F0EE,CWS,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Asia,Cold - Hot Summer,CHS,0.0921,1,#EFE6D9,CHS,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Asia,Cold - Dry Winter,CDW,0.0304,21,#F1EEEA,CDW,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Asia,Cold - Dry Summer,CDS,-0.0178,4,#EEEEEE,CDS,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Asia,Temperate,TMP,0.02015,8,#F1EFED,TMP,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Asia,Temperate - Dry Winter,TDW,0.1464,7,#EDDFCB,TDW,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Asia,Temperate - Dry Summer,TDS,0.02035,4,#F1EFEC,TDS,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Asia,Arid,ARD,0.04385,18,#F1ECE6,ARD,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Oceania,Cold - Cold Summer,CCS,0.0041,1,#F2F1F1,CCS,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Oceania,Cold - Warm Summer,CWS,0.11255,2,#EFE3D4,CWS,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Oceania,Temperate,TMP,0.09154999999999999,22,#EFE6D9,TMP,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Oceania,Temperate - Dry Winter,TDW,0.0858,1,#EFE7DB,TDW,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Oceania,Temperate - Dry Summer,TDS,0.015,1,#F2F0EE,TDS,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Oceania,Tropical,TRO,0.03325,4,#F1EEE9,TRO,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,Oceania,Arid,ARD,0.0721,1,#F0E9DF,ARD,0.5,human_untruncated_hierarchical_contribution
-spatial_spd,North America,Polar,POL,0.19140000000000001,36,#BFBADD,POL,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,North America,Cold - Cold Summer,CCS,0.19435,136,#BEBADD,CCS,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,North America,Cold - Warm Summer,CWS,0.15505,190,#C9C5E1,CWS,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,North America,Cold - Hot Summer,CHS,0.1666,52,#C6C2E0,CHS,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,North America,Cold - Dry Summer,CDS,0.1669,49,#C6C1E0,CDS,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,North America,Temperate,TMP,0.1899,39,#C0BBDD,TMP,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,North America,Temperate - Dry Summer,TDS,0.2209,17,#B7B2DA,TDS,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,North America,Arid,ARD,0.1411,17,#CDC9E3,ARD,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Latin America,Polar,POL,0.1534,23,#C9C5E1,POL,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Latin America,Cold - Dry Summer,CDS,0.18775,2,#C0BCDE,CDS,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Latin America,Temperate,TMP,0.2206,15,#B7B2DA,TMP,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Latin America,Temperate - Dry Winter,TDW,0.2105,2,#BAB5DB,TDW,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Latin America,Temperate - Dry Summer,TDS,0.1567,8,#C8C4E1,TDS,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Latin America,Tropical,TRO,0.1924,15,#BFBADD,TRO,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Latin America,Arid,ARD,0.2246,5,#B6B1DA,ARD,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Europe,Polar,POL,0.2081,29,#BBB6DB,POL,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Europe,Cold - Cold Summer,CCS,0.19995000000000002,90,#BDB8DC,CCS,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Europe,Cold - Warm Summer,CWS,0.2042,140,#BCB7DC,CWS,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Europe,Cold - Dry Summer,CDS,0.2738,1,#A9A3D4,CDS,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Europe,Temperate,TMP,0.2018,85,#BCB8DC,TMP,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Europe,Temperate - Dry Summer,TDS,0.2383,14,#B3ADD8,TDS,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Europe,Arid,ARD,0.18,7,#C2BEDE,ARD,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Asia,Polar,POL,0.1679,10,#C6C1E0,POL,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Asia,Cold - Cold Summer,CCS,0.19195,8,#BFBADD,CCS,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Asia,Cold - Warm Summer,CWS,0.1424,13,#CCC8E3,CWS,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Asia,Cold - Hot Summer,CHS,0.1214,1,#D2CEE5,CHS,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Asia,Cold - Dry Winter,CDW,0.1914,21,#BFBADD,CDW,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Asia,Cold - Dry Summer,CDS,0.19895000000000002,4,#BDB8DC,CDS,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Asia,Temperate,TMP,0.2114,8,#BAB5DB,TMP,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Asia,Temperate - Dry Winter,TDW,0.1466,7,#CBC7E2,TDW,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Asia,Temperate - Dry Summer,TDS,0.21035,4,#BAB5DB,TDS,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Asia,Arid,ARD,0.11655,18,#D3D0E5,ARD,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Oceania,Cold - Cold Summer,CCS,0.1038,1,#D7D4E7,CCS,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Oceania,Cold - Warm Summer,CWS,0.34850000000000003,2,#958FCC,CWS,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Oceania,Temperate,TMP,0.15034999999999998,22,#CAC6E2,TMP,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Oceania,Temperate - Dry Winter,TDW,0.1359,1,#CECAE3,TDW,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Oceania,Temperate - Dry Summer,TDS,0.0732,1,#DFDCEA,TDS,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Oceania,Tropical,TRO,0.15894999999999998,4,#C8C4E1,TRO,0.5,time_untruncated_hierarchical_contribution
-spatial_spd,Oceania,Arid,ARD,0.1953,1,#BEB9DD,ARD,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,North America,Polar,POL,0.09149612355445835,36,#DDE4E4,POL,0.5,climate_unique_adjusted_r2
+spatial_spd,North America,Cold - Cold Summer,CCS,0.07202483398730591,138,#E2E7E7,CCS,0.5,climate_unique_adjusted_r2
+spatial_spd,North America,Cold - Warm Summer,CWS,0.08040909039852207,193,#E0E6E6,CWS,0.5,climate_unique_adjusted_r2
+spatial_spd,North America,Cold - Hot Summer,CHS,0.05829939153824826,52,#E5E9E9,CHS,0.5,climate_unique_adjusted_r2
+spatial_spd,North America,Cold - Dry Summer,CDS,0.053823589428279306,50,#E6EAEA,CDS,0.5,climate_unique_adjusted_r2
+spatial_spd,North America,Temperate,TMP,0.07361252130624385,41,#E1E7E7,TMP,0.5,climate_unique_adjusted_r2
+spatial_spd,North America,Temperate - Dry Summer,TDS,0.021353260844632738,17,#EDEFEF,TDS,0.5,climate_unique_adjusted_r2
+spatial_spd,North America,Arid,ARD,0.027952524987610472,17,#ECEEEE,ARD,0.5,climate_unique_adjusted_r2
+spatial_spd,Latin America,Polar,POL,0.11163688667776195,23,#D9E1E1,POL,0.5,climate_unique_adjusted_r2
+spatial_spd,Latin America,Cold - Dry Summer,CDS,-0.02445096796477575,2,#EEEEEE,CDS,0.5,climate_unique_adjusted_r2
+spatial_spd,Latin America,Temperate,TMP,0.09647993035530544,15,#DCE3E3,TMP,0.5,climate_unique_adjusted_r2
+spatial_spd,Latin America,Temperate - Dry Winter,TDW,0.08031039674768209,2,#E0E6E6,TDW,0.5,climate_unique_adjusted_r2
+spatial_spd,Latin America,Temperate - Dry Summer,TDS,0.07753519282918425,8,#E0E6E6,TDS,0.5,climate_unique_adjusted_r2
+spatial_spd,Latin America,Tropical,TRO,0.03620053866674089,15,#EAECEC,TRO,0.5,climate_unique_adjusted_r2
+spatial_spd,Latin America,Arid,ARD,0.018475862350088912,5,#EEEFEF,ARD,0.5,climate_unique_adjusted_r2
+spatial_spd,Europe,Polar,POL,0.06283107336150262,29,#E4E8E8,POL,0.5,climate_unique_adjusted_r2
+spatial_spd,Europe,Cold - Cold Summer,CCS,0.08270884169086584,92,#DFE5E5,CCS,0.5,climate_unique_adjusted_r2
+spatial_spd,Europe,Cold - Warm Summer,CWS,0.06952433885956144,142,#E2E7E7,CWS,0.5,climate_unique_adjusted_r2
+spatial_spd,Europe,Cold - Dry Summer,CDS,0.03383797310404363,4,#EAEDED,CDS,0.5,climate_unique_adjusted_r2
+spatial_spd,Europe,Temperate,TMP,0.10075726641673022,88,#DBE3E2,TMP,0.5,climate_unique_adjusted_r2
+spatial_spd,Europe,Temperate - Dry Summer,TDS,0.08763709562617528,14,#DEE5E4,TDS,0.5,climate_unique_adjusted_r2
+spatial_spd,Europe,Arid,ARD,0.06613066599059225,7,#E3E8E8,ARD,0.5,climate_unique_adjusted_r2
+spatial_spd,Asia,Polar,POL,0.06517032451353794,10,#E3E8E8,POL,0.5,climate_unique_adjusted_r2
+spatial_spd,Asia,Cold - Cold Summer,CCS,0.15903825877829697,8,#CEDADA,CCS,0.5,climate_unique_adjusted_r2
+spatial_spd,Asia,Cold - Warm Summer,CWS,0.0425826467541065,13,#E8ECEB,CWS,0.5,climate_unique_adjusted_r2
+spatial_spd,Asia,Cold - Hot Summer,CHS,-0.04414086083690738,1,#EAEAEA,CHS,0.5,climate_unique_adjusted_r2
+spatial_spd,Asia,Cold - Dry Winter,CDW,0.04227551570500382,22,#E8ECEB,CDW,0.5,climate_unique_adjusted_r2
+spatial_spd,Asia,Cold - Dry Summer,CDS,0.021482482021344285,4,#EDEFEF,CDS,0.5,climate_unique_adjusted_r2
+spatial_spd,Asia,Temperate,TMP,0.02938956779695545,8,#EBEEED,TMP,0.5,climate_unique_adjusted_r2
+spatial_spd,Asia,Temperate - Dry Winter,TDW,0.07618440816142125,7,#E1E6E6,TDW,0.5,climate_unique_adjusted_r2
+spatial_spd,Asia,Temperate - Dry Summer,TDS,-4.741022777572934e-4,4,#F2F2F2,TDS,0.5,climate_unique_adjusted_r2
+spatial_spd,Asia,Arid,ARD,0.054435576543655606,19,#E6EAEA,ARD,0.5,climate_unique_adjusted_r2
+spatial_spd,Oceania,Cold - Cold Summer,CCS,-0.020369689736541963,1,#EFEFEF,CCS,0.5,climate_unique_adjusted_r2
+spatial_spd,Oceania,Cold - Warm Summer,CWS,0.080844619932044115,2,#E0E6E6,CWS,0.5,climate_unique_adjusted_r2
+spatial_spd,Oceania,Temperate,TMP,0.10976919609188196,23,#D9E1E1,TMP,0.5,climate_unique_adjusted_r2
+spatial_spd,Oceania,Temperate - Dry Winter,TDW,-0.010581592398437811,1,#F0F0F0,TDW,0.5,climate_unique_adjusted_r2
+spatial_spd,Oceania,Temperate - Dry Summer,TDS,0.1448605867653513,1,#D1DCDC,TDS,0.5,climate_unique_adjusted_r2
+spatial_spd,Oceania,Tropical,TRO,-0.029320694469651187,4,#EDEDED,TRO,0.5,climate_unique_adjusted_r2
+spatial_spd,Oceania,Arid,ARD,0.11542025411028667,1,#D8E0E0,ARD,0.5,climate_unique_adjusted_r2
+spatial_spd,North America,Polar,POL,-0.006913272104653312,36,#F1F1F1,POL,0.5,human_unique_adjusted_r2
+spatial_spd,North America,Cold - Cold Summer,CCS,0.0017530540862203403,138,#F2F2F2,CCS,0.5,human_unique_adjusted_r2
+spatial_spd,North America,Cold - Warm Summer,CWS,0.0064556254318970385,193,#F2F1F1,CWS,0.5,human_unique_adjusted_r2
+spatial_spd,North America,Cold - Hot Summer,CHS,-1.722030146696918e-4,52,#F2F2F2,CHS,0.5,human_unique_adjusted_r2
+spatial_spd,North America,Cold - Dry Summer,CDS,0.005106491946040903,50,#F2F1F1,CDS,0.5,human_unique_adjusted_r2
+spatial_spd,North America,Temperate,TMP,3.9640715603550536e-4,41,#F2F2F2,TMP,0.5,human_unique_adjusted_r2
+spatial_spd,North America,Temperate - Dry Summer,TDS,0.11997347984553541,17,#EFE6D9,TDS,0.5,human_unique_adjusted_r2
+spatial_spd,North America,Arid,ARD,0.009197158560491081,17,#F2F1F0,ARD,0.5,human_unique_adjusted_r2
+spatial_spd,Latin America,Polar,POL,0.01363261230859858,23,#F2F1EF,POL,0.5,human_unique_adjusted_r2
+spatial_spd,Latin America,Cold - Dry Summer,CDS,0.03957386663679191,2,#F1EEEA,CDS,0.5,human_unique_adjusted_r2
+spatial_spd,Latin America,Temperate,TMP,0.014310744184764634,15,#F2F1EF,TMP,0.5,human_unique_adjusted_r2
+spatial_spd,Latin America,Temperate - Dry Winter,TDW,0.028621029112966434,2,#F1EFEC,TDW,0.5,human_unique_adjusted_r2
+spatial_spd,Latin America,Temperate - Dry Summer,TDS,-0.005084515064568307,8,#F1F1F1,TDS,0.5,human_unique_adjusted_r2
+spatial_spd,Latin America,Tropical,TRO,0.007684656768337961,15,#F2F1F0,TRO,0.5,human_unique_adjusted_r2
+spatial_spd,Latin America,Arid,ARD,0.064583590582016015,5,#F1EBE4,ARD,0.5,human_unique_adjusted_r2
+spatial_spd,Europe,Polar,POL,0.02094746783389545,29,#F2F0EE,POL,0.5,human_unique_adjusted_r2
+spatial_spd,Europe,Cold - Cold Summer,CCS,0.0026945685676001974,92,#F2F2F1,CCS,0.5,human_unique_adjusted_r2
+spatial_spd,Europe,Cold - Warm Summer,CWS,0.004260094876542664,142,#F2F2F1,CWS,0.5,human_unique_adjusted_r2
+spatial_spd,Europe,Cold - Dry Summer,CDS,0.038616340319947595,4,#F1EEEA,CDS,0.5,human_unique_adjusted_r2
+spatial_spd,Europe,Temperate,TMP,0.0093567234399215,88,#F2F1F0,TMP,0.5,human_unique_adjusted_r2
+spatial_spd,Europe,Temperate - Dry Summer,TDS,0.035147023712606584,14,#F1EEEB,TDS,0.5,human_unique_adjusted_r2
+spatial_spd,Europe,Arid,ARD,0.013763628171129416,7,#F2F1EF,ARD,0.5,human_unique_adjusted_r2
+spatial_spd,Asia,Polar,POL,0.012423444077686141,10,#F2F1EF,POL,0.5,human_unique_adjusted_r2
+spatial_spd,Asia,Cold - Cold Summer,CCS,0.012255169504067409,8,#F2F1EF,CCS,0.5,human_unique_adjusted_r2
+spatial_spd,Asia,Cold - Warm Summer,CWS,-0.006092529086217047,13,#F1F1F1,CWS,0.5,human_unique_adjusted_r2
+spatial_spd,Asia,Cold - Hot Summer,CHS,0.032709954102666305,1,#F1EFEB,CHS,0.5,human_unique_adjusted_r2
+spatial_spd,Asia,Cold - Dry Winter,CDW,0.017041814164241775,22,#F2F0EE,CDW,0.5,human_unique_adjusted_r2
+spatial_spd,Asia,Cold - Dry Summer,CDS,0.0022941620298929655,4,#F2F2F2,CDS,0.5,human_unique_adjusted_r2
+spatial_spd,Asia,Temperate,TMP,-0.011726251577245217,8,#F0F0F0,TMP,0.5,human_unique_adjusted_r2
+spatial_spd,Asia,Temperate - Dry Winter,TDW,0.04556040126493399,7,#F1EDE8,TDW,0.5,human_unique_adjusted_r2
+spatial_spd,Asia,Temperate - Dry Summer,TDS,0.0017080716689777398,4,#F2F2F2,TDS,0.5,human_unique_adjusted_r2
+spatial_spd,Asia,Arid,ARD,0.016346541848563767,19,#F2F0EF,ARD,0.5,human_unique_adjusted_r2
+spatial_spd,Oceania,Cold - Cold Summer,CCS,0.04151003241369333,1,#F1EEE9,CCS,0.5,human_unique_adjusted_r2
+spatial_spd,Oceania,Cold - Warm Summer,CWS,0.08220010250271981,2,#F0EAE1,CWS,0.5,human_unique_adjusted_r2
+spatial_spd,Oceania,Temperate,TMP,0.016271779773275097,23,#F2F0EF,TMP,0.5,human_unique_adjusted_r2
+spatial_spd,Oceania,Temperate - Dry Winter,TDW,0.04989171329401221,1,#F1EDE7,TDW,0.5,human_unique_adjusted_r2
+spatial_spd,Oceania,Temperate - Dry Summer,TDS,0.005878620990411365,1,#F2F1F1,TDS,0.5,human_unique_adjusted_r2
+spatial_spd,Oceania,Tropical,TRO,-0.013201057965459173,4,#F0F0F0,TRO,0.5,human_unique_adjusted_r2
+spatial_spd,Oceania,Arid,ARD,0.048584126985594334,1,#F1EDE8,ARD,0.5,human_unique_adjusted_r2
+spatial_spd,North America,Polar,POL,0.0757697602529897,36,#E2E1EC,POL,0.5,time_unique_adjusted_r2
+spatial_spd,North America,Cold - Cold Summer,CCS,0.06288485921460402,138,#E5E4ED,CCS,0.5,time_unique_adjusted_r2
+spatial_spd,North America,Cold - Warm Summer,CWS,0.02064713260255424,193,#EEEDF0,CWS,0.5,time_unique_adjusted_r2
+spatial_spd,North America,Cold - Hot Summer,CHS,0.06458275932614832,52,#E5E3ED,CHS,0.5,time_unique_adjusted_r2
+spatial_spd,North America,Cold - Dry Summer,CDS,0.03164698545174649,50,#EBEBEF,CDS,0.5,time_unique_adjusted_r2
+spatial_spd,North America,Temperate,TMP,0.07934284719758189,41,#E2E0EB,TMP,0.5,time_unique_adjusted_r2
+spatial_spd,North America,Temperate - Dry Summer,TDS,0.15873721388379747,17,#D1CEE5,TDS,0.5,time_unique_adjusted_r2
+spatial_spd,North America,Arid,ARD,-0.003527495304575412,17,#F1F1F1,ARD,0.5,time_unique_adjusted_r2
+spatial_spd,Latin America,Polar,POL,0.051009145418330126,23,#E8E6EE,POL,0.5,time_unique_adjusted_r2
+spatial_spd,Latin America,Cold - Dry Summer,CDS,0.011276197854209746,2,#F0EFF1,CDS,0.5,time_unique_adjusted_r2
+spatial_spd,Latin America,Temperate,TMP,0.15901165445534393,15,#D1CEE5,TMP,0.5,time_unique_adjusted_r2
+spatial_spd,Latin America,Temperate - Dry Winter,TDW,0.11611236825958593,2,#DAD7E8,TDW,0.5,time_unique_adjusted_r2
+spatial_spd,Latin America,Temperate - Dry Summer,TDS,0.08138926023261395,8,#E1DFEB,TDS,0.5,time_unique_adjusted_r2
+spatial_spd,Latin America,Tropical,TRO,0.03788416880400214,15,#EAE9EF,TRO,0.5,time_unique_adjusted_r2
+spatial_spd,Latin America,Arid,ARD,0.13255174666447522,5,#D7D4E7,ARD,0.5,time_unique_adjusted_r2
+spatial_spd,Europe,Polar,POL,0.07974298933209967,29,#E2E0EB,POL,0.5,time_unique_adjusted_r2
+spatial_spd,Europe,Cold - Cold Summer,CCS,0.08873557852001596,92,#E0DEEB,CCS,0.5,time_unique_adjusted_r2
+spatial_spd,Europe,Cold - Warm Summer,CWS,0.12656224843623487,142,#D8D5E7,CWS,0.5,time_unique_adjusted_r2
+spatial_spd,Europe,Cold - Dry Summer,CDS,0.03077431895879823,4,#ECEBEF,CDS,0.5,time_unique_adjusted_r2
+spatial_spd,Europe,Temperate,TMP,0.08154602188217852,88,#E1DFEB,TMP,0.5,time_unique_adjusted_r2
+spatial_spd,Europe,Temperate - Dry Summer,TDS,0.14696774918615274,14,#D4D1E6,TDS,0.5,time_unique_adjusted_r2
+spatial_spd,Europe,Arid,ARD,0.06774826484880303,7,#E4E2EC,ARD,0.5,time_unique_adjusted_r2
+spatial_spd,Asia,Polar,POL,0.03642665489370467,10,#EBEAEF,POL,0.5,time_unique_adjusted_r2
+spatial_spd,Asia,Cold - Cold Summer,CCS,0.06500556558837617,8,#E5E3ED,CCS,0.5,time_unique_adjusted_r2
+spatial_spd,Asia,Cold - Warm Summer,CWS,0.04980905325585028,13,#E8E7EE,CWS,0.5,time_unique_adjusted_r2
+spatial_spd,Asia,Cold - Hot Summer,CHS,0.0474944132184798,1,#E8E7EE,CHS,0.5,time_unique_adjusted_r2
+spatial_spd,Asia,Cold - Dry Winter,CDW,0.05112598489407455,22,#E7E6EE,CDW,0.5,time_unique_adjusted_r2
+spatial_spd,Asia,Cold - Dry Summer,CDS,0.07892213725414182,4,#E2E0EB,CDS,0.5,time_unique_adjusted_r2
+spatial_spd,Asia,Temperate,TMP,0.023231725993102692,8,#EDEDF0,TMP,0.5,time_unique_adjusted_r2
+spatial_spd,Asia,Temperate - Dry Winter,TDW,0.07833350634492897,7,#E2E0EB,TDW,0.5,time_unique_adjusted_r2
+spatial_spd,Asia,Temperate - Dry Summer,TDS,0.0747747647012455,4,#E3E1EC,TDS,0.5,time_unique_adjusted_r2
+spatial_spd,Asia,Arid,ARD,0.03175295523053756,19,#EBEBEF,ARD,0.5,time_unique_adjusted_r2
+spatial_spd,Oceania,Cold - Cold Summer,CCS,0.20705856183184146,1,#C7C3E1,CCS,0.5,time_unique_adjusted_r2
+spatial_spd,Oceania,Cold - Warm Summer,CWS,0.40909904363351673,2,#9D97CF,CWS,0.5,time_unique_adjusted_r2
+spatial_spd,Oceania,Temperate,TMP,0.01931468233568301,23,#EEEEF0,TMP,0.5,time_unique_adjusted_r2
+spatial_spd,Oceania,Temperate - Dry Winter,TDW,0.05578956551418823,1,#E7E5ED,TDW,0.5,time_unique_adjusted_r2
+spatial_spd,Oceania,Temperate - Dry Summer,TDS,0.06894418414130654,1,#E4E2EC,TDS,0.5,time_unique_adjusted_r2
+spatial_spd,Oceania,Tropical,TRO,0.009862733765030052,4,#F0F0F1,TRO,0.5,time_unique_adjusted_r2
+spatial_spd,Oceania,Arid,ARD,0.13130407265199506,1,#D7D4E7,ARD,0.5,time_unique_adjusted_r2
+spatial_spd,North America,Polar,POL,0.1997,36,#B8CBCB,POL,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,North America,Cold - Cold Summer,CCS,0.20295000000000002,138,#B7CBCA,CCS,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,North America,Cold - Warm Summer,CWS,0.2002,193,#B8CBCB,CWS,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,North America,Cold - Hot Summer,CHS,0.19269999999999998,52,#BACDCC,CHS,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,North America,Cold - Dry Summer,CDS,0.14375,50,#C8D6D6,CDS,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,North America,Temperate,TMP,0.1377,41,#CAD7D7,TMP,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,North America,Temperate - Dry Summer,TDS,0.10780000000000001,17,#D3DDDD,TDS,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,North America,Arid,ARD,0.0863,17,#D9E1E1,ARD,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Latin America,Polar,POL,0.253,23,#A9C1C1,POL,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Latin America,Cold - Dry Summer,CDS,0.1555,2,#C5D4D3,CDS,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Latin America,Temperate,TMP,0.1944,15,#BACCCC,TMP,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Latin America,Temperate - Dry Winter,TDW,0.20379999999999998,2,#B7CACA,TDW,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Latin America,Temperate - Dry Summer,TDS,0.2167,8,#B3C8C8,TDS,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Latin America,Tropical,TRO,0.1918,15,#BACDCC,TRO,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Latin America,Arid,ARD,0.0985,5,#D5DFDE,ARD,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Europe,Polar,POL,0.1933,29,#BACDCC,POL,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Europe,Cold - Cold Summer,CCS,0.1859,92,#BCCECD,CCS,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Europe,Cold - Warm Summer,CWS,0.16920000000000002,142,#C1D1D1,CWS,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Europe,Cold - Dry Summer,CDS,0.14815,4,#C7D5D5,CDS,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Europe,Temperate,TMP,0.196,88,#B9CCCC,TMP,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Europe,Temperate - Dry Summer,TDS,0.1578,14,#C4D3D3,TDS,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Europe,Arid,ARD,0.1646,7,#C2D2D2,ARD,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Asia,Polar,POL,0.17859999999999998,10,#BECFCF,POL,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Asia,Cold - Cold Summer,CCS,0.23954999999999999,8,#ADC4C3,CCS,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Asia,Cold - Warm Summer,CWS,0.1767,13,#BFD0CF,CWS,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Asia,Cold - Hot Summer,CHS,0.0465,1,#E4E9E9,CHS,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Asia,Cold - Dry Winter,CDW,0.17570000000000002,22,#BFD0CF,CDW,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Asia,Cold - Dry Summer,CDS,0.19755,4,#B9CCCB,CDS,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Asia,Temperate,TMP,0.27775,8,#A2BCBC,TMP,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Asia,Temperate - Dry Winter,TDW,0.1848,7,#BCCECE,TDW,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Asia,Temperate - Dry Summer,TDS,0.14405,4,#C8D6D6,TDS,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Asia,Arid,ARD,0.1545,19,#C5D4D4,ARD,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Oceania,Cold - Cold Summer,CCS,0.0206,1,#ECEEEE,CCS,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Oceania,Cold - Warm Summer,CWS,0.13245,2,#CBD8D8,CWS,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Oceania,Temperate,TMP,0.2399,23,#ACC4C3,TMP,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Oceania,Temperate - Dry Winter,TDW,0.099,1,#D5DFDE,TDW,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Oceania,Temperate - Dry Summer,TDS,0.1375,1,#CAD7D7,TDS,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Oceania,Tropical,TRO,0.1214,4,#CFDADA,TRO,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,Oceania,Arid,ARD,0.2054,1,#B6CACA,ARD,0.5,climate_untruncated_hierarchical_contribution
+spatial_spd,North America,Polar,POL,0.01885,36,#F2F0ED,POL,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,North America,Cold - Cold Summer,CCS,0.04745,138,#F1ECE5,CCS,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,North America,Cold - Warm Summer,CWS,0.0863,193,#EFE7DB,CWS,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,North America,Cold - Hot Summer,CHS,0.06484999999999999,52,#F0EAE0,CHS,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,North America,Cold - Dry Summer,CDS,0.053750000000000006,50,#F1EBE3,CDS,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,North America,Temperate,TMP,0.0836,41,#F0E7DB,TMP,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,North America,Temperate - Dry Summer,TDS,0.1133,17,#EFE3D4,TDS,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,North America,Arid,ARD,0.0648,17,#F0EAE0,ARD,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Latin America,Polar,POL,0.0445,23,#F1ECE6,POL,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Latin America,Cold - Dry Summer,CDS,0.02425,2,#F1EFEB,CDS,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Latin America,Temperate,TMP,0.0093,15,#F2F1EF,TMP,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Latin America,Temperate - Dry Winter,TDW,0.08,2,#F0E8DC,TDW,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Latin America,Temperate - Dry Summer,TDS,-0.0154,8,#EFEFEF,TDS,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Latin America,Tropical,TRO,0.1006,15,#EFE5D7,TRO,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Latin America,Arid,ARD,0.0329,5,#F1EEE9,ARD,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Europe,Polar,POL,0.0426,29,#F1ECE6,POL,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Europe,Cold - Cold Summer,CCS,0.034100000000000005,92,#F1EEE9,CCS,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Europe,Cold - Warm Summer,CWS,0.03245,142,#F1EEE9,CWS,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Europe,Cold - Dry Summer,CDS,0.026799999999999997,4,#F1EFEB,CDS,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Europe,Temperate,TMP,0.0785,88,#F0E8DD,TMP,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Europe,Temperate - Dry Summer,TDS,0.0284,14,#F1EEEA,TDS,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Europe,Arid,ARD,-7e-4,7,#F2F2F2,ARD,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Asia,Polar,POL,0.045450000000000004,10,#F1ECE6,POL,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Asia,Cold - Cold Summer,CCS,0.0125,8,#F2F0EF,CCS,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Asia,Cold - Warm Summer,CWS,0.0092,13,#F2F1F0,CWS,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Asia,Cold - Hot Summer,CHS,0.0897,1,#EFE6DA,CHS,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Asia,Cold - Dry Winter,CDW,0.03445,22,#F1EEE9,CDW,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Asia,Cold - Dry Summer,CDS,-0.01395,4,#EFEFEF,CDS,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Asia,Temperate,TMP,0.0395,8,#F1EDE7,TMP,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Asia,Temperate - Dry Winter,TDW,0.1502,7,#EDDFCA,TDW,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Asia,Temperate - Dry Summer,TDS,0.0137,4,#F2F0EE,TDS,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Asia,Arid,ARD,0.0558,19,#F0EBE3,ARD,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Oceania,Cold - Cold Summer,CCS,0.0548,1,#F0EBE3,CCS,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Oceania,Cold - Warm Summer,CWS,0.11055000000000001,2,#EFE4D4,CWS,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Oceania,Temperate,TMP,0.0984,23,#EFE5D7,TMP,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Oceania,Temperate - Dry Winter,TDW,0.0923,1,#EFE6D9,TDW,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Oceania,Temperate - Dry Summer,TDS,0.0132,1,#F2F0EE,TDS,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Oceania,Tropical,TRO,0.027549999999999998,4,#F1EEEB,TRO,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,Oceania,Arid,ARD,0.0616,1,#F0EAE1,ARD,0.5,human_untruncated_hierarchical_contribution
+spatial_spd,North America,Polar,POL,0.184,36,#C1BDDE,POL,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,North America,Cold - Cold Summer,CCS,0.1913,138,#BFBBDD,CCS,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,North America,Cold - Warm Summer,CWS,0.1538,193,#C9C5E1,CWS,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,North America,Cold - Hot Summer,CHS,0.1656,52,#C6C2E0,CHS,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,North America,Cold - Dry Summer,CDS,0.17855,50,#C3BEDF,CDS,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,North America,Temperate,TMP,0.1899,41,#C0BBDD,TMP,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,North America,Temperate - Dry Summer,TDS,0.1994,17,#BDB8DC,TDS,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,North America,Arid,ARD,0.1445,17,#CCC8E2,ARD,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Latin America,Polar,POL,0.1519,23,#CAC6E2,POL,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Latin America,Cold - Dry Summer,CDS,0.19035,2,#C0BBDD,CDS,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Latin America,Temperate,TMP,0.2671,15,#ABA5D5,TMP,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Latin America,Temperate - Dry Winter,TDW,0.21005,2,#BAB5DB,TDW,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Latin America,Temperate - Dry Summer,TDS,0.1519,8,#CAC6E2,TDS,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Latin America,Tropical,TRO,0.1925,15,#BFBADD,TRO,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Latin America,Arid,ARD,0.2251,5,#B6B1D9,ARD,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Europe,Polar,POL,0.2108,29,#BAB5DB,POL,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Europe,Cold - Cold Summer,CCS,0.20135,92,#BDB8DC,CCS,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Europe,Cold - Warm Summer,CWS,0.20550000000000002,142,#BBB7DC,CWS,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Europe,Cold - Dry Summer,CDS,0.1892,4,#C0BBDD,CDS,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Europe,Temperate,TMP,0.187,88,#C0BCDE,TMP,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Europe,Temperate - Dry Summer,TDS,0.23904999999999998,14,#B2ADD8,TDS,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Europe,Arid,ARD,0.1765,7,#C3BFDF,ARD,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Asia,Polar,POL,0.16835,10,#C5C1E0,POL,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Asia,Cold - Cold Summer,CCS,0.19724999999999998,8,#BEB9DD,CCS,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Asia,Cold - Warm Summer,CWS,0.1614,13,#C7C3E1,CWS,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Asia,Cold - Hot Summer,CHS,0.115,1,#D4D0E6,CHS,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Asia,Cold - Dry Winter,CDW,0.18405,22,#C1BDDE,CDW,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Asia,Cold - Dry Summer,CDS,0.19924999999999998,4,#BDB8DC,CDS,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Asia,Temperate,TMP,0.21255000000000002,8,#BAB5DB,TMP,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Asia,Temperate - Dry Winter,TDW,0.1362,7,#CECAE3,TDW,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Asia,Temperate - Dry Summer,TDS,0.21685,4,#B8B3DA,TDS,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Asia,Arid,ARD,0.1124,19,#D4D1E6,ARD,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Oceania,Cold - Cold Summer,CCS,0.1687,1,#C5C1E0,CCS,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Oceania,Cold - Warm Summer,CWS,0.34425,2,#9690CC,CWS,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Oceania,Temperate,TMP,0.1647,23,#C6C2E0,TMP,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Oceania,Temperate - Dry Winter,TDW,0.1463,1,#CBC7E2,TDW,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Oceania,Temperate - Dry Summer,TDS,0.0665,1,#E0DEEB,TDS,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Oceania,Tropical,TRO,0.1428,4,#CCC8E3,TRO,0.5,time_untruncated_hierarchical_contribution
+spatial_spd,Oceania,Arid,ARD,0.2307,1,#B5AFD9,ARD,0.5,time_untruncated_hierarchical_contribution

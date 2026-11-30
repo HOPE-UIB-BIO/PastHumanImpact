@@ -1,6 +1,6 @@
 spatial_group,n_records,n_unique_locations,n_colocated_records,n_positive_mem,threshold_km,warning_message,status
-Europe,364,340,46,78,411.41119655714897,Non euclidean distance,eligible
-North America,523,519,8,127,890.1172404285654,Non euclidean distance | neighbour object has 2 sub-graphs,eligible
-Latin America,70,65,9,9,1757.9132308461055,Non euclidean distance | neighbour object has 2 sub-graphs,eligible
-Asia,97,97,0,22,1599.3272958494965,Non euclidean distance | neighbour object has 2 sub-graphs,eligible
-Oceania,32,31,2,5,1178.1024675848141,Non euclidean distance,eligible
+Europe,380,355,48,80,411.41119655714897,Non euclidean distance,eligible
+North America,548,543,10,130,890.1172404285654,Non euclidean distance | neighbour object has 2 sub-graphs,eligible
+Latin America,72,67,9,9,1757.9132308461055,Non euclidean distance | neighbour object has 2 sub-graphs,eligible
+Asia,99,99,0,22,1599.3272958494965,Non euclidean distance | neighbour object has 2 sub-graphs,eligible
+Oceania,33,32,2,5,1178.1024675848141,Non euclidean distance,eligible
