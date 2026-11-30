@@ -26,6 +26,9 @@ source(here::here("R/00_Config_file.R"))
 path_temporal_models <-
   file.path(data_storage_path, "Temporal_models")
 
+# The input hash is not part of the specification: a data change flags a
+#   model for refitting through resolve_temporal_model_input_changes()
+#   instead of replacing its tuned configuration row with defaults.
 temporal_specification_columns <-
   c(
     "model_id",
@@ -35,9 +38,11 @@ temporal_specification_columns <-
     "climatezone",
     "family_key",
     "requested_model_profile",
-    "input_data_hash",
     "configuration_reference_hash"
   )
+
+temporal_model_columns <-
+  c("analysis", "variable", "region", "climatezone")
 
 temporal_configuration_reference_hash <-
   rlang::hash(
@@ -82,10 +87,11 @@ list(
     ),
     cue = targets::tar_cue(mode = "always")
   ),
-  # Why: Track temporal model config as a file target so file changes invalidate
-  #   downstream results.
+  # Why: Resolve the newest dated lifecycle table on every run, so state saved
+  #   by the fitting stage (including per-model input hashes) is read back; a
+  #   file target alone keeps the path it resolved first.
   targets::tar_target(
-    name = "file_temporal_model_config",
+    name = "path_temporal_model_config_latest",
     command = file.path(
       path_temporal_models,
       RUtilpol::get_latest_file_name(
@@ -93,6 +99,13 @@ list(
         dir = path_temporal_models
       )
     ),
+    cue = targets::tar_cue(mode = "always")
+  ),
+  # Why: Track temporal model config as a file target so file changes invalidate
+  #   downstream results.
+  targets::tar_target(
+    name = "file_temporal_model_config",
+    command = path_temporal_model_config_latest,
     format = "file"
   ),
   # Why: Prepare temporal model config source so downstream targets share one
@@ -126,6 +139,15 @@ list(
       store = store_inputs,
       target_name = "data_temporal_model",
       runner = runner_temporal
+    )
+  ),
+  # Why: Hash each model's own input data so only models whose data changed
+  #   are flagged for refitting.
+  targets::tar_target(
+    name = "data_temporal_model_input_hashes",
+    command = compute_temporal_model_input_hashes(
+      data_model = data_temporal_model,
+      model_columns = temporal_model_columns
     )
   ),
   # Why: Prepare temporal model specifications so downstream targets share one
@@ -181,8 +203,11 @@ list(
       large_model_adapt_delta = 0.95,
       large_model_max_treedepth = 12
     ) |>
+      dplyr::left_join(
+        data_temporal_model_input_hashes,
+        by = temporal_model_columns
+      ) |>
       dplyr::mutate(
-        input_data_hash = temporal_model_input_hash,
         is_active_model = TRUE
       ) |>
       add_temporal_configuration_reference(
@@ -200,7 +225,6 @@ list(
     name = "data_temporal_model_config_current",
     command = data_temporal_model_config_source |>
       dplyr::mutate(
-        input_data_hash = temporal_model_input_hash,
         is_active_model = TRUE
       ) |>
       add_temporal_configuration_reference(
@@ -216,13 +240,20 @@ list(
       )
   ),
   # Why: Prepare temporal model config so downstream targets share one canonical
-  #   dataset.
+  #   dataset; models whose input data changed are flagged for refitting with
+  #   their configured settings kept. The whole-file input hash identifies
+  #   legacy hashes recorded from the same input file.
   targets::tar_target(
     name = "data_temporal_model_config",
     command = reconcile_temporal_model_configuration(
       data_current = data_temporal_model_config_current,
       data_candidate = data_temporal_model_config_candidate
     ) |>
+      resolve_temporal_model_input_changes(
+        data_input_hashes = data_temporal_model_input_hashes,
+        legacy_input_hash = temporal_model_input_hash,
+        model_columns = temporal_model_columns
+      ) |>
       compute_temporal_model_definition_hashes()
   ),
   # Why: Materialize temporal model lifecycle audit so downstream reporting uses

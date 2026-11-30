@@ -5,6 +5,10 @@ targets. The normal pipeline audits and reuses them. Fitting requires both a
 current lifecycle need and a unique, definition-bound request in
 `general_model_run_requests.csv`.
 
+Each model's input data are hashed separately (`compute_temporal_model_input_hashes()`). When the data of a model change, the configuration stage sets `need_to_run` for that model and resets its evaluation and prediction flags, but keeps its configured sampler settings and seeds (`resolve_temporal_model_input_changes()`). Models whose data are unchanged keep their fits. A saved whole-file input hash that equals the hash of the current input file is replaced by the per-model hash without flagging the model, so the first configuration run after this change must use the same input file the models were fitted on.
+
+The input and configuration stages resolve the newest dated input data, specification, and lifecycle files on every run (`path_*_latest` targets). A file target alone keeps the path it first resolved, so without these targets a newer input file or lifecycle table written by the fitting stage would be ignored.
+
 An empty request ledger authorizes zero fits. A request is consumed as soon as
 its `fit_started` event is written, so failures and interruptions require a new
 request ID. Evaluation and prediction may continue automatically after an

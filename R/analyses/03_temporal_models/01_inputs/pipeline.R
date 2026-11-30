@@ -31,10 +31,10 @@ path_temporal_models <-
 #----------------------------------------------------------#
 
 list(
-  # Why: Track temporal model data as a file target so file changes invalidate
-  #   downstream results.
+  # Why: Resolve the newest dated data file on every run; a file target alone
+  #   keeps the path it resolved first and never sees a newer file.
   targets::tar_target(
-    name = "file_temporal_model_data",
+    name = "path_temporal_model_data_latest",
     command = file.path(
       path_temporal_models,
       RUtilpol::get_latest_file_name(
@@ -42,6 +42,13 @@ list(
         dir = path_temporal_models
       )
     ),
+    cue = targets::tar_cue(mode = "always")
+  ),
+  # Why: Track temporal model data as a file target so file changes invalidate
+  #   downstream results.
+  targets::tar_target(
+    name = "file_temporal_model_data",
+    command = path_temporal_model_data_latest,
     format = "file"
   ),
   # Why: Prepare temporal model so downstream targets share one canonical
@@ -50,10 +57,9 @@ list(
     name = "data_temporal_model",
     command = resolve_file_path(file_temporal_model_data)
   ),
-  # Why: Track temporal model specifications as a file target so file changes
-  #   invalidate downstream results.
+  # Why: Resolve the newest dated specification file on every run.
   targets::tar_target(
-    name = "file_temporal_model_specifications",
+    name = "path_temporal_model_specifications_latest",
     command = file.path(
       path_temporal_models,
       RUtilpol::get_latest_file_name(
@@ -61,6 +67,13 @@ list(
         dir = path_temporal_models
       )
     ),
+    cue = targets::tar_cue(mode = "always")
+  ),
+  # Why: Track temporal model specifications as a file target so file changes
+  #   invalidate downstream results.
+  targets::tar_target(
+    name = "file_temporal_model_specifications",
+    command = path_temporal_model_specifications_latest,
     format = "file"
   ),
   # Why: Prepare temporal model specifications so downstream targets share one
