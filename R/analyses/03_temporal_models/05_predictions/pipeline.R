@@ -46,15 +46,30 @@ runner_temporal <-
 #----------------------------------------------------------#
 
 list(
+  # Why: Fingerprint temporal inputs so new model data reach this pipeline
+  #   store.
+  targets::tar_target(
+    name = "fingerprint_temporal_inputs",
+    command = compute_target_store_fingerprint(
+      store = store_inputs,
+      target_names = "data_temporal_model",
+      runner = runner_temporal
+    ),
+    cue = targets::tar_cue(mode = "always")
+  ),
   # Why: Prepare temporal model so downstream targets share one canonical
   #   dataset.
   targets::tar_target(
     name = "data_temporal_model",
-    command = load_target_store_value(
-      store = store_inputs,
-      target_name = "data_temporal_model",
-      runner = runner_temporal
-    )
+    command = {
+      fingerprint_temporal_inputs
+
+      load_target_store_value(
+        store = store_inputs,
+        target_name = "data_temporal_model",
+        runner = runner_temporal
+      )
+    }
   ),
   # Why: Prepare temporal model predictions so downstream targets share one
   #   canonical dataset.

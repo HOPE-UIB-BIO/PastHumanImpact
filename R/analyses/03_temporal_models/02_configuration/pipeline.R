@@ -80,6 +80,7 @@ list(
     command = compute_target_store_fingerprint(
       store = store_inputs,
       target_names = c(
+        "data_temporal_model",
         "data_temporal_model_specifications",
         "temporal_model_input_hash"
       ),
@@ -135,11 +136,15 @@ list(
   #   dataset.
   targets::tar_target(
     name = "data_temporal_model",
-    command = load_target_store_value(
-      store = store_inputs,
-      target_name = "data_temporal_model",
-      runner = runner_temporal
-    )
+    command = {
+      fingerprint_temporal_inputs
+
+      load_target_store_value(
+        store = store_inputs,
+        target_name = "data_temporal_model",
+        runner = runner_temporal
+      )
+    }
   ),
   # Why: Hash each model's own input data so only models whose data changed
   #   are flagged for refitting.
@@ -154,11 +159,15 @@ list(
   #   canonical dataset.
   targets::tar_target(
     name = "data_temporal_model_specifications",
-    command = load_target_store_value(
-      store = store_inputs,
-      target_name = "data_temporal_model_specifications",
-      runner = runner_temporal
-    )
+    command = {
+      fingerprint_temporal_inputs
+
+      load_target_store_value(
+        store = store_inputs,
+        target_name = "data_temporal_model_specifications",
+        runner = runner_temporal
+      )
+    }
   ),
   # Why: Define temporal family key by model once so downstream targets use one
   #   reproducible value.

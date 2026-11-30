@@ -55,6 +55,28 @@ runner_temporal <-
 #----------------------------------------------------------#
 
 list(
+  # Why: Fingerprint the temporal configuration so a reconfigured lifecycle
+  #   (for example models flagged for refitting) reaches this pipeline store.
+  targets::tar_target(
+    name = "fingerprint_temporal_configuration",
+    command = compute_target_store_fingerprint(
+      store = store_configuration,
+      target_names = "data_temporal_model_config",
+      runner = runner_temporal
+    ),
+    cue = targets::tar_cue(mode = "always")
+  ),
+  # Why: Fingerprint temporal inputs so new model data reach this pipeline
+  #   store.
+  targets::tar_target(
+    name = "fingerprint_temporal_inputs",
+    command = compute_target_store_fingerprint(
+      store = store_inputs,
+      target_names = "data_temporal_model",
+      runner = runner_temporal
+    ),
+    cue = targets::tar_cue(mode = "always")
+  ),
   # Why: Track temporal model run requests as a file target so file changes
   #   invalidate downstream results.
   targets::tar_target(
@@ -78,11 +100,15 @@ list(
   #   dataset.
   targets::tar_target(
     name = "data_temporal_model_config",
-    command = load_target_store_value(
-      store = store_configuration,
-      target_name = "data_temporal_model_config",
-      runner = runner_temporal
-    )
+    command = {
+      fingerprint_temporal_configuration
+
+      load_target_store_value(
+        store = store_configuration,
+        target_name = "data_temporal_model_config",
+        runner = runner_temporal
+      )
+    }
   ),
   # Why: Track temporal model lifecycle as a file target so file changes
   #   invalidate downstream results.
@@ -98,11 +124,15 @@ list(
   #   dataset.
   targets::tar_target(
     name = "data_temporal_model",
-    command = load_target_store_value(
-      store = store_inputs,
-      target_name = "data_temporal_model",
-      runner = runner_temporal
-    )
+    command = {
+      fingerprint_temporal_inputs
+
+      load_target_store_value(
+        store = store_inputs,
+        target_name = "data_temporal_model",
+        runner = runner_temporal
+      )
+    }
   ),
   # Why: Prepare temporal model run history so downstream targets share one
   #   canonical dataset.
