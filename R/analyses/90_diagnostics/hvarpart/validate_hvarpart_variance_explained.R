@@ -308,9 +308,9 @@ stopifnot(
 
 required_figures <-
   c(
-    "HVarPart_spatial_adjr2_distribution",
-    "HVarPart_adjr2_human_importance_overall",
-    "HVarPart_adjr2_human_importance_grid"
+    "hvarpart__spatial__adjusted_r2_distribution",
+    "hvarpart__human_importance__adjusted_r2_overall",
+    "hvarpart__human_importance__adjusted_r2_grid"
   )
 
 obsolete_figures <-
