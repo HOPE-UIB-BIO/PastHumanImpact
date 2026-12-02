@@ -5,6 +5,9 @@
 #' @param config_dir Existing temporal-model configuration directory.
 #' @param model_dir Existing fitted-model directory.
 #' @param path_history Character scalar run-history path.
+#' @param max_divergent_transitions Non-negative integer. Largest number of
+#' divergent transitions tolerated in a fit whose Rhat and LOO tests pass;
+#' see `evaluate_brms_model()`.
 #' @param git_commit Optional Git commit identifier.
 #' @param git_is_dirty Optional logical worktree state.
 #' @param verbose Logical scalar controlling progress messages.
@@ -21,6 +24,7 @@ run_pending_temporal_model_evaluations <- function(
   config_dir,
   model_dir,
   path_history,
+  max_divergent_transitions = 0,
   git_commit = NA_character_,
   git_is_dirty = NA,
   verbose = TRUE
@@ -61,6 +65,7 @@ run_pending_temporal_model_evaluations <- function(
       loo_threshold = 0.1,
       rhat_threshold = 1.1,
       rhat_threshold_quantile = 0.9,
+      max_divergent_transitions = max_divergent_transitions,
       git_commit = git_commit,
       git_is_dirty = git_is_dirty,
       verbose = verbose

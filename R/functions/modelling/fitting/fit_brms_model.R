@@ -28,6 +28,11 @@
 #' @param max_chains Integer maximum number of chains.
 #' @param adapt_delta Numeric target average proposal acceptance probability.
 #' @param max_treedepth Integer maximum NUTS tree depth.
+#' @param init Character scalar rule for the starting values of the MCMC
+#' chains: `"random"` (brms random starting values) or `"zero"` (all
+#' unconstrained parameters start at zero). Read from `model_config_row`
+#' when it has an `init` column; configuration rows without one use
+#' `"random"`.
 #' @param sampling_seed Positive integer sampling seed passed to `brms`.
 #' @param control Optional list passed to the `control` argument of
 #' `brms::brm()`. Explicit values override `adapt_delta` and `max_treedepth`.
@@ -71,6 +76,7 @@ fit_brms_model <- function(
   max_chains = 4,
   adapt_delta = 0.9,
   max_treedepth = 10,
+  init = c("random", "zero"),
   sampling_seed = 1234L,
   control = NULL,
   verbose = TRUE,
@@ -138,6 +144,14 @@ fit_brms_model <- function(
     max_chains <- model_config_row[["max_chains"]][1]
     adapt_delta <- model_config_row[["adapt_delta"]][1]
     max_treedepth <- model_config_row[["max_treedepth"]][1]
+    init <- "random"
+
+    if (
+      "init" %in% names(model_config_row)
+    ) {
+      init <- model_config_row[["init"]][1]
+    }
+
     sampling_seed <- model_config_row[["sampling_seed"]][1]
     assertthat::assert_that(
       isTRUE(model_config_row[["is_model_eligible"]][1]),
@@ -173,6 +187,19 @@ fit_brms_model <- function(
 
   model_profile <- match.arg(model_profile)
   smooth_basis <- match.arg(smooth_basis)
+
+  if (
+    length(init) > 1L
+  ) {
+    init <- init[1]
+  }
+
+  assertthat::assert_that(
+    is.character(init),
+    length(init) == 1L,
+    isTRUE(init %in% c("random", "zero")),
+    msg = "`init` must be \"random\" or \"zero\"."
+  )
 
   assertthat::assert_that(
     is.character(y_var),
@@ -362,6 +389,15 @@ fit_brms_model <- function(
       }
     )
 
+  brms_init <-
+    if (
+      init == "zero"
+    ) {
+      0
+    } else {
+      "random"
+    }
+
   res_model <-
     tryCatch(
       {
@@ -375,6 +411,7 @@ fit_brms_model <- function(
           iter = iter_per_chain,
           seed = as.integer(sampling_seed),
           control = brms_control,
+          init = brms_init,
           ...
         )
       },

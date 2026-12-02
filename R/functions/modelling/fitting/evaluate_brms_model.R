@@ -10,7 +10,16 @@
 #' @param rhat_threshold_quantile Numeric Rhat quantile to compare.
 #' @param max_treedepth_threshold Integer tree-depth threshold used to count
 #' transitions that reached the configured maximum.
+#' @param max_divergent_transitions Non-negative integer. Largest number of
+#' divergent transitions tolerated in a fit whose Rhat and LOO tests both
+#' pass. The default `0` tolerates none.
 #' @return Tibble with pass/fail diagnostic fields.
+#' @details
+#' A rerun is requested (`need_to_run = TRUE`) when the Rhat test fails, when
+#' any transition reached the maximum tree depth, or when divergent
+#' transitions occurred and either their number exceeds
+#' `max_divergent_transitions` or the LOO test failed. A LOO failure alone
+#' does not request a rerun.
 #' @examples
 #' \dontrun{
 #' diagnostics <- evaluate_brms_model(mod)
@@ -21,7 +30,8 @@ evaluate_brms_model <- function(
   loo_threshold = 0.1,
   rhat_threshold = 1.1,
   rhat_threshold_quantile = 0.9,
-  max_treedepth_threshold = 10
+  max_treedepth_threshold = 10,
+  max_divergent_transitions = 0
 ) {
   if (
     is.atomic(mod) && all(is.na(mod))
@@ -50,6 +60,13 @@ evaluate_brms_model <- function(
   assertthat::assert_that(
     assertthat::is.count(max_treedepth_threshold),
     msg = "`max_treedepth_threshold` must be a positive integer."
+  )
+  assertthat::assert_that(
+    is.numeric(max_divergent_transitions),
+    length(max_divergent_transitions) == 1L,
+    isTRUE(max_divergent_transitions >= 0),
+    isTRUE(max_divergent_transitions %% 1 == 0),
+    msg = "`max_divergent_transitions` must be a non-negative integer."
   )
 
   loo_res <-
@@ -121,8 +138,9 @@ evaluate_brms_model <- function(
       last_run_loo_test_pass = pass_loo_test,
       last_run_loo_test_value = loo_value,
       need_to_run = isFALSE(pass_rhat_test) |
-        divergent_transitions > 0 |
-        max_treedepth_transitions > 0
+        max_treedepth_transitions > 0 |
+        divergent_transitions > max_divergent_transitions |
+        (divergent_transitions > 0 & isFALSE(pass_loo_test))
     )
 
   return(res_diagnostics)

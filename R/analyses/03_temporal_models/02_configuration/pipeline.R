@@ -206,6 +206,7 @@ list(
       max_chains = 4,
       adapt_delta = 0.9,
       max_treedepth = 10,
+      init = "random",
       seed_base = set_seed,
       large_model_min_records = 100,
       large_model_total_iterations = 6400,
@@ -229,12 +230,17 @@ list(
       )
   ),
   # Why: Prepare temporal model config current so downstream targets share one
-  #   canonical dataset.
+  #   canonical dataset. Lifecycle tables saved before the chain
+  #   initialisation was configurable receive `init = "random"`, which is what
+  #   their models were fitted with.
   targets::tar_target(
     name = "data_temporal_model_config_current",
     command = data_temporal_model_config_source |>
       dplyr::mutate(
         is_active_model = TRUE
+      ) |>
+      resolve_temporal_model_init(
+        default_init = "random"
       ) |>
       add_temporal_configuration_reference(
         reference_hash = temporal_configuration_reference_hash

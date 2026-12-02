@@ -11,6 +11,9 @@
 #' @param loo_threshold Numeric maximum proportion above the Pareto-k threshold.
 #' @param rhat_threshold Numeric Rhat threshold.
 #' @param rhat_threshold_quantile Numeric Rhat quantile to compare.
+#' @param max_divergent_transitions Non-negative integer passed to
+#' `evaluate_brms_model()`: the largest number of divergent transitions
+#' tolerated when the Rhat and LOO tests pass.
 #' @param config_file_name Character scalar model configuration basename.
 #' @param git_commit Optional Git commit identifier recorded in run history.
 #' @param git_is_dirty Optional logical indicating uncommitted changes.
@@ -35,6 +38,7 @@ evaluate_configured_temporal_model <- function(
   loo_threshold = 0.1,
   rhat_threshold = 1.1,
   rhat_threshold_quantile = 0.9,
+  max_divergent_transitions = 0,
   config_file_name = "general_model_config_table",
   git_commit = NA_character_,
   git_is_dirty = NA,
@@ -153,7 +157,8 @@ evaluate_configured_temporal_model <- function(
       loo_threshold = loo_threshold,
       rhat_threshold = rhat_threshold,
       rhat_threshold_quantile = rhat_threshold_quantile,
-      max_treedepth_threshold = sel_mod_config[["max_treedepth"]][1]
+      max_treedepth_threshold = sel_mod_config[["max_treedepth"]][1],
+      max_divergent_transitions = max_divergent_transitions
     )
 
   sampler_diagnostics_failed <-

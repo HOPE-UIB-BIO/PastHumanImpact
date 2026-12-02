@@ -25,6 +25,9 @@
 #' @param max_chains Integer maximum number of chains.
 #' @param adapt_delta Numeric target average proposal acceptance probability.
 #' @param max_treedepth Integer maximum NUTS tree depth.
+#' @param init Character scalar rule for the starting values of the MCMC
+#' chains: `"random"` (brms random starting values) or `"zero"` (all
+#' unconstrained parameters start at zero).
 #' @param seed_base Non-negative integer used to derive model-specific seeds.
 #' @param large_model_min_records Integer record threshold for large models.
 #' @param large_model_total_iterations Total iterations for large models.
@@ -58,6 +61,7 @@ build_model_config_table <- function(
   max_chains = 4,
   adapt_delta = 0.9,
   max_treedepth = 10,
+  init = "random",
   seed_base = 1234L,
   large_model_min_records = 100,
   large_model_total_iterations = 6400,
@@ -139,6 +143,12 @@ build_model_config_table <- function(
     large_model_adapt_delta > 0,
     large_model_adapt_delta < 1,
     msg = "`adapt_delta` values must be numeric scalars between 0 and 1."
+  )
+  assertthat::assert_that(
+    is.character(init),
+    length(init) == 1L,
+    init %in% c("random", "zero"),
+    msg = "`init` must be \"random\" or \"zero\"."
   )
 
   data_work <-
@@ -307,6 +317,7 @@ build_model_config_table <- function(
         large_model_max_treedepth,
         max_treedepth
       ),
+      init = init,
       seed_base = as.integer(seed_base),
       seed_attempt = 1L,
       sampling_seed = resolve_model_seed(
@@ -407,6 +418,7 @@ build_model_config_table <- function(
       max_chains,
       adapt_delta,
       max_treedepth,
+      init,
       seed_base,
       seed_attempt,
       sampling_seed,
