@@ -51,8 +51,13 @@ vec_primary_paps <-
 
 path_temporal_models <-
   file.path(data_storage_path, "Temporal_models")
-path_prediction_dir <-
-  file.path(path_temporal_models, "General_trends")
+
+store_temporal_exports <-
+  resolve_pipeline_store_path(
+    data_storage_path = data_storage_path,
+    store_relative_path = "temporal_models/exports"
+  )
+
 path_figure_dir <-
   here::here(
     "Outputs",
@@ -85,10 +90,13 @@ data_pap_observed <-
     )
   )
 
+# The validated PAP prediction table of the temporal-model exports stage
+#   (also written to Outputs/Tables/H1/Temporal/PAP_trends/)
 data_pap_predictions <-
-  RUtilpol::get_latest_file(
-    file_name = "pap_temporal_model_predictions",
-    dir = path_prediction_dir
+  load_target_store_value(
+    store = store_temporal_exports,
+    target_name = "table_pap_temporal_predictions",
+    runner = "R/analyses/03_temporal_models/00_run.R"
   ) %>%
   prepare_region_factor() %>%
   prepare_climatezone_factor() %>%
