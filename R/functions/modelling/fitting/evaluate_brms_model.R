@@ -18,8 +18,8 @@
 #' A rerun is requested (`need_to_run = TRUE`) when the Rhat test fails, when
 #' any transition reached the maximum tree depth, or when divergent
 #' transitions occurred and either their number exceeds
-#' `max_divergent_transitions` or the LOO test failed. A LOO failure alone
-#' does not request a rerun.
+#' `max_divergent_transitions` or the LOO test did not pass (failed or could
+#' not be computed). A LOO failure alone does not request a rerun.
 #' @examples
 #' \dontrun{
 #' diagnostics <- evaluate_brms_model(mod)
@@ -140,7 +140,7 @@ evaluate_brms_model <- function(
       need_to_run = isFALSE(pass_rhat_test) |
         max_treedepth_transitions > 0 |
         divergent_transitions > max_divergent_transitions |
-        (divergent_transitions > 0 & isFALSE(pass_loo_test))
+        (divergent_transitions > 0 & !isTRUE(pass_loo_test))
     )
 
   return(res_diagnostics)

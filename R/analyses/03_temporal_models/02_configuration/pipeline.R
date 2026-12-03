@@ -215,7 +215,8 @@ list(
     ) |>
       dplyr::left_join(
         data_temporal_model_input_hashes,
-        by = temporal_model_columns
+        by = dplyr::join_by(!!!rlang::syms(temporal_model_columns)),
+        relationship = "many-to-one"
       ) |>
       dplyr::mutate(
         is_active_model = TRUE

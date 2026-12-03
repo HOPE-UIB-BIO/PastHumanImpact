@@ -157,26 +157,26 @@ testthat::test_that("tolerated divergences pass the evaluation", {
   testthat::skip_if_not_installed("RUtilpol")
 
   path_test_root <-
-    tempfile(pattern = "configured-evaluation-")
+    base::tempfile(pattern = "configured-evaluation-")
 
   path_config_dir <-
-    file.path(path_test_root, "config")
+    base::file.path(path_test_root, "config")
 
   path_model_dir <-
-    file.path(path_test_root, "models")
+    base::file.path(path_test_root, "models")
 
   path_history <-
-    file.path(path_test_root, "history.csv")
+    base::file.path(path_test_root, "history.csv")
 
-  dir.create(path_config_dir, recursive = TRUE)
+  base::dir.create(path_config_dir, recursive = TRUE)
 
-  dir.create(path_model_dir, recursive = TRUE)
+  base::dir.create(path_model_dir, recursive = TRUE)
 
   path_config_dir <-
-    normalizePath(path_config_dir, winslash = "/")
+    base::normalizePath(path_config_dir, winslash = "/")
 
   path_model_dir <-
-    normalizePath(path_model_dir, winslash = "/")
+    base::normalizePath(path_model_dir, winslash = "/")
 
   data_model <-
     tibble::tibble(
@@ -222,7 +222,7 @@ testthat::test_that("tolerated divergences pass the evaluation", {
   )
 
   RUtilpol::save_latest_file(
-    object_to_save = structure(list(), class = "brmsfit"),
+    object_to_save = base::structure(list(), class = "brmsfit"),
     file_name = model_id,
     dir = path_model_dir,
     prefered_format = "qs",

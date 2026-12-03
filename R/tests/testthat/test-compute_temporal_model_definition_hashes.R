@@ -62,9 +62,10 @@ testthat::test_that("definition hashes change with the chain initialisation", {
     dplyr::pull(result, definition_hash)[1] ==
       dplyr::pull(result, definition_hash)[2]
   )
+
   vec_default_columns <-
-    eval(
-      formals(compute_temporal_model_definition_hashes)[[
+    base::eval(
+      base::formals(compute_temporal_model_definition_hashes)[[
         "definition_columns"
       ]]
     )

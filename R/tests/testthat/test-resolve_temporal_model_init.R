@@ -51,7 +51,7 @@ testthat::test_that("resolve_temporal_model_init() handles empty input", {
   result <-
     resolve_temporal_model_init(data_config = data_config)
 
-  testthat::expect_identical(nrow(result), 0L)
+  testthat::expect_identical(base::nrow(result), 0L)
   testthat::expect_type(dplyr::pull(result, init), "character")
 })
 

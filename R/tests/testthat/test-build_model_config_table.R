@@ -229,7 +229,7 @@ testthat::test_that("build_model_config_table() rejects invalid scaling", {
 testthat::test_that("build_model_config_table() records init", {
   data_model <-
     tibble::tibble(
-      dataset_id = stringr::str_c("d", seq_len(3)),
+      dataset_id = stringr::str_c("d", base::seq_len(3)),
       region = "Europe",
       climatezone = "Temperate",
       stratum = "Europe__Temperate",

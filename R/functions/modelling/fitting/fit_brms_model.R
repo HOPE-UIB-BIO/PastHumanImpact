@@ -188,16 +188,15 @@ fit_brms_model <- function(
   model_profile <- match.arg(model_profile)
   smooth_basis <- match.arg(smooth_basis)
 
-  if (
-    length(init) > 1L
-  ) {
-    init <- init[1]
-  }
+  # The unmodified default is the full choice vector; its first element is
+  #   the default rule.
+  sel_init <-
+    init[1]
 
   assertthat::assert_that(
-    is.character(init),
-    length(init) == 1L,
-    isTRUE(init %in% c("random", "zero")),
+    is.character(sel_init),
+    length(sel_init) == 1L,
+    isTRUE(sel_init %in% c("random", "zero")),
     msg = "`init` must be \"random\" or \"zero\"."
   )
 
@@ -391,7 +390,7 @@ fit_brms_model <- function(
 
   brms_init <-
     if (
-      init == "zero"
+      sel_init == "zero"
     ) {
       0
     } else {

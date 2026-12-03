@@ -99,7 +99,8 @@ resolve_temporal_model_input_changes <- function(
       data_input_hashes |>
         dplyr::select(dplyr::all_of(c(model_columns, "input_data_hash"))) |>
         dplyr::rename(current_input_hash = "input_data_hash"),
-      by = model_columns
+      by = dplyr::join_by(!!!rlang::syms(model_columns)),
+      relationship = "many-to-one"
     ) |>
     dplyr::mutate(
       saved_input_hash = as.character(.data[["input_data_hash"]]),

@@ -51,7 +51,8 @@ testthat::test_that("LOO-only failure does not request a sampler rerun", {
 testthat::test_that("evaluate_brms_model() tolerates few divergences", {
   n_divergent <- 3
 
-  vec_pareto_k <- c(0.2, 0.3)
+  vec_pareto_k <-
+    c(0.2, 0.3)
 
   testthat::local_mocked_bindings(
     loo = function(...) {
@@ -62,20 +63,21 @@ testthat::test_that("evaluate_brms_model() tolerates few divergences", {
     nuts_params = function(...) {
       tibble::tibble(
         Parameter = c(
-          rep("divergent__", times = 10),
-          rep("treedepth__", times = 10)
+          base::rep("divergent__", times = 10),
+          base::rep("treedepth__", times = 10)
         ),
         Value = c(
-          rep(1, times = n_divergent),
-          rep(0, times = 10 - n_divergent),
-          rep(5, times = 10)
+          base::rep(1, times = n_divergent),
+          base::rep(0, times = 10 - n_divergent),
+          base::rep(5, times = 10)
         )
       )
     },
     .package = "brms"
   )
 
-  mod <- structure(list(), class = "brmsfit")
+  mod <-
+    base::structure(list(), class = "brmsfit")
 
   result_default <-
     evaluate_brms_model(mod = mod)
@@ -98,7 +100,8 @@ testthat::test_that("evaluate_brms_model() tolerates few divergences", {
   testthat::expect_false(dplyr::pull(result_at_limit, need_to_run))
   testthat::expect_true(dplyr::pull(result_below_count, need_to_run))
 
-  vec_pareto_k <- c(0.8, 0.9)
+  vec_pareto_k <-
+    c(0.8, 0.9)
 
   result_loo_failed <-
     evaluate_brms_model(mod = mod, max_divergent_transitions = 5)
@@ -107,6 +110,17 @@ testthat::test_that("evaluate_brms_model() tolerates few divergences", {
     dplyr::pull(result_loo_failed, last_run_loo_test_pass)
   )
   testthat::expect_true(dplyr::pull(result_loo_failed, need_to_run))
+
+  vec_pareto_k <-
+    c(NA, 0.3)
+
+  result_loo_missing <-
+    evaluate_brms_model(mod = mod, max_divergent_transitions = 5)
+
+  testthat::expect_true(
+    base::is.na(dplyr::pull(result_loo_missing, last_run_loo_test_pass))
+  )
+  testthat::expect_true(dplyr::pull(result_loo_missing, need_to_run))
 })
 
 testthat::test_that("evaluate_brms_model() keeps other rerun triggers", {
@@ -125,7 +139,8 @@ testthat::test_that("evaluate_brms_model() keeps other rerun triggers", {
     .package = "brms"
   )
 
-  mod <- structure(list(), class = "brmsfit")
+  mod <-
+    base::structure(list(), class = "brmsfit")
 
   result_rhat <-
     evaluate_brms_model(
@@ -148,7 +163,8 @@ testthat::test_that("evaluate_brms_model() keeps other rerun triggers", {
 })
 
 testthat::test_that("evaluate_brms_model() validates the tolerance", {
-  mod <- structure(list(), class = "brmsfit")
+  mod <-
+    base::structure(list(), class = "brmsfit")
 
   testthat::expect_error(
     evaluate_brms_model(mod = mod, max_divergent_transitions = -1),

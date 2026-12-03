@@ -198,7 +198,7 @@ testthat::test_that("fit_brms_model() passes the chain initialisation", {
   )
 
   data_source <-
-    data.frame(
+    base::data.frame(
       dataset_id = c("d1", "d1", "d2"),
       stratum = c("s1", "s1", "s1"),
       age_ka = c(0, 1, 0),
@@ -238,7 +238,7 @@ testthat::test_that("fit_brms_model() reads init from a config row", {
   )
 
   data_source <-
-    data.frame(
+    base::data.frame(
       variable = "n0",
       region = "Europe",
       climatezone = "Temperate",
@@ -250,7 +250,7 @@ testthat::test_that("fit_brms_model() reads init from a config row", {
     )
 
   model_config_row <-
-    data.frame(
+    base::data.frame(
       model_id = "pap_temporal__n0__Europe__Temperate",
       variable = "n0",
       region = "Europe",

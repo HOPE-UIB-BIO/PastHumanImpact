@@ -40,20 +40,20 @@ testthat::test_that("evaluation runner skips when nothing is pending", {
 
 testthat::test_that("evaluation runner passes the divergence tolerance", {
   path_config <-
-    tempfile()
+    base::tempfile()
 
   path_models <-
-    tempfile()
+    base::tempfile()
 
-  dir.create(path_config)
+  base::dir.create(path_config)
 
-  dir.create(path_models)
+  base::dir.create(path_models)
 
   path_config <-
-    normalizePath(path_config, winslash = "/", mustWork = TRUE)
+    base::normalizePath(path_config, winslash = "/", mustWork = TRUE)
 
   path_models <-
-    normalizePath(path_models, winslash = "/", mustWork = TRUE)
+    base::normalizePath(path_models, winslash = "/", mustWork = TRUE)
 
   RUtilpol::save_latest_file(
     object_to_save = tibble::tibble(
@@ -67,21 +67,22 @@ testthat::test_that("evaluation runner passes the divergence tolerance", {
     verbose = FALSE
   )
 
-  list_calls <- list()
+  list_calls <-
+    list()
 
   rlang::local_bindings(
     evaluate_configured_temporal_model = function(model_id, ...) {
       list_calls[[model_id]] <<- list(...)[["max_divergent_transitions"]]
       invisible(NULL)
     },
-    .env = globalenv()
+    .env = base::globalenv()
   )
 
   result <-
     run_pending_temporal_model_evaluations(
       config_dir = path_config,
       model_dir = path_models,
-      path_history = tempfile(),
+      path_history = base::tempfile(),
       max_divergent_transitions = 5,
       verbose = FALSE
     )
