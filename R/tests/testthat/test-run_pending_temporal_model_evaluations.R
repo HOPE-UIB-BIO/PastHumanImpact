@@ -49,10 +49,10 @@ testthat::test_that("evaluation runner passes the divergence tolerance", {
 
   base::dir.create(path_models)
 
-  path_config <-
+  path_config_normalised <-
     base::normalizePath(path_config, winslash = "/", mustWork = TRUE)
 
-  path_models <-
+  path_models_normalised <-
     base::normalizePath(path_models, winslash = "/", mustWork = TRUE)
 
   RUtilpol::save_latest_file(
@@ -62,7 +62,7 @@ testthat::test_that("evaluation runner passes the divergence tolerance", {
       need_to_be_evaluated = TRUE
     ),
     file_name = "general_model_config_table",
-    dir = path_config,
+    dir = path_config_normalised,
     prefered_format = "csv",
     verbose = FALSE
   )
@@ -72,16 +72,18 @@ testthat::test_that("evaluation runner passes the divergence tolerance", {
 
   rlang::local_bindings(
     evaluate_configured_temporal_model = function(model_id, ...) {
-      list_calls[[model_id]] <<- list(...)[["max_divergent_transitions"]]
-      invisible(NULL)
+      list_calls[[model_id]] <<-
+        base::list(...)[["max_divergent_transitions"]]
+
+      base::invisible(NULL)
     },
     .env = base::globalenv()
   )
 
   result <-
     run_pending_temporal_model_evaluations(
-      config_dir = path_config,
-      model_dir = path_models,
+      config_dir = path_config_normalised,
+      model_dir = path_models_normalised,
       path_history = base::tempfile(),
       max_divergent_transitions = 5,
       verbose = FALSE

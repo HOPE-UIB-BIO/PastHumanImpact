@@ -227,6 +227,17 @@ testthat::test_that("fit_brms_model() passes the chain initialisation", {
 
   testthat::expect_identical(result_default, "random")
   testthat::expect_identical(result_zero, 0)
+  testthat::expect_error(
+    fit_brms_model(
+      data_source = data_source,
+      max_chains = 1,
+      total_iterations = 100,
+      min_iterations_per_chain = 100,
+      init = c("zero", "random"),
+      verbose = FALSE
+    ),
+    regexp = "init"
+  )
 })
 
 testthat::test_that("fit_brms_model() reads init from a config row", {

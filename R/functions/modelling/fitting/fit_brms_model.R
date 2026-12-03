@@ -144,13 +144,15 @@ fit_brms_model <- function(
     max_chains <- model_config_row[["max_chains"]][1]
     adapt_delta <- model_config_row[["adapt_delta"]][1]
     max_treedepth <- model_config_row[["max_treedepth"]][1]
-    init <- "random"
 
-    if (
-      "init" %in% names(model_config_row)
-    ) {
-      init <- model_config_row[["init"]][1]
-    }
+    init <-
+      if (
+        "init" %in% names(model_config_row)
+      ) {
+        model_config_row[["init"]][1]
+      } else {
+        "random"
+      }
 
     sampling_seed <- model_config_row[["sampling_seed"]][1]
     assertthat::assert_that(
@@ -188,10 +190,16 @@ fit_brms_model <- function(
   model_profile <- match.arg(model_profile)
   smooth_basis <- match.arg(smooth_basis)
 
-  # The unmodified default is the full choice vector; its first element is
-  #   the default rule.
+  # The unmodified default is the full choice vector; any other vector of
+  #   length > 1 is rejected below.
   sel_init <-
-    init[1]
+    if (
+      identical(init, c("random", "zero"))
+    ) {
+      "random"
+    } else {
+      init
+    }
 
   assertthat::assert_that(
     is.character(sel_init),

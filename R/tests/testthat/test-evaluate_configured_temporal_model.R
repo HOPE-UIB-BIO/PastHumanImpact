@@ -172,10 +172,10 @@ testthat::test_that("tolerated divergences pass the evaluation", {
 
   base::dir.create(path_model_dir, recursive = TRUE)
 
-  path_config_dir <-
+  path_config_dir_normalised <-
     base::normalizePath(path_config_dir, winslash = "/")
 
-  path_model_dir <-
+  path_model_dir_normalised <-
     base::normalizePath(path_model_dir, winslash = "/")
 
   data_model <-
@@ -216,7 +216,7 @@ testthat::test_that("tolerated divergences pass the evaluation", {
   RUtilpol::save_latest_file(
     object_to_save = data_config,
     file_name = "general_model_config_table",
-    dir = path_config_dir,
+    dir = path_config_dir_normalised,
     prefered_format = "csv",
     verbose = FALSE
   )
@@ -224,7 +224,7 @@ testthat::test_that("tolerated divergences pass the evaluation", {
   RUtilpol::save_latest_file(
     object_to_save = base::structure(list(), class = "brmsfit"),
     file_name = model_id,
-    dir = path_model_dir,
+    dir = path_model_dir_normalised,
     prefered_format = "qs",
     verbose = FALSE
   )
@@ -247,8 +247,8 @@ testthat::test_that("tolerated divergences pass the evaluation", {
   result <-
     evaluate_configured_temporal_model(
       model_id = model_id,
-      config_dir = path_config_dir,
-      model_dir = path_model_dir,
+      config_dir = path_config_dir_normalised,
+      model_dir = path_model_dir_normalised,
       path_history = path_history,
       max_divergent_transitions = 5,
       verbose = FALSE
