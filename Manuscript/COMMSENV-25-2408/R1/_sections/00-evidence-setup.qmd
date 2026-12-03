@@ -287,6 +287,60 @@ original_h1_inventory_n <-
 spatial_controlled_n <-
   nrow(spatial_h1)
 
+moran_by_stage <-
+  read_csv(
+    file.path(
+      repository_root,
+      "Outputs/Tables/Diagnostics/Spatiotemporal_dependence/spd__human_climate_balance__moran_diagnostics__time_and_space_control.csv"
+    ),
+    show_col_types = FALSE
+  ) |>
+  summarise(
+    diagnostics = n(),
+    positive = sum(.data[["positive_autocorrelation"]], na.rm = TRUE),
+    min_moran_i = min(.data[["moran_i"]], na.rm = TRUE),
+    max_moran_i = max(.data[["moran_i"]], na.rm = TRUE),
+    .by = "stage"
+  )
+
+moran_unfiltered <-
+  moran_by_stage |>
+  filter(.data[["stage"]] == "unfiltered")
+
+moran_residual <-
+  moran_by_stage |>
+  filter(.data[["stage"]] == "residual")
+
+thinning_by_distance <-
+  read_csv(
+    file.path(
+      repository_root,
+      "Outputs/Tables/Diagnostics/Spatiotemporal_dependence/spd__human_climate_balance__thinning__time_and_space_control.csv.gz"
+    ),
+    show_col_types = FALSE
+  ) |>
+  count(.data[["distance_km"]], .data[["repetition"]]) |>
+  summarise(
+    replicates = n_distinct(.data[["repetition"]]),
+    median_records = median(.data[["n"]]),
+    .by = "distance_km"
+  )
+
+thinning_250 <-
+  thinning_by_distance |>
+  filter(.data[["distance_km"]] == 250)
+
+thinning_500 <-
+  thinning_by_distance |>
+  filter(.data[["distance_km"]] == 500)
+
+stopifnot(
+  nrow(moran_unfiltered) == 1L,
+  nrow(moran_residual) == 1L,
+  nrow(thinning_250) == 1L,
+  nrow(thinning_500) == 1L
+)
+
 spatial_climate_dominant_n <-
   sum(spatial_h1[["zero_balance"]] < 0)
 
