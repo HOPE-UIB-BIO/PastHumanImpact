@@ -291,7 +291,11 @@ moran_by_stage <-
   read_csv(
     file.path(
       repository_root,
-      "Outputs/Tables/Diagnostics/Spatiotemporal_dependence/spd__human_climate_balance__moran_diagnostics__time_and_space_control.csv"
+      "Outputs/Tables/Diagnostics/Spatiotemporal_dependence",
+      paste0(
+        "spd__human_climate_balance__moran_diagnostics__",
+        "time_and_space_control.csv"
+      )
     ),
     show_col_types = FALSE
   ) |>
@@ -315,7 +319,11 @@ thinning_by_distance <-
   read_csv(
     file.path(
       repository_root,
-      "Outputs/Tables/Diagnostics/Spatiotemporal_dependence/spd__human_climate_balance__thinning__time_and_space_control.csv.gz"
+      "Outputs/Tables/Diagnostics/Spatiotemporal_dependence",
+      paste0(
+        "spd__human_climate_balance__thinning__",
+        "time_and_space_control.csv.gz"
+      )
     ),
     show_col_types = FALSE
   ) |>

@@ -88,16 +88,19 @@ Significant change points for richness, diversity, and evenness variables were i
 
 We ensured equal temporal spacing of samples across all response variables, as this is crucial for temporal analyses in our stated hypotheses 1 and 2. This involves standardising samples to intervals of 500 years across time and space. Three methods of interpolation were tested: generalised additive model (GAM), hierarchical generalised additive model (HGAM), and simple linear interpolation. Linear interpolation was ultimately chosen as the preferred method, as it maintained the correlation structure between multivariate response variables closest to the original estimates, compared to GAM or HGAM. The latter models occasionally exhibited unexpected patterns in single pollen diversity estimates, which affected these correlations. Given the impracticality of individually assessing each model for every variable across all sequences (numbering over 1000), we opted for linear interpolation as the simplest approach.
 
-After all data-processing steps, `r format(original_h1_inventory_n, big.mark = ",")` sequences were considered for the initial spatial analysis. Analysis-specific eligibility subsequently produced smaller subsets; the controlled spatial SPD analysis, for example, contained `r format(spatial_controlled_n, big.mark = ",")` sequences. For an overview of the preparation pool and analysis coverage, see @suppfig-pollen-coverage and @supptbl-cohorts.
+After all data-processing steps, `r format(original_h1_inventory_n, big.mark = ",")` sequences were considered for the initial spatial analysis.
+Analysis-specific eligibility subsequently produced smaller subsets; the controlled spatial SPD analysis, for example, contained `r format(spatial_controlled_n, big.mark = ",")` sequences.
+For an overview of the preparation pool and analysis coverage, see @suppfig-pollen-coverage and @supptbl-cohorts.
 
 For descriptive presentation of PAP change through time, we modelled each PAP using hierarchical generalised additive models (HGAMs) with sequence-level smooth structure. Posterior predictions were generated only within the temporal coverage observed for each sequence. Continental-group and regional trajectories are equal-weighted averages of those sequence-level posterior predictions, rather than averages of every sample or prediction row; longer or more densely sampled sequences therefore do not dominate the summaries (@fig-pap-trajectories). The HGAM-derived regional trajectories are descriptive summaries only and do not enter the H1 models, which use PAP values from individual pollen sequences.
 
 All HGAMs were fitted with four chains of the No-U-Turn sampler.
 Models fitted to fewer than 100 pollen sequences used 800 iterations per chain (3,200 in total; half of them as warm-up), a target acceptance rate (`adapt_delta` in Stan) of 0.90, and a maximum tree depth of 10; models fitted to 100 or more sequences used 1,600 iterations per chain (6,400 in total), a target acceptance rate of 0.95, and a maximum tree depth of 12.
 These settings were increased for individual models where needed.
-A fit was accepted when the 90th percentile of $\hat{R}$ across all parameters was at most 1.1, when no transition reached the maximum tree depth, and when at most five divergent transitions occurred; divergent transitions were tolerated only if the $\hat{R}$ criterion was met and no more than 10% of observations had a Pareto $k$ of 0.7 or higher in leave-one-out cross-validation.
+A fit was accepted when the 90th percentile of $\hat{R}$ across all parameters was at most 1.1, when no transition reached the maximum tree depth, and when no divergent transition occurred.
 Fits that did not meet these criteria were refitted with a new, recorded random seed.
-PAP models that still failed these criteria after repeated reseeding, several of them because one chain did not leave its random initial values, were refitted with all chains initialised at zero on the unconstrained parameter scale and a target acceptance rate of 0.99.
+PAP models that still failed after repeated reseeding, several of them because one chain did not leave its random initial values, were refitted with all chains initialised at zero on the unconstrained parameter scale and a target acceptance rate of 0.99.
+For these refits only, up to five divergent transitions were tolerated if the $\hat{R}$ criterion was met and no more than 10% of observations had a Pareto $k$ of 0.7 or higher in leave-one-out cross-validation.
 
 ## Spatial units for analysis
 
