@@ -57,7 +57,8 @@ list(
     name = "data_temporal_model",
     command = resolve_file_path(file_temporal_model_data)
   ),
-  # Why: Resolve the newest dated specification file on every run.
+  # Why: Resolve the newest dated specification file on every run; a file
+  #   target alone keeps the path it resolved first and never sees a newer file.
   targets::tar_target(
     name = "path_temporal_model_specifications_latest",
     command = file.path(

@@ -144,6 +144,7 @@ build_model_config_table <- function(
     large_model_adapt_delta < 1,
     msg = "`adapt_delta` values must be numeric scalars between 0 and 1."
   )
+
   assertthat::assert_that(
     is.character(init),
     length(init) == 1L,

@@ -61,6 +61,7 @@ evaluate_brms_model <- function(
     assertthat::is.count(max_treedepth_threshold),
     msg = "`max_treedepth_threshold` must be a positive integer."
   )
+
   assertthat::assert_that(
     is.numeric(max_divergent_transitions),
     length(max_divergent_transitions) == 1L,

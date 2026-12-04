@@ -34,7 +34,7 @@
 #' modified.
 #' @examples
 #' \dontrun{
-#' data_config <- resolve_temporal_model_input_changes(
+#' data_config_resolved <- resolve_temporal_model_input_changes(
 #'   data_config = data_config,
 #'   data_input_hashes = data_input_hashes,
 #'   legacy_input_hash = temporal_model_input_hash

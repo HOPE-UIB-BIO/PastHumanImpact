@@ -17,7 +17,7 @@
 #' those are replaced by `default_init` as well.
 #' @examples
 #' \dontrun{
-#' config <- resolve_temporal_model_init(data_config = config)
+#' data_config_init <- resolve_temporal_model_init(data_config = data_config)
 #' }
 resolve_temporal_model_init <- function(
   data_config,
