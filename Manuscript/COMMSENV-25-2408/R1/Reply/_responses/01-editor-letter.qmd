@@ -6,6 +6,7 @@
 > Since receiving their comments, we have undertaken a substantial analytical and textual revision.
 > We strengthened the central H1 comparison at both scales: the spatial analysis now accounts for time within each pollen sequence, while the temporal analysis accounts for spatial structure among sequences within each continental-group time slice.
 > Following revisions to the model specifications, we refitted the complete set of hierarchical generalised additive models (hGAMs) used to describe temporal trajectories of pollen assemblage properties and predictor histories, then regenerated their predictions and figures.
+> We also corrected the interpolation of the two change-point densities to the 500-year time steps and recomputed all pollen assemblage properties with fixed random seeds; this did not change the principal H1 result.
 > We corrected the extraction of hierarchical variation-partitioning contributions and now report overall model fit separately from the relative contributions of climate and human activity.
 
 > **Authors** We added quality-control and sensitivity analyses of pollen-count coverage, correlations among pollen assemblage properties, shared and negative contributions, residual spatial dependence, spatial thinning, omission of geographic groups, the archaeological radiocarbon neighbourhood, and the definition of the human-activity proxy.
