@@ -86,11 +86,15 @@ list(
   #   enter spatial aggregation.
   targets::tar_target(
     name = "table_time_control_status",
-    command = load_target_store_value(
-      store = store_time_control,
-      target_name = "table_time_control_status",
-      runner = runner_h1
-    )
+    command = {
+      fingerprint_time_control
+
+      load_target_store_value(
+        store = store_time_control,
+        target_name = "table_time_control_status",
+        runner = runner_h1
+      )
+    }
   ),
   # Why: Load dataset metadata so event models receive coordinates and the
   #   canonical spatial strata.
@@ -110,11 +114,15 @@ list(
   #   permutations, and seed.
   targets::tar_target(
     name = "h1_analysis_config",
-    command = load_target_store_value(
-      store = store_inputs,
-      target_name = "h1_analysis_config",
-      runner = runner_h1
-    )
+    command = {
+      fingerprint_h1_inputs
+
+      load_target_store_value(
+        store = store_inputs,
+        target_name = "h1_analysis_config",
+        runner = runner_h1
+      )
+    }
   ),
   # Why: Prepare every estimable time-controlled event record so exclusions
   #   remain auditable before the spatial eligibility filter.
