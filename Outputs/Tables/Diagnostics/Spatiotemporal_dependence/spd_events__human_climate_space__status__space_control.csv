@@ -1,156 +1,156 @@
 analysis,region,age,status,n_samples,selection_status,n_candidates,n_selected,global_p_value,spatial_adjusted_r_squared
-temporal_spd,Europe,2000,spatial_model_estimated,389,selected,82,7,0.001,0.22063898842263452
-temporal_spd,Europe,2500,spatial_model_estimated,392,selected,83,8,0.001,0.22048401091807823
-temporal_spd,Europe,3000,spatial_model_estimated,387,selected,81,7,0.001,0.21957886683704675
-temporal_spd,Europe,3500,spatial_model_estimated,382,selected,80,7,0.001,0.280140056687076
-temporal_spd,Europe,4000,spatial_model_estimated,387,selected,81,10,0.001,0.2476169874237757
-temporal_spd,Europe,4500,spatial_model_estimated,388,selected,81,10,0.001,0.261419014700356
-temporal_spd,Europe,5000,spatial_model_estimated,382,selected,80,8,0.001,0.2535578495974502
-temporal_spd,Europe,5500,spatial_model_estimated,385,selected,82,12,0.001,0.2732786145073963
-temporal_spd,Europe,6000,spatial_model_estimated,387,selected,81,5,0.001,0.2302314591110951
-temporal_spd,Europe,6500,spatial_model_estimated,380,selected,80,7,0.001,0.2661693972724397
-temporal_spd,Europe,7000,spatial_model_estimated,388,selected,83,4,0.001,0.2467024395689177
-temporal_spd,Europe,7500,spatial_model_estimated,383,selected,80,6,0.001,0.2287295815518734
-temporal_spd,Europe,8000,spatial_model_estimated,376,selected,78,6,0.001,0.19934820838210798
-temporal_spd,Europe,8500,spatial_model_estimated,359,selected,75,4,0.001,0.22154680844507613
-temporal_spd,North America,2000,spatial_model_estimated,540,selected,133,6,0.001,0.2208455168826069
-temporal_spd,North America,2500,spatial_model_estimated,534,selected,132,5,0.001,0.22730927402228984
-temporal_spd,North America,3000,spatial_model_estimated,533,selected,130,7,0.001,0.21828199622717637
-temporal_spd,North America,3500,spatial_model_estimated,537,selected,132,4,0.001,0.2338355110874697
-temporal_spd,North America,4000,spatial_model_estimated,545,selected,135,4,0.001,0.21964185606576692
-temporal_spd,North America,4500,spatial_model_estimated,541,selected,133,5,0.001,0.22562409408038864
-temporal_spd,North America,5000,spatial_model_estimated,539,selected,132,4,0.001,0.1994840112991525
-temporal_spd,North America,5500,spatial_model_estimated,544,selected,135,7,0.001,0.2036895434659478
-temporal_spd,North America,6000,spatial_model_estimated,535,selected,133,7,0.001,0.2204126235551338
-temporal_spd,North America,6500,spatial_model_estimated,543,selected,135,8,0.001,0.20844276610330803
-temporal_spd,North America,7000,spatial_model_estimated,540,selected,134,9,0.001,0.21951775490079084
-temporal_spd,North America,7500,spatial_model_estimated,542,selected,136,5,0.001,0.20425910525454116
-temporal_spd,North America,8000,spatial_model_estimated,532,selected,131,9,0.001,0.19508751765231414
-temporal_spd,North America,8500,spatial_model_estimated,523,selected,129,7,0.001,0.20593013187773224
-temporal_spd,Latin America,2000,spatial_model_estimated,87,selected,11,1,0.005,0.09639641289073075
-temporal_spd,Latin America,2500,spatial_model_estimated,87,selected,11,1,0.002,0.12634554493061922
-temporal_spd,Latin America,3000,spatial_model_estimated,86,selected,11,1,0.002,0.11079776058083013
-temporal_spd,Latin America,4000,spatial_model_estimated,85,selected,11,1,0.014,0.07525616368080223
-temporal_spd,Latin America,4500,no_spatial_terms_selected,87,no_terms_selected,11,0,0.025,0.07198887476530846
-temporal_spd,Latin America,5000,spatial_model_estimated,84,selected,11,1,0.003,0.10861939138359433
-temporal_spd,Latin America,5500,no_spatial_terms_selected,86,no_terms_selected,11,0,0.001,0.11214519897940323
-temporal_spd,Latin America,6000,no_spatial_terms_selected,82,no_terms_selected,11,0,0.007,0.08983727834209443
-temporal_spd,Latin America,6500,no_spatial_terms_selected,82,no_terms_selected,11,0,0.037,0.05641703532903186
-temporal_spd,Latin America,7000,no_spatial_terms_selected,81,no_spatial_signal,11,0,0.051,0.06224299222130958
-temporal_spd,Latin America,7500,spatial_model_estimated,81,selected,10,1,0.038,0.059329332049005035
-temporal_spd,Latin America,8000,no_spatial_terms_selected,74,no_spatial_signal,9,0,0.364,0.0068680733930570614
-temporal_spd,Latin America,8500,spatial_model_estimated,71,selected,10,1,0.008,0.097570280731759
-temporal_spd,Latin America,3500,no_spatial_terms_selected,84,no_spatial_signal,13,0,0.064,0.05789044625668005
-temporal_spd,Oceania,2000,no_spatial_terms_selected,46,no_terms_selected,5,0,0.025,0.07916033199580763
-temporal_spd,Oceania,2500,no_spatial_terms_selected,45,no_terms_selected,5,0,0.033,0.06808001731440505
-temporal_spd,Oceania,3000,no_spatial_terms_selected,47,no_terms_selected,5,0,0.035,0.06662111463053977
-temporal_spd,Oceania,3500,spatial_model_estimated,46,selected,5,1,0.01,0.09472077659435851
-temporal_spd,Oceania,4000,no_spatial_terms_selected,47,no_terms_selected,5,0,0.017,0.08438670241344126
-temporal_spd,Oceania,4500,spatial_model_estimated,47,selected,5,1,0.015,0.09034974818315511
-temporal_spd,Oceania,5000,no_spatial_terms_selected,47,no_spatial_signal,5,0,0.073,0.05164046461194194
-temporal_spd,Oceania,5500,no_spatial_terms_selected,46,no_spatial_signal,5,0,0.157,0.03502088499984546
-temporal_spd,Oceania,6000,no_spatial_terms_selected,45,no_spatial_signal,5,0,0.098,0.05184354224025578
-temporal_spd,Oceania,7000,no_spatial_terms_selected,42,no_terms_selected,5,0,0.005,0.1167411825448168
-temporal_spd,Oceania,7500,no_spatial_terms_selected,42,no_terms_selected,5,0,0.015,0.100484507686732
-temporal_spd,Asia,2000,spatial_model_estimated,174,selected,42,1,0.001,0.12075957282716465
-temporal_spd,Asia,2500,spatial_model_estimated,171,selected,40,1,0.001,0.1380831151354629
-temporal_spd,Asia,3000,spatial_model_estimated,174,selected,41,1,0.001,0.12461216974957345
-temporal_spd,Asia,3500,no_spatial_terms_selected,172,no_terms_selected,40,0,0.006,0.0940699312956399
-temporal_spd,Asia,4000,no_spatial_terms_selected,174,no_terms_selected,41,0,0.001,0.11238031252806413
-temporal_spd,Asia,4500,spatial_model_estimated,171,selected,40,1,0.001,0.13699780038930964
-temporal_spd,Asia,5000,spatial_model_estimated,174,selected,40,1,0.001,0.11044248084865049
-temporal_spd,Asia,5500,spatial_model_estimated,173,selected,41,1,0.001,0.105741927393177
-temporal_spd,Asia,6000,no_spatial_terms_selected,175,no_terms_selected,41,0,0.005,0.08107982886993315
-temporal_spd,Asia,6500,no_spatial_terms_selected,163,no_spatial_signal,39,0,0.15,0.03080210964138419
-temporal_spd,Asia,7000,no_spatial_terms_selected,160,no_spatial_signal,38,0,0.142,0.03162853494230555
-temporal_spd,Asia,7500,no_spatial_terms_selected,153,no_spatial_signal,36,0,0.093,0.040278960109085826
-temporal_spd,Asia,8000,spatial_model_estimated,150,selected,37,1,0.003,0.09188462368595773
-temporal_spd,Asia,8500,spatial_model_estimated,138,selected,32,1,0.007,0.08408268531077878
-temporal_spd,Oceania,6500,no_spatial_terms_selected,43,no_spatial_signal,7,0,0.056,0.08401913166316233
-temporal_spd,Oceania,8000,no_spatial_terms_selected,40,no_terms_selected,7,0,0.019,0.12824914481827188
-temporal_spd,Oceania,8500,spatial_model_estimated,39,selected,6,1,0.031,0.10378179454446046
-temporal_events,Europe,500,spatial_model_estimated,277,selected,57,7,0.001,0.2373124467214509
-temporal_events,Europe,1000,spatial_model_estimated,369,selected,77,7,0.001,0.23598590215270987
-temporal_events,Europe,1500,spatial_model_estimated,386,selected,82,9,0.001,0.2413834114034653
-temporal_events,Europe,2000,spatial_model_estimated,389,selected,82,7,0.001,0.22259054294921488
-temporal_events,Europe,2500,spatial_model_estimated,392,selected,83,8,0.001,0.22665909649077853
-temporal_events,Europe,3000,spatial_model_estimated,387,selected,81,7,0.001,0.22305395183969356
-temporal_events,Europe,3500,spatial_model_estimated,382,selected,80,7,0.001,0.286341996819768
-temporal_events,Europe,4000,spatial_model_estimated,387,selected,81,11,0.001,0.24660452807377298
-temporal_events,Europe,4500,spatial_model_estimated,388,selected,81,10,0.001,0.2644542739554745
-temporal_events,Europe,5000,spatial_model_estimated,382,selected,80,8,0.001,0.2509521620242223
-temporal_events,Europe,5500,spatial_model_estimated,385,selected,82,11,0.001,0.27489239486397443
-temporal_events,Europe,6000,spatial_model_estimated,387,selected,81,6,0.001,0.23811935579413224
-temporal_events,Europe,6500,spatial_model_estimated,380,selected,80,8,0.001,0.2757537960201576
-temporal_events,Europe,7000,spatial_model_estimated,388,selected,83,5,0.001,0.2531575480880005
-temporal_events,Europe,7500,spatial_model_estimated,383,selected,80,5,0.001,0.25483937772553866
-temporal_events,Europe,8000,spatial_model_estimated,376,selected,78,6,0.001,0.2071138650914396
-temporal_events,Europe,8500,spatial_model_estimated,359,selected,75,4,0.001,0.22283659439372538
-temporal_events,North America,500,spatial_model_estimated,451,selected,106,5,0.001,0.24251463564047082
-temporal_events,North America,1000,spatial_model_estimated,519,selected,128,4,0.001,0.24048523637946828
-temporal_events,North America,1500,spatial_model_estimated,539,selected,134,6,0.001,0.2210377319355752
-temporal_events,North America,2000,spatial_model_estimated,540,selected,133,6,0.001,0.22145429109740355
-temporal_events,North America,2500,spatial_model_estimated,534,selected,132,5,0.001,0.23054346512544477
-temporal_events,North America,3000,spatial_model_estimated,533,selected,130,7,0.001,0.2240762760303593
-temporal_events,North America,3500,spatial_model_estimated,537,selected,132,4,0.001,0.23638025131473628
-temporal_events,North America,4000,spatial_model_estimated,545,selected,135,4,0.001,0.22228153753199598
-temporal_events,North America,4500,spatial_model_estimated,541,selected,133,5,0.001,0.22779353174941352
-temporal_events,North America,5000,spatial_model_estimated,539,selected,132,5,0.001,0.20352241257320225
-temporal_events,North America,5500,spatial_model_estimated,544,selected,135,8,0.001,0.20964708650632646
-temporal_events,North America,6000,spatial_model_estimated,535,selected,133,8,0.001,0.2236886372559974
-temporal_events,North America,6500,spatial_model_estimated,543,selected,135,8,0.001,0.21536768543145146
-temporal_events,North America,7000,spatial_model_estimated,540,selected,134,10,0.001,0.22290640552474372
-temporal_events,North America,7500,spatial_model_estimated,542,selected,136,6,0.001,0.2087626764115772
-temporal_events,North America,8000,spatial_model_estimated,532,selected,131,9,0.001,0.18823644745838852
-temporal_events,North America,8500,spatial_model_estimated,523,selected,129,7,0.001,0.20524967117404969
-temporal_events,Latin America,500,no_spatial_terms_selected,73,no_spatial_signal,10,0,0.115,0.04218653859576171
-temporal_events,Latin America,1000,no_spatial_terms_selected,86,no_spatial_signal,11,0,0.081,0.047323713663868894
-temporal_events,Latin America,1500,spatial_model_estimated,86,selected,11,1,0.001,0.1099593912203265
-temporal_events,Latin America,2000,spatial_model_estimated,87,selected,11,1,0.002,0.10061545405579109
-temporal_events,Latin America,2500,spatial_model_estimated,87,selected,11,1,0.001,0.13516723135451758
-temporal_events,Latin America,3000,spatial_model_estimated,86,selected,11,1,0.002,0.13299482032126886
-temporal_events,Latin America,4000,spatial_model_estimated,85,selected,11,1,0.001,0.13933377239268052
-temporal_events,Latin America,4500,spatial_model_estimated,87,selected,11,1,0.003,0.1412319129866879
-temporal_events,Latin America,5000,spatial_model_estimated,84,selected,11,1,0.001,0.16572459955405894
-temporal_events,Latin America,5500,spatial_model_estimated,86,selected,11,1,0.001,0.15381427488547028
-temporal_events,Latin America,6000,no_spatial_terms_selected,82,no_terms_selected,11,0,0.004,0.09258529752098466
-temporal_events,Latin America,6500,no_spatial_terms_selected,82,no_terms_selected,11,0,0.039,0.05676576574437098
-temporal_events,Latin America,7000,no_spatial_terms_selected,81,no_terms_selected,11,0,0.036,0.06793818315795552
-temporal_events,Latin America,7500,spatial_model_estimated,81,selected,10,1,0.011,0.08498021567250025
-temporal_events,Latin America,8000,no_spatial_terms_selected,74,no_terms_selected,9,0,0.01,0.07761962049341653
-temporal_events,Latin America,8500,spatial_model_estimated,71,selected,10,1,0.001,0.11079787030355981
-temporal_events,Latin America,3500,spatial_model_estimated,84,selected,13,1,0.003,0.12769035657967032
-temporal_events,Oceania,500,no_spatial_terms_selected,33,no_terms_selected,4,0,0.003,0.18217374324066482
-temporal_events,Oceania,1000,spatial_model_estimated,44,selected,5,1,0.002,0.1726722929420016
-temporal_events,Oceania,1500,spatial_model_estimated,45,selected,5,1,0.011,0.086210414939766
-temporal_events,Oceania,2000,no_spatial_terms_selected,46,no_terms_selected,5,0,0.02,0.0741924453153755
-temporal_events,Oceania,2500,no_spatial_terms_selected,45,no_terms_selected,5,0,0.012,0.08548473393093681
-temporal_events,Oceania,3000,no_spatial_terms_selected,47,no_spatial_signal,5,0,0.053,0.06347848795431266
-temporal_events,Oceania,3500,spatial_model_estimated,46,selected,5,1,0.007,0.09666264649172729
-temporal_events,Oceania,4000,no_spatial_terms_selected,47,no_terms_selected,5,0,0.033,0.07201707269400937
+temporal_spd,Europe,2000,spatial_model_estimated,395,selected,83,8,0.001,0.23078911480797182
+temporal_spd,Europe,2500,spatial_model_estimated,395,selected,83,7,0.001,0.2244915005479996
+temporal_spd,Europe,3000,spatial_model_estimated,395,selected,83,5,0.001,0.22167881609329232
+temporal_spd,Europe,3500,spatial_model_estimated,395,selected,83,8,0.001,0.2801649760190269
+temporal_spd,Europe,4000,spatial_model_estimated,395,selected,83,10,0.001,0.2507142948138863
+temporal_spd,Europe,4500,spatial_model_estimated,395,selected,83,10,0.001,0.26736550518213387
+temporal_spd,Europe,5000,spatial_model_estimated,395,selected,83,7,0.001,0.2521799367342037
+temporal_spd,Europe,5500,spatial_model_estimated,395,selected,83,10,0.001,0.27785599246484416
+temporal_spd,Europe,6000,spatial_model_estimated,394,selected,83,7,0.001,0.23986196285381878
+temporal_spd,Europe,6500,spatial_model_estimated,393,selected,83,8,0.001,0.26355841765341337
+temporal_spd,Europe,7000,spatial_model_estimated,394,selected,83,5,0.001,0.25454136946365247
+temporal_spd,Europe,7500,spatial_model_estimated,391,selected,81,5,0.001,0.23372914359814345
+temporal_spd,Europe,8000,spatial_model_estimated,385,selected,80,6,0.001,0.20404758787195276
+temporal_spd,Europe,8500,spatial_model_estimated,364,selected,76,6,0.001,0.22385018626593978
+temporal_spd,North America,2000,spatial_model_estimated,552,selected,136,5,0.001,0.21584533424236774
+temporal_spd,North America,2500,spatial_model_estimated,552,selected,136,5,0.001,0.2301592946841361
+temporal_spd,North America,3000,spatial_model_estimated,552,selected,136,7,0.001,0.21843778724612462
+temporal_spd,North America,3500,spatial_model_estimated,553,selected,136,5,0.001,0.23131935580317098
+temporal_spd,North America,4000,spatial_model_estimated,553,selected,136,4,0.001,0.21440681702254727
+temporal_spd,North America,4500,spatial_model_estimated,553,selected,136,5,0.001,0.21602259658407597
+temporal_spd,North America,5000,spatial_model_estimated,553,selected,136,5,0.001,0.20675803253262603
+temporal_spd,North America,5500,spatial_model_estimated,553,selected,136,8,0.001,0.2097810866299279
+temporal_spd,North America,6000,spatial_model_estimated,553,selected,136,7,0.001,0.21675473268719359
+temporal_spd,North America,6500,spatial_model_estimated,553,selected,136,8,0.001,0.21105988362770423
+temporal_spd,North America,7000,spatial_model_estimated,553,selected,136,9,0.001,0.21842452702236959
+temporal_spd,North America,7500,spatial_model_estimated,554,selected,137,6,0.001,0.2029053926911799
+temporal_spd,North America,8000,spatial_model_estimated,548,selected,136,9,0.001,0.19946416417342383
+temporal_spd,North America,8500,spatial_model_estimated,530,selected,129,7,0.001,0.20341922199769313
+temporal_spd,Latin America,2000,spatial_model_estimated,87,selected,11,1,0.001,0.10955443126308406
+temporal_spd,Latin America,2500,spatial_model_estimated,87,selected,11,1,0.002,0.14670883159593617
+temporal_spd,Latin America,3000,spatial_model_estimated,87,selected,11,2,0.002,0.13644050144362074
+temporal_spd,Latin America,3500,spatial_model_estimated,87,selected,11,2,0.003,0.11313920646093267
+temporal_spd,Latin America,4000,spatial_model_estimated,87,selected,11,2,0.009,0.09855605285606583
+temporal_spd,Latin America,4500,no_spatial_terms_selected,87,no_terms_selected,11,0,0.015,0.07874440535907812
+temporal_spd,Latin America,5000,spatial_model_estimated,86,selected,11,1,0.003,0.10110311415018536
+temporal_spd,Latin America,5500,no_spatial_terms_selected,86,no_terms_selected,11,0,0.001,0.1068522327896414
+temporal_spd,Latin America,6000,no_spatial_terms_selected,86,no_terms_selected,11,0,0.007,0.08837604554732603
+temporal_spd,Latin America,6500,no_spatial_terms_selected,83,no_terms_selected,11,0,0.05,0.05533186224593156
+temporal_spd,Latin America,7000,no_spatial_terms_selected,83,no_terms_selected,11,0,0.05,0.06273278295529838
+temporal_spd,Latin America,7500,spatial_model_estimated,81,selected,10,1,0.037,0.05834962389637022
+temporal_spd,Latin America,8000,no_spatial_terms_selected,76,no_spatial_signal,10,0,0.182,0.024385978164037647
+temporal_spd,Latin America,8500,spatial_model_estimated,73,selected,10,1,0.003,0.10245221610103572
+temporal_spd,Oceania,2000,no_spatial_terms_selected,47,no_terms_selected,5,0,0.015,0.08489227740974126
+temporal_spd,Oceania,2500,no_spatial_terms_selected,47,no_terms_selected,5,0,0.034,0.06454280905968501
+temporal_spd,Oceania,3000,no_spatial_terms_selected,47,no_terms_selected,5,0,0.035,0.06638638749485681
+temporal_spd,Oceania,3500,spatial_model_estimated,47,selected,5,1,0.002,0.1089844908494525
+temporal_spd,Oceania,4000,no_spatial_terms_selected,47,no_terms_selected,5,0,0.016,0.08643756067168007
+temporal_spd,Oceania,4500,spatial_model_estimated,47,selected,5,1,0.018,0.08988851502452055
+temporal_spd,Oceania,5000,no_spatial_terms_selected,47,no_spatial_signal,5,0,0.073,0.05261858373756245
+temporal_spd,Oceania,5500,no_spatial_terms_selected,47,no_spatial_signal,5,0,0.158,0.035737076865492656
+temporal_spd,Oceania,6000,no_spatial_terms_selected,46,no_spatial_signal,5,0,0.065,0.05874214628999952
+temporal_spd,Oceania,6500,no_spatial_terms_selected,44,no_terms_selected,5,0,0.028,0.07635655815609255
+temporal_spd,Oceania,7000,no_spatial_terms_selected,42,no_terms_selected,5,0,0.01,0.11761135193220495
+temporal_spd,Oceania,7500,no_spatial_terms_selected,43,no_terms_selected,5,0,0.028,0.0857755225508835
+temporal_spd,Asia,2000,spatial_model_estimated,176,selected,42,1,0.001,0.13214429014247342
+temporal_spd,Asia,2500,spatial_model_estimated,176,selected,42,1,0.001,0.13130723115256193
+temporal_spd,Asia,3000,spatial_model_estimated,177,selected,42,1,0.001,0.12441596943873945
+temporal_spd,Asia,3500,spatial_model_estimated,177,selected,42,1,0.004,0.10487156705499356
+temporal_spd,Asia,4000,spatial_model_estimated,177,selected,42,1,0.002,0.1142160042790632
+temporal_spd,Asia,4500,spatial_model_estimated,177,selected,42,1,0.001,0.13172543629588385
+temporal_spd,Asia,5000,spatial_model_estimated,177,selected,42,1,0.001,0.10628254706845941
+temporal_spd,Asia,5500,spatial_model_estimated,177,selected,42,1,0.001,0.08999508072825901
+temporal_spd,Asia,6000,spatial_model_estimated,177,selected,42,1,0.003,0.08573287805083474
+temporal_spd,Asia,6500,no_spatial_terms_selected,167,no_spatial_signal,39,0,0.117,0.03486407750246989
+temporal_spd,Asia,7000,no_spatial_terms_selected,162,no_spatial_signal,38,0,0.229,0.021474628528531214
+temporal_spd,Asia,7500,no_spatial_terms_selected,157,no_terms_selected,37,0,0.029,0.05731637785648358
+temporal_spd,Asia,8000,spatial_model_estimated,150,selected,37,1,0.001,0.09859164373263762
+temporal_spd,Asia,8500,spatial_model_estimated,140,selected,32,1,0.003,0.09279836783181483
+temporal_spd,Oceania,8000,no_spatial_terms_selected,40,no_terms_selected,7,0,0.019,0.1286305693784967
+temporal_spd,Oceania,8500,spatial_model_estimated,39,selected,6,1,0.028,0.10901148094613666
+temporal_events,Europe,500,spatial_model_estimated,284,selected,57,7,0.001,0.2363413904943148
+temporal_events,Europe,1000,spatial_model_estimated,373,selected,78,5,0.001,0.23557650724596702
+temporal_events,Europe,1500,spatial_model_estimated,395,selected,83,8,0.001,0.24586024457623046
+temporal_events,Europe,2000,spatial_model_estimated,395,selected,83,9,0.001,0.23158863473699187
+temporal_events,Europe,2500,spatial_model_estimated,395,selected,83,8,0.001,0.23091144100807504
+temporal_events,Europe,3000,spatial_model_estimated,395,selected,83,5,0.001,0.22373315785915004
+temporal_events,Europe,3500,spatial_model_estimated,395,selected,83,9,0.001,0.28892963275448746
+temporal_events,Europe,4000,spatial_model_estimated,395,selected,83,10,0.001,0.2507976810923106
+temporal_events,Europe,4500,spatial_model_estimated,395,selected,83,9,0.001,0.27070710747275395
+temporal_events,Europe,5000,spatial_model_estimated,395,selected,83,8,0.001,0.25202173837422004
+temporal_events,Europe,5500,spatial_model_estimated,395,selected,83,11,0.001,0.27997859057522345
+temporal_events,Europe,6000,spatial_model_estimated,394,selected,83,8,0.001,0.24383092125637174
+temporal_events,Europe,6500,spatial_model_estimated,393,selected,83,9,0.001,0.2735038301435745
+temporal_events,Europe,7000,spatial_model_estimated,394,selected,83,5,0.001,0.2600164800617977
+temporal_events,Europe,7500,spatial_model_estimated,391,selected,81,5,0.001,0.25562561428935293
+temporal_events,Europe,8000,spatial_model_estimated,385,selected,80,6,0.001,0.21112761781643963
+temporal_events,Europe,8500,spatial_model_estimated,364,selected,76,6,0.001,0.225035060801558
+temporal_events,North America,500,spatial_model_estimated,460,selected,110,5,0.001,0.24781701954098234
+temporal_events,North America,1000,spatial_model_estimated,532,selected,132,4,0.001,0.24036542071317524
+temporal_events,North America,1500,spatial_model_estimated,550,selected,136,6,0.001,0.22002130983263657
+temporal_events,North America,2000,spatial_model_estimated,552,selected,136,5,0.001,0.21632027423889166
+temporal_events,North America,2500,spatial_model_estimated,552,selected,136,5,0.001,0.23441734356367971
+temporal_events,North America,3000,spatial_model_estimated,552,selected,136,7,0.001,0.22450890760495823
+temporal_events,North America,3500,spatial_model_estimated,553,selected,136,4,0.001,0.23291844389399163
+temporal_events,North America,4000,spatial_model_estimated,553,selected,136,4,0.001,0.2163743842905882
+temporal_events,North America,4500,spatial_model_estimated,553,selected,136,5,0.001,0.2191181430274871
+temporal_events,North America,5000,spatial_model_estimated,553,selected,136,5,0.001,0.21139635923411504
+temporal_events,North America,5500,spatial_model_estimated,553,selected,136,8,0.001,0.21592316861907834
+temporal_events,North America,6000,spatial_model_estimated,553,selected,136,7,0.001,0.21921156186253776
+temporal_events,North America,6500,spatial_model_estimated,553,selected,136,9,0.001,0.2170453771869082
+temporal_events,North America,7000,spatial_model_estimated,553,selected,136,10,0.001,0.22051762080774273
+temporal_events,North America,7500,spatial_model_estimated,554,selected,137,7,0.001,0.20716407478065568
+temporal_events,North America,8000,spatial_model_estimated,548,selected,136,9,0.001,0.19215872716953175
+temporal_events,North America,8500,spatial_model_estimated,530,selected,129,8,0.001,0.20324074860541486
+temporal_events,Latin America,500,no_spatial_terms_selected,73,no_spatial_signal,10,0,0.13,0.03898049526764402
+temporal_events,Latin America,1000,no_spatial_terms_selected,86,no_spatial_signal,11,0,0.094,0.044202614753674374
+temporal_events,Latin America,1500,spatial_model_estimated,87,selected,11,1,0.001,0.11548847535606821
+temporal_events,Latin America,2000,spatial_model_estimated,87,selected,11,2,0.002,0.11158943457124226
+temporal_events,Latin America,2500,spatial_model_estimated,87,selected,11,1,0.001,0.15104709232639668
+temporal_events,Latin America,3000,spatial_model_estimated,87,selected,11,2,0.001,0.15886118631081692
+temporal_events,Latin America,3500,spatial_model_estimated,87,selected,11,2,0.001,0.18845184633517864
+temporal_events,Latin America,4000,spatial_model_estimated,87,selected,11,1,0.001,0.15904189416917436
+temporal_events,Latin America,4500,spatial_model_estimated,87,selected,11,1,0.001,0.1486845374265371
+temporal_events,Latin America,5000,spatial_model_estimated,86,selected,11,1,0.001,0.15585362897019783
+temporal_events,Latin America,5500,spatial_model_estimated,86,selected,11,1,0.001,0.147662931874746
+temporal_events,Latin America,6000,no_spatial_terms_selected,86,no_terms_selected,11,0,0.008,0.0888790326009965
+temporal_events,Latin America,6500,no_spatial_terms_selected,83,no_terms_selected,11,0,0.036,0.05559825617028025
+temporal_events,Latin America,7000,no_spatial_terms_selected,83,no_terms_selected,11,0,0.03,0.06669090467538541
+temporal_events,Latin America,7500,spatial_model_estimated,81,selected,10,1,0.012,0.08567328381563932
+temporal_events,Latin America,8000,no_spatial_terms_selected,76,no_terms_selected,10,0,0.004,0.08489841853921454
+temporal_events,Latin America,8500,spatial_model_estimated,73,selected,10,1,0.002,0.11526586411317608
+temporal_events,Oceania,500,no_spatial_terms_selected,34,no_terms_selected,4,0,0.003,0.16863175921314166
+temporal_events,Oceania,1000,spatial_model_estimated,44,selected,5,1,0.002,0.17642522929184445
+temporal_events,Oceania,1500,spatial_model_estimated,46,selected,5,1,0.007,0.09503194632625989
+temporal_events,Oceania,2000,spatial_model_estimated,47,selected,5,1,0.018,0.08145792070847946
+temporal_events,Oceania,2500,no_spatial_terms_selected,47,no_terms_selected,5,0,0.01,0.0817932957136569
+temporal_events,Oceania,3000,no_spatial_terms_selected,47,no_terms_selected,5,0,0.05,0.06240525974019384
+temporal_events,Oceania,3500,spatial_model_estimated,47,selected,5,1,0.002,0.11034839590970869
+temporal_events,Oceania,4000,no_spatial_terms_selected,47,no_terms_selected,5,0,0.033,0.07293301501793792
 temporal_events,Oceania,4500,missing_predictor_group,47,missing_predictor_group,0,0,NA,NA
 temporal_events,Oceania,5000,missing_predictor_group,47,missing_predictor_group,0,0,NA,NA
-temporal_events,Oceania,5500,missing_predictor_group,46,missing_predictor_group,0,0,NA,NA
-temporal_events,Oceania,6000,missing_predictor_group,45,missing_predictor_group,0,0,NA,NA
+temporal_events,Oceania,5500,missing_predictor_group,47,missing_predictor_group,0,0,NA,NA
+temporal_events,Oceania,6000,missing_predictor_group,46,missing_predictor_group,0,0,NA,NA
+temporal_events,Oceania,6500,missing_predictor_group,44,missing_predictor_group,0,0,NA,NA
 temporal_events,Oceania,7000,missing_predictor_group,42,missing_predictor_group,0,0,NA,NA
-temporal_events,Oceania,7500,missing_predictor_group,42,missing_predictor_group,0,0,NA,NA
-temporal_events,Asia,1500,no_spatial_terms_selected,171,no_terms_selected,41,0,0.001,0.1118180727644722
-temporal_events,Asia,2000,no_spatial_terms_selected,174,no_terms_selected,42,0,0.001,0.12028397065317908
-temporal_events,Asia,2500,spatial_model_estimated,171,selected,40,1,0.001,0.13072044848139297
-temporal_events,Asia,3000,no_spatial_terms_selected,174,no_terms_selected,41,0,0.001,0.11889413403854332
-temporal_events,Asia,3500,no_spatial_terms_selected,172,no_terms_selected,40,0,0.006,0.09017942414259306
-temporal_events,Asia,4000,no_spatial_terms_selected,174,no_terms_selected,41,0,0.002,0.10232365648815789
-temporal_events,Asia,4500,spatial_model_estimated,171,selected,40,1,0.001,0.12621435495299993
-temporal_events,Asia,5000,spatial_model_estimated,174,selected,40,1,0.002,0.09633765719536314
-temporal_events,Asia,5500,spatial_model_estimated,173,selected,41,1,0.001,0.1238697791829454
-temporal_events,Asia,6000,spatial_model_estimated,175,selected,41,1,0.006,0.07965717339775313
-temporal_events,Asia,6500,no_spatial_terms_selected,163,no_spatial_signal,39,0,0.182,0.025955529857810578
-temporal_events,Asia,7000,no_spatial_terms_selected,160,no_spatial_signal,38,0,0.111,0.03574996150226184
-temporal_events,Asia,7500,no_spatial_terms_selected,153,no_spatial_signal,36,0,0.111,0.03901054053480013
-temporal_events,Asia,8000,spatial_model_estimated,150,selected,37,1,0.005,0.08976956152769155
-temporal_events,Asia,8500,spatial_model_estimated,138,selected,32,1,0.013,0.07760623202842976
-temporal_events,Oceania,6500,missing_predictor_group,43,missing_predictor_group,0,0,NA,NA
+temporal_events,Oceania,7500,missing_predictor_group,43,missing_predictor_group,0,0,NA,NA
+temporal_events,Asia,1500,no_spatial_terms_selected,173,no_terms_selected,42,0,0.001,0.10404732685821005
+temporal_events,Asia,2000,spatial_model_estimated,176,selected,42,1,0.001,0.13251425757798618
+temporal_events,Asia,2500,no_spatial_terms_selected,176,no_terms_selected,42,0,0.001,0.12436401061050717
+temporal_events,Asia,3000,no_spatial_terms_selected,177,no_terms_selected,42,0,0.001,0.11936128497590315
+temporal_events,Asia,3500,no_spatial_terms_selected,177,no_terms_selected,42,0,0.002,0.09783769222747674
+temporal_events,Asia,4000,no_spatial_terms_selected,177,no_terms_selected,42,0,0.002,0.10398276992123345
+temporal_events,Asia,4500,spatial_model_estimated,177,selected,42,1,0.001,0.12171524391312749
+temporal_events,Asia,5000,spatial_model_estimated,177,selected,42,1,0.002,0.08889904354793654
+temporal_events,Asia,5500,spatial_model_estimated,177,selected,42,1,0.001,0.10041136934579831
+temporal_events,Asia,6000,spatial_model_estimated,177,selected,42,1,0.008,0.08049791808061202
+temporal_events,Asia,6500,no_spatial_terms_selected,167,no_spatial_signal,39,0,0.101,0.036025517549120534
+temporal_events,Asia,7000,no_spatial_terms_selected,162,no_spatial_signal,38,0,0.183,0.024728103080372432
+temporal_events,Asia,7500,spatial_model_estimated,157,selected,37,1,0.027,0.05633784741283965
+temporal_events,Asia,8000,spatial_model_estimated,150,selected,37,1,0.006,0.09587176033813616
+temporal_events,Asia,8500,spatial_model_estimated,140,selected,32,1,0.006,0.084935063508073
 temporal_events,Oceania,8000,missing_predictor_group,40,missing_predictor_group,0,0,NA,NA
 temporal_events,Oceania,8500,missing_predictor_group,39,missing_predictor_group,0,0,NA,NA
-temporal_events,Asia,1000,spatial_model_estimated,156,selected,35,1,0.001,0.1247380705295057
-temporal_events,Asia,500,no_spatial_terms_selected,110,no_terms_selected,25,0,0.015,0.08688583053723042
+temporal_events,Asia,1000,spatial_model_estimated,157,selected,36,1,0.001,0.12710772964096284
+temporal_events,Asia,500,no_spatial_terms_selected,113,no_terms_selected,25,0,0.015,0.08892685397326583

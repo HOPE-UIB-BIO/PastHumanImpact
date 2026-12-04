@@ -1,40 +1,40 @@
 region,climatezone,n_models,has_x_variation,has_y_variation,correlation_available,spearman_rho,pearson_r,importance_profile
-Asia,Arid,19,TRUE,TRUE,TRUE,0.22456140350877193,0.5116766007090395,human_importance_signed
-Asia,Cold_Dry_Summer,4,TRUE,TRUE,TRUE,0.2,0.286615176414111,human_importance_signed
-Asia,Cold_Dry_Winter,21,TRUE,TRUE,TRUE,-0.03116883116883117,0.03333258732807669,human_importance_signed
-Asia,Cold_Without_dry_season_Cold_Summer,9,TRUE,TRUE,TRUE,-0.03333333333333333,-0.15219115909792053,human_importance_signed
+Asia,Arid,18,TRUE,TRUE,TRUE,-0.04850361197110423,0.0035030023151037,human_importance_signed
+Asia,Cold_Dry_Summer,4,TRUE,TRUE,TRUE,0.4,0.388245582207271,human_importance_signed
+Asia,Cold_Dry_Winter,23,TRUE,TRUE,TRUE,-0.31480109683546903,-0.5943027474669237,human_importance_signed
+Asia,Cold_Without_dry_season_Cold_Summer,9,TRUE,TRUE,TRUE,0.11666666666666667,0.08370435572876307,human_importance_signed
 Asia,Cold_Without_dry_season_Hot_Summer,1,FALSE,FALSE,FALSE,NA,NA,human_importance_signed
-Asia,Cold_Without_dry_season_Warm_Summer,16,TRUE,TRUE,TRUE,0.30780593028179404,0.24846521447502223,human_importance_signed
-Asia,Polar,10,TRUE,TRUE,TRUE,0.07878787878787878,0.24287453669351952,human_importance_signed
-Asia,Temperate_Dry_Summer,5,TRUE,TRUE,TRUE,-0.6999999999999998,-0.31965465331353016,human_importance_signed
-Asia,Temperate_Dry_Winter,6,TRUE,TRUE,TRUE,-0.5428571428571428,-0.1041195309952274,human_importance_signed
-Asia,Temperate_Without_dry_season,7,TRUE,TRUE,TRUE,-0.46428571428571414,-0.5107365820637578,human_importance_signed
-Europe,Arid,7,TRUE,TRUE,TRUE,0.6428571428571427,0.8600610360445654,human_importance_signed
-Europe,Cold_Dry_Summer,3,TRUE,TRUE,TRUE,-0.5,-0.8410111979754643,human_importance_signed
-Europe,Cold_Without_dry_season_Cold_Summer,92,TRUE,TRUE,TRUE,0.3727925344451603,0.47127631071314235,human_importance_signed
-Europe,Cold_Without_dry_season_Warm_Summer,144,TRUE,TRUE,TRUE,-0.033800246978413113,-0.11694931353820026,human_importance_signed
-Europe,Polar,30,TRUE,TRUE,TRUE,-0.39795057317607163,-0.5379195082227624,human_importance_signed
-Europe,Temperate_Dry_Summer,14,TRUE,TRUE,TRUE,-0.7846153846153846,-0.6019990765475193,human_importance_signed
-Europe,Temperate_Without_dry_season,91,TRUE,TRUE,TRUE,-0.0570648170858667,-0.11696979271482495,human_importance_signed
-Latin America,Arid,5,TRUE,TRUE,TRUE,0.6999999999999998,0.5334962467514496,human_importance_signed
+Asia,Cold_Without_dry_season_Warm_Summer,16,TRUE,TRUE,TRUE,-0.08823529411764705,-0.07519438205950674,human_importance_signed
+Asia,Polar,10,TRUE,TRUE,TRUE,0.26060606060606056,0.24427049900134393,human_importance_signed
+Asia,Temperate_Dry_Summer,5,TRUE,TRUE,TRUE,0,0.005985991686462134,human_importance_signed
+Asia,Temperate_Dry_Winter,6,TRUE,TRUE,TRUE,-0.5428571428571428,-0.08031878412854317,human_importance_signed
+Asia,Temperate_Without_dry_season,7,TRUE,TRUE,TRUE,-0.42857142857142844,-0.33165874036062576,human_importance_signed
+Europe,Arid,7,TRUE,TRUE,TRUE,0.6428571428571427,0.8346456638073686,human_importance_signed
+Europe,Cold_Dry_Summer,4,TRUE,TRUE,TRUE,-0.8,-0.365534211213553,human_importance_signed
+Europe,Cold_Without_dry_season_Cold_Summer,93,TRUE,TRUE,TRUE,0.30014585040452024,0.44282635954224986,human_importance_signed
+Europe,Cold_Without_dry_season_Warm_Summer,141,TRUE,TRUE,TRUE,-0.08204437747640307,-0.20321931058486692,human_importance_signed
+Europe,Polar,29,TRUE,TRUE,TRUE,-0.32758620689655166,-0.4974142409089574,human_importance_signed
+Europe,Temperate_Dry_Summer,14,TRUE,TRUE,TRUE,-0.49450549450549447,-0.49608910128272693,human_importance_signed
+Europe,Temperate_Without_dry_season,90,TRUE,TRUE,TRUE,-0.06120349033830829,-0.1608276919625282,human_importance_signed
+Latin America,Arid,5,TRUE,TRUE,TRUE,0.29999999999999993,0.30601215666842435,human_importance_signed
 Latin America,Cold_Dry_Summer,2,TRUE,TRUE,FALSE,NA,NA,human_importance_signed
-Latin America,Polar,22,TRUE,TRUE,TRUE,0.05364201016374929,-0.00323284809142244,human_importance_signed
-Latin America,Temperate_Dry_Summer,8,TRUE,TRUE,TRUE,0.5714285714285715,0.2020509652049935,human_importance_signed
+Latin America,Polar,21,TRUE,TRUE,TRUE,0.10331386196573153,0.3033301438061047,human_importance_signed
+Latin America,Temperate_Dry_Summer,8,TRUE,TRUE,TRUE,0.42857142857142866,-0.08615663099707624,human_importance_signed
 Latin America,Temperate_Dry_Winter,2,TRUE,TRUE,FALSE,NA,NA,human_importance_signed
-Latin America,Temperate_Without_dry_season,17,TRUE,TRUE,TRUE,0.5392156862745099,0.631138559867934,human_importance_signed
-Latin America,Tropical,15,TRUE,TRUE,TRUE,0.16428571428571426,0.4646374674144819,human_importance_signed
-North America,Arid,16,TRUE,TRUE,TRUE,-0.5088235294117647,-0.5281608167446723,human_importance_signed
-North America,Cold_Dry_Summer,46,TRUE,TRUE,TRUE,-0.0037619488128276283,-0.12665764729146178,human_importance_signed
-North America,Cold_Without_dry_season_Cold_Summer,135,TRUE,TRUE,TRUE,-0.06130437327745876,-0.04165126941149508,human_importance_signed
-North America,Cold_Without_dry_season_Hot_Summer,53,TRUE,TRUE,TRUE,-0.0033061183408914425,-0.026984034289349514,human_importance_signed
-North America,Cold_Without_dry_season_Warm_Summer,194,TRUE,TRUE,TRUE,0.004668598151095178,0.035950362096118384,human_importance_signed
-North America,Polar,35,TRUE,TRUE,TRUE,0.05561002996145193,0.2015332139888717,human_importance_signed
-North America,Temperate_Dry_Summer,16,TRUE,TRUE,TRUE,-0.35,-0.5210500914875777,human_importance_signed
-North America,Temperate_Without_dry_season,38,TRUE,TRUE,TRUE,-0.3265306127336449,-0.32830973422190163,human_importance_signed
+Latin America,Temperate_Without_dry_season,17,TRUE,TRUE,TRUE,0.5637254901960785,0.3782393271925845,human_importance_signed
+Latin America,Tropical,14,TRUE,TRUE,TRUE,0.31868131868131866,0.3666195803459991,human_importance_signed
+North America,Arid,16,TRUE,TRUE,TRUE,-0.5352941176470588,-0.5310437109764332,human_importance_signed
+North America,Cold_Dry_Summer,46,TRUE,TRUE,TRUE,-0.1161413689216643,-0.1725283023181401,human_importance_signed
+North America,Cold_Without_dry_season_Cold_Summer,136,TRUE,TRUE,TRUE,-0.12049020486765946,-0.13145386042743187,human_importance_signed
+North America,Cold_Without_dry_season_Hot_Summer,52,TRUE,TRUE,TRUE,-0.027490822163408174,-0.10054383106608475,human_importance_signed
+North America,Cold_Without_dry_season_Warm_Summer,192,TRUE,TRUE,TRUE,0.024363498416362546,-0.058555852883817955,human_importance_signed
+North America,Polar,35,TRUE,TRUE,TRUE,0.09888647688652245,0.2958092091334474,human_importance_signed
+North America,Temperate_Dry_Summer,16,TRUE,TRUE,TRUE,-0.3264705882352941,-0.5470238353204085,human_importance_signed
+North America,Temperate_Without_dry_season,40,TRUE,TRUE,TRUE,-0.3646087510245573,-0.3532188841010808,human_importance_signed
 Oceania,Arid,1,FALSE,FALSE,FALSE,NA,NA,human_importance_signed
 Oceania,Cold_Without_dry_season_Cold_Summer,1,FALSE,FALSE,FALSE,NA,NA,human_importance_signed
 Oceania,Cold_Without_dry_season_Warm_Summer,1,FALSE,FALSE,FALSE,NA,NA,human_importance_signed
 Oceania,Temperate_Dry_Summer,1,FALSE,FALSE,FALSE,NA,NA,human_importance_signed
 Oceania,Temperate_Dry_Winter,1,FALSE,FALSE,FALSE,NA,NA,human_importance_signed
-Oceania,Temperate_Without_dry_season,26,TRUE,TRUE,TRUE,-0.14122072355483176,-0.30251653045413246,human_importance_signed
-Oceania,Tropical,4,TRUE,TRUE,TRUE,-0.8,-0.9772152174341879,human_importance_signed
+Oceania,Temperate_Without_dry_season,25,TRUE,TRUE,TRUE,-0.10538461538461538,-0.1725880708898814,human_importance_signed
+Oceania,Tropical,4,TRUE,TRUE,TRUE,-1,-0.8919718228120563,human_importance_signed

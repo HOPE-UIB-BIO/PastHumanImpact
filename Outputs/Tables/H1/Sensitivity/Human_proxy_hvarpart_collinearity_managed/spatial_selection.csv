@@ -347,6 +347,18 @@ Latin America,3000,spd_matched_bridge,climate,temp_cold,2,candidate,FALSE,within
 Latin America,3000,spd_matched_bridge,climate,prec_summer,3,candidate,TRUE,retained
 Latin America,3000,spd_matched_bridge,climate,prec_win,4,candidate,TRUE,retained
 Latin America,3000,spd_matched_bridge,human,spd_sqrt,1,candidate,TRUE,retained
+Latin America,3500,joint_filtered,climate,temp_annual,1,candidate,TRUE,retained
+Latin America,3500,joint_filtered,climate,temp_cold,2,candidate,FALSE,within_group_collinearity
+Latin America,3500,joint_filtered,climate,prec_summer,3,candidate,TRUE,retained
+Latin America,3500,joint_filtered,climate,prec_win,4,candidate,TRUE,retained
+Latin America,3500,joint_filtered,human,spd_sqrt,1,candidate,TRUE,retained
+Latin America,3500,joint_filtered,human,kk10_fraction,2,candidate,TRUE,retained
+Latin America,3500,joint_filtered,human,hyde_sqrt,3,candidate,TRUE,retained
+Latin America,3500,spd_matched_bridge,climate,temp_annual,1,candidate,TRUE,retained
+Latin America,3500,spd_matched_bridge,climate,temp_cold,2,candidate,FALSE,within_group_collinearity
+Latin America,3500,spd_matched_bridge,climate,prec_summer,3,candidate,TRUE,retained
+Latin America,3500,spd_matched_bridge,climate,prec_win,4,candidate,TRUE,retained
+Latin America,3500,spd_matched_bridge,human,spd_sqrt,1,candidate,TRUE,retained
 Latin America,4000,joint_filtered,climate,temp_annual,1,candidate,TRUE,retained
 Latin America,4000,joint_filtered,climate,temp_cold,2,candidate,FALSE,within_group_collinearity
 Latin America,4000,joint_filtered,climate,prec_summer,3,candidate,TRUE,retained
@@ -455,18 +467,6 @@ Latin America,8000,spd_matched_bridge,climate,temp_cold,2,candidate,FALSE,within
 Latin America,8000,spd_matched_bridge,climate,prec_summer,3,candidate,TRUE,retained
 Latin America,8000,spd_matched_bridge,climate,prec_win,4,candidate,TRUE,retained
 Latin America,8000,spd_matched_bridge,human,spd_sqrt,1,candidate,TRUE,retained
-Latin America,3500,joint_filtered,climate,temp_annual,1,candidate,TRUE,retained
-Latin America,3500,joint_filtered,climate,temp_cold,2,candidate,FALSE,within_group_collinearity
-Latin America,3500,joint_filtered,climate,prec_summer,3,candidate,TRUE,retained
-Latin America,3500,joint_filtered,climate,prec_win,4,candidate,TRUE,retained
-Latin America,3500,joint_filtered,human,spd_sqrt,1,candidate,TRUE,retained
-Latin America,3500,joint_filtered,human,kk10_fraction,2,candidate,TRUE,retained
-Latin America,3500,joint_filtered,human,hyde_sqrt,3,candidate,TRUE,retained
-Latin America,3500,spd_matched_bridge,climate,temp_annual,1,candidate,TRUE,retained
-Latin America,3500,spd_matched_bridge,climate,temp_cold,2,candidate,FALSE,within_group_collinearity
-Latin America,3500,spd_matched_bridge,climate,prec_summer,3,candidate,TRUE,retained
-Latin America,3500,spd_matched_bridge,climate,prec_win,4,candidate,TRUE,retained
-Latin America,3500,spd_matched_bridge,human,spd_sqrt,1,candidate,TRUE,retained
 Oceania,2000,joint_filtered,climate,temp_annual,1,candidate,TRUE,retained
 Oceania,2000,joint_filtered,climate,temp_cold,2,candidate,FALSE,within_group_collinearity
 Oceania,2000,joint_filtered,climate,prec_summer,3,candidate,TRUE,retained
@@ -575,6 +575,18 @@ Oceania,6000,spd_matched_bridge,climate,temp_cold,2,candidate,FALSE,within_group
 Oceania,6000,spd_matched_bridge,climate,prec_summer,3,candidate,TRUE,retained
 Oceania,6000,spd_matched_bridge,climate,prec_win,4,candidate,TRUE,retained
 Oceania,6000,spd_matched_bridge,human,spd_sqrt,1,candidate,TRUE,retained
+Oceania,6500,joint_filtered,climate,temp_annual,1,candidate,TRUE,retained
+Oceania,6500,joint_filtered,climate,temp_cold,2,candidate,FALSE,within_group_collinearity
+Oceania,6500,joint_filtered,climate,prec_summer,3,candidate,TRUE,retained
+Oceania,6500,joint_filtered,climate,prec_win,4,candidate,TRUE,retained
+Oceania,6500,joint_filtered,human,spd_sqrt,1,candidate,TRUE,retained
+Oceania,6500,joint_filtered,human,kk10_fraction,2,candidate,FALSE,within_group_collinearity
+Oceania,6500,joint_filtered,human,hyde_sqrt,3,candidate,TRUE,retained
+Oceania,6500,spd_matched_bridge,climate,temp_annual,1,candidate,TRUE,retained
+Oceania,6500,spd_matched_bridge,climate,temp_cold,2,candidate,FALSE,within_group_collinearity
+Oceania,6500,spd_matched_bridge,climate,prec_summer,3,candidate,TRUE,retained
+Oceania,6500,spd_matched_bridge,climate,prec_win,4,candidate,TRUE,retained
+Oceania,6500,spd_matched_bridge,human,spd_sqrt,1,candidate,TRUE,retained
 Oceania,7000,joint_filtered,climate,temp_annual,1,candidate,TRUE,retained
 Oceania,7000,joint_filtered,climate,temp_cold,2,candidate,FALSE,within_group_collinearity
 Oceania,7000,joint_filtered,climate,prec_summer,3,candidate,TRUE,retained
@@ -755,18 +767,6 @@ Asia,8000,spd_matched_bridge,climate,temp_cold,2,candidate,FALSE,within_group_co
 Asia,8000,spd_matched_bridge,climate,prec_summer,3,candidate,TRUE,retained
 Asia,8000,spd_matched_bridge,climate,prec_win,4,candidate,TRUE,retained
 Asia,8000,spd_matched_bridge,human,spd_sqrt,1,candidate,TRUE,retained
-Oceania,6500,joint_filtered,climate,temp_annual,1,candidate,TRUE,retained
-Oceania,6500,joint_filtered,climate,temp_cold,2,candidate,FALSE,within_group_collinearity
-Oceania,6500,joint_filtered,climate,prec_summer,3,candidate,TRUE,retained
-Oceania,6500,joint_filtered,climate,prec_win,4,candidate,TRUE,retained
-Oceania,6500,joint_filtered,human,spd_sqrt,1,candidate,TRUE,retained
-Oceania,6500,joint_filtered,human,kk10_fraction,2,candidate,FALSE,within_group_collinearity
-Oceania,6500,joint_filtered,human,hyde_sqrt,3,candidate,TRUE,retained
-Oceania,6500,spd_matched_bridge,climate,temp_annual,1,candidate,TRUE,retained
-Oceania,6500,spd_matched_bridge,climate,temp_cold,2,candidate,FALSE,within_group_collinearity
-Oceania,6500,spd_matched_bridge,climate,prec_summer,3,candidate,TRUE,retained
-Oceania,6500,spd_matched_bridge,climate,prec_win,4,candidate,TRUE,retained
-Oceania,6500,spd_matched_bridge,human,spd_sqrt,1,candidate,TRUE,retained
 Oceania,8000,joint_filtered,climate,temp_annual,1,candidate,TRUE,retained
 Oceania,8000,joint_filtered,climate,temp_cold,2,candidate,FALSE,within_group_collinearity
 Oceania,8000,joint_filtered,climate,prec_summer,3,candidate,TRUE,retained

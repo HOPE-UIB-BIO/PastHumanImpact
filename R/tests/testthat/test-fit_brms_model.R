@@ -188,3 +188,136 @@ testthat::test_that("fit_brms_model() rejects ineligible config", {
     regexp = "not eligible"
   )
 })
+
+testthat::test_that("fit_brms_model() passes the chain initialisation", {
+  testthat::local_mocked_bindings(
+    brm = function(...) {
+      list(...)[["init"]]
+    },
+    .package = "brms"
+  )
+
+  data_source <-
+    base::data.frame(
+      dataset_id = c("d1", "d1", "d2"),
+      stratum = c("s1", "s1", "s1"),
+      age_ka = c(0, 1, 0),
+      value = c(1.0, 1.5, 2.0),
+      stringsAsFactors = FALSE
+    )
+
+  result_default <-
+    fit_brms_model(
+      data_source = data_source,
+      max_chains = 1,
+      total_iterations = 100,
+      min_iterations_per_chain = 100,
+      verbose = FALSE
+    )
+
+  result_zero <-
+    fit_brms_model(
+      data_source = data_source,
+      max_chains = 1,
+      total_iterations = 100,
+      min_iterations_per_chain = 100,
+      init = "zero",
+      verbose = FALSE
+    )
+
+  testthat::expect_identical(result_default, "random")
+  testthat::expect_identical(result_zero, 0)
+  testthat::expect_error(
+    fit_brms_model(
+      data_source = data_source,
+      max_chains = 1,
+      total_iterations = 100,
+      min_iterations_per_chain = 100,
+      init = c("zero", "random"),
+      verbose = FALSE
+    ),
+    regexp = "init"
+  )
+})
+
+testthat::test_that("fit_brms_model() reads init from a config row", {
+  testthat::local_mocked_bindings(
+    brm = function(...) {
+      list(...)[["init"]]
+    },
+    .package = "brms"
+  )
+
+  data_source <-
+    base::data.frame(
+      variable = "n0",
+      region = "Europe",
+      climatezone = "Temperate",
+      dataset_id = c("d1", "d1", "d2"),
+      stratum = "Europe__Temperate",
+      age_ka = c(0, 1, 0),
+      value = c(1.0, 1.5, 2.0),
+      stringsAsFactors = FALSE
+    )
+
+  model_config_row <-
+    base::data.frame(
+      model_id = "pap_temporal__n0__Europe__Temperate",
+      variable = "n0",
+      region = "Europe",
+      climatezone = "Temperate",
+      family_key = "gamma_log",
+      model_profile = "within_stratum_dataset_fs",
+      x_var = "age_ka",
+      x_model_var = "age_ka_scaled",
+      x_mean = 0.5,
+      x_sd = stats::sd(c(0, 1)),
+      y_var = "value",
+      group_var = "dataset_id",
+      stratum_var = "stratum",
+      smooth_basis = "cr",
+      common_k = 8,
+      group_k = 3,
+      is_model_eligible = TRUE,
+      total_iterations = 100,
+      min_iterations_per_chain = 100,
+      max_chains = 1,
+      adapt_delta = 0.9,
+      max_treedepth = 10,
+      sampling_seed = 1234L,
+      stringsAsFactors = FALSE
+    )
+
+  result_without_column <-
+    fit_brms_model(
+      data_source = data_source,
+      model_config_row = model_config_row,
+      verbose = FALSE
+    )
+
+  result_zero <-
+    fit_brms_model(
+      data_source = data_source,
+      model_config_row = dplyr::mutate(model_config_row, init = "zero"),
+      verbose = FALSE
+    )
+
+  testthat::expect_identical(result_without_column, "random")
+  testthat::expect_identical(result_zero, 0)
+  testthat::expect_error(
+    fit_brms_model(
+      data_source = data_source,
+      model_config_row = dplyr::mutate(model_config_row, init = "0"),
+      verbose = FALSE
+    ),
+    regexp = "init"
+  )
+  testthat::expect_error(
+    fit_brms_model(
+      data_source = data_source,
+      model_config_row = dplyr::mutate(model_config_row, init = NA),
+      verbose = FALSE
+    ),
+    regexp = "init"
+  )
+})

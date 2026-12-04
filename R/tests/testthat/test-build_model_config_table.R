@@ -225,3 +225,40 @@ testthat::test_that("build_model_config_table() rejects invalid scaling", {
     "non_finite_predictor"
   )
 })
+
+testthat::test_that("build_model_config_table() records init", {
+  data_model <-
+    tibble::tibble(
+      dataset_id = stringr::str_c("d", base::seq_len(3)),
+      region = "Europe",
+      climatezone = "Temperate",
+      stratum = "Europe__Temperate",
+      variable = "n0",
+      age_ka = c(0, 1, 2),
+      value = c(1, 2, 3)
+    )
+
+  result_default <-
+    build_model_config_table(
+      data_model = data_model,
+      family_key = c(n0 = "gamma_log")
+    )
+
+  result_zero <-
+    build_model_config_table(
+      data_model = data_model,
+      family_key = c(n0 = "gamma_log"),
+      init = "zero"
+    )
+
+  testthat::expect_identical(dplyr::pull(result_default, init), "random")
+  testthat::expect_identical(dplyr::pull(result_zero, init), "zero")
+  testthat::expect_error(
+    build_model_config_table(
+      data_model = data_model,
+      family_key = c(n0 = "gamma_log"),
+      init = "0"
+    ),
+    regexp = "init"
+  )
+})

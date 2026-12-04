@@ -1,81 +1,81 @@
 aggregation_level,profile,adjusted_balance,n_records,weight_sum,region,climatezone,ranking,selection_status
-overall,signed,0.028589397655371024,1108,519.981,All,All,human,selected
-region,signed,0.002229763081094747,101,43.517,Asia,All,human,selected
-region,signed,0.018606220707664795,380,178.223,Europe,All,human,selected
-region,signed,0.0015512091266971925,75,37.341,Latin America,All,human,selected
-region,signed,0.04426939316387811,543,255.985,North America,All,human,selected
-region,signed,0.01274266531027468,9,4.915,Oceania,All,human,selected
-region_climatezone,signed,-0.0064653918859967985,22,6.877,Asia,Arid,climate,selected
-region_climatezone,signed,0.009776074660633514,4,1.768,Asia,Cold_Dry_Summer,human,selected
-region_climatezone,signed,-0.02125863431770776,22,9.109,Asia,Cold_Dry_Winter,climate,selected
-region_climatezone,signed,-0.01767156409632692,8,4.111,Asia,Cold_Without_dry_season_Cold_Summer,climate,selected
-region_climatezone,signed,-0.0261,1,0.522,Asia,Cold_Without_dry_season_Hot_Summer,climate,selected
-region_climatezone,signed,0.027379769408147573,14,6.505,Asia,Cold_Without_dry_season_Warm_Summer,human,selected
-region_climatezone,signed,-0.042957563809919067,10,4.819,Asia,Polar,climate,selected
-region_climatezone,signed,0.02900755395683452,5,2.224,Asia,Temperate_Dry_Summer,human,selected
-region_climatezone,signed,0.08002634714324398,7,3.693,Asia,Temperate_Dry_Winter,human,selected
-region_climatezone,signed,0.018767009514013874,8,3.8890000000000002,Asia,Temperate_Without_dry_season,human,selected
-region_climatezone,signed,0.0038627430721211034,7,3.693,Europe,Arid,human,selected
-region_climatezone,signed,0.04407932189947517,1,0.608,Europe,Cold_Dry_Summer,human,selected
-region_climatezone,signed,0.01808490592975351,92,44.011,Europe,Cold_Without_dry_season_Cold_Summer,human,selected
-region_climatezone,signed,0.028619922151513193,145,66.85,Europe,Cold_Without_dry_season_Warm_Summer,human,selected
-region_climatezone,signed,0.04745699709126705,30,12.761,Europe,Polar,human,selected
-region_climatezone,signed,-0.014626924840597895,14,7.252,Europe,Temperate_Dry_Summer,climate,selected
-region_climatezone,signed,0.0015399150636786236,91,43.048,Europe,Temperate_Without_dry_season,human,selected
-region_climatezone,signed,-0.005519561031959971,6,2.597,Latin America,Arid,climate,selected
-region_climatezone,signed,0.13376244939271253,2,0.988,Latin America,Cold_Dry_Summer,human,selected
-region_climatezone,signed,-0.07009229559748428,24,11.448,Latin America,Polar,climate,selected
-region_climatezone,signed,-0.013803058718463941,9,4.479,Latin America,Temperate_Dry_Summer,climate,selected
-region_climatezone,signed,-0.01261111111111109,2,0.9,Latin America,Temperate_Dry_Winter,climate,selected
-region_climatezone,signed,0.057220898301140334,17,8.594,Latin America,Temperate_Without_dry_season,human,selected
-region_climatezone,signed,0.03886440311937613,15,8.334999999999999,Latin America,Tropical,human,selected
-region_climatezone,signed,0.09743290135567069,17,6.522,North America,Arid,human,selected
-region_climatezone,signed,0.11366720563905908,49,23.78,North America,Cold_Dry_Summer,human,selected
-region_climatezone,signed,0.02871477089543443,139,63.937,North America,Cold_Without_dry_season_Cold_Summer,human,selected
-region_climatezone,signed,0.01769382939441808,52,24.25,North America,Cold_Without_dry_season_Hot_Summer,human,selected
-region_climatezone,signed,0.021611301351073545,192,94.591,North America,Cold_Without_dry_season_Warm_Summer,human,selected
-region_climatezone,signed,0.03620672394642658,37,17.474,North America,Polar,human,selected
-region_climatezone,signed,0.16645138809924648,17,7.573,North America,Temperate_Dry_Summer,human,selected
-region_climatezone,signed,0.1003123610900409,40,17.858,North America,Temperate_Without_dry_season,human,selected
-region_climatezone,signed,-0.0033280785562632546,7,3.768,Oceania,Temperate_Without_dry_season,climate,selected
-region_climatezone,signed,0.06553653007846556,2,1.147,Oceania,Tropical,human,selected
-overall,zero_truncated,0.10112431382112207,1108,333.4257,All,All,human,selected
-region,zero_truncated,0.017453733473716936,101,28.3034,Asia,All,human,selected
-region,zero_truncated,0.06725435518612756,380,112.574,Europe,All,human,selected
-region,zero_truncated,0.010037933814292117,75,24.4373,Latin America,All,human,selected
-region,zero_truncated,0.153588967707778,543,164.8631,North America,All,human,selected
-region,zero_truncated,0.02644785861633672,9,3.2479,Oceania,All,human,selected
-region_climatezone,zero_truncated,-0.004912985566740185,22,4.5797,Asia,Arid,climate,selected
-region_climatezone,zero_truncated,-0.0203979685288485,4,1.2011,Asia,Cold_Dry_Summer,climate,selected
-region_climatezone,zero_truncated,-0.03429737667380161,22,6.0267,Asia,Cold_Dry_Winter,climate,selected
-region_climatezone,zero_truncated,-0.04585030454766266,8,2.6761,Asia,Cold_Without_dry_season_Cold_Summer,climate,selected
-region_climatezone,zero_truncated,-0.06401766004415015,1,0.4077,Asia,Cold_Without_dry_season_Hot_Summer,climate,selected
-region_climatezone,zero_truncated,0.06629742715803925,14,4.2249,Asia,Cold_Without_dry_season_Warm_Summer,human,selected
-region_climatezone,zero_truncated,-0.10046058340564713,10,2.9962,Asia,Polar,climate,selected
-region_climatezone,zero_truncated,0.11053370786516856,5,1.424,Asia,Temperate_Dry_Summer,human,selected
-region_climatezone,zero_truncated,0.22859781031526183,7,2.2743,Asia,Temperate_Dry_Winter,human,selected
-region_climatezone,zero_truncated,0.09632125807357482,8,2.4927,Asia,Temperate_Without_dry_season,human,selected
-region_climatezone,zero_truncated,-0.03771930939927243,7,2.4897,Europe,Arid,climate,selected
-region_climatezone,zero_truncated,0.01795651326437002,1,0.4281,Europe,Cold_Dry_Summer,human,selected
-region_climatezone,zero_truncated,0.06389689109430441,92,26.384999999999998,Europe,Cold_Without_dry_season_Cold_Summer,human,selected
-region_climatezone,zero_truncated,0.10929284429723572,145,42.2082,Europe,Cold_Without_dry_season_Warm_Summer,human,selected
-region_climatezone,zero_truncated,0.13877655841273487,30,7.8297,Europe,Polar,human,selected
-region_climatezone,zero_truncated,-0.03745690445524228,14,4.9013,Europe,Temperate_Dry_Summer,climate,selected
-region_climatezone,zero_truncated,0.016071910427025927,91,28.332,Europe,Temperate_Without_dry_season,human,selected
-region_climatezone,zero_truncated,0.03446107407873228,6,1.5902,Latin America,Arid,human,selected
-region_climatezone,zero_truncated,0.3262825572217837,2,0.6335,Latin America,Cold_Dry_Summer,human,selected
-region_climatezone,zero_truncated,-0.17125587642713225,24,7.5939000000000005,Latin America,Polar,climate,selected
-region_climatezone,zero_truncated,-0.06611625274652104,9,3.0038,Latin America,Temperate_Dry_Summer,climate,selected
-region_climatezone,zero_truncated,0.07785714285714286,2,0.5599999999999999,Latin America,Temperate_Dry_Winter,human,selected
-region_climatezone,zero_truncated,0.14612142408752576,17,5.5755,Latin America,Temperate_Without_dry_season,human,selected
-region_climatezone,zero_truncated,0.11396978322750174,15,5.4804,Latin America,Tropical,human,selected
-region_climatezone,zero_truncated,0.3319359650104185,17,4.0922,North America,Arid,human,selected
-region_climatezone,zero_truncated,0.3413610352448938,49,14.6843,North America,Cold_Dry_Summer,human,selected
-region_climatezone,zero_truncated,0.11831386744578393,139,41.5182,North America,Cold_Without_dry_season_Cold_Summer,human,selected
-region_climatezone,zero_truncated,0.08295096769108071,52,15.9851,North America,Cold_Without_dry_season_Hot_Summer,human,selected
-region_climatezone,zero_truncated,0.08070269698696386,192,61.6227,North America,Cold_Without_dry_season_Warm_Summer,human,selected
-region_climatezone,zero_truncated,0.14065484214047175,37,11.2028,North America,Polar,human,selected
-region_climatezone,zero_truncated,0.5104548346589224,17,4.6937999999999995,North America,Temperate_Dry_Summer,human,selected
-region_climatezone,zero_truncated,0.3404898551286879,40,11.064,North America,Temperate_Without_dry_season,human,selected
-region_climatezone,zero_truncated,-0.03347247381271167,7,2.5394,Oceania,Temperate_Without_dry_season,climate,selected
-region_climatezone,zero_truncated,0.24121383203952018,2,0.7085,Oceania,Tropical,human,selected
+overall,signed,0.029817397971945908,1123,525.983,All,All,human,selected
+region,signed,0.0016974245684721369,102,43.682,Asia,All,human,selected
+region,signed,0.020422804855820487,389,181.849,Europe,All,human,selected
+region,signed,-0.0016812962263132248,75,37.046,Latin America,All,climate,selected
+region,signed,0.04614632484378282,548,258.602,North America,All,human,selected
+region,signed,0.005034200666111578,9,4.804,Oceania,All,human,selected
+region_climatezone,signed,-6.581535300161723e-5,22,6.813,Asia,Arid,climate,selected
+region_climatezone,signed,0.010664784795975421,4,1.789,Asia,Cold_Dry_Summer,human,selected
+region_climatezone,signed,-0.023365027151211373,23,9.576,Asia,Cold_Dry_Winter,climate,selected
+region_climatezone,signed,-0.0059040139616055925,8,4.011,Asia,Cold_Without_dry_season_Cold_Summer,climate,selected
+region_climatezone,signed,-0.020599999999999997,1,0.518,Asia,Cold_Without_dry_season_Hot_Summer,climate,selected
+region_climatezone,signed,0.022880078802206473,14,6.345000000000001,Asia,Cold_Without_dry_season_Warm_Summer,human,selected
+region_climatezone,signed,-0.03977821067821067,10,4.851,Asia,Polar,climate,selected
+region_climatezone,signed,0.02817943136383829,5,2.251,Asia,Temperate_Dry_Summer,human,selected
+region_climatezone,signed,0.06321109871723368,7,3.586,Asia,Temperate_Dry_Winter,human,selected
+region_climatezone,signed,0.01808584474885843,8,3.942,Asia,Temperate_Without_dry_season,human,selected
+region_climatezone,signed,0.013725226626508371,7,3.483,Europe,Arid,human,selected
+region_climatezone,signed,0.08682853191522749,4,2.192,Europe,Cold_Dry_Summer,human,selected
+region_climatezone,signed,0.02027580128478188,92,44.389,Europe,Cold_Without_dry_season_Cold_Summer,human,selected
+region_climatezone,signed,0.031104760977604062,149,67.678,Europe,Cold_Without_dry_season_Warm_Summer,human,selected
+region_climatezone,signed,0.03205619506995946,30,13.015,Europe,Polar,human,selected
+region_climatezone,signed,0.0011915202873253518,14,7.231,Europe,Temperate_Dry_Summer,human,selected
+region_climatezone,signed,0.001020854864735187,93,43.861,Europe,Temperate_Without_dry_season,human,selected
+region_climatezone,signed,-0.0030251264099571953,6,2.5709999999999997,Latin America,Arid,climate,selected
+region_climatezone,signed,0.0957660523763337,2,1.031,Latin America,Cold_Dry_Summer,human,selected
+region_climatezone,signed,-0.07298355583060735,24,11.311,Latin America,Polar,climate,selected
+region_climatezone,signed,-0.0164783184829792,9,4.377,Latin America,Temperate_Dry_Summer,climate,selected
+region_climatezone,signed,-0.03435317286652079,2,0.914,Latin America,Temperate_Dry_Winter,climate,selected
+region_climatezone,signed,0.05770320645905421,17,8.67,Latin America,Temperate_Without_dry_season,human,selected
+region_climatezone,signed,0.0337141581008321,15,8.172,Latin America,Tropical,human,selected
+region_climatezone,signed,0.10275161113428083,17,6.7540000000000004,North America,Arid,human,selected
+region_climatezone,signed,0.11134245188183951,50,24.452,North America,Cold_Dry_Summer,human,selected
+region_climatezone,signed,0.03537680994193334,140,65.212,North America,Cold_Without_dry_season_Cold_Summer,human,selected
+region_climatezone,signed,0.010242467560859147,52,23.962,North America,Cold_Without_dry_season_Hot_Summer,human,selected
+region_climatezone,signed,0.029147006159381587,194,95.253,North America,Cold_Without_dry_season_Warm_Summer,human,selected
+region_climatezone,signed,0.03069889706286687,37,16.845,North America,Polar,human,selected
+region_climatezone,signed,0.16634841122105698,17,7.56,North America,Temperate_Dry_Summer,human,selected
+region_climatezone,signed,0.0761432157430958,41,18.564,North America,Temperate_Without_dry_season,human,selected
+region_climatezone,signed,-0.016119781972879554,7,3.761,Oceania,Temperate_Without_dry_season,climate,selected
+region_climatezone,signed,0.08131428571428574,2,1.043,Oceania,Tropical,human,selected
+overall,zero_truncated,0.10487309615129406,1123,337.059,All,All,human,selected
+region,zero_truncated,0.020486582583255152,102,28.5748,Asia,All,human,selected
+region,zero_truncated,0.07559161476848221,389,114.818,Europe,All,human,selected
+region,zero_truncated,4.932506864405263e-4,75,24.3284,Latin America,All,human,selected
+region,zero_truncated,0.15669048483609274,548,166.1431,North America,All,human,selected
+region,zero_truncated,0.012113813503615348,9,3.1947,Oceania,All,human,selected
+region_climatezone,zero_truncated,0.023114382037326745,22,4.5383,Asia,Arid,human,selected
+region_climatezone,zero_truncated,-0.005443747937974264,4,1.2124,Asia,Cold_Dry_Summer,climate,selected
+region_climatezone,zero_truncated,-0.04333328234700281,23,6.5377,Asia,Cold_Dry_Winter,climate,selected
+region_climatezone,zero_truncated,-0.016217053063436106,8,2.5837000000000003,Asia,Cold_Without_dry_season_Cold_Summer,climate,selected
+region_climatezone,zero_truncated,-0.05104063429137759,1,0.4036,Asia,Cold_Without_dry_season_Hot_Summer,climate,selected
+region_climatezone,zero_truncated,0.06726763308563771,14,4.1045,Asia,Cold_Without_dry_season_Warm_Summer,human,selected
+region_climatezone,zero_truncated,-0.0855388312251777,10,2.9963,Asia,Polar,climate,selected
+region_climatezone,zero_truncated,0.11020181704695191,5,1.4419,Asia,Temperate_Dry_Summer,human,selected
+region_climatezone,zero_truncated,0.1869860882705897,7,2.2499,Asia,Temperate_Dry_Winter,human,selected
+region_climatezone,zero_truncated,0.09315778974665866,8,2.5065,Asia,Temperate_Without_dry_season,human,selected
+region_climatezone,zero_truncated,0.004863582473610534,7,2.3228999999999997,Europe,Arid,human,selected
+region_climatezone,zero_truncated,0.17510494347335864,4,1.4811999999999999,Europe,Cold_Dry_Summer,human,selected
+region_climatezone,zero_truncated,0.07393129828954914,92,26.5981,Europe,Cold_Without_dry_season_Cold_Summer,human,selected
+region_climatezone,zero_truncated,0.11657354634598201,149,42.4575,Europe,Cold_Without_dry_season_Warm_Summer,human,selected
+region_climatezone,zero_truncated,0.10047561876325227,30,8.102,Europe,Polar,human,selected
+region_climatezone,zero_truncated,0.028486691358213852,14,4.8478,Europe,Temperate_Dry_Summer,human,selected
+region_climatezone,zero_truncated,0.01863627253670109,93,29.0085,Europe,Temperate_Without_dry_season,human,selected
+region_climatezone,zero_truncated,0.029702970297029705,6,1.6058999999999999,Latin America,Arid,human,selected
+region_climatezone,zero_truncated,0.21149773071104389,2,0.661,Latin America,Cold_Dry_Summer,human,selected
+region_climatezone,zero_truncated,-0.18278378128752196,24,7.5789,Latin America,Polar,climate,selected
+region_climatezone,zero_truncated,-0.06115107913669057,9,2.9468,Latin America,Temperate_Dry_Summer,climate,selected
+region_climatezone,zero_truncated,0.030846114078924656,2,0.5803,Latin America,Temperate_Dry_Winter,human,selected
+region_climatezone,zero_truncated,0.1459123339863055,17,5.5643,Latin America,Temperate_Without_dry_season,human,selected
+region_climatezone,zero_truncated,0.10391007567888408,15,5.3911999999999995,Latin America,Tropical,human,selected
+region_climatezone,zero_truncated,0.3474967069360386,17,4.2203,North America,Arid,human,selected
+region_climatezone,zero_truncated,0.343192470607899,50,15.0185,North America,Cold_Dry_Summer,human,selected
+region_climatezone,zero_truncated,0.1343331416044992,140,42.1863,North America,Cold_Without_dry_season_Cold_Summer,human,selected
+region_climatezone,zero_truncated,0.05994859512022747,52,15.8049,North America,Cold_Without_dry_season_Hot_Summer,human,selected
+region_climatezone,zero_truncated,0.09719091021665129,194,62.0539,North America,Cold_Without_dry_season_Warm_Summer,human,selected
+region_climatezone,zero_truncated,0.12680502960642687,37,10.7146,North America,Polar,human,selected
+region_climatezone,zero_truncated,0.5181106035708024,17,4.639,North America,Temperate_Dry_Summer,human,selected
+region_climatezone,zero_truncated,0.26113469725176836,41,11.5056,North America,Temperate_Without_dry_season,human,selected
+region_climatezone,zero_truncated,-0.057209847596717496,7,2.559,Oceania,Temperate_Without_dry_season,climate,selected
+region_climatezone,zero_truncated,0.2911750825861256,2,0.6356999999999999,Oceania,Tropical,human,selected

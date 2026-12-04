@@ -27,6 +27,7 @@ compute_temporal_model_definition_hashes <- function(
     "max_chains",
     "adapt_delta",
     "max_treedepth",
+    "init",
     "seed_base",
     "seed_attempt",
     "sampling_seed"

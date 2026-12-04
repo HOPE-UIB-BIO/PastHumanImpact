@@ -1,2 +1,2 @@
 status,n_complete,n_candidates,global_p_value,full_adjusted_r_squared,selected_terms
-selected,1128,248,0.001,0.10065371730886707,dbmem_003;dbmem_036;dbmem_005;dbmem_088;dbmem_084;dbmem_002;dbmem_227;dbmem_248;dbmem_247;dbmem_013;dbmem_041;dbmem_073;dbmem_124
+selected,1145,252,0.001,0.1170828973318474,dbmem_003;dbmem_037;dbmem_090;dbmem_020;dbmem_004;dbmem_086;dbmem_231;dbmem_040;dbmem_251;dbmem_252;dbmem_091;dbmem_042;dbmem_092;dbmem_074;dbmem_078;dbmem_127;dbmem_179

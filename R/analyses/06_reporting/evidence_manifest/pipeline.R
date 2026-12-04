@@ -280,7 +280,8 @@ list(
     }
   ),
   # Why: Materialize evidence manifest so downstream reporting uses an auditable
-  #   result.
+  #   result. The artifacts are tracked as path strings, not file contents,
+  #   so the target always reruns to keep the recorded file hashes current.
   targets::tar_target(
     name = "table_evidence_manifest",
     command = build_evidence_manifest(
@@ -288,7 +289,8 @@ list(
         data_evidence_artifacts,
         data_revision_evidence_artifacts
       )
-    )
+    ),
+    cue = targets::tar_cue(mode = "always")
   ),
   # Why: Track evidence manifest as a file target so file changes invalidate
   #   downstream results.

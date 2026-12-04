@@ -53,35 +53,80 @@ runner_h1 <-
 #----------------------------------------------------------#
 
 list(
+  # Why: Fingerprint the time-controlled H1 records so upstream changes
+  #   invalidate this pipeline store.
+  targets::tar_target(
+    name = "fingerprint_time_control",
+    command = compute_target_store_fingerprint(
+      store = store_time_control,
+      target_names = "data_time_controlled_balance_records",
+      runner = runner_h1
+    ),
+    cue = targets::tar_cue(mode = "always")
+  ),
   # Why: Prepare time controlled balance records so downstream targets share one
   #   canonical dataset.
   targets::tar_target(
     name = "data_time_controlled_balance_records",
-    command = load_target_store_value(
-      store = store_time_control,
-      target_name = "data_time_controlled_balance_records",
+    command = {
+      fingerprint_time_control
+
+      load_target_store_value(
+        store = store_time_control,
+        target_name = "data_time_controlled_balance_records",
+        runner = runner_h1
+      )
+    }
+  ),
+  # Why: Fingerprint the aggregated H1 balance so upstream changes invalidate
+  #   this pipeline store.
+  targets::tar_target(
+    name = "fingerprint_aggregation",
+    command = compute_target_store_fingerprint(
+      store = store_aggregation,
+      target_names = "table_spatiotemporal_balance_estimates",
       runner = runner_h1
-    )
+    ),
+    cue = targets::tar_cue(mode = "always")
   ),
   # Why: Materialize spatiotemporal balance estimates so downstream reporting
   #   uses an auditable result.
   targets::tar_target(
     name = "table_spatiotemporal_balance_estimates",
-    command = load_target_store_value(
-      store = store_aggregation,
-      target_name = "table_spatiotemporal_balance_estimates",
+    command = {
+      fingerprint_aggregation
+
+      load_target_store_value(
+        store = store_aggregation,
+        target_name = "table_spatiotemporal_balance_estimates",
+        runner = runner_h1
+      )
+    }
+  ),
+  # Why: Fingerprint the H1 analysis configuration so upstream changes
+  #   invalidate this pipeline store.
+  targets::tar_target(
+    name = "fingerprint_inputs",
+    command = compute_target_store_fingerprint(
+      store = store_inputs,
+      target_names = "h1_analysis_config",
       runner = runner_h1
-    )
+    ),
+    cue = targets::tar_cue(mode = "always")
   ),
   # Why: Define H1 analysis config once so downstream targets use one
   #   reproducible value.
   targets::tar_target(
     name = "h1_analysis_config",
-    command = load_target_store_value(
-      store = store_inputs,
-      target_name = "h1_analysis_config",
-      runner = runner_h1
-    )
+    command = {
+      fingerprint_inputs
+
+      load_target_store_value(
+        store = store_inputs,
+        target_name = "h1_analysis_config",
+        runner = runner_h1
+      )
+    }
   ),
   # Why: Prepare human climate only matched records so downstream targets share
   #   one canonical dataset.

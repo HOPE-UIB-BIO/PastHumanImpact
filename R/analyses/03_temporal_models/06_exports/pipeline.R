@@ -40,15 +40,30 @@ path_table_dir <-
 #----------------------------------------------------------#
 
 list(
+  # Why: Fingerprint temporal predictions so refreshed predictions reach this
+  #   pipeline store.
+  targets::tar_target(
+    name = "fingerprint_temporal_predictions",
+    command = compute_target_store_fingerprint(
+      store = store_predictions,
+      target_names = "data_temporal_model_predictions",
+      runner = runner_temporal
+    ),
+    cue = targets::tar_cue(mode = "always")
+  ),
   # Why: Prepare temporal model predictions so downstream targets share one
   #   canonical dataset.
   targets::tar_target(
     name = "data_temporal_model_predictions",
-    command = load_target_store_value(
-      store = store_predictions,
-      target_name = "data_temporal_model_predictions",
-      runner = runner_temporal
-    )
+    command = {
+      fingerprint_temporal_predictions
+
+      load_target_store_value(
+        store = store_predictions,
+        target_name = "data_temporal_model_predictions",
+        runner = runner_temporal
+      )
+    }
   ),
   # Why: Materialize PAP temporal predictions so downstream reporting uses an
   #   auditable result.

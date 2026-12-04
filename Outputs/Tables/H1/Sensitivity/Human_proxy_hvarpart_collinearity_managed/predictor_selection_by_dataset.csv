@@ -51,7 +51,7 @@ PVT_Dali_Nur_Liuzhouwan_Lake,Asia,Cold_Dry_Winter,116.683,42.70733,temp_annual +
 PVT_Dalianhai_Lake,Asia,Arid,100.41,36.25,temp_annual,spd_sqrt + hyde_sqrt,1,2
 PVT_Daluoba_basin,Asia,Arid,88.2,47.83,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 PVT_Dongganchi,Asia,Cold_Dry_Winter,115.78,39.53,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction + hyde_sqrt,3,3
-PVT_Erhai_Lake,Asia,Temperate_Dry_Winter,100.2,25.77,temp_annual + temp_cold + prec_win,spd_sqrt,3,1
+PVT_Erhai_Lake,Asia,Temperate_Dry_Winter,100.2,25.77,temp_annual + temp_cold + prec_win,spd_sqrt + kk10_fraction,3,2
 PVT_Erhailongwan_Lake,Asia,Cold_Dry_Winter,126.37,42.3,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 PVT_Ganhai_Lake,Asia,Cold_Dry_Winter,112.19,38.89,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 PVT_Gantang,Asia,Temperate_Without_dry_season,119.03,26.77,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
@@ -63,6 +63,7 @@ PVT_Koucha_Lake,Asia,Polar,97.24,34.01,temp_annual + prec_win,spd_sqrt + hyde_sq
 PVT_Kuhai_Lake,Asia,Polar,99.31,35.52,temp_annual,spd_sqrt + hyde_sqrt,1,2
 PVT_Longquan_Lake_LC2,Asia,Temperate_Without_dry_season,112.24,31.08,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 PVT_Lop_Nur_Luo4,Asia,Arid,90.25,40.33,temp_annual + prec_summer,spd_sqrt + hyde_sqrt,2,2
+PVT_Luanhaizi_LH2,Asia,Cold_Dry_Winter,101.35,37.59,temp_annual + prec_summer,spd_sqrt + hyde_sqrt,2,2
 PVT_Manas_Lake_LM1,Asia,Arid,85.92,45.83,temp_annual + prec_summer,spd_sqrt + kk10_fraction,2,2
 PVT_Mengcun,Asia,Cold_Dry_Winter,117.12,38.05,temp_annual + prec_summer,spd_sqrt + kk10_fraction + hyde_sqrt,2,3
 PVT_Naleng_Co,Asia,Polar,99.76,31.11,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
@@ -74,11 +75,11 @@ PVT_Qongjiamong_Co,Asia,Polar,92.37,29.81,temp_annual + prec_win,spd_sqrt + kk10
 PVT_Ren_Co_R1,Asia,Polar,96.68,30.73,temp_annual + prec_summer,spd_sqrt + kk10_fraction + hyde_sqrt,2,3
 PVT_Sanjiaocheng_Section,Asia,Arid,103.34,39.01,temp_annual + prec_summer,spd_sqrt + kk10_fraction,2,2
 PVT_Sayram_Lake,Asia,Cold_Without_dry_season_Warm_Summer,81.09,44.34,temp_annual + prec_summer,spd_sqrt + kk10_fraction,2,2
-PVT_Shaamar,Asia,Cold_Dry_Winter,105.2,50.2,temp_annual + temp_cold + prec_win,spd_sqrt + hyde_sqrt,3,2
+PVT_Shaamar,Asia,Cold_Dry_Winter,105.2,50.2,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 PVT_Shayema_Lake,Asia,Temperate_Dry_Winter,102.22,28.58,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 PVT_Sihailongwan_Lake,Asia,Cold_Dry_Winter,126.6,42.28,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
 PVT_Sujiawan,Asia,Cold_Dry_Winter,104.52,35.54,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
-PVT_Tiancai_Lake,Asia,Cold_Dry_Winter,99.72,26.63,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
+PVT_Tiancai_Lake,Asia,Cold_Dry_Winter,99.72,26.63,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 PVT_Uzunkol_Lake,Asia,Cold_Without_dry_season_Cold_Summer,87.11,50.48,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 PVT_Wulungu_Lake,Asia,Arid,87.29,47.22,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 PVT_Xiehu_Lake_SO4,Asia,Cold_Dry_Winter,122.52,37.38,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
@@ -101,7 +102,7 @@ pg_858056,Asia,Temperate_Dry_Summer,29.53333,40.43333,temp_annual + temp_cold + 
 pg_874340,Asia,Arid,35.39417,31.46528,temp_annual + prec_win,spd_sqrt + kk10_fraction,2,2
 pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fraction,2,2
 12,Europe,Cold_Without_dry_season_Warm_Summer,13.41701,55.92856,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
-14110,Europe,Temperate_Without_dry_season,-6.42829,52.95764,temp_annual + prec_win,spd_sqrt + hyde_sqrt,2,2
+14110,Europe,Temperate_Without_dry_season,-6.42829,52.95764,temp_annual,spd_sqrt + hyde_sqrt,1,2
 14274,Europe,Temperate_Without_dry_season,-9.56165,53.76021,temp_annual,spd_sqrt + hyde_sqrt,1,2
 14289,Europe,Temperate_Without_dry_season,-10.16866,52.19109,temp_annual,spd_sqrt + hyde_sqrt,1,2
 1434,Europe,Cold_Without_dry_season_Warm_Summer,27.41146,58.19142,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
@@ -142,6 +143,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 22352,Europe,Cold_Without_dry_season_Warm_Summer,13.83582,48.89954,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 22367,Europe,Polar,20.078,49.15199,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 22650,Europe,Cold_Without_dry_season_Cold_Summer,19.28333,49.51667,temp_annual + prec_summer,spd_sqrt + kk10_fraction,2,2
+22652,Europe,Cold_Without_dry_season_Cold_Summer,13.62009,50.68077,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 22656,Europe,Cold_Without_dry_season_Warm_Summer,19.55637,49.44642,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 22660,Europe,Cold_Without_dry_season_Cold_Summer,10.27778,46.77611,temp_annual,spd_sqrt + kk10_fraction,1,2
 22662,Europe,Cold_Without_dry_season_Cold_Summer,7.72972,44.18822,temp_annual + prec_win,spd_sqrt + kk10_fraction,2,2
@@ -189,6 +191,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 22988,Europe,Polar,8.01819,46.66807,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 22992,Europe,Cold_Without_dry_season_Cold_Summer,8.06769,46.71801,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 23004,Europe,Cold_Without_dry_season_Warm_Summer,28.01373,51.19139,temp_annual,spd_sqrt + kk10_fraction,1,2
+23006,Europe,Cold_Without_dry_season_Warm_Summer,28,51.16061,temp_annual + prec_win,spd_sqrt + kk10_fraction,2,2
 23008,Europe,Cold_Without_dry_season_Warm_Summer,24.63324,50.3413,temp_annual,spd_sqrt + kk10_fraction,1,2
 2335,Europe,Temperate_Dry_Summer,-6.73333,42.1,temp_annual + prec_win,spd_sqrt + kk10_fraction,2,2
 24032,Europe,Cold_Without_dry_season_Warm_Summer,24.33333,41.98333,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
@@ -203,6 +206,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 24091,Europe,Cold_Without_dry_season_Warm_Summer,11.67907,46.75939,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 24097,Europe,Cold_Without_dry_season_Warm_Summer,17.19626,48.97602,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 24110,Europe,Cold_Without_dry_season_Warm_Summer,16.05602,58.02114,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
+24118,Europe,Cold_Without_dry_season_Warm_Summer,12.85504,48.95123,temp_annual + prec_summer,spd_sqrt + kk10_fraction,2,2
 24155,Europe,Cold_Without_dry_season_Cold_Summer,22.05346,68.68811,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 24190,Europe,Cold_Without_dry_season_Cold_Summer,8.02306,46.2525,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 24195,Europe,Cold_Without_dry_season_Cold_Summer,7.84417,46.28306,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
@@ -225,6 +229,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 24863,Europe,Temperate_Without_dry_season,-0.09583,47.22167,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 24867,Europe,Temperate_Without_dry_season,-1.50278,47.40278,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 24952,Europe,Temperate_Without_dry_season,5.32667,46.53944,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
+24956,Europe,Cold_Without_dry_season_Warm_Summer,6.76833,45.89306,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 24996,Europe,Cold_Without_dry_season_Cold_Summer,5.88528,45.05611,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 25221,Europe,Temperate_Without_dry_season,2.33722,45.69639,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 25232,Europe,Temperate_Without_dry_season,2.5175,45.07611,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
@@ -254,6 +259,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 374,Europe,Temperate_Without_dry_season,3.81667,49.61667,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 3871,Europe,Temperate_Without_dry_season,5.28333,45.79083,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 3879,Europe,Temperate_Without_dry_season,-3.90841,57.31333,temp_annual + prec_win,spd_sqrt + hyde_sqrt,2,2
+3884,Europe,Temperate_Without_dry_season,27.72198,42.32802,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 3900,Europe,Temperate_Without_dry_season,-1.85806,47.18611,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 3910,Europe,Temperate_Without_dry_season,-2.05,43.03333,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 3926,Europe,Polar,23.52349,41.73224,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
@@ -312,6 +318,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 41543,Europe,Temperate_Dry_Summer,12.65,37.6,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 41589,Europe,Polar,7.40589,46.38679,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 41631,Europe,Cold_Without_dry_season_Warm_Summer,10.67378,44.1199,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
+41634,Europe,Temperate_Without_dry_season,10.83865,44.32009,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 4168,Europe,Cold_Without_dry_season_Cold_Summer,23.85616,60.78455,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 4170,Europe,Cold_Without_dry_season_Warm_Summer,24.33333,41.98333,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 41748,Europe,Polar,7.36285,46.15726,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
@@ -320,6 +327,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 41770,Europe,Temperate_Without_dry_season,8.92794,45.99663,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 4183,Europe,Cold_Without_dry_season_Cold_Summer,30.53333,64.56667,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 41835,Europe,Cold_Without_dry_season_Cold_Summer,9.84504,46.49394,temp_annual + prec_summer,spd_sqrt + kk10_fraction,2,2
+4184,Europe,Cold_Dry_Summer,-6.79465,42.13448,temp_annual + prec_win,spd_sqrt + kk10_fraction,2,2
 41842,Europe,Polar,7.97395,46.39429,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 41909,Europe,Temperate_Dry_Summer,-7.57639,40.34167,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 41911,Europe,Temperate_Dry_Summer,-7.63611,40.36278,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
@@ -351,7 +359,6 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 4288,Europe,Cold_Without_dry_season_Cold_Summer,33.5,61.80556,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 4308,Europe,Cold_Without_dry_season_Warm_Summer,24.68735,58.00009,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 4311,Europe,Temperate_Without_dry_season,2.62278,45.45194,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
-4314,Europe,Cold_Without_dry_season_Warm_Summer,25.99919,53.26346,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 4320,Europe,Cold_Without_dry_season_Warm_Summer,23.95667,51.69667,temp_annual + prec_win,spd_sqrt + kk10_fraction,2,2
 4330,Europe,Cold_Without_dry_season_Warm_Summer,10.21472,44.29861,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 43513,Europe,Cold_Without_dry_season_Cold_Summer,9.80624,46.46994,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
@@ -380,13 +387,12 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 4421,Europe,Temperate_Without_dry_season,-5.228,58.055,temp_annual,spd_sqrt + hyde_sqrt,1,2
 4425,Europe,Cold_Without_dry_season_Warm_Summer,6.33639,44.42,temp_annual + prec_win,spd_sqrt + kk10_fraction,2,2
 4436,Europe,Temperate_Without_dry_season,-6.25833,54.77694,temp_annual,spd_sqrt + hyde_sqrt,1,2
-4445,Europe,Temperate_Without_dry_season,8.61199,56.12781,temp_annual + prec_win,spd_sqrt + kk10_fraction,2,2
+4445,Europe,Temperate_Without_dry_season,8.61199,56.12781,temp_annual,spd_sqrt + kk10_fraction,1,2
 4466,Europe,Cold_Without_dry_season_Warm_Summer,28.1,54.03333,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 4472,Europe,Cold_Without_dry_season_Cold_Summer,28.11667,61.21667,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 44723,Europe,Cold_Without_dry_season_Warm_Summer,8.08088,47.09076,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 4473,Europe,Cold_Without_dry_season_Warm_Summer,21.1,49.63333,temp_annual + prec_summer,spd_sqrt + kk10_fraction,2,2
 4479,Europe,Cold_Without_dry_season_Warm_Summer,21.56259,49.73807,temp_annual + prec_summer,spd_sqrt + kk10_fraction,2,2
-4485,Europe,Cold_Without_dry_season_Warm_Summer,22.83333,42.36667,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 44896,Europe,Temperate_Without_dry_season,-4.10186,53.19743,temp_annual + prec_win,spd_sqrt + kk10_fraction,2,2
 4492,Europe,Temperate_Without_dry_season,-3.43333,43.15,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 44941,Europe,Cold_Without_dry_season_Cold_Summer,16.37673,68.6586,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
@@ -434,15 +440,16 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 45642,Europe,Cold_Without_dry_season_Cold_Summer,18.07167,68.44417,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 45698,Europe,Cold_Without_dry_season_Cold_Summer,10.87192,60.83329,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 45701,Europe,Cold_Without_dry_season_Cold_Summer,10.35774,61.1078,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
-45704,Europe,Cold_Without_dry_season_Cold_Summer,7.985,59.62523,temp_annual + prec_summer,spd_sqrt,2,1
+45704,Europe,Cold_Without_dry_season_Cold_Summer,7.985,59.62523,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
 45707,Europe,Cold_Dry_Summer,7.30337,59.34237,temp_annual + prec_win,spd_sqrt,2,1
 45710,Europe,Cold_Without_dry_season_Cold_Summer,7.53886,59.66874,temp_annual + prec_summer,spd_sqrt,2,1
 45713,Europe,Cold_Without_dry_season_Cold_Summer,7.2514,59.79573,temp_annual + prec_win,spd_sqrt,2,1
 45716,Europe,Polar,6.99194,59.84139,temp_annual,spd_sqrt,1,1
 45719,Europe,Cold_Without_dry_season_Warm_Summer,7.73221,58.53704,temp_annual + prec_win,spd_sqrt + kk10_fraction,2,2
 45722,Europe,Cold_Without_dry_season_Warm_Summer,7.78231,58.32563,temp_annual + prec_win,spd_sqrt + kk10_fraction,2,2
-45725,Europe,Cold_Without_dry_season_Warm_Summer,8.00356,58.24364,temp_annual + prec_summer,spd_sqrt + kk10_fraction,2,2
-45728,Europe,Cold_Without_dry_season_Warm_Summer,7.91361,58.14445,temp_annual + prec_win,spd_sqrt,2,1
+45725,Europe,Cold_Without_dry_season_Warm_Summer,8.00356,58.24364,temp_annual,spd_sqrt + kk10_fraction,1,2
+45728,Europe,Cold_Without_dry_season_Warm_Summer,7.91361,58.14445,temp_annual,spd_sqrt + kk10_fraction,1,2
+45731,Europe,Cold_Dry_Summer,7.43237,59.76425,temp_annual,spd_sqrt,1,1
 46280,Europe,Cold_Without_dry_season_Warm_Summer,7.48381,47.02139,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 46457,Europe,Cold_Without_dry_season_Cold_Summer,29.14831,60.68702,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 46477,Europe,Cold_Without_dry_season_Warm_Summer,30.73749,58.02083,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
@@ -484,6 +491,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 15061,Latin America,Temperate_Dry_Summer,-71.29522,-42.35994,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction + hyde_sqrt,4,3
 15101,Latin America,Temperate_Dry_Summer,-71.4207,-42.50389,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction + hyde_sqrt,4,3
 15103,Latin America,Temperate_Dry_Summer,-71.51314,-41.5129,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction + hyde_sqrt,4,3
+15130,Latin America,Temperate_Without_dry_season,-71.56608,-43.44371,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction + hyde_sqrt,4,3
 15132,Latin America,Temperate_Without_dry_season,-71.49835,-41.07352,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction + hyde_sqrt,4,3
 15247,Latin America,Temperate_Dry_Winter,-73.33754,-13.62495,temp_annual + temp_cold + prec_summer,spd_sqrt + kk10_fraction,3,2
 15259,Latin America,Polar,-67.29727,-54.87129,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
@@ -494,6 +502,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 1610,Latin America,Arid,-67.83333,-53.5,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 1621,Latin America,Tropical,-42.21667,-17.95,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 1631,Latin America,Polar,-76.61667,-10.76667,temp_annual + temp_cold + prec_summer,spd_sqrt + kk10_fraction,3,2
+1646,Latin America,Polar,-75.21667,-11.78333,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 1654,Latin America,Polar,-76.35,-11.56667,temp_annual + temp_cold + prec_summer,spd_sqrt + kk10_fraction,3,2
 1674,Latin America,Polar,-75.25,-11.75,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 1679,Latin America,Polar,-75,-11.66667,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
@@ -502,6 +511,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 17368,Latin America,Polar,-67.75,-54.33333,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 17371,Latin America,Polar,-67.83333,-54.71667,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 1771,Latin America,Polar,-73,-50.46667,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
+17873,Latin America,Temperate_Dry_Summer,-71.4288,-41.75184,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction + hyde_sqrt,4,3
 18100,Latin America,Tropical,-67.88831,10.09484,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 18104,Latin America,Temperate_Dry_Summer,-71.05064,-36.86011,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction + hyde_sqrt,4,3
 18123,Latin America,Arid,-71.38341,-49.03244,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
@@ -511,7 +521,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 21580,Latin America,Tropical,-67.88893,-14.50063,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 21603,Latin America,Arid,-71.70905,-13.09272,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 21606,Latin America,Arid,-71.70555,-13.09533,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
-21675,Latin America,Tropical,-76.5333,3.0833,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
+21675,Latin America,Tropical,-76.5333,3.0833,temp_annual + temp_cold + prec_win,spd_sqrt + kk10_fraction,3,2
 21700,Latin America,Temperate_Without_dry_season,-76.70941,2.36575,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 21708,Latin America,Temperate_Dry_Summer,-73.77985,5.42453,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 21762,Latin America,Polar,-72.80159,6.16936,temp_annual + prec_summer,spd_sqrt + kk10_fraction,2,2
@@ -521,7 +531,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 21895,Latin America,Tropical,-77.1432,2.0024,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 21903,Latin America,Tropical,-77.1432,2.0024,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 21913,Latin America,Tropical,-76.78055,2.43268,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
-21915,Latin America,Tropical,-76.52225,3.10116,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
+21915,Latin America,Tropical,-76.52225,3.10116,temp_annual + temp_cold + prec_win,spd_sqrt + kk10_fraction,3,2
 21917,Latin America,Polar,-74.16112,3.97973,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 21926,Latin America,Polar,-74.10008,5.07352,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 21978,Latin America,Temperate_Without_dry_season,-74.15686,4.99445,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
@@ -531,18 +541,19 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 2395,Latin America,Tropical,-90.13333,20.86667,temp_annual + prec_win,spd_sqrt + kk10_fraction,2,2
 25786,Latin America,Tropical,-88.3681,17.93554,temp_annual + prec_win,spd_sqrt + kk10_fraction,2,2
 2594,Latin America,Temperate_Without_dry_season,-49.55,-28.55,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
-2899,Latin America,Temperate_Dry_Summer,-71.05064,-36.86011,temp_annual + temp_cold + prec_summer,spd_sqrt + kk10_fraction + hyde_sqrt,3,3
-2908,Latin America,Cold_Dry_Summer,-70.38333,-36.88333,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction + hyde_sqrt,3,3
+2899,Latin America,Temperate_Dry_Summer,-71.05064,-36.86011,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction + hyde_sqrt,4,3
+2908,Latin America,Cold_Dry_Summer,-70.38333,-36.88333,temp_annual + temp_cold + prec_summer,spd_sqrt + kk10_fraction + hyde_sqrt,3,3
 294,Latin America,Temperate_Without_dry_season,-49.15,-27.7,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 32,Latin America,Polar,-68.98333,-15.23333,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 355,Latin America,Polar,-68.15,-16.36667,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 356,Latin America,Polar,-68.15,-16.36667,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 43295,Latin America,Cold_Dry_Summer,-71.56444,-44.90858,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction + hyde_sqrt,4,3
+46998,Latin America,Temperate_Without_dry_season,-79.11214,-4.25547,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 47011,Latin America,Temperate_Without_dry_season,-79.15958,-4.04586,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 47502,Latin America,Temperate_Without_dry_season,-79.14519,-3.98978,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 47564,Latin America,Tropical,-65.98614,-12.99739,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 48614,Latin America,Temperate_Without_dry_season,-79.11153,-4.37461,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
-48621,Latin America,Temperate_Without_dry_season,-72.97522,-47.64356,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
+48621,Latin America,Temperate_Without_dry_season,-72.97522,-47.64356,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 48624,Latin America,Temperate_Dry_Summer,-71.5233,-44.2797,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction + hyde_sqrt,4,3
 48633,Latin America,Temperate_Without_dry_season,-79.11153,-4.37461,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
 537,Latin America,Polar,-68.04167,-16.35,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
@@ -569,7 +580,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 13051,North America,Cold_Without_dry_season_Warm_Summer,-96.198,46.5929,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 13097,North America,Cold_Without_dry_season_Warm_Summer,-89.32331,46.21253,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
 1390,North America,Cold_Without_dry_season_Cold_Summer,-157.21667,66.76667,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
-1391,North America,Cold_Without_dry_season_Warm_Summer,-58.24,48.24,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
+1391,North America,Cold_Without_dry_season_Warm_Summer,-58.24,48.24,temp_annual + prec_win,spd_sqrt + kk10_fraction,2,2
 1393,North America,Cold_Without_dry_season_Cold_Summer,-71.16278,47.25778,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 1432,North America,Cold_Dry_Summer,-161.41667,68.15,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 1445,North America,Cold_Without_dry_season_Cold_Summer,-127.61667,64.16667,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
@@ -578,23 +589,22 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 1450,North America,Cold_Without_dry_season_Warm_Summer,-52.71389,47.59028,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 1451,North America,Cold_Without_dry_season_Warm_Summer,-71.56694,48.36583,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 14549,North America,Cold_Dry_Summer,-112.79315,37.6709,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
-14799,North America,Cold_Dry_Summer,-119.66075,37.84969,temp_annual + prec_win,spd_sqrt + kk10_fraction,2,2
 14803,North America,Cold_Without_dry_season_Cold_Summer,-114.98364,45.70637,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 14884,North America,Cold_Without_dry_season_Cold_Summer,-114.26438,45.8906,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 14923,North America,Arid,-113.44306,45.83801,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
-14944,North America,Cold_Dry_Summer,-112.23885,36.63046,temp_annual + temp_cold + prec_summer,spd_sqrt + kk10_fraction,3,2
+14944,North America,Cold_Dry_Summer,-112.23885,36.63046,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 14948,North America,Polar,-61.65087,66.62137,temp_annual + prec_summer,spd_sqrt + hyde_sqrt,2,2
 14951,North America,Cold_Dry_Summer,-112.14744,36.3709,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 15032,North America,Cold_Without_dry_season_Warm_Summer,-88.32806,47.12324,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
 15035,North America,Cold_Without_dry_season_Warm_Summer,-89.0935,47.91059,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
 15081,North America,Temperate_Without_dry_season,-85.7263,37.43148,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
-15136,North America,Cold_Without_dry_season_Warm_Summer,-98.95643,48.06397,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
+15136,North America,Cold_Without_dry_season_Warm_Summer,-98.95643,48.06397,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 15138,North America,Cold_Without_dry_season_Warm_Summer,-99.29758,49.44254,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 15142,North America,Cold_Without_dry_season_Hot_Summer,-70.77813,41.92418,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 15185,North America,Cold_Without_dry_season_Cold_Summer,-154.24697,67.06911,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 15189,North America,Cold_Without_dry_season_Cold_Summer,-152.49547,67.10883,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 15191,North America,Temperate_Without_dry_season,-79.09388,35.17121,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
-1520,North America,Cold_Without_dry_season_Hot_Summer,-93.1249,44.7693,temp_annual + temp_cold + prec_win,spd_sqrt + hyde_sqrt,3,2
+1520,North America,Cold_Without_dry_season_Hot_Summer,-93.1249,44.7693,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 15201,North America,Cold_Without_dry_season_Cold_Summer,-105.5577,39.2855,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 15203,North America,Cold_Without_dry_season_Warm_Summer,-79.95306,43.46139,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
 15214,North America,Cold_Without_dry_season_Cold_Summer,-121.47227,51.66122,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
@@ -610,6 +620,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 15309,North America,Cold_Without_dry_season_Warm_Summer,-84.85905,46.34522,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 15325,North America,Cold_Without_dry_season_Warm_Summer,-72.1862,42.536,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 15333,North America,Arid,-135.76982,60.84984,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
+15350,North America,Cold_Without_dry_season_Warm_Summer,-74.60706,42.02536,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 15356,North America,Cold_Without_dry_season_Cold_Summer,-105.722,35.832,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
 15368,North America,Arid,-114.04118,40.49611,temp_annual + prec_win,spd_sqrt + hyde_sqrt,2,2
 15392,North America,Polar,-63.25413,67.18071,temp_annual + prec_summer,spd_sqrt + hyde_sqrt,2,2
@@ -631,7 +642,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 15715,North America,Cold_Dry_Summer,-120.78,42.556,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 15719,North America,Polar,-61.796,66.66,temp_annual + prec_summer,spd_sqrt + hyde_sqrt,2,2
 15724,North America,Cold_Without_dry_season_Cold_Summer,-149.908,64.413,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
-15732,North America,Cold_Without_dry_season_Warm_Summer,-75.88531,44.33091,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
+15732,North America,Cold_Without_dry_season_Warm_Summer,-75.88531,44.33091,temp_annual + prec_win,spd_sqrt,2,1
 15734,North America,Cold_Dry_Summer,-120.66752,39.69878,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
 15738,North America,Cold_Without_dry_season_Cold_Summer,-109.90907,49.66388,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 1574,North America,Cold_Without_dry_season_Hot_Summer,-84.75,41.41667,temp_annual + temp_cold + prec_summer,spd_sqrt,3,1
@@ -706,15 +717,16 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 1703,North America,Cold_Without_dry_season_Warm_Summer,-71.42278,47.07778,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 1704,North America,Cold_Without_dry_season_Cold_Summer,-133.46667,68.26667,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 1705,North America,Temperate_Without_dry_season,-122.54722,49.30833,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
+1707,North America,Cold_Without_dry_season_Cold_Summer,-110.23333,44.15,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 1715,North America,Cold_Without_dry_season_Warm_Summer,-73.03056,46.72639,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 1716,North America,Cold_Without_dry_season_Warm_Summer,-72.83778,46.78778,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 1719,North America,Cold_Without_dry_season_Warm_Summer,-80.09,45.05,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
 17292,North America,Cold_Without_dry_season_Cold_Summer,-105.26667,55.26667,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
-17296,North America,Cold_Without_dry_season_Cold_Summer,-113.6522,42.3189,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
+17296,North America,Cold_Without_dry_season_Cold_Summer,-113.6522,42.3189,temp_annual + temp_cold + prec_summer,spd_sqrt + hyde_sqrt,3,2
 17304,North America,Cold_Without_dry_season_Warm_Summer,-89.5565,45.51884,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
 17320,North America,Cold_Without_dry_season_Cold_Summer,-156.00243,58.75139,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 1733,North America,Cold_Without_dry_season_Cold_Summer,-126.11667,65.21667,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
-1735,North America,Cold_Without_dry_season_Hot_Summer,-89.41667,43.1,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
+1735,North America,Cold_Without_dry_season_Hot_Summer,-89.41667,43.1,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 17354,North America,Cold_Without_dry_season_Cold_Summer,-147.39653,64.3443,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 17359,North America,Cold_Without_dry_season_Cold_Summer,-149.26043,63.88385,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 17363,North America,Temperate_Without_dry_season,-83.02511,35.16662,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
@@ -736,7 +748,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 1766,North America,Arid,-111.7528,34.6488,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
 1768,North America,Cold_Without_dry_season_Warm_Summer,-98.16505,46.85061,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 17689,North America,Cold_Without_dry_season_Warm_Summer,-80.26015,43.26052,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
-1769,North America,Cold_Without_dry_season_Cold_Summer,-58.05,52.26667,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
+1769,North America,Cold_Without_dry_season_Cold_Summer,-58.05,52.26667,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 1770,North America,Cold_Without_dry_season_Cold_Summer,-94.25,51.38333,temp_annual + prec_summer,spd_sqrt + kk10_fraction,2,2
 17711,North America,Cold_Without_dry_season_Cold_Summer,-105.05685,55.33061,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 17713,North America,Cold_Without_dry_season_Cold_Summer,-104.94231,55.42836,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
@@ -752,6 +764,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 18108,North America,Cold_Without_dry_season_Cold_Summer,-116.9055,49.49605,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 18110,North America,Cold_Without_dry_season_Warm_Summer,-64.93446,43.86933,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 1814,North America,Cold_Without_dry_season_Warm_Summer,-70.20833,41.28333,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
+1817,North America,Cold_Without_dry_season_Warm_Summer,-73.05517,42.64971,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 1820,North America,Cold_Without_dry_season_Warm_Summer,-79.45,45.21667,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
 1823,North America,Polar,-116.35,51.35972,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 1824,North America,Cold_Without_dry_season_Hot_Summer,-95.12645,43.34114,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
@@ -768,6 +781,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 1897,North America,Cold_Without_dry_season_Hot_Summer,-93.9,42.16,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 1902,North America,Cold_Dry_Summer,-121.43286,49.49253,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
 1904,North America,Cold_Without_dry_season_Warm_Summer,-75.80833,45.46944,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
+1906,North America,Temperate_Without_dry_season,-124.19667,48.59639,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
 19266,North America,Polar,-171.61263,63.63742,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 19323,North America,Cold_Dry_Summer,-104.94659,66.34697,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
 1961,North America,Cold_Without_dry_season_Warm_Summer,-70.35,44.03333,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
@@ -775,12 +789,12 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 1966,North America,Cold_Without_dry_season_Warm_Summer,-94.119,47.075,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 1968,North America,Cold_Without_dry_season_Warm_Summer,-64.075,46.67361,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 1970,North America,Arid,-111.69798,37.93564,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
-1980,North America,Cold_Without_dry_season_Warm_Summer,-78.46667,42.62222,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
+1980,North America,Cold_Without_dry_season_Warm_Summer,-78.46667,42.62222,temp_annual + prec_win,spd_sqrt,2,1
 1981,North America,Cold_Without_dry_season_Warm_Summer,-64.8,47.075,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 19814,North America,Cold_Dry_Summer,-138.75904,68.82343,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 19820,North America,Temperate_Dry_Summer,-122.90448,48.60335,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
 19834,North America,Cold_Without_dry_season_Hot_Summer,-94.73356,43.67035,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
-1987,North America,Cold_Without_dry_season_Cold_Summer,-162.2,63.5,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
+1987,North America,Cold_Without_dry_season_Cold_Summer,-162.2,63.5,temp_annual + temp_cold + prec_win,spd_sqrt,3,1
 19937,North America,Cold_Without_dry_season_Hot_Summer,-86.52289,41.75667,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
 19967,North America,Cold_Without_dry_season_Warm_Summer,-81.00585,44.73314,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
 19995,North America,Cold_Without_dry_season_Cold_Summer,-121.50872,53.64304,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
@@ -803,6 +817,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 2050,North America,Cold_Without_dry_season_Cold_Summer,-152.6,67.25,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 20515,North America,Cold_Without_dry_season_Hot_Summer,-74.6445,41.09362,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 2053,North America,Cold_Without_dry_season_Warm_Summer,-95.28417,46.21194,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
+2054,North America,Cold_Without_dry_season_Cold_Summer,-132.16667,69.11667,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 206,North America,Polar,-128.08333,64.65,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 20609,North America,Cold_Without_dry_season_Warm_Summer,-119.30346,52.10981,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 20613,North America,Cold_Without_dry_season_Warm_Summer,-112.08801,42.13082,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
@@ -814,6 +829,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 20758,North America,Temperate_Dry_Summer,-123.461,42.021,temp_annual + temp_cold + prec_summer,spd_sqrt + kk10_fraction,3,2
 208,North America,Polar,-153.9,67.13333,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 20833,North America,Cold_Without_dry_season_Warm_Summer,-106.51142,36.04623,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
+20838,North America,Cold_Without_dry_season_Cold_Summer,-111.57316,38.07195,temp_annual + temp_cold + prec_win,spd_sqrt + hyde_sqrt,3,2
 20872,North America,Cold_Without_dry_season_Cold_Summer,-145.40886,66.06742,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 20883,North America,Cold_Dry_Summer,-114.68645,46.51545,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 209,North America,Cold_Without_dry_season_Cold_Summer,-70.68472,47.48167,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
@@ -834,7 +850,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 228,North America,Temperate_Dry_Summer,-119.25586,37.15702,temp_annual + temp_cold + prec_win,spd_sqrt + kk10_fraction,3,2
 2286,North America,Cold_Without_dry_season_Warm_Summer,-73.33083,45.96389,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 2287,North America,Cold_Without_dry_season_Warm_Summer,-79.44,44.18,temp_annual + prec_win,spd_sqrt,2,1
-2289,North America,Cold_Without_dry_season_Warm_Summer,-77.925,41.91667,temp_annual + prec_summer,spd_sqrt,2,1
+2289,North America,Cold_Without_dry_season_Warm_Summer,-77.925,41.91667,temp_annual + prec_win,spd_sqrt,2,1
 2292,North America,Cold_Without_dry_season_Warm_Summer,-69.41028,43.92139,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 2297,North America,Polar,-95.28333,73.13333,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 2303,North America,Polar,-95.06667,72.58333,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
@@ -863,8 +879,9 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 25,North America,Cold_Without_dry_season_Cold_Summer,-57.03333,52.51667,temp_annual + prec_summer,spd_sqrt + hyde_sqrt,2,2
 253,North America,Cold_Without_dry_season_Cold_Summer,-127.48333,65.01667,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 254,North America,Cold_Without_dry_season_Warm_Summer,-77.91667,42.25,temp_annual + prec_win,spd_sqrt,2,1
+2576,North America,Cold_Without_dry_season_Warm_Summer,-110.35,44.93333,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 258,North America,Cold_Without_dry_season_Cold_Summer,-76.12028,54.04722,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
-2580,North America,Cold_Without_dry_season_Cold_Summer,-120.66667,57.45,temp_annual + temp_cold + prec_win,spd_sqrt + kk10_fraction,3,2
+2580,North America,Cold_Without_dry_season_Cold_Summer,-120.66667,57.45,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 2586,North America,Cold_Without_dry_season_Warm_Summer,-86.95833,46.47,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
 2588,North America,Cold_Without_dry_season_Cold_Summer,-107.08325,38.82933,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
 2590,North America,Cold_Without_dry_season_Cold_Summer,-119.58333,55.51139,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
@@ -885,6 +902,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 2629,North America,Cold_Without_dry_season_Warm_Summer,-70.05833,41.275,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 2634,North America,Arid,-112.39556,46.53111,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 2637,North America,Cold_Dry_Summer,-145.7,63.06667,temp_annual + temp_cold + prec_summer,spd_sqrt + hyde_sqrt,3,2
+2642,North America,Cold_Dry_Summer,-143.15,66.58333,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
 2644,North America,Cold_Dry_Summer,-119.25833,37.90833,temp_annual + temp_cold + prec_win,spd_sqrt + kk10_fraction,3,2
 2645,North America,Cold_Without_dry_season_Hot_Summer,-71.03333,41.95,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 2647,North America,Cold_Without_dry_season_Cold_Summer,-114.60076,50.81468,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
@@ -928,7 +946,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 306,North America,Cold_Without_dry_season_Cold_Summer,-69.45278,47.45778,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 308,North America,Cold_Without_dry_season_Warm_Summer,-70.675,45.56667,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 309,North America,Cold_Without_dry_season_Warm_Summer,-74.68333,43.91667,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
-3125,North America,Cold_Without_dry_season_Cold_Summer,-99.6594,50.6907,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
+3125,North America,Cold_Without_dry_season_Cold_Summer,-99.6594,50.6907,temp_annual + temp_cold + prec_summer,spd_sqrt + kk10_fraction,3,2
 3130,North America,Cold_Without_dry_season_Warm_Summer,-73.97256,44.18038,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
 3138,North America,Cold_Without_dry_season_Warm_Summer,-92.71694,46.41694,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 3149,North America,Cold_Without_dry_season_Cold_Summer,-123.64667,60.35667,temp_annual + temp_cold + prec_win,spd_sqrt + kk10_fraction,3,2
@@ -981,7 +999,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 40914,North America,Cold_Without_dry_season_Warm_Summer,-72.3758,44.359,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
 40976,North America,Temperate_Dry_Summer,-125.1271,49.7887,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
 40988,North America,Cold_Without_dry_season_Warm_Summer,-72.1952,42.6749,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
-40992,North America,Cold_Without_dry_season_Warm_Summer,-71.1813,43.29,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
+40992,North America,Cold_Without_dry_season_Warm_Summer,-71.1813,43.29,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 41001,North America,Cold_Without_dry_season_Hot_Summer,-72.58,40.884,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 41016,North America,Cold_Without_dry_season_Hot_Summer,-73.451,41.304,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 41018,North America,Temperate_Without_dry_season,-70.66628,41.4316,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
@@ -991,11 +1009,11 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 41499,North America,Cold_Dry_Summer,-140.90574,67.90308,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 41580,North America,Polar,-105.63308,38.08684,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 41585,North America,Polar,-124.60509,58.39351,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
-41606,North America,Polar,-124.688,58.485,temp_annual + temp_cold + prec_summer,spd_sqrt + kk10_fraction,3,2
+41606,North America,Polar,-124.688,58.485,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 41612,North America,Polar,-124.564,58.573,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 41614,North America,Cold_Without_dry_season_Cold_Summer,-106.40741,39.15095,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 41762,North America,Cold_Without_dry_season_Warm_Summer,-114.37266,48.15888,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
-42722,North America,Cold_Without_dry_season_Warm_Summer,-55.4959,48.24689,temp_annual + prec_win,spd_sqrt + kk10_fraction,2,2
+42722,North America,Cold_Without_dry_season_Warm_Summer,-55.4959,48.24689,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 42745,North America,Cold_Without_dry_season_Cold_Summer,-138.37522,61.0771,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 46292,North America,Cold_Without_dry_season_Warm_Summer,-113.91295,47.24042,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 46611,North America,Cold_Without_dry_season_Cold_Summer,-106.33846,41.43222,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
@@ -1010,6 +1028,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 47687,North America,Arid,-111.99647,42.29063,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 48361,North America,Cold_Dry_Summer,-150.89721,60.5885,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 48363,North America,Cold_Dry_Summer,-151.1123,59.94242,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
+48616,North America,Cold_Without_dry_season_Cold_Summer,-120.65228,53.60656,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 48721,North America,Cold_Dry_Summer,-114.10713,64.0537,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
 48816,North America,Cold_Without_dry_season_Warm_Summer,-86.79965,46.33032,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
 48818,North America,Cold_Without_dry_season_Warm_Summer,-89.70449,46.18465,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
@@ -1024,7 +1043,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 510,North America,Cold_Without_dry_season_Warm_Summer,-73.34194,45.96083,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 513,North America,Cold_Without_dry_season_Hot_Summer,-99.92606,44.82568,temp_annual + prec_summer + prec_win,spd_sqrt + hyde_sqrt,3,2
 514,North America,Polar,-106.41121,38.82854,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
-516,North America,Cold_Without_dry_season_Warm_Summer,-78.1,44.1,temp_annual + prec_win,spd_sqrt,2,1
+516,North America,Cold_Without_dry_season_Warm_Summer,-78.1,44.1,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
 517,North America,Cold_Dry_Summer,-112.14974,36.52923,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 518,North America,Cold_Without_dry_season_Warm_Summer,-80.28333,38.2,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
 519,North America,Cold_Without_dry_season_Warm_Summer,-81.26667,49.18333,temp_annual + prec_summer,spd_sqrt + kk10_fraction,2,2
@@ -1078,6 +1097,7 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 871,North America,Cold_Without_dry_season_Warm_Summer,-74.37083,45.94583,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 878,North America,Cold_Without_dry_season_Warm_Summer,-99.2976,49.4427,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 966,North America,Cold_Dry_Summer,-122.04167,43.65,temp_annual + temp_cold + prec_summer,spd_sqrt + hyde_sqrt,3,2
+969,North America,Temperate_Without_dry_season,-86.13417,31.72111,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + kk10_fraction,4,2
 971,North America,Cold_Without_dry_season_Warm_Summer,-69.31667,44.98333,temp_annual + prec_summer + prec_win,spd_sqrt + kk10_fraction,3,2
 973,North America,Cold_Without_dry_season_Warm_Summer,-77.35,45.18333,temp_annual + prec_win,spd_sqrt,2,1
 974,North America,Cold_Without_dry_season_Warm_Summer,-98.25,53,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
@@ -1086,11 +1106,12 @@ pg_884740,Asia,Arid,35.58881,32.82328,temp_annual + prec_win,spd_sqrt + kk10_fra
 991,North America,Arid,-112.71667,48.55,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
 999,North America,Cold_Without_dry_season_Hot_Summer,-78.99722,37.98472,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
 1630,Oceania,Temperate_Without_dry_season,149.37407,-35.19934,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
+285,Oceania,Cold_Without_dry_season_Cold_Summer,148.31667,-36.41667,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
 3043,Oceania,Temperate_Without_dry_season,147.30056,-42.54361,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
 32426,Oceania,Temperate_Without_dry_season,145.96036,-41.45226,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 34553,Oceania,Temperate_Without_dry_season,145.95589,-41.66993,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 45648,Oceania,Temperate_Without_dry_season,153.45448,-27.49941,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
-47110,Oceania,Temperate_Without_dry_season,145.95589,-41.66993,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt,4,1
+47110,Oceania,Temperate_Without_dry_season,145.95589,-41.66993,temp_annual + temp_cold + prec_summer + prec_win,spd_sqrt + hyde_sqrt,4,2
 ippd_1016,Oceania,Temperate_Without_dry_season,148.8167,-35.9667,temp_annual + prec_summer + prec_win,spd_sqrt,3,1
 ippd_1070,Oceania,Tropical,142.95,-5.85,temp_annual,spd_sqrt,1,1
 ippd_1443,Oceania,Tropical,142.3,-10.2,temp_annual + prec_summer + prec_win,spd_sqrt,3,1

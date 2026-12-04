@@ -1,196 +1,196 @@
 analysis,region,age,predictor,Unique,Average.share,individual,I.perc(%),model_profile,zero_individual,zero_total,allocation,status,n_samples,selection_status,n_candidates,n_selected,global_p_value,spatial_adjusted_r_squared
-temporal_kk10,Asia,2000,human,-0.0035,0.007600000000000001,0.0041,2.83,human_climate_space,0.0041,0.145,0.028275862068965523,no_spatial_terms_selected,109,no_spatial_signal,26,0,0.105,0.04670412357528875
-temporal_kk10,Asia,2000,climate,0.1333,0.007599999999999996,0.1409,97.17,human_climate_space,0.1409,0.145,0.9717241379310345,no_spatial_terms_selected,109,no_spatial_signal,26,0,0.105,0.04670412357528875
-temporal_kk10,Asia,2000,space,NA,NA,0,NA,human_climate_space,0,0.145,0,no_spatial_terms_selected,109,no_spatial_signal,26,0,0.105,0.04670412357528875
-temporal_kk10,Asia,2500,human,-0.004,0.0018,-0.0022,-1.32,human_climate_space,0,0.1693,0,no_spatial_terms_selected,108,no_spatial_signal,26,0,0.089,0.048689126487503676
-temporal_kk10,Asia,2500,climate,0.1675,0.001799999999999996,0.1693,101.38,human_climate_space,0.1693,0.1693,1,no_spatial_terms_selected,108,no_spatial_signal,26,0,0.089,0.048689126487503676
-temporal_kk10,Asia,2500,space,NA,NA,0,NA,human_climate_space,0,0.1693,0,no_spatial_terms_selected,108,no_spatial_signal,26,0,0.089,0.048689126487503676
-temporal_kk10,Asia,3000,human,-0.0036,0.002,-0.0016,-0.89,human_climate_space,0,0.1817,0,no_spatial_terms_selected,110,no_spatial_signal,27,0,0.289,0.019590176790113323
-temporal_kk10,Asia,3000,climate,0.1797,0.0020000000000000018,0.1817,100.94,human_climate_space,0.1817,0.1817,1,no_spatial_terms_selected,110,no_spatial_signal,27,0,0.289,0.019590176790113323
-temporal_kk10,Asia,3000,space,NA,NA,0,NA,human_climate_space,0,0.1817,0,no_spatial_terms_selected,110,no_spatial_signal,27,0,0.289,0.019590176790113323
-temporal_kk10,Asia,3500,human,0.002,-2.000000000000001e-4,0.0018,1.02,human_climate_space,0.0018,0.1759,0.01023308698123934,no_spatial_terms_selected,107,no_spatial_signal,26,0,0.395,0.009624010172416098
-temporal_kk10,Asia,3500,climate,0.1744,-2.999999999999947e-4,0.1741,98.92,human_climate_space,0.1741,0.1759,0.9897669130187606,no_spatial_terms_selected,107,no_spatial_signal,26,0,0.395,0.009624010172416098
-temporal_kk10,Asia,3500,space,NA,NA,0,NA,human_climate_space,0,0.1759,0,no_spatial_terms_selected,107,no_spatial_signal,26,0,0.395,0.009624010172416098
-temporal_kk10,Asia,4000,human,0.0052,-7.999999999999995e-4,0.0044,2.62,human_climate_space,0.0044,0.1682,0.02615933412604043,no_spatial_terms_selected,108,no_terms_selected,25,0,0.015,0.08865561591155979
-temporal_kk10,Asia,4000,climate,0.1646,-7.999999999999952e-4,0.1638,97.5,human_climate_space,0.1638,0.1682,0.9738406658739597,no_spatial_terms_selected,108,no_terms_selected,25,0,0.015,0.08865561591155979
-temporal_kk10,Asia,4000,space,NA,NA,0,NA,human_climate_space,0,0.1682,0,no_spatial_terms_selected,108,no_terms_selected,25,0,0.015,0.08865561591155979
-temporal_kk10,Asia,4500,human,0.0065,-0.001,0.0055,3.35,human_climate_space,0.0055,0.16390000000000002,0.033557046979865765,no_spatial_terms_selected,108,no_spatial_signal,26,0,0.063,0.05655571022672168
-temporal_kk10,Asia,4500,climate,0.1593,-8.999999999999841e-4,0.1584,96.59,human_climate_space,0.1584,0.16390000000000002,0.9664429530201342,no_spatial_terms_selected,108,no_spatial_signal,26,0,0.063,0.05655571022672168
-temporal_kk10,Asia,4500,space,NA,NA,0,NA,human_climate_space,0,0.16390000000000002,0,no_spatial_terms_selected,108,no_spatial_signal,26,0,0.063,0.05655571022672168
-temporal_kk10,Asia,5000,human,-0.0025,-9.999999999999983e-5,-0.0026,-1.7,human_climate_space,0,0.1555,0,no_spatial_terms_selected,109,no_spatial_signal,25,0,0.122,0.039220265488388306
-temporal_kk10,Asia,5000,climate,0.1557,-2.0000000000000573e-4,0.1555,101.63,human_climate_space,0.1555,0.1555,1,no_spatial_terms_selected,109,no_spatial_signal,25,0,0.122,0.039220265488388306
-temporal_kk10,Asia,5000,space,NA,NA,0,NA,human_climate_space,0,0.1555,0,no_spatial_terms_selected,109,no_spatial_signal,25,0,0.122,0.039220265488388306
-temporal_kk10,Asia,5500,human,0.0022,5.999999999999998e-4,0.0028,1.94,human_climate_space,0.0028,0.14429999999999998,0.019404019404019406,no_spatial_terms_selected,108,no_spatial_signal,26,0,0.121,0.04670988710359658
-temporal_kk10,Asia,5500,climate,0.1408,6.999999999999784e-4,0.1415,98.26,human_climate_space,0.1415,0.14429999999999998,0.9805959805959806,no_spatial_terms_selected,108,no_spatial_signal,26,0,0.121,0.04670988710359658
-temporal_kk10,Asia,5500,space,NA,NA,0,NA,human_climate_space,0,0.14429999999999998,0,no_spatial_terms_selected,108,no_spatial_signal,26,0,0.121,0.04670988710359658
-temporal_kk10,Asia,6000,human,0.0014,6.999999999999999e-4,0.0021,1.37,human_climate_space,0.0021,0.15259999999999999,0.013761467889908258,no_spatial_terms_selected,110,no_spatial_signal,26,0,0.132,0.03956611386767006
-temporal_kk10,Asia,6000,climate,0.1498,7.000000000000062e-4,0.1505,98.37,human_climate_space,0.1505,0.15259999999999999,0.9862385321100918,no_spatial_terms_selected,110,no_spatial_signal,26,0,0.132,0.03956611386767006
-temporal_kk10,Asia,6000,space,NA,NA,0,NA,human_climate_space,0,0.15259999999999999,0,no_spatial_terms_selected,110,no_spatial_signal,26,0,0.132,0.03956611386767006
-temporal_kk10,Asia,6500,human,-5e-4,7e-4,2e-4,0.16,human_climate_space,2e-4,0.1226,0.0016313213703099511,no_spatial_terms_selected,103,no_spatial_signal,23,0,0.324,0.012635758908978056
-temporal_kk10,Asia,6500,climate,0.1217,6.999999999999923e-4,0.1224,99.51,human_climate_space,0.1224,0.1226,0.99836867862969,no_spatial_terms_selected,103,no_spatial_signal,23,0,0.324,0.012635758908978056
-temporal_kk10,Asia,6500,space,NA,NA,0,NA,human_climate_space,0,0.1226,0,no_spatial_terms_selected,103,no_spatial_signal,23,0,0.324,0.012635758908978056
-temporal_kk10,Asia,7000,human,0.001,3.9999999999999996e-4,0.0014,1.1,human_climate_space,0.0014,0.12680000000000002,0.011041009463722395,no_spatial_terms_selected,102,no_spatial_signal,24,0,0.295,0.019733732108220825
-temporal_kk10,Asia,7000,climate,0.1249,5.000000000000143e-4,0.1254,98.74,human_climate_space,0.1254,0.12680000000000002,0.9889589905362776,no_spatial_terms_selected,102,no_spatial_signal,24,0,0.295,0.019733732108220825
-temporal_kk10,Asia,7000,space,NA,NA,0,NA,human_climate_space,0,0.12680000000000002,0,no_spatial_terms_selected,102,no_spatial_signal,24,0,0.295,0.019733732108220825
-temporal_kk10,Asia,7500,human,2e-4,0.0014,0.0016,1.12,human_climate_space,0.0016,0.1432,0.0111731843575419,no_spatial_terms_selected,99,no_spatial_signal,22,0,0.349,0.01406870621862033
-temporal_kk10,Asia,7500,climate,0.1401,0.0015000000000000013,0.1416,99.02,human_climate_space,0.1416,0.1432,0.9888268156424581,no_spatial_terms_selected,99,no_spatial_signal,22,0,0.349,0.01406870621862033
-temporal_kk10,Asia,7500,space,NA,NA,0,NA,human_climate_space,0,0.1432,0,no_spatial_terms_selected,99,no_spatial_signal,22,0,0.349,0.01406870621862033
-temporal_kk10,Asia,8000,human,-4e-4,3.0000000000000003e-4,-1e-4,-0.06,human_climate_space,0,0.1576,0,no_spatial_terms_selected,97,no_spatial_signal,22,0,0.284,0.02009109941662479
-temporal_kk10,Asia,8000,climate,0.1573,2.999999999999947e-4,0.1576,99.75,human_climate_space,0.1576,0.1576,1,no_spatial_terms_selected,97,no_spatial_signal,22,0,0.284,0.02009109941662479
-temporal_kk10,Asia,8000,space,NA,NA,0,NA,human_climate_space,0,0.1576,0,no_spatial_terms_selected,97,no_spatial_signal,22,0,0.284,0.02009109941662479
-temporal_kk10,Europe,2000,human,0.0151,0.022899999999999997,0.038,19.79,human_climate_space,0.038,0.1923,0.19760790431617264,spatial_model_estimated,389,selected,82,9,0.001,0.20388623860632338
-temporal_kk10,Europe,2000,climate,0.0532,0.014899999999999997,0.0681,35.47,human_climate_space,0.0681,0.1923,0.35413416536661463,spatial_model_estimated,389,selected,82,9,0.001,0.20388623860632338
-temporal_kk10,Europe,2000,space,0.0733,0.012899999999999995,0.0862,44.9,human_climate_space,0.0862,0.1923,0.44825793031721267,spatial_model_estimated,389,selected,82,9,0.001,0.20388623860632338
-temporal_kk10,Europe,2500,human,0.0153,0.018799999999999997,0.0341,20.18,human_climate_space,0.0341,0.1688,0.20201421800947866,spatial_model_estimated,392,selected,83,10,0.001,0.21485814974197193
-temporal_kk10,Europe,2500,climate,0.0442,0.014199999999999997,0.0584,34.56,human_climate_space,0.0584,0.1688,0.3459715639810426,spatial_model_estimated,392,selected,83,10,0.001,0.21485814974197193
-temporal_kk10,Europe,2500,space,0.0717,0.004600000000000007,0.0763,45.15,human_climate_space,0.0763,0.1688,0.4520142180094787,spatial_model_estimated,392,selected,83,10,0.001,0.21485814974197193
-temporal_kk10,Europe,3000,human,0.0039,0.0116,0.0155,9.69,human_climate_space,0.0155,0.1604,0.09663341645885287,spatial_model_estimated,387,selected,81,10,0.001,0.22213088100207212
-temporal_kk10,Europe,3000,climate,0.0377,0.010000000000000002,0.0477,29.81,human_climate_space,0.0477,0.1604,0.2973815461346634,spatial_model_estimated,387,selected,81,10,0.001,0.22213088100207212
-temporal_kk10,Europe,3000,space,0.092,0.005199999999999996,0.0972,60.75,human_climate_space,0.0972,0.1604,0.6059850374064838,spatial_model_estimated,387,selected,81,10,0.001,0.22213088100207212
-temporal_kk10,Europe,3500,human,-3e-4,0.0124,0.0121,6.65,human_climate_space,0.0121,0.1819,0.06652006597031336,spatial_model_estimated,382,selected,80,9,0.001,0.28202129641312723
-temporal_kk10,Europe,3500,climate,0.0586,5.000000000000004e-4,0.0591,32.47,human_climate_space,0.0591,0.1819,0.3249037932930181,spatial_model_estimated,382,selected,80,9,0.001,0.28202129641312723
-temporal_kk10,Europe,3500,space,0.1149,-0.004199999999999995,0.1107,60.82,human_climate_space,0.1107,0.1819,0.6085761407366685,spatial_model_estimated,382,selected,80,9,0.001,0.28202129641312723
-temporal_kk10,Europe,4000,human,1e-4,0.011000000000000001,0.0111,5.63,human_climate_space,0.0111,0.1973,0.05625950329447542,spatial_model_estimated,387,selected,81,13,0.001,0.24667594471350263
-temporal_kk10,Europe,4000,climate,0.0457,0.013200000000000003,0.0589,29.9,human_climate_space,0.0589,0.1973,0.29853015712113534,spatial_model_estimated,387,selected,81,13,0.001,0.24667594471350263
-temporal_kk10,Europe,4000,space,0.1152,0.0121,0.1273,64.62,human_climate_space,0.1273,0.1973,0.6452103395843892,spatial_model_estimated,387,selected,81,13,0.001,0.24667594471350263
-temporal_kk10,Europe,4500,human,0.0032,0.0107,0.0139,7.06,human_climate_space,0.0139,0.197,0.07055837563451776,spatial_model_estimated,388,selected,81,11,0.001,0.2592675214148963
-temporal_kk10,Europe,4500,climate,0.0391,0.0213,0.0604,30.66,human_climate_space,0.0604,0.197,0.3065989847715736,spatial_model_estimated,388,selected,81,11,0.001,0.2592675214148963
-temporal_kk10,Europe,4500,space,0.1094,0.013300000000000006,0.1227,62.28,human_climate_space,0.1227,0.197,0.6228426395939086,spatial_model_estimated,388,selected,81,11,0.001,0.2592675214148963
-temporal_kk10,Europe,5000,human,0.0015,0.0072,0.0087,5.12,human_climate_space,0.0087,0.1704,0.05105633802816901,spatial_model_estimated,382,selected,80,9,0.001,0.25344886724979476
-temporal_kk10,Europe,5000,climate,0.0474,0.006500000000000006,0.053900000000000003,31.71,human_climate_space,0.053900000000000003,0.1704,0.31631455399061037,spatial_model_estimated,382,selected,80,9,0.001,0.25344886724979476
-temporal_kk10,Europe,5000,space,0.1036,0.004200000000000009,0.10780000000000001,63.41,human_climate_space,0.10780000000000001,0.1704,0.6326291079812207,spatial_model_estimated,382,selected,80,9,0.001,0.25344886724979476
-temporal_kk10,Europe,5500,human,0.0055,0.0028000000000000004,0.0083,4.19,human_climate_space,0.0083,0.1984,0.04183467741935484,spatial_model_estimated,385,selected,82,12,0.001,0.2777288576902641
-temporal_kk10,Europe,5500,climate,0.0594,0.009399999999999999,0.0688,34.75,human_climate_space,0.0688,0.1984,0.3467741935483871,spatial_model_estimated,385,selected,82,12,0.001,0.2777288576902641
-temporal_kk10,Europe,5500,space,0.116,0.005299999999999999,0.1213,61.26,human_climate_space,0.1213,0.1984,0.6113911290322581,spatial_model_estimated,385,selected,82,12,0.001,0.2777288576902641
-temporal_kk10,Europe,6000,human,0.007,-5.000000000000004e-4,0.0065,3.59,human_climate_space,0.0065,0.1807,0.03597122302158273,spatial_model_estimated,387,selected,81,6,0.001,0.23859604993860095
-temporal_kk10,Europe,6000,climate,0.0591,0.006000000000000005,0.0651,35.97,human_climate_space,0.0651,0.1807,0.36026563364692865,spatial_model_estimated,387,selected,81,6,0.001,0.23859604993860095
-temporal_kk10,Europe,6000,space,0.1054,0.003700000000000009,0.1091,60.28,human_climate_space,0.1091,0.1807,0.6037631433314886,spatial_model_estimated,387,selected,81,6,0.001,0.23859604993860095
-temporal_kk10,Europe,6500,human,0.0036,0.0033,0.0069,3.92,human_climate_space,0.0069,0.17579999999999998,0.03924914675767918,spatial_model_estimated,380,selected,80,7,0.001,0.2793772143779455
-temporal_kk10,Europe,6500,climate,0.0408,0.010599999999999998,0.0514,29.2,human_climate_space,0.0514,0.17579999999999998,0.29237770193401597,spatial_model_estimated,380,selected,80,7,0.001,0.2793772143779455
-temporal_kk10,Europe,6500,space,0.1122,0.005299999999999999,0.1175,66.76,human_climate_space,0.1175,0.17579999999999998,0.6683731513083049,spatial_model_estimated,380,selected,80,7,0.001,0.2793772143779455
-temporal_kk10,Europe,7000,human,0.0065,0.0018000000000000004,0.0083,5.25,human_climate_space,0.0083,0.1583,0.05243209096651927,spatial_model_estimated,388,selected,83,4,0.001,0.25096468442429987
-temporal_kk10,Europe,7000,climate,0.0399,0.015,0.0549,34.75,human_climate_space,0.0549,0.1583,0.3468098547062539,spatial_model_estimated,388,selected,83,4,0.001,0.25096468442429987
-temporal_kk10,Europe,7000,space,0.0849,0.0102,0.0951,60.19,human_climate_space,0.0951,0.1583,0.6007580543272268,spatial_model_estimated,388,selected,83,4,0.001,0.25096468442429987
-temporal_kk10,Europe,7500,human,0.0086,-0.0036,0.005,2.92,human_climate_space,0.005,0.1706,0.029308323563892145,spatial_model_estimated,383,selected,80,5,0.001,0.25818384545425643
-temporal_kk10,Europe,7500,climate,0.0556,0.009800000000000003,0.0654,38.25,human_climate_space,0.0654,0.1706,0.38335287221570924,spatial_model_estimated,383,selected,80,5,0.001,0.25818384545425643
-temporal_kk10,Europe,7500,space,0.0932,0.006999999999999992,0.1002,58.6,human_climate_space,0.1002,0.1706,0.5873388042203985,spatial_model_estimated,383,selected,80,5,0.001,0.25818384545425643
-temporal_kk10,Europe,8000,human,0.011,-0.0045,0.0065,4.36,human_climate_space,0.0065,0.14909999999999998,0.04359490274983233,spatial_model_estimated,376,selected,78,5,0.001,0.21074399703666702
-temporal_kk10,Europe,8000,climate,0.0758,9.999999999998899e-5,0.0759,50.94,human_climate_space,0.0759,0.14909999999999998,0.5090543259557344,spatial_model_estimated,376,selected,78,5,0.001,0.21074399703666702
-temporal_kk10,Europe,8000,space,0.0695,-0.002800000000000011,0.0667,44.77,human_climate_space,0.0667,0.14909999999999998,0.4473507712944333,spatial_model_estimated,376,selected,78,5,0.001,0.21074399703666702
-temporal_kk10,Latin America,2000,human,0.004,0.0089,0.0129,8.06,human_climate_space,0.0129,0.1598,0.08072590738423029,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.08901684220837414
-temporal_kk10,Latin America,2000,climate,0.138,0.008899999999999991,0.1469,91.81,human_climate_space,0.1469,0.1598,0.9192740926157698,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.08901684220837414
-temporal_kk10,Latin America,2000,space,NA,NA,0,NA,human_climate_space,0,0.1598,0,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.08901684220837414
-temporal_kk10,Latin America,2500,human,0.0132,0.0057,0.0189,11.81,human_climate_space,0.0189,0.1601,0.11805121798875703,no_spatial_terms_selected,79,no_terms_selected,10,0,0.002,0.11077757560349022
-temporal_kk10,Latin America,2500,climate,0.1354,0.0058,0.1412,88.25,human_climate_space,0.1412,0.1601,0.8819487820112429,no_spatial_terms_selected,79,no_terms_selected,10,0,0.002,0.11077757560349022
-temporal_kk10,Latin America,2500,space,NA,NA,0,NA,human_climate_space,0,0.1601,0,no_spatial_terms_selected,79,no_terms_selected,10,0,0.002,0.11077757560349022
-temporal_kk10,Latin America,3000,human,0.005,0.005999999999999999,0.011,6.25,human_climate_space,0.011,0.17570000000000002,0.06260671599317016,no_spatial_terms_selected,78,no_terms_selected,10,0,0.002,0.11229679133855275
-temporal_kk10,Latin America,3000,climate,0.1587,0.006000000000000005,0.1647,93.58,human_climate_space,0.1647,0.17570000000000002,0.9373932840068298,no_spatial_terms_selected,78,no_terms_selected,10,0,0.002,0.11229679133855275
-temporal_kk10,Latin America,3000,space,NA,NA,0,NA,human_climate_space,0,0.17570000000000002,0,no_spatial_terms_selected,78,no_terms_selected,10,0,0.002,0.11229679133855275
-temporal_kk10,Latin America,3500,human,0.0087,0.0074,0.0161,9.36,human_climate_space,0.0161,0.17200000000000001,0.0936046511627907,no_spatial_terms_selected,77,no_terms_selected,10,0,0.002,0.1132062549394931
-temporal_kk10,Latin America,3500,climate,0.1485,0.007400000000000018,0.1559,90.64,human_climate_space,0.1559,0.17200000000000001,0.9063953488372093,no_spatial_terms_selected,77,no_terms_selected,10,0,0.002,0.1132062549394931
-temporal_kk10,Latin America,3500,space,NA,NA,0,NA,human_climate_space,0,0.17200000000000001,0,no_spatial_terms_selected,77,no_terms_selected,10,0,0.002,0.1132062549394931
-temporal_kk10,Latin America,4000,human,8e-4,0.006999999999999999,0.0078,4.97,human_climate_space,0.0078,0.1574,0.04955527318932655,no_spatial_terms_selected,77,no_terms_selected,10,0,0.001,0.1336654533062559
-temporal_kk10,Latin America,4000,climate,0.1426,0.007000000000000006,0.1496,95.29,human_climate_space,0.1496,0.1574,0.9504447268106735,no_spatial_terms_selected,77,no_terms_selected,10,0,0.001,0.1336654533062559
-temporal_kk10,Latin America,4000,space,NA,NA,0,NA,human_climate_space,0,0.1574,0,no_spatial_terms_selected,77,no_terms_selected,10,0,0.001,0.1336654533062559
-temporal_kk10,Latin America,4500,human,0.0136,0.003400000000000002,0.017,8.63,human_climate_space,0.017,0.1972,0.08620689655172414,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.1343523458963115
-temporal_kk10,Latin America,4500,climate,0.1768,0.0033999999999999864,0.1802,91.47,human_climate_space,0.1802,0.1972,0.9137931034482759,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.1343523458963115
-temporal_kk10,Latin America,4500,space,NA,NA,0,NA,human_climate_space,0,0.1972,0,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.1343523458963115
-temporal_kk10,Latin America,5000,human,0.0158,0.0017000000000000001,0.0175,10.54,human_climate_space,0.0175,0.16570000000000001,0.1056125528062764,no_spatial_terms_selected,76,no_terms_selected,10,0,0.001,0.14571539430439218
-temporal_kk10,Latin America,5000,climate,0.1465,0.001700000000000007,0.1482,89.28,human_climate_space,0.1482,0.16570000000000001,0.8943874471937235,no_spatial_terms_selected,76,no_terms_selected,10,0,0.001,0.14571539430439218
-temporal_kk10,Latin America,5000,space,NA,NA,0,NA,human_climate_space,0,0.16570000000000001,0,no_spatial_terms_selected,76,no_terms_selected,10,0,0.001,0.14571539430439218
-temporal_kk10,Latin America,5500,human,0.0064,0.0033999999999999994,0.0098,6.53,human_climate_space,0.0098,0.1502,0.06524633821571238,no_spatial_terms_selected,78,no_terms_selected,10,0,0.001,0.17533915722854554
-temporal_kk10,Latin America,5500,climate,0.137,0.0033999999999999864,0.1404,93.6,human_climate_space,0.1404,0.1502,0.9347536617842876,no_spatial_terms_selected,78,no_terms_selected,10,0,0.001,0.17533915722854554
-temporal_kk10,Latin America,5500,space,NA,NA,0,NA,human_climate_space,0,0.1502,0,no_spatial_terms_selected,78,no_terms_selected,10,0,0.001,0.17533915722854554
-temporal_kk10,Latin America,6000,human,0.0075,-8.999999999999998e-4,0.0066,4.4,human_climate_space,0.0066,0.1504,0.043882978723404256,no_spatial_terms_selected,74,no_terms_selected,10,0,0.001,0.15182063936263723
-temporal_kk10,Latin America,6000,climate,0.1446,-7.999999999999952e-4,0.1438,95.87,human_climate_space,0.1438,0.1504,0.9561170212765958,no_spatial_terms_selected,74,no_terms_selected,10,0,0.001,0.15182063936263723
-temporal_kk10,Latin America,6000,space,NA,NA,0,NA,human_climate_space,0,0.1504,0,no_spatial_terms_selected,74,no_terms_selected,10,0,0.001,0.15182063936263723
-temporal_kk10,Latin America,6500,human,0.0236,-0.0109,0.0127,7.6,human_climate_space,0.0127,0.1669,0.07609346914319952,spatial_model_estimated,74,selected,10,1,0.001,0.11316135724701237
-temporal_kk10,Latin America,6500,climate,0.1552,-0.017600000000000005,0.1376,82.4,human_climate_space,0.1376,0.1669,0.8244457759137208,spatial_model_estimated,74,selected,10,1,0.001,0.11316135724701237
-temporal_kk10,Latin America,6500,space,0.0341,-0.017499999999999998,0.0166,9.94,human_climate_space,0.0166,0.1669,0.0994607549430797,spatial_model_estimated,74,selected,10,1,0.001,0.11316135724701237
-temporal_kk10,Latin America,7000,human,0.0091,-0.0041,0.005,4.42,human_climate_space,0.005,0.1133,0.0441306266548985,no_spatial_terms_selected,73,no_terms_selected,10,0,0.004,0.09654323922559427
-temporal_kk10,Latin America,7000,climate,0.1124,-0.004100000000000006,0.1083,95.84,human_climate_space,0.1083,0.1133,0.9558693733451015,no_spatial_terms_selected,73,no_terms_selected,10,0,0.004,0.09654323922559427
-temporal_kk10,Latin America,7000,space,NA,NA,0,NA,human_climate_space,0,0.1133,0,no_spatial_terms_selected,73,no_terms_selected,10,0,0.004,0.09654323922559427
-temporal_kk10,Latin America,7500,human,0.0061,-0.0034000000000000002,0.0027,2.6,human_climate_space,0.0027,0.10439999999999999,0.025862068965517244,no_spatial_terms_selected,73,no_terms_selected,9,0,0.016,0.07813302227157737
-temporal_kk10,Latin America,7500,climate,0.1051,-0.0034000000000000002,0.1017,97.79,human_climate_space,0.1017,0.10439999999999999,0.9741379310344828,no_spatial_terms_selected,73,no_terms_selected,9,0,0.016,0.07813302227157737
-temporal_kk10,Latin America,7500,space,NA,NA,0,NA,human_climate_space,0,0.10439999999999999,0,no_spatial_terms_selected,73,no_terms_selected,9,0,0.016,0.07813302227157737
-temporal_kk10,Latin America,8000,human,0.0204,-0.009000000000000001,0.0114,8.03,human_climate_space,0.0114,0.1415,0.08056537102473499,no_spatial_terms_selected,67,no_terms_selected,8,0,0.013,0.07824159444217915
-temporal_kk10,Latin America,8000,climate,0.1392,-0.009099999999999997,0.1301,91.62,human_climate_space,0.1301,0.1415,0.9194346289752651,no_spatial_terms_selected,67,no_terms_selected,8,0,0.013,0.07824159444217915
-temporal_kk10,Latin America,8000,space,NA,NA,0,NA,human_climate_space,0,0.1415,0,no_spatial_terms_selected,67,no_terms_selected,8,0,0.013,0.07824159444217915
-temporal_kk10,North America,2000,human,0.0245,0.008199999999999999,0.0327,16.6,human_climate_space,0.0327,0.1973,0.16573745565129244,spatial_model_estimated,537,selected,128,4,0.001,0.20042861151423208
-temporal_kk10,North America,2000,climate,0.0353,0.035,0.0703,35.69,human_climate_space,0.0703,0.1973,0.35631018753167765,spatial_model_estimated,537,selected,128,4,0.001,0.20042861151423208
-temporal_kk10,North America,2000,space,0.0747,0.019599999999999992,0.0943,47.87,human_climate_space,0.0943,0.1973,0.47795235681702986,spatial_model_estimated,537,selected,128,4,0.001,0.20042861151423208
-temporal_kk10,North America,2500,human,0.0307,0.0063999999999999994,0.0371,17.18,human_climate_space,0.0371,0.2159,0.17183881426586384,spatial_model_estimated,531,selected,126,5,0.001,0.22035219512316606
-temporal_kk10,North America,2500,climate,0.0321,0.0389,0.071,32.87,human_climate_space,0.071,0.2159,0.3288559518295507,spatial_model_estimated,531,selected,126,5,0.001,0.22035219512316606
-temporal_kk10,North America,2500,space,0.0896,0.018200000000000008,0.10780000000000001,49.91,human_climate_space,0.10780000000000001,0.2159,0.4993052339045855,spatial_model_estimated,531,selected,126,5,0.001,0.22035219512316606
-temporal_kk10,North America,3000,human,0.014,0.010400000000000001,0.0244,13.05,human_climate_space,0.0244,0.1866,0.1307609860664523,spatial_model_estimated,530,selected,127,3,0.001,0.1932852711268993
-temporal_kk10,North America,3000,climate,0.0662,0.020600000000000007,0.0868,46.42,human_climate_space,0.0868,0.1866,0.4651661307609861,spatial_model_estimated,530,selected,127,3,0.001,0.1932852711268993
-temporal_kk10,North America,3000,space,0.0668,0.008599999999999997,0.0754,40.32,human_climate_space,0.0754,0.1866,0.4040728831725616,spatial_model_estimated,530,selected,127,3,0.001,0.1932852711268993
-temporal_kk10,North America,3500,human,0.0276,0.004700000000000003,0.0323,17.75,human_climate_space,0.0323,0.1824,0.17708333333333334,spatial_model_estimated,534,selected,127,3,0.001,0.20057502883161282
-temporal_kk10,North America,3500,climate,0.0198,0.044300000000000006,0.0641,35.22,human_climate_space,0.0641,0.1824,0.3514254385964912,spatial_model_estimated,534,selected,127,3,0.001,0.20057502883161282
-temporal_kk10,North America,3500,space,0.0605,0.025499999999999995,0.086,47.25,human_climate_space,0.086,0.1824,0.4714912280701754,spatial_model_estimated,534,selected,127,3,0.001,0.20057502883161282
-temporal_kk10,North America,4000,human,0.0259,0.0025000000000000022,0.0284,14.95,human_climate_space,0.0284,0.1895,0.14986807387862797,spatial_model_estimated,542,selected,129,4,0.001,0.22025288287094835
-temporal_kk10,North America,4000,climate,0.0198,0.03849999999999999,0.0583,30.68,human_climate_space,0.0583,0.1895,0.30765171503957783,spatial_model_estimated,542,selected,129,4,0.001,0.22025288287094835
-temporal_kk10,North America,4000,space,0.0817,0.021100000000000008,0.1028,54.11,human_climate_space,0.1028,0.1895,0.5424802110817942,spatial_model_estimated,542,selected,129,4,0.001,0.22025288287094835
-temporal_kk10,North America,4500,human,0.018,0.0095000000000000015,0.0275,14.86,human_climate_space,0.0275,0.18510000000000001,0.14856834143706105,spatial_model_estimated,538,selected,129,3,0.001,0.2078397116338253
-temporal_kk10,North America,4500,climate,0.0341,0.035800000000000005,0.0699,37.78,human_climate_space,0.0699,0.18510000000000001,0.37763371150729336,spatial_model_estimated,538,selected,129,3,0.001,0.2078397116338253
-temporal_kk10,North America,4500,space,0.0694,0.018299999999999997,0.0877,47.41,human_climate_space,0.0877,0.18510000000000001,0.47379794705564554,spatial_model_estimated,538,selected,129,3,0.001,0.2078397116338253
-temporal_kk10,North America,5000,human,0.0276,0.004299999999999998,0.0319,16.61,human_climate_space,0.0319,0.1918,0.16631908237747653,spatial_model_estimated,536,selected,128,4,0.001,0.20438276277748368
-temporal_kk10,North America,5000,climate,0.0201,0.0434,0.0635,33.07,human_climate_space,0.0635,0.1918,0.3310740354535975,spatial_model_estimated,536,selected,128,4,0.001,0.20438276277748368
-temporal_kk10,North America,5000,space,0.073,0.023400000000000004,0.0964,50.21,human_climate_space,0.0964,0.1918,0.502606882168926,spatial_model_estimated,536,selected,128,4,0.001,0.20438276277748368
-temporal_kk10,North America,5500,human,0.0165,0.0057,0.0222,13.45,human_climate_space,0.0222,0.1654,0.13422007255139057,spatial_model_estimated,541,selected,129,3,0.001,0.17693198367946883
-temporal_kk10,North America,5500,climate,0.033,0.03,0.063,38.18,human_climate_space,0.063,0.1654,0.38089480048367597,spatial_model_estimated,541,selected,129,3,0.001,0.17693198367946883
-temporal_kk10,North America,5500,space,0.0608,0.019399999999999994,0.0802,48.61,human_climate_space,0.0802,0.1654,0.48488512696493347,spatial_model_estimated,541,selected,129,3,0.001,0.17693198367946883
-temporal_kk10,North America,6000,human,0.015,0.0052,0.0202,10.98,human_climate_space,0.0202,0.18430000000000002,0.10960390667390123,spatial_model_estimated,532,selected,129,4,0.001,0.20080016489537444
-temporal_kk10,North America,6000,climate,0.0347,0.0313,0.066,35.87,human_climate_space,0.066,0.18430000000000002,0.35811177428106344,spatial_model_estimated,532,selected,129,4,0.001,0.20080016489537444
-temporal_kk10,North America,6000,space,0.0764,0.02170000000000001,0.0981,53.32,human_climate_space,0.0981,0.18430000000000002,0.5322843190450353,spatial_model_estimated,532,selected,129,4,0.001,0.20080016489537444
-temporal_kk10,North America,6500,human,0.0134,0.0043,0.0177,9.27,human_climate_space,0.0177,0.19140000000000001,0.09247648902821316,spatial_model_estimated,540,selected,130,5,0.001,0.19285661482251126
-temporal_kk10,North America,6500,climate,0.0281,0.038500000000000006,0.0666,34.87,human_climate_space,0.0666,0.19140000000000001,0.34796238244514105,spatial_model_estimated,540,selected,130,5,0.001,0.19285661482251126
-temporal_kk10,North America,6500,space,0.0808,0.026300000000000004,0.1071,56.07,human_climate_space,0.1071,0.19140000000000001,0.5595611285266457,spatial_model_estimated,540,selected,130,5,0.001,0.19285661482251126
-temporal_kk10,North America,7000,human,0.0109,0.0029,0.0138,7.19,human_climate_space,0.0138,0.1918,0.07194994786235662,spatial_model_estimated,537,selected,128,6,0.001,0.20292286486402022
-temporal_kk10,North America,7000,climate,0.0308,0.0365,0.0673,35.05,human_climate_space,0.0673,0.1918,0.35088633993743484,spatial_model_estimated,537,selected,128,6,0.001,0.20292286486402022
-temporal_kk10,North America,7000,space,0.0858,0.024900000000000005,0.1107,57.66,human_climate_space,0.1107,0.1918,0.5771637122002086,spatial_model_estimated,537,selected,128,6,0.001,0.20292286486402022
-temporal_kk10,North America,7500,human,9e-4,0.0016,0.0025,1.45,human_climate_space,0.0025,0.1728,0.014467592592592593,spatial_model_estimated,539,selected,129,5,0.001,0.20466798508381268
-temporal_kk10,North America,7500,climate,0.0235,0.0333,0.0568,32.83,human_climate_space,0.0568,0.1728,0.3287037037037037,spatial_model_estimated,539,selected,129,5,0.001,0.20466798508381268
-temporal_kk10,North America,7500,space,0.0805,0.033,0.1135,65.61,human_climate_space,0.1135,0.1728,0.6568287037037037,spatial_model_estimated,539,selected,129,5,0.001,0.20466798508381268
-temporal_kk10,North America,8000,human,0.0055,0.0037999999999999996,0.0093,4.97,human_climate_space,0.0093,0.1871,0.04970603955104222,spatial_model_estimated,529,selected,126,5,0.001,0.1870519245487351
-temporal_kk10,North America,8000,climate,0.0386,0.0356,0.0742,39.68,human_climate_space,0.0742,0.1871,0.3965793693212186,spatial_model_estimated,529,selected,126,5,0.001,0.1870519245487351
-temporal_kk10,North America,8000,space,0.0795,0.024099999999999996,0.1036,55.4,human_climate_space,0.1036,0.1871,0.5537145911277392,spatial_model_estimated,529,selected,126,5,0.001,0.1870519245487351
-temporal_kk10,Oceania,2000,human,0.0156,0.011700000000000002,0.0273,30,human_climate_space,0.0273,0.09100000000000001,0.3,no_spatial_terms_selected,37,no_terms_selected,5,0,0.012,0.10914265631287468
-temporal_kk10,Oceania,2000,climate,0.052,0.011700000000000009,0.0637,70,human_climate_space,0.0637,0.09100000000000001,0.7,no_spatial_terms_selected,37,no_terms_selected,5,0,0.012,0.10914265631287468
-temporal_kk10,Oceania,2000,space,NA,NA,0,NA,human_climate_space,0,0.09100000000000001,0,no_spatial_terms_selected,37,no_terms_selected,5,0,0.012,0.10914265631287468
-temporal_kk10,Oceania,2500,human,0.0077,0.010799999999999999,0.0185,10,human_climate_space,0.0185,0.18539999999999998,0.09978425026968717,no_spatial_terms_selected,36,no_spatial_signal,4,0,0.257,0.022888934532866778
-temporal_kk10,Oceania,2500,climate,0.1561,0.010800000000000004,0.1669,90.22,human_climate_space,0.1669,0.18539999999999998,0.9002157497303129,no_spatial_terms_selected,36,no_spatial_signal,4,0,0.257,0.022888934532866778
-temporal_kk10,Oceania,2500,space,NA,NA,0,NA,human_climate_space,0,0.18539999999999998,0,no_spatial_terms_selected,36,no_spatial_signal,4,0,0.257,0.022888934532866778
-temporal_kk10,Oceania,3000,human,0.0177,-0.0057,0.012,4.94,human_climate_space,0.012,0.2434,0.049301561216105176,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.276,0.022527289638131553
-temporal_kk10,Oceania,3000,climate,0.2371,-0.005700000000000011,0.2314,95.23,human_climate_space,0.2314,0.2434,0.9506984387838948,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.276,0.022527289638131553
-temporal_kk10,Oceania,3000,space,NA,NA,0,NA,human_climate_space,0,0.2434,0,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.276,0.022527289638131553
-temporal_kk10,Oceania,3500,human,-0.0035,0.0026,-9e-4,-0.35,human_climate_space,0,0.2614,0,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.102,0.05754723482845436
-temporal_kk10,Oceania,3500,climate,0.2588,0.0026000000000000467,0.2614,100.54,human_climate_space,0.2614,0.2614,1,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.102,0.05754723482845436
-temporal_kk10,Oceania,3500,space,NA,NA,0,NA,human_climate_space,0,0.2614,0,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.102,0.05754723482845436
-temporal_kk10,Oceania,4000,human,-0.0012,-0.0079,-0.0091,-4.67,human_climate_space,0,0.2041,0,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.455,-4.4040958829039134e-4
-temporal_kk10,Oceania,4000,climate,0.212,-0.00789999999999999,0.2041,104.67,human_climate_space,0.2041,0.2041,1,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.455,-4.4040958829039134e-4
-temporal_kk10,Oceania,4000,space,NA,NA,0,NA,human_climate_space,0,0.2041,0,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.455,-4.4040958829039134e-4
-temporal_kk10,Oceania,4500,human,-0.0141,0.006699999999999999,-0.0074,-3.52,human_climate_space,0,0.2172,0,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.172,0.04186223481007734
-temporal_kk10,Oceania,4500,climate,0.2105,0.0067000000000000115,0.2172,103.43,human_climate_space,0.2172,0.2172,1,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.172,0.04186223481007734
-temporal_kk10,Oceania,4500,space,NA,NA,0,NA,human_climate_space,0,0.2172,0,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.172,0.04186223481007734
-temporal_kk10,Oceania,5000,human,-0.0027,-0.0037,-0.0064,-3.93,human_climate_space,0,0.1691,0,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.15,0.047035051026644514
-temporal_kk10,Oceania,5000,climate,0.1729,-0.003799999999999998,0.1691,103.74,human_climate_space,0.1691,0.1691,1,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.15,0.047035051026644514
-temporal_kk10,Oceania,5000,space,NA,NA,0,NA,human_climate_space,0,0.1691,0,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.15,0.047035051026644514
-temporal_kk10,Oceania,5500,human,0.015,-0.0109,0.0041,2.11,human_climate_space,0.0041,0.1939,0.021144920061887573,no_spatial_terms_selected,37,no_spatial_signal,5,0,0.213,0.030082111862001826
-temporal_kk10,Oceania,5500,climate,0.2007,-0.010899999999999993,0.1898,97.84,human_climate_space,0.1898,0.1939,0.9788550799381125,no_spatial_terms_selected,37,no_spatial_signal,5,0,0.213,0.030082111862001826
-temporal_kk10,Oceania,5500,space,NA,NA,0,NA,human_climate_space,0,0.1939,0,no_spatial_terms_selected,37,no_spatial_signal,5,0,0.213,0.030082111862001826
-temporal_kk10,Oceania,6000,human,0.0012,-0.0046,-0.0034,-2.38,human_climate_space,0,0.1465,0,no_spatial_terms_selected,36,no_spatial_signal,5,0,0.205,0.03583439087869411
-temporal_kk10,Oceania,6000,climate,0.1511,-0.004600000000000021,0.1465,102.45,human_climate_space,0.1465,0.1465,1,no_spatial_terms_selected,36,no_spatial_signal,5,0,0.205,0.03583439087869411
-temporal_kk10,Oceania,6000,space,NA,NA,0,NA,human_climate_space,0,0.1465,0,no_spatial_terms_selected,36,no_spatial_signal,5,0,0.205,0.03583439087869411
-temporal_kk10,Oceania,6500,human,0.004,0.0037,0.0077,5.35,human_climate_space,0.0077,0.1444,0.053324099722991694,no_spatial_terms_selected,35,no_spatial_signal,5,0,0.084,0.06685700966496488
-temporal_kk10,Oceania,6500,climate,0.1331,0.003599999999999992,0.1367,94.93,human_climate_space,0.1367,0.1444,0.9466759002770082,no_spatial_terms_selected,35,no_spatial_signal,5,0,0.084,0.06685700966496488
-temporal_kk10,Oceania,6500,space,NA,NA,0,NA,human_climate_space,0,0.1444,0,no_spatial_terms_selected,35,no_spatial_signal,5,0,0.084,0.06685700966496488
-temporal_kk10,Oceania,7000,human,-0.0115,0.0060999999999999995,-0.0054,-7.61,human_climate_space,0,0.0765,0,no_spatial_terms_selected,33,no_terms_selected,5,0,0.013,0.14052158607956078
-temporal_kk10,Oceania,7000,climate,0.0704,0.006099999999999994,0.0765,107.75,human_climate_space,0.0765,0.0765,1,no_spatial_terms_selected,33,no_terms_selected,5,0,0.013,0.14052158607956078
-temporal_kk10,Oceania,7000,space,NA,NA,0,NA,human_climate_space,0,0.0765,0,no_spatial_terms_selected,33,no_terms_selected,5,0,0.013,0.14052158607956078
-temporal_kk10,Oceania,7500,human,0.0166,-0.020900000000000002,-0.0043,-2.69,human_climate_space,0,0.1647,0,spatial_model_estimated,33,selected,5,1,0.002,0.19771448554799376
-temporal_kk10,Oceania,7500,climate,0.1801,-0.04100000000000001,0.1391,86.94,human_climate_space,0.1391,0.1647,0.8445658773527626,spatial_model_estimated,33,selected,5,1,0.002,0.19771448554799376
-temporal_kk10,Oceania,7500,space,0.0677,-0.0421,0.0256,16,human_climate_space,0.0256,0.1647,0.15543412264723738,spatial_model_estimated,33,selected,5,1,0.002,0.19771448554799376
-temporal_kk10,Oceania,8000,human,0.0242,-0.0219,0.0023,1.65,human_climate_space,0.0023,0.13949999999999999,0.016487455197132617,spatial_model_estimated,31,selected,5,1,0.009,0.16571453144925496
-temporal_kk10,Oceania,8000,climate,0.1686,-0.03340000000000001,0.1352,97.27,human_climate_space,0.1352,0.13949999999999999,0.9691756272401434,spatial_model_estimated,31,selected,5,1,0.009,0.16571453144925496
-temporal_kk10,Oceania,8000,space,0.0226,-0.0206,0.002,1.44,human_climate_space,0.002,0.13949999999999999,0.014336917562724016,spatial_model_estimated,31,selected,5,1,0.009,0.16571453144925496
+temporal_kk10,Asia,2000,human,-0.0031,0.0082,0.0051,3.45,human_climate_space,0.0051,0.148,0.03445945945945946,no_spatial_terms_selected,110,no_spatial_signal,27,0,0.167,0.037216840804320084
+temporal_kk10,Asia,2000,climate,0.1347,0.008200000000000013,0.1429,96.55,human_climate_space,0.1429,0.148,0.9655405405405406,no_spatial_terms_selected,110,no_spatial_signal,27,0,0.167,0.037216840804320084
+temporal_kk10,Asia,2000,space,NA,NA,0,NA,human_climate_space,0,0.148,0,no_spatial_terms_selected,110,no_spatial_signal,27,0,0.167,0.037216840804320084
+temporal_kk10,Asia,2500,human,-0.0039,0.0021,-0.0018,-1.08,human_climate_space,0,0.1681,0,no_spatial_terms_selected,110,no_spatial_signal,27,0,0.143,0.03769059804944552
+temporal_kk10,Asia,2500,climate,0.1659,0.0022000000000000075,0.1681,101.27,human_climate_space,0.1681,0.1681,1,no_spatial_terms_selected,110,no_spatial_signal,27,0,0.143,0.03769059804944552
+temporal_kk10,Asia,2500,space,NA,NA,0,NA,human_climate_space,0,0.1681,0,no_spatial_terms_selected,110,no_spatial_signal,27,0,0.143,0.03769059804944552
+temporal_kk10,Asia,3000,human,-0.0033,0.0025,-8e-4,-0.44,human_climate_space,0,0.184,0,no_spatial_terms_selected,111,no_spatial_signal,26,0,0.163,0.036369239456726876
+temporal_kk10,Asia,3000,climate,0.1815,0.0025000000000000022,0.184,100.55,human_climate_space,0.184,0.184,1,no_spatial_terms_selected,111,no_spatial_signal,26,0,0.163,0.036369239456726876
+temporal_kk10,Asia,3000,space,NA,NA,0,NA,human_climate_space,0,0.184,0,no_spatial_terms_selected,111,no_spatial_signal,26,0,0.163,0.036369239456726876
+temporal_kk10,Asia,3500,human,0.001,7.999999999999999e-4,0.0018,1.03,human_climate_space,0.0018,0.1736,0.010368663594470046,no_spatial_terms_selected,111,no_spatial_signal,26,0,0.242,0.02593893432078076
+temporal_kk10,Asia,3500,climate,0.171,7.999999999999952e-4,0.1718,98.74,human_climate_space,0.1718,0.1736,0.98963133640553,no_spatial_terms_selected,111,no_spatial_signal,26,0,0.242,0.02593893432078076
+temporal_kk10,Asia,3500,space,NA,NA,0,NA,human_climate_space,0,0.1736,0,no_spatial_terms_selected,111,no_spatial_signal,26,0,0.242,0.02593893432078076
+temporal_kk10,Asia,4000,human,0.0061,-8.000000000000004e-4,0.0053,3.19,human_climate_space,0.0053,0.1663,0.03187011425135298,no_spatial_terms_selected,111,no_terms_selected,26,0,0.044,0.06736484691030831
+temporal_kk10,Asia,4000,climate,0.1619,-8.999999999999841e-4,0.161,96.99,human_climate_space,0.161,0.1663,0.968129885748647,no_spatial_terms_selected,111,no_terms_selected,26,0,0.044,0.06736484691030831
+temporal_kk10,Asia,4000,space,NA,NA,0,NA,human_climate_space,0,0.1663,0,no_spatial_terms_selected,111,no_terms_selected,26,0,0.044,0.06736484691030831
+temporal_kk10,Asia,4500,human,0.0058,-9.99999999999994e-5,0.0057,3.22,human_climate_space,0.0057,0.1769,0.0322215941209723,spatial_model_estimated,111,selected,26,1,0.029,0.07290789551723786
+temporal_kk10,Asia,4500,climate,0.1153,0.023599999999999996,0.1389,78.47,human_climate_space,0.1389,0.1769,0.7851893725268513,spatial_model_estimated,111,selected,26,1,0.029,0.07290789551723786
+temporal_kk10,Asia,4500,space,0.0089,0.023400000000000004,0.0323,18.25,human_climate_space,0.0323,0.1769,0.18258903335217638,spatial_model_estimated,111,selected,26,1,0.029,0.07290789551723786
+temporal_kk10,Asia,5000,human,0.006,-0.0014000000000000002,0.0046,2.61,human_climate_space,0.0046,0.1758,0.026166097838452786,spatial_model_estimated,111,selected,26,1,0.038,0.06319408956234929
+temporal_kk10,Asia,5000,climate,0.1061,0.025499999999999995,0.1316,74.77,human_climate_space,0.1316,0.1758,0.7485779294653014,spatial_model_estimated,111,selected,26,1,0.038,0.06319408956234929
+temporal_kk10,Asia,5000,space,0.0133,0.026300000000000004,0.0396,22.5,human_climate_space,0.0396,0.1758,0.22525597269624573,spatial_model_estimated,111,selected,26,1,0.038,0.06319408956234929
+temporal_kk10,Asia,5500,human,0.0019,3.9999999999999996e-4,0.0023,1.38,human_climate_space,0.0023,0.16690000000000002,0.013780707010185737,spatial_model_estimated,111,selected,26,1,0.028,0.07042299009515451
+temporal_kk10,Asia,5500,climate,0.1082,0.021000000000000005,0.1292,77.37,human_climate_space,0.1292,0.16690000000000002,0.774116237267825,spatial_model_estimated,111,selected,26,1,0.028,0.07042299009515451
+temporal_kk10,Asia,5500,space,0.0152,0.020200000000000003,0.0354,21.2,human_climate_space,0.0354,0.16690000000000002,0.2121030557219892,spatial_model_estimated,111,selected,26,1,0.028,0.07042299009515451
+temporal_kk10,Asia,6000,human,0.0021,7.999999999999999e-4,0.0029,1.87,human_climate_space,0.0029,0.15510000000000002,0.01869761444229529,no_spatial_terms_selected,111,no_spatial_signal,26,0,0.068,0.05124791043509824
+temporal_kk10,Asia,6000,climate,0.1514,7.999999999999952e-4,0.1522,98.19,human_climate_space,0.1522,0.15510000000000002,0.9813023855577047,no_spatial_terms_selected,111,no_spatial_signal,26,0,0.068,0.05124791043509824
+temporal_kk10,Asia,6000,space,NA,NA,0,NA,human_climate_space,0,0.15510000000000002,0,no_spatial_terms_selected,111,no_spatial_signal,26,0,0.068,0.05124791043509824
+temporal_kk10,Asia,6500,human,9e-4,0.001,0.0019,1.51,human_climate_space,0.0019,0.12610000000000002,0.015067406819984138,no_spatial_terms_selected,106,no_spatial_signal,24,0,0.393,0.01062331734923061
+temporal_kk10,Asia,6500,climate,0.1232,0.0010000000000000009,0.1242,98.57,human_climate_space,0.1242,0.12610000000000002,0.9849325931800158,no_spatial_terms_selected,106,no_spatial_signal,24,0,0.393,0.01062331734923061
+temporal_kk10,Asia,6500,space,NA,NA,0,NA,human_climate_space,0,0.12610000000000002,0,no_spatial_terms_selected,106,no_spatial_signal,24,0,0.393,0.01062331734923061
+temporal_kk10,Asia,7000,human,0,0.0011,0.0011,0.9,human_climate_space,0.0011,0.1217,0.009038619556285949,no_spatial_terms_selected,103,no_spatial_signal,24,0,0.307,0.017119042833676823
+temporal_kk10,Asia,7000,climate,0.1196,0.0010000000000000009,0.1206,98.85,human_climate_space,0.1206,0.1217,0.9909613804437141,no_spatial_terms_selected,103,no_spatial_signal,24,0,0.307,0.017119042833676823
+temporal_kk10,Asia,7000,space,NA,NA,0,NA,human_climate_space,0,0.1217,0,no_spatial_terms_selected,103,no_spatial_signal,24,0,0.307,0.017119042833676823
+temporal_kk10,Asia,7500,human,6e-4,0.0015,0.0021,1.46,human_climate_space,0.0021,0.14379999999999998,0.014603616133518777,no_spatial_terms_selected,101,no_spatial_signal,22,0,0.195,0.02887557366320126
+temporal_kk10,Asia,7500,climate,0.1401,0.0015999999999999903,0.1417,98.4,human_climate_space,0.1417,0.14379999999999998,0.9853963838664813,no_spatial_terms_selected,101,no_spatial_signal,22,0,0.195,0.02887557366320126
+temporal_kk10,Asia,7500,space,NA,NA,0,NA,human_climate_space,0,0.14379999999999998,0,no_spatial_terms_selected,101,no_spatial_signal,22,0,0.195,0.02887557366320126
+temporal_kk10,Asia,8000,human,-5e-4,4e-4,-1e-4,-0.06,human_climate_space,0,0.1601,0,no_spatial_terms_selected,97,no_spatial_signal,22,0,0.224,0.024972194552176696
+temporal_kk10,Asia,8000,climate,0.1597,3.999999999999837e-4,0.1601,100.06,human_climate_space,0.1601,0.1601,1,no_spatial_terms_selected,97,no_spatial_signal,22,0,0.224,0.024972194552176696
+temporal_kk10,Asia,8000,space,NA,NA,0,NA,human_climate_space,0,0.1601,0,no_spatial_terms_selected,97,no_spatial_signal,22,0,0.224,0.024972194552176696
+temporal_kk10,Europe,2000,human,0.0166,0.0219,0.0385,18.33,human_climate_space,0.0385,0.2096,0.18368320610687022,spatial_model_estimated,395,selected,83,11,0.001,0.21368029306630276
+temporal_kk10,Europe,2000,climate,0.0411,0.0211,0.0622,29.62,human_climate_space,0.0622,0.2096,0.29675572519083965,spatial_model_estimated,395,selected,83,11,0.001,0.21368029306630276
+temporal_kk10,Europe,2000,space,0.0907,0.018199999999999994,0.1089,51.86,human_climate_space,0.1089,0.2096,0.51956106870229,spatial_model_estimated,395,selected,83,11,0.001,0.21368029306630276
+temporal_kk10,Europe,2500,human,0.0186,0.016300000000000002,0.0349,20.9,human_climate_space,0.0349,0.16670000000000001,0.20935812837432513,spatial_model_estimated,395,selected,83,10,0.001,0.2183327783840645
+temporal_kk10,Europe,2500,climate,0.0472,0.012400000000000001,0.0596,35.69,human_climate_space,0.0596,0.16670000000000001,0.35752849430113975,spatial_model_estimated,395,selected,83,10,0.001,0.2183327783840645
+temporal_kk10,Europe,2500,space,0.0705,0.001700000000000007,0.0722,43.23,human_climate_space,0.0722,0.16670000000000001,0.43311337732453503,spatial_model_estimated,395,selected,83,10,0.001,0.2183327783840645
+temporal_kk10,Europe,3000,human,0,0.0132,0.0132,8.8,human_climate_space,0.0132,0.1502,0.08788282290279627,spatial_model_estimated,395,selected,83,7,0.001,0.2237100315704238
+temporal_kk10,Europe,3000,climate,0.0446,0.006100000000000001,0.0507,33.8,human_climate_space,0.0507,0.1502,0.3375499334221039,spatial_model_estimated,395,selected,83,7,0.001,0.2237100315704238
+temporal_kk10,Europe,3000,space,0.0817,0.004600000000000007,0.0863,57.53,human_climate_space,0.0863,0.1502,0.5745672436750999,spatial_model_estimated,395,selected,83,7,0.001,0.2237100315704238
+temporal_kk10,Europe,3500,human,0.0023,0.0102,0.0125,6.65,human_climate_space,0.0125,0.1878,0.06656017039403621,spatial_model_estimated,395,selected,83,10,0.001,0.2817054539214354
+temporal_kk10,Europe,3500,climate,0.0607,-0.0012999999999999956,0.0594,31.6,human_climate_space,0.0594,0.1878,0.31629392971246006,spatial_model_estimated,395,selected,83,10,0.001,0.2817054539214354
+temporal_kk10,Europe,3500,space,0.1206,-0.004699999999999996,0.1159,61.65,human_climate_space,0.1159,0.1878,0.6171458998935038,spatial_model_estimated,395,selected,83,10,0.001,0.2817054539214354
+temporal_kk10,Europe,4000,human,0.0029,0.0112,0.0141,6.95,human_climate_space,0.0141,0.20309999999999997,0.06942392909896604,spatial_model_estimated,395,selected,83,12,0.001,0.2507644320295478
+temporal_kk10,Europe,4000,climate,0.0747,-3.000000000000086e-4,0.0744,36.65,human_climate_space,0.0744,0.20309999999999997,0.3663220088626293,spatial_model_estimated,395,selected,83,12,0.001,0.2507644320295478
+temporal_kk10,Europe,4000,space,0.1219,-0.007300000000000001,0.1146,56.45,human_climate_space,0.1146,0.20309999999999997,0.5642540620384048,spatial_model_estimated,395,selected,83,12,0.001,0.2507644320295478
+temporal_kk10,Europe,4500,human,9e-4,0.0117,0.0126,6.63,human_climate_space,0.0126,0.1897,0.06642066420664207,spatial_model_estimated,395,selected,83,10,0.001,0.2660304539191962
+temporal_kk10,Europe,4500,climate,0.054,0.013400000000000002,0.0674,35.47,human_climate_space,0.0674,0.1897,0.3552978386926726,spatial_model_estimated,395,selected,83,10,0.001,0.2660304539191962
+temporal_kk10,Europe,4500,space,0.1026,0.007100000000000009,0.1097,57.74,human_climate_space,0.1097,0.1897,0.5782814971006853,spatial_model_estimated,395,selected,83,10,0.001,0.2660304539191962
+temporal_kk10,Europe,5000,human,0.0012,0.0086,0.0098,5.94,human_climate_space,0.0098,0.1648,0.05946601941747572,spatial_model_estimated,395,selected,83,8,0.001,0.2527524269097635
+temporal_kk10,Europe,5000,climate,0.0409,0.011799999999999998,0.0527,31.94,human_climate_space,0.0527,0.1648,0.31978155339805825,spatial_model_estimated,395,selected,83,8,0.001,0.2527524269097635
+temporal_kk10,Europe,5000,space,0.0946,0.0076999999999999985,0.1023,62,human_climate_space,0.1023,0.1648,0.620752427184466,spatial_model_estimated,395,selected,83,8,0.001,0.2527524269097635
+temporal_kk10,Europe,5500,human,0.0141,-0.0017999999999999995,0.0123,6.41,human_climate_space,0.0123,0.1925,0.0638961038961039,spatial_model_estimated,395,selected,83,10,0.001,0.28043714189663904
+temporal_kk10,Europe,5500,climate,0.058,0.007199999999999991,0.0652,33.96,human_climate_space,0.0652,0.1925,0.33870129870129867,spatial_model_estimated,395,selected,83,10,0.001,0.28043714189663904
+temporal_kk10,Europe,5500,space,0.1171,-0.0020999999999999908,0.115,59.9,human_climate_space,0.115,0.1925,0.5974025974025974,spatial_model_estimated,395,selected,83,10,0.001,0.28043714189663904
+temporal_kk10,Europe,6000,human,0.0016,0.0042,0.0058,3.58,human_climate_space,0.0058,0.1622,0.03575832305795314,spatial_model_estimated,394,selected,83,6,0.001,0.24628679641021078
+temporal_kk10,Europe,6000,climate,0.0654,0.004400000000000001,0.0698,43.09,human_climate_space,0.0698,0.1622,0.43033292231812575,spatial_model_estimated,394,selected,83,6,0.001,0.24628679641021078
+temporal_kk10,Europe,6000,space,0.0868,-2.0000000000000573e-4,0.0866,53.46,human_climate_space,0.0866,0.1622,0.5339087546239211,spatial_model_estimated,394,selected,83,6,0.001,0.24628679641021078
+temporal_kk10,Europe,6500,human,0.0057,0.0014000000000000002,0.0071,4.23,human_climate_space,0.0071,0.1675,0.042388059701492536,spatial_model_estimated,393,selected,83,7,0.001,0.2766138243979561
+temporal_kk10,Europe,6500,climate,0.0568,0.0022999999999999965,0.0591,35.18,human_climate_space,0.0591,0.1675,0.35283582089552235,spatial_model_estimated,393,selected,83,7,0.001,0.2766138243979561
+temporal_kk10,Europe,6500,space,0.1039,-0.002600000000000005,0.1013,60.3,human_climate_space,0.1013,0.1675,0.604776119402985,spatial_model_estimated,393,selected,83,7,0.001,0.2766138243979561
+temporal_kk10,Europe,7000,human,0.0115,-0.0014999999999999996,0.01,5.95,human_climate_space,0.01,0.1675,0.05970149253731343,spatial_model_estimated,394,selected,83,5,0.001,0.2583281079465165
+temporal_kk10,Europe,7000,climate,0.0411,0.0131,0.0542,32.26,human_climate_space,0.0542,0.1675,0.32358208955223877,spatial_model_estimated,394,selected,83,5,0.001,0.2583281079465165
+temporal_kk10,Europe,7000,space,0.0958,0.007500000000000007,0.1033,61.49,human_climate_space,0.1033,0.1675,0.6167164179104477,spatial_model_estimated,394,selected,83,5,0.001,0.2583281079465165
+temporal_kk10,Europe,7500,human,0.0101,-0.0043,0.0058,3.84,human_climate_space,0.0058,0.1513,0.038334434897554524,spatial_model_estimated,391,selected,81,4,0.001,0.26410461721957834
+temporal_kk10,Europe,7500,climate,0.0566,0.008199999999999999,0.0648,42.91,human_climate_space,0.0648,0.1513,0.42828816920026436,spatial_model_estimated,391,selected,81,4,0.001,0.26410461721957834
+temporal_kk10,Europe,7500,space,0.0755,0.005199999999999996,0.0807,53.44,human_climate_space,0.0807,0.1513,0.5333773959021811,spatial_model_estimated,391,selected,81,4,0.001,0.26410461721957834
+temporal_kk10,Europe,8000,human,0.0051,-0.0017000000000000006,0.0034,2.21,human_climate_space,0.0034,0.1541,0.022063595068137574,spatial_model_estimated,385,selected,80,6,0.001,0.21525440442741817
+temporal_kk10,Europe,8000,climate,0.0756,0.0016999999999999932,0.0773,50.19,human_climate_space,0.0773,0.1541,0.5016223231667748,spatial_model_estimated,385,selected,80,6,0.001,0.21525440442741817
+temporal_kk10,Europe,8000,space,0.0729,5.000000000000004e-4,0.0734,47.66,human_climate_space,0.0734,0.1541,0.4763140817650877,spatial_model_estimated,385,selected,80,6,0.001,0.21525440442741817
+temporal_kk10,Latin America,2000,human,0.0034,0.0092,0.0126,8.08,human_climate_space,0.0126,0.1562,0.08066581306017925,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.10059923139402671
+temporal_kk10,Latin America,2000,climate,0.1344,0.009200000000000014,0.1436,92.05,human_climate_space,0.1436,0.1562,0.9193341869398207,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.10059923139402671
+temporal_kk10,Latin America,2000,space,NA,NA,0,NA,human_climate_space,0,0.1562,0,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.10059923139402671
+temporal_kk10,Latin America,2500,human,0.0124,0.005900000000000001,0.0183,12.04,human_climate_space,0.0183,0.15180000000000002,0.12055335968379445,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.12488584791736934
+temporal_kk10,Latin America,2500,climate,0.1276,0.005900000000000016,0.1335,87.83,human_climate_space,0.1335,0.15180000000000002,0.8794466403162055,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.12488584791736934
+temporal_kk10,Latin America,2500,space,NA,NA,0,NA,human_climate_space,0,0.15180000000000002,0,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.12488584791736934
+temporal_kk10,Latin America,3000,human,0.0037,0.006200000000000001,0.0099,5.66,human_climate_space,0.0099,0.1746,0.05670103092783505,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.12520318104590444
+temporal_kk10,Latin America,3000,climate,0.1585,0.006200000000000011,0.1647,94.11,human_climate_space,0.1647,0.1746,0.943298969072165,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.12520318104590444
+temporal_kk10,Latin America,3000,space,NA,NA,0,NA,human_climate_space,0,0.1746,0,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.12520318104590444
+temporal_kk10,Latin America,3500,human,0.0039,0.0047,0.0086,5.06,human_climate_space,0.0086,0.1702,0.05052878965922444,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.12427115118073451
+temporal_kk10,Latin America,3500,climate,0.1569,0.004699999999999982,0.1616,95.06,human_climate_space,0.1616,0.1702,0.9494712103407755,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.12427115118073451
+temporal_kk10,Latin America,3500,space,NA,NA,0,NA,human_climate_space,0,0.1702,0,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.12427115118073451
+temporal_kk10,Latin America,4000,human,0.0026,0.0051,0.0077,5.17,human_climate_space,0.0077,0.14880000000000002,0.051747311827956985,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.13339524817213977
+temporal_kk10,Latin America,4000,climate,0.136,0.005099999999999993,0.1411,94.7,human_climate_space,0.1411,0.14880000000000002,0.9482526881720429,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.13339524817213977
+temporal_kk10,Latin America,4000,space,NA,NA,0,NA,human_climate_space,0,0.14880000000000002,0,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.13339524817213977
+temporal_kk10,Latin America,4500,human,0.0166,0.0029,0.0195,9.51,human_climate_space,0.0195,0.2047,0.09526135808500244,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.12693568854966153
+temporal_kk10,Latin America,4500,climate,0.1822,0.0030000000000000027,0.1852,90.34,human_climate_space,0.1852,0.2047,0.9047386419149976,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.12693568854966153
+temporal_kk10,Latin America,4500,space,NA,NA,0,NA,human_climate_space,0,0.2047,0,no_spatial_terms_selected,79,no_terms_selected,10,0,0.001,0.12693568854966153
+temporal_kk10,Latin America,5000,human,0.0187,0.001899999999999999,0.0206,11.38,human_climate_space,0.0206,0.1806,0.1140642303433001,no_spatial_terms_selected,78,no_terms_selected,10,0,0.001,0.13229408096966677
+temporal_kk10,Latin America,5000,climate,0.1581,0.0019000000000000128,0.16,88.4,human_climate_space,0.16,0.1806,0.8859357696566998,no_spatial_terms_selected,78,no_terms_selected,10,0,0.001,0.13229408096966677
+temporal_kk10,Latin America,5000,space,NA,NA,0,NA,human_climate_space,0,0.1806,0,no_spatial_terms_selected,78,no_terms_selected,10,0,0.001,0.13229408096966677
+temporal_kk10,Latin America,5500,human,0.0093,0.0032000000000000015,0.0125,8.06,human_climate_space,0.0125,0.1547,0.08080155138978669,no_spatial_terms_selected,78,no_terms_selected,10,0,0.001,0.16320963608865346
+temporal_kk10,Latin America,5500,climate,0.139,0.0031999999999999806,0.1422,91.74,human_climate_space,0.1422,0.1547,0.9191984486102133,no_spatial_terms_selected,78,no_terms_selected,10,0,0.001,0.16320963608865346
+temporal_kk10,Latin America,5500,space,NA,NA,0,NA,human_climate_space,0,0.1547,0,no_spatial_terms_selected,78,no_terms_selected,10,0,0.001,0.16320963608865346
+temporal_kk10,Latin America,6000,human,0.011,-6.999999999999992e-4,0.0103,7.1,human_climate_space,0.0103,0.1449,0.07108350586611456,no_spatial_terms_selected,78,no_terms_selected,10,0,0.001,0.1478997911644736
+temporal_kk10,Latin America,6000,climate,0.1352,-5.999999999999894e-4,0.1346,92.83,human_climate_space,0.1346,0.1449,0.9289164941338854,no_spatial_terms_selected,78,no_terms_selected,10,0,0.001,0.1478997911644736
+temporal_kk10,Latin America,6000,space,NA,NA,0,NA,human_climate_space,0,0.1449,0,no_spatial_terms_selected,78,no_terms_selected,10,0,0.001,0.1478997911644736
+temporal_kk10,Latin America,6500,human,0.0119,-0.0025000000000000005,0.0094,6.86,human_climate_space,0.0094,0.1367,0.0687637161667886,no_spatial_terms_selected,75,no_terms_selected,10,0,0.004,0.10614064138448553
+temporal_kk10,Latin America,6500,climate,0.1297,-0.0024000000000000132,0.1273,92.92,human_climate_space,0.1273,0.1367,0.9312362838332114,no_spatial_terms_selected,75,no_terms_selected,10,0,0.004,0.10614064138448553
+temporal_kk10,Latin America,6500,space,NA,NA,0,NA,human_climate_space,0,0.1367,0,no_spatial_terms_selected,75,no_terms_selected,10,0,0.004,0.10614064138448553
+temporal_kk10,Latin America,7000,human,0.0119,-0.0045000000000000005,0.0074,6.07,human_climate_space,0.0074,0.1221,0.06060606060606061,no_spatial_terms_selected,75,no_terms_selected,10,0,0.006,0.09400884929398079
+temporal_kk10,Latin America,7000,climate,0.1192,-0.004500000000000004,0.1147,94.02,human_climate_space,0.1147,0.1221,0.9393939393939393,no_spatial_terms_selected,75,no_terms_selected,10,0,0.006,0.09400884929398079
+temporal_kk10,Latin America,7000,space,NA,NA,0,NA,human_climate_space,0,0.1221,0,no_spatial_terms_selected,75,no_terms_selected,10,0,0.006,0.09400884929398079
+temporal_kk10,Latin America,7500,human,0.0068,-0.0032999999999999995,0.0035,3.21,human_climate_space,0.0035,0.1087,0.03219871205151794,no_spatial_terms_selected,73,no_terms_selected,9,0,0.009,0.07505488909484415
+temporal_kk10,Latin America,7500,climate,0.1085,-0.0032999999999999974,0.1052,96.51,human_climate_space,0.1052,0.1087,0.9678012879484821,no_spatial_terms_selected,73,no_terms_selected,9,0,0.009,0.07505488909484415
+temporal_kk10,Latin America,7500,space,NA,NA,0,NA,human_climate_space,0,0.1087,0,no_spatial_terms_selected,73,no_terms_selected,9,0,0.009,0.07505488909484415
+temporal_kk10,Latin America,8000,human,0.0211,-0.01,0.0111,7.82,human_climate_space,0.0111,0.1418,0.07827926657263752,no_spatial_terms_selected,69,no_terms_selected,10,0,0.014,0.08606462978904517
+temporal_kk10,Latin America,8000,climate,0.1407,-0.009999999999999981,0.1307,92.04,human_climate_space,0.1307,0.1418,0.9217207334273625,no_spatial_terms_selected,69,no_terms_selected,10,0,0.014,0.08606462978904517
+temporal_kk10,Latin America,8000,space,NA,NA,0,NA,human_climate_space,0,0.1418,0,no_spatial_terms_selected,69,no_terms_selected,10,0,0.014,0.08606462978904517
+temporal_kk10,North America,2000,human,0.0253,0.008999999999999998,0.0343,17.59,human_climate_space,0.0343,0.195,0.17589743589743587,spatial_model_estimated,549,selected,131,4,0.001,0.20107109273111123
+temporal_kk10,North America,2000,climate,0.0355,0.03490000000000001,0.0704,36.1,human_climate_space,0.0704,0.195,0.36102564102564105,spatial_model_estimated,549,selected,131,4,0.001,0.20107109273111123
+temporal_kk10,North America,2000,space,0.0713,0.019000000000000003,0.0903,46.31,human_climate_space,0.0903,0.195,0.4630769230769231,spatial_model_estimated,549,selected,131,4,0.001,0.20107109273111123
+temporal_kk10,North America,2500,human,0.0234,0.010499999999999999,0.0339,16.62,human_climate_space,0.0339,0.2042,0.16601371204701273,spatial_model_estimated,549,selected,131,4,0.001,0.21941600150995277
+temporal_kk10,North America,2500,climate,0.0379,0.0358,0.0737,36.13,human_climate_space,0.0737,0.2042,0.3609206660137121,spatial_model_estimated,549,selected,131,4,0.001,0.21941600150995277
+temporal_kk10,North America,2500,space,0.0782,0.0184,0.0966,47.35,human_climate_space,0.0966,0.2042,0.47306562193927526,spatial_model_estimated,549,selected,131,4,0.001,0.21941600150995277
+temporal_kk10,North America,3000,human,0.015,0.0119,0.0269,14.08,human_climate_space,0.0269,0.1911,0.14076399790685507,spatial_model_estimated,549,selected,131,4,0.001,0.19153424784976536
+temporal_kk10,North America,3000,climate,0.04,0.0352,0.0752,39.37,human_climate_space,0.0752,0.1911,0.3935112506541078,spatial_model_estimated,549,selected,131,4,0.001,0.19153424784976536
+temporal_kk10,North America,3000,space,0.0701,0.0189,0.089,46.6,human_climate_space,0.089,0.1911,0.46572475143903713,spatial_model_estimated,549,selected,131,4,0.001,0.19153424784976536
+temporal_kk10,North America,3500,human,0.0181,0.010099999999999998,0.0282,14.1,human_climate_space,0.0282,0.2003,0.14078881677483773,spatial_model_estimated,550,selected,131,4,0.001,0.2036273353584266
+temporal_kk10,North America,3500,climate,0.0337,0.0371,0.0708,35.4,human_climate_space,0.0708,0.2003,0.3534697953070394,spatial_model_estimated,550,selected,131,4,0.001,0.2036273353584266
+temporal_kk10,North America,3500,space,0.0808,0.020500000000000004,0.1013,50.65,human_climate_space,0.1013,0.2003,0.5057413879181228,spatial_model_estimated,550,selected,131,4,0.001,0.2036273353584266
+temporal_kk10,North America,4000,human,0.0271,0.0025000000000000022,0.0296,15.66,human_climate_space,0.0296,0.1886,0.15694591728525983,spatial_model_estimated,550,selected,131,4,0.001,0.21457257501287608
+temporal_kk10,North America,4000,climate,0.0182,0.039599999999999996,0.0578,30.58,human_climate_space,0.0578,0.1886,0.3064687168610817,spatial_model_estimated,550,selected,131,4,0.001,0.21457257501287608
+temporal_kk10,North America,4000,space,0.0795,0.021699999999999997,0.1012,53.54,human_climate_space,0.1012,0.1886,0.5365853658536586,spatial_model_estimated,550,selected,131,4,0.001,0.21457257501287608
+temporal_kk10,North America,4500,human,0.0282,0.004399999999999998,0.0326,16.8,human_climate_space,0.0326,0.19419999999999998,0.1678681771369722,spatial_model_estimated,550,selected,131,4,0.001,0.2108227256563886
+temporal_kk10,North America,4500,climate,0.0195,0.042899999999999994,0.0624,32.16,human_climate_space,0.0624,0.19419999999999998,0.3213182286302781,spatial_model_estimated,550,selected,131,4,0.001,0.2108227256563886
+temporal_kk10,North America,4500,space,0.0783,0.020900000000000002,0.0992,51.13,human_climate_space,0.0992,0.19419999999999998,0.5108135942327497,spatial_model_estimated,550,selected,131,4,0.001,0.2108227256563886
+temporal_kk10,North America,5000,human,0.0203,0.0068000000000000005,0.0271,14.73,human_climate_space,0.0271,0.184,0.14728260869565218,spatial_model_estimated,550,selected,131,3,0.001,0.2037539654244369
+temporal_kk10,North America,5000,climate,0.0328,0.0365,0.0693,37.66,human_climate_space,0.0693,0.184,0.3766304347826087,spatial_model_estimated,550,selected,131,3,0.001,0.2037539654244369
+temporal_kk10,North America,5000,space,0.0662,0.021400000000000002,0.0876,47.61,human_climate_space,0.0876,0.184,0.4760869565217391,spatial_model_estimated,550,selected,131,3,0.001,0.2037539654244369
+temporal_kk10,North America,5500,human,0.0229,0.0028000000000000004,0.0257,14.6,human_climate_space,0.0257,0.1758,0.14618885096700796,spatial_model_estimated,550,selected,131,4,0.001,0.182456694799068
+temporal_kk10,North America,5500,climate,0.0216,0.036699999999999997,0.0583,33.12,human_climate_space,0.0583,0.1758,0.33162684869169506,spatial_model_estimated,550,selected,131,4,0.001,0.182456694799068
+temporal_kk10,North America,5500,space,0.0697,0.02210000000000001,0.0918,52.16,human_climate_space,0.0918,0.1758,0.5221843003412969,spatial_model_estimated,550,selected,131,4,0.001,0.182456694799068
+temporal_kk10,North America,6000,human,0.0208,0.0022000000000000006,0.023,12.43,human_climate_space,0.023,0.185,0.12432432432432432,spatial_model_estimated,550,selected,131,4,0.001,0.2024469389630038
+temporal_kk10,North America,6000,climate,0.0262,0.038099999999999995,0.0643,34.76,human_climate_space,0.0643,0.185,0.34756756756756757,spatial_model_estimated,550,selected,131,4,0.001,0.2024469389630038
+temporal_kk10,North America,6000,space,0.0726,0.025099999999999997,0.0977,52.81,human_climate_space,0.0977,0.185,0.528108108108108,spatial_model_estimated,550,selected,131,4,0.001,0.2024469389630038
+temporal_kk10,North America,6500,human,0.0077,0.0037,0.0114,5.79,human_climate_space,0.0114,0.1969,0.05789740985271712,spatial_model_estimated,550,selected,131,6,0.001,0.19454395128335156
+temporal_kk10,North America,6500,climate,0.0254,0.037899999999999996,0.0633,32.13,human_climate_space,0.0633,0.1969,0.32148298628745553,spatial_model_estimated,550,selected,131,6,0.001,0.19454395128335156
+temporal_kk10,North America,6500,space,0.0846,0.03760000000000001,0.1222,62.03,human_climate_space,0.1222,0.1969,0.6206196038598274,spatial_model_estimated,550,selected,131,6,0.001,0.19454395128335156
+temporal_kk10,North America,7000,human,0.0106,0.0031999999999999997,0.0138,7.19,human_climate_space,0.0138,0.1917,0.07198748043818466,spatial_model_estimated,550,selected,131,6,0.001,0.19891829445623133
+temporal_kk10,North America,7000,climate,0.0301,0.0368,0.0669,34.84,human_climate_space,0.0669,0.1917,0.3489827856025039,spatial_model_estimated,550,selected,131,6,0.001,0.19891829445623133
+temporal_kk10,North America,7000,space,0.0865,0.024500000000000008,0.111,57.81,human_climate_space,0.111,0.1917,0.5790297339593115,spatial_model_estimated,550,selected,131,6,0.001,0.19891829445623133
+temporal_kk10,North America,7500,human,0.0061,0.0016999999999999993,0.0078,4.64,human_climate_space,0.0078,0.1683,0.0463458110516934,spatial_model_estimated,551,selected,131,5,0.001,0.2067409053736502
+temporal_kk10,North America,7500,climate,0.0191,0.0367,0.0558,33.21,human_climate_space,0.0558,0.1683,0.3315508021390374,spatial_model_estimated,551,selected,131,5,0.001,0.2067409053736502
+temporal_kk10,North America,7500,space,0.0784,0.026300000000000004,0.1047,62.32,human_climate_space,0.1047,0.1683,0.6221033868092691,spatial_model_estimated,551,selected,131,5,0.001,0.2067409053736502
+temporal_kk10,North America,8000,human,0.007,0.0021999999999999997,0.0092,4.79,human_climate_space,0.0092,0.19240000000000002,0.04781704781704781,spatial_model_estimated,545,selected,130,6,0.001,0.19094337758233304
+temporal_kk10,North America,8000,climate,0.0268,0.0403,0.0671,34.95,human_climate_space,0.0671,0.19240000000000002,0.3487525987525988,spatial_model_estimated,545,selected,130,6,0.001,0.19094337758233304
+temporal_kk10,North America,8000,space,0.0868,0.029299999999999993,0.1161,60.47,human_climate_space,0.1161,0.19240000000000002,0.6034303534303533,spatial_model_estimated,545,selected,130,6,0.001,0.19094337758233304
+temporal_kk10,Oceania,2000,human,0.019,0.0144,0.0334,26.3,human_climate_space,0.0334,0.1271,0.2627852084972463,no_spatial_terms_selected,38,no_terms_selected,5,0,0.012,0.11153448633961671
+temporal_kk10,Oceania,2000,climate,0.0794,0.014300000000000007,0.0937,73.78,human_climate_space,0.0937,0.1271,0.7372147915027538,no_spatial_terms_selected,38,no_terms_selected,5,0,0.012,0.11153448633961671
+temporal_kk10,Oceania,2000,space,NA,NA,0,NA,human_climate_space,0,0.1271,0,no_spatial_terms_selected,38,no_terms_selected,5,0,0.012,0.11153448633961671
+temporal_kk10,Oceania,2500,human,0.0047,0.011,0.0157,8.72,human_climate_space,0.0157,0.18,0.08722222222222221,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.089,0.05815240687442469
+temporal_kk10,Oceania,2500,climate,0.1533,0.01100000000000001,0.1643,91.28,human_climate_space,0.1643,0.18,0.9127777777777778,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.089,0.05815240687442469
+temporal_kk10,Oceania,2500,space,NA,NA,0,NA,human_climate_space,0,0.18,0,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.089,0.05815240687442469
+temporal_kk10,Oceania,3000,human,0.0175,-0.006000000000000002,0.0115,4.96,human_climate_space,0.0115,0.23240000000000002,0.04948364888123924,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.3,0.02063022314477525
+temporal_kk10,Oceania,3000,climate,0.2269,-0.005999999999999978,0.2209,95.22,human_climate_space,0.2209,0.23240000000000002,0.9505163511187608,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.3,0.02063022314477525
+temporal_kk10,Oceania,3000,space,NA,NA,0,NA,human_climate_space,0,0.23240000000000002,0,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.3,0.02063022314477525
+temporal_kk10,Oceania,3500,human,-0.0034,0.0026,-8e-4,-0.32,human_climate_space,0,0.2535,0,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.106,0.05495282355964304
+temporal_kk10,Oceania,3500,climate,0.251,0.0025000000000000022,0.2535,100.2,human_climate_space,0.2535,0.2535,1,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.106,0.05495282355964304
+temporal_kk10,Oceania,3500,space,NA,NA,0,NA,human_climate_space,0,0.2535,0,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.106,0.05495282355964304
+temporal_kk10,Oceania,4000,human,-0.0012,-0.007600000000000001,-0.0088,-4.58,human_climate_space,0,0.2013,0,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.483,-0.003701843413881578
+temporal_kk10,Oceania,4000,climate,0.2089,-0.007599999999999996,0.2013,104.84,human_climate_space,0.2013,0.2013,1,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.483,-0.003701843413881578
+temporal_kk10,Oceania,4000,space,NA,NA,0,NA,human_climate_space,0,0.2013,0,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.483,-0.003701843413881578
+temporal_kk10,Oceania,4500,human,-0.0137,0.0073,-0.0064,-3.09,human_climate_space,0,0.2136,0,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.164,0.044125359481359094
+temporal_kk10,Oceania,4500,climate,0.2063,0.007300000000000001,0.2136,103.19,human_climate_space,0.2136,0.2136,1,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.164,0.044125359481359094
+temporal_kk10,Oceania,4500,space,NA,NA,0,NA,human_climate_space,0,0.2136,0,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.164,0.044125359481359094
+temporal_kk10,Oceania,5000,human,-0.0029,-0.0027,-0.0056,-3.61,human_climate_space,0,0.1602,0,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.11,0.05609763637272491
+temporal_kk10,Oceania,5000,climate,0.163,-0.002799999999999997,0.1602,103.35,human_climate_space,0.1602,0.1602,1,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.11,0.05609763637272491
+temporal_kk10,Oceania,5000,space,NA,NA,0,NA,human_climate_space,0,0.1602,0,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.11,0.05609763637272491
+temporal_kk10,Oceania,5500,human,0.0116,-0.0087,0.0029,1.71,human_climate_space,0.0029,0.1704,0.017018779342723004,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.235,0.02982341721385562
+temporal_kk10,Oceania,5500,climate,0.1763,-0.008800000000000002,0.1675,98.53,human_climate_space,0.1675,0.1704,0.9829812206572771,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.235,0.02982341721385562
+temporal_kk10,Oceania,5500,space,NA,NA,0,NA,human_climate_space,0,0.1704,0,no_spatial_terms_selected,38,no_spatial_signal,5,0,0.235,0.02982341721385562
+temporal_kk10,Oceania,6000,human,-0.0018,-0.0029999999999999996,-0.0048,-3.72,human_climate_space,0,0.1341,0,no_spatial_terms_selected,37,no_spatial_signal,5,0,0.282,0.021730507753915163
+temporal_kk10,Oceania,6000,climate,0.1371,-0.0030000000000000027,0.1341,103.95,human_climate_space,0.1341,0.1341,1,no_spatial_terms_selected,37,no_spatial_signal,5,0,0.282,0.021730507753915163
+temporal_kk10,Oceania,6000,space,NA,NA,0,NA,human_climate_space,0,0.1341,0,no_spatial_terms_selected,37,no_spatial_signal,5,0,0.282,0.021730507753915163
+temporal_kk10,Oceania,6500,human,0.0038,0.0036999999999999997,0.0075,5.24,human_climate_space,0.0075,0.1434,0.05230125523012552,no_spatial_terms_selected,35,no_spatial_signal,5,0,0.055,0.07769869597005308
+temporal_kk10,Oceania,6500,climate,0.1323,0.003599999999999992,0.1359,95.03,human_climate_space,0.1359,0.1434,0.9476987447698745,no_spatial_terms_selected,35,no_spatial_signal,5,0,0.055,0.07769869597005308
+temporal_kk10,Oceania,6500,space,NA,NA,0,NA,human_climate_space,0,0.1434,0,no_spatial_terms_selected,35,no_spatial_signal,5,0,0.055,0.07769869597005308
+temporal_kk10,Oceania,7000,human,-0.0082,0.0045000000000000005,-0.0037,-5.14,human_climate_space,0,0.076,0,no_spatial_terms_selected,33,no_terms_selected,5,0,0.006,0.15039817380448361
+temporal_kk10,Oceania,7000,climate,0.0715,0.004500000000000004,0.076,105.56,human_climate_space,0.076,0.076,1,no_spatial_terms_selected,33,no_terms_selected,5,0,0.006,0.15039817380448361
+temporal_kk10,Oceania,7000,space,NA,NA,0,NA,human_climate_space,0,0.076,0,no_spatial_terms_selected,33,no_terms_selected,5,0,0.006,0.15039817380448361
+temporal_kk10,Oceania,7500,human,0.0181,-0.021400000000000002,-0.0033,-2.02,human_climate_space,0,0.1664,0,spatial_model_estimated,33,selected,5,1,0.001,0.19825117096971934
+temporal_kk10,Oceania,7500,climate,0.1811,-0.04140000000000002,0.1397,85.71,human_climate_space,0.1397,0.1664,0.8395432692307692,spatial_model_estimated,33,selected,5,1,0.001,0.19825117096971934
+temporal_kk10,Oceania,7500,space,0.0681,-0.04139999999999999,0.0267,16.38,human_climate_space,0.0267,0.1664,0.16045673076923078,spatial_model_estimated,33,selected,5,1,0.001,0.19825117096971934
+temporal_kk10,Oceania,8000,human,0.0245,-0.0217,0.0028,1.96,human_climate_space,0.0028,0.14320000000000002,0.01955307262569832,spatial_model_estimated,31,selected,5,1,0.009,0.16245928160415402
+temporal_kk10,Oceania,8000,climate,0.1726,-0.03359999999999999,0.139,97.2,human_climate_space,0.139,0.14320000000000002,0.9706703910614525,spatial_model_estimated,31,selected,5,1,0.009,0.16245928160415402
+temporal_kk10,Oceania,8000,space,0.0224,-0.021,0.0014,0.98,human_climate_space,0.0014,0.14320000000000002,0.00977653631284916,spatial_model_estimated,31,selected,5,1,0.009,0.16245928160415402
