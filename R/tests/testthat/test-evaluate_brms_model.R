@@ -162,6 +162,78 @@ testthat::test_that("evaluate_brms_model() keeps other rerun triggers", {
   testthat::expect_true(dplyr::pull(result_treedepth, need_to_run))
 })
 
+testthat::test_that("evaluate_brms_model() can tolerate tree-depth hits", {
+  vec_rhat <- c(1.00, 1.01)
+  vec_pareto_k <- c(0.2, 0.3)
+  data_nuts <-
+    tibble::tibble(
+      Parameter = c(
+        base::rep("divergent__", times = 8),
+        base::rep("treedepth__", times = 3)
+      ),
+      Value = c(1, 1, 1, 0, 0, 0, 0, 0, 12, 12, 8)
+    )
+
+  testthat::local_mocked_bindings(
+    loo = function(...) {
+      list(diagnostics = list(pareto_k = vec_pareto_k))
+    },
+    rhat = function(...) vec_rhat,
+    neff_ratio = function(...) c(0.5, 0.6),
+    nuts_params = function(...) data_nuts,
+    .package = "brms"
+  )
+
+  mod <-
+    base::structure(list(), class = "brmsfit")
+
+  get_need_to_run <- function(tolerate) {
+    res <-
+      evaluate_brms_model(
+        mod = mod,
+        max_treedepth_threshold = 12L,
+        max_divergent_transitions = 5,
+        tolerate_max_treedepth = tolerate
+      ) |>
+      dplyr::pull(need_to_run)
+
+    return(res)
+  }
+
+  # Rhat and LOO pass, 3 divergences, 2 tree-depth hits
+  testthat::expect_false(get_need_to_run(TRUE))
+  testthat::expect_true(get_need_to_run(FALSE))
+  testthat::expect_true(
+    evaluate_brms_model(mod = mod, max_treedepth_threshold = 12L) |>
+      dplyr::pull(need_to_run)
+  )
+
+  vec_pareto_k <- c(0.9, 0.9)
+  testthat::expect_true(get_need_to_run(TRUE))
+
+  vec_pareto_k <- c(0.2, 0.3)
+  vec_rhat <- c(1.00, 1.50)
+  testthat::expect_true(get_need_to_run(TRUE))
+
+  vec_rhat <- c(1.00, 1.01)
+  data_nuts[["Value"]][4:8] <- 1
+  testthat::expect_true(get_need_to_run(TRUE))
+})
+
+testthat::test_that("evaluate_brms_model() validates tree-depth tolerance", {
+  mod <-
+    base::structure(list(), class = "brmsfit")
+
+  testthat::expect_error(
+    evaluate_brms_model(mod = mod, tolerate_max_treedepth = NA),
+    regexp = "tolerate_max_treedepth"
+  )
+  testthat::expect_error(
+    evaluate_brms_model(mod = mod, tolerate_max_treedepth = "yes"),
+    regexp = "tolerate_max_treedepth"
+  )
+})
+
 testthat::test_that("evaluate_brms_model() validates the tolerance", {
   mod <-
     base::structure(list(), class = "brmsfit")

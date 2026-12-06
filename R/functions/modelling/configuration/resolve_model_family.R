@@ -6,8 +6,12 @@
 #' @return A family object accepted by `brms::brm()`.
 #' @details
 #' Supported keys are `gaussian_identity`, `student_identity`,
-#' `bernoulli_logit`, `gamma_log`, `hurdle_gamma_log`, and
-#' `zero_one_inflated_beta_logit`.
+#' `bernoulli_logit`, `gamma_log`, `hurdle_gamma_log`,
+#' `zero_one_inflated_beta_logit`, `hurdle_gamma_log_zero_by_age`,
+#' `zero_inflated_beta_logit_zero_by_age`, and
+#' `zero_inflated_beta_logit_zero_by_age_pooled`. The `*_zero_by_age*` keys
+#' give the hurdle gamma and the zero-inflated beta families; they also give
+#' the model an age-varying zero part (see `build_zero_part_formula()`).
 #' @examples
 #' \dontrun{
 #' family_object <- resolve_model_family("student_identity")
@@ -35,6 +39,11 @@ resolve_model_family <- function(family_key) {
       hurdle_gamma_log = brms::hurdle_gamma(link = "log"),
       zero_one_inflated_beta_logit =
         brms::brmsfamily("zero_one_inflated_beta", link = "logit"),
+      hurdle_gamma_log_zero_by_age = brms::hurdle_gamma(link = "log"),
+      zero_inflated_beta_logit_zero_by_age =
+        brms::brmsfamily("zero_inflated_beta", link = "logit"),
+      zero_inflated_beta_logit_zero_by_age_pooled =
+        brms::brmsfamily("zero_inflated_beta", link = "logit"),
       NULL
     )
 

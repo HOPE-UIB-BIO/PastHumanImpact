@@ -262,3 +262,104 @@ testthat::test_that("build_model_config_table() records init", {
     regexp = "init"
   )
 })
+
+testthat::test_that("build_model_config_table() adds age-varying zero parts", {
+  data_model <-
+    tibble::tibble(
+      dataset_id = base::rep(c("d1", "d1", "d2", "d2"), times = 2),
+      region = "Europe",
+      climatezone = "Temperate",
+      stratum = "Europe__Temperate",
+      variable = base::rep(c("kk10", "temp_annual"), each = 4),
+      age_ka = base::rep(c(0, 1, 0, 1), times = 2),
+      value = c(0, 0.2, 0.1, 0.3, 1, 2, 2, 3)
+    )
+
+  result <-
+    build_model_config_table(
+      data_model = data_model,
+      analysis = "predictor_temporal",
+      family_key = c(
+        kk10 = "zero_inflated_beta_logit_zero_by_age",
+        temp_annual = "gaussian_identity"
+      ),
+      min_records = 2
+    )
+
+  vec_formula_kk10 <-
+    result |>
+    dplyr::filter(.data[["variable"]] == "kk10") |>
+    dplyr::pull("formula_text")
+
+  vec_formula_temp <-
+    result |>
+    dplyr::filter(.data[["variable"]] == "temp_annual") |>
+    dplyr::pull("formula_text")
+
+  testthat::expect_true(
+    base::endsWith(
+      vec_formula_kk10,
+      "; zi ~ s(age_ka_scaled, k = 8, bs = 'cr') + (1 | dataset_id)"
+    )
+  )
+  testthat::expect_false(stringr::str_detect(vec_formula_temp, ";"))
+  testthat::expect_identical(
+    stringr::str_remove(vec_formula_kk10, ";.*$"),
+    vec_formula_temp
+  )
+})
+
+testthat::test_that("build_model_config_table() applies family samplers", {
+  data_model <-
+    tibble::tibble(
+      dataset_id = base::rep(c("d1", "d1", "d2", "d2"), times = 2),
+      region = "Europe",
+      climatezone = "Temperate",
+      stratum = "Europe__Temperate",
+      variable = base::rep(c("hyde_3_5_land_use", "kk10"), each = 4),
+      age_ka = base::rep(c(0, 1, 0, 1), times = 2),
+      value = c(0, 0.2, 0, 0.3, 0.1, 0.2, 0.1, 0.3)
+    )
+
+  result <-
+    build_model_config_table(
+      data_model = data_model,
+      analysis = "predictor_temporal",
+      family_key = c(
+        hyde_3_5_land_use = "zero_inflated_beta_logit_zero_by_age_pooled",
+        kk10 = "zero_inflated_beta_logit_zero_by_age"
+      ),
+      min_records = 2,
+      family_sampler_settings = tibble::tibble(
+        family_key = "zero_inflated_beta_logit_zero_by_age_pooled",
+        adapt_delta = 0.99,
+        max_treedepth = 12L
+      )
+    ) |>
+    dplyr::arrange(.data[["variable"]])
+
+  testthat::expect_identical(
+    dplyr::pull(result, "adapt_delta"),
+    c(0.99, 0.9)
+  )
+  testthat::expect_identical(
+    base::as.integer(dplyr::pull(result, "max_treedepth")),
+    c(12L, 10L)
+  )
+  testthat::expect_true(
+    base::endsWith(
+      dplyr::pull(result, "formula_text")[1],
+      "; zi ~ s(age_ka_scaled, k = 8, bs = 'cr')"
+    )
+  )
+  testthat::expect_error(
+    build_model_config_table(
+      data_model = data_model,
+      analysis = "predictor_temporal",
+      family_key = "gaussian_identity",
+      min_records = 2,
+      family_sampler_settings = tibble::tibble(family_key = "a")
+    ),
+    regexp = "family_sampler_settings"
+  )
+})

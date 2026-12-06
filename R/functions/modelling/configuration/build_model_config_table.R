@@ -33,7 +33,16 @@
 #' @param large_model_total_iterations Total iterations for large models.
 #' @param large_model_adapt_delta `adapt_delta` for large models.
 #' @param large_model_max_treedepth Maximum tree depth for large models.
+#' @param family_sampler_settings `NULL` or a data frame with columns
+#' `family_key` (unique), `adapt_delta`, and `max_treedepth` that replace the
+#' sampler settings of every model with that family key.
 #' @return Tibble with model definitions, lifecycle fields, and diagnostics.
+#' @details
+#' `formula_text` holds the formula of the mean from `build_hgam_formula()`.
+#' For family keys with an age-varying zero part, the zero part from
+#' `build_zero_part_formula()` follows it, separated by `"; "`. Family sampler
+#' settings take precedence over the default and large-model settings; both
+#' columns enter the definition hash, so they bind the run requests.
 #' @examples
 #' \dontrun{
 #' config <- build_model_config_table(data_model = data_pap_model)
@@ -66,7 +75,8 @@ build_model_config_table <- function(
   large_model_min_records = 100,
   large_model_total_iterations = 6400,
   large_model_adapt_delta = 0.95,
-  large_model_max_treedepth = 12
+  large_model_max_treedepth = 12,
+  family_sampler_settings = NULL
 ) {
   assertthat::assert_that(
     is.data.frame(data_model),
@@ -151,6 +161,40 @@ build_model_config_table <- function(
     init %in% c("random", "zero"),
     msg = "`init` must be \"random\" or \"zero\"."
   )
+
+  assertthat::assert_that(
+    is.null(family_sampler_settings) ||
+      (is.data.frame(family_sampler_settings) &&
+        all(c("family_key", "adapt_delta", "max_treedepth") %in%
+          names(family_sampler_settings)) &&
+        !anyDuplicated(family_sampler_settings[["family_key"]]) &&
+        all(family_sampler_settings[["adapt_delta"]] > 0 &
+          family_sampler_settings[["adapt_delta"]] < 1) &&
+        all(family_sampler_settings[["max_treedepth"]] >= 1 &
+          family_sampler_settings[["max_treedepth"]] %% 1 == 0)),
+    msg = paste(
+      "`family_sampler_settings` must be NULL or a data frame with unique",
+      "`family_key`, `adapt_delta` in (0, 1), and integer `max_treedepth`."
+    )
+  )
+
+  data_family_sampler <-
+    if (
+      is.null(family_sampler_settings)
+    ) {
+      tibble::tibble(
+        family_key = character(0),
+        family_adapt_delta = numeric(0),
+        family_max_treedepth = numeric(0)
+      )
+    } else {
+      family_sampler_settings |>
+        dplyr::transmute(
+          family_key = as.character(.data[["family_key"]]),
+          family_adapt_delta = as.numeric(.data[["adapt_delta"]]),
+          family_max_treedepth = as.numeric(.data[["max_treedepth"]])
+        )
+    }
 
   data_work <-
     if (
@@ -327,7 +371,7 @@ build_model_config_table <- function(
         seed_base = seed_base
       ),
       seed_change_reason = "initial_model_seed",
-      formula_text = purrr::pmap_chr(
+      formula_mean_text = purrr::pmap_chr(
         .l = list(
           x_model_var,
           y_var,
@@ -350,6 +394,27 @@ build_model_config_table <- function(
           stratum_var = ..8,
           group_k = ..9
         )
+      ),
+      formula_zero_text = purrr::pmap_chr(
+        .l = list(
+          family_key,
+          x_model_var,
+          group_var,
+          smooth_basis,
+          common_k
+        ),
+        .f = ~ build_zero_part_formula(
+          family_key = ..1,
+          x_var = ..2,
+          group_var = ..3,
+          smooth_basis = ..4,
+          sel_k = ..5
+        )
+      ),
+      formula_text = dplyr::if_else(
+        is.na(formula_zero_text),
+        formula_mean_text,
+        stringr::str_c(formula_mean_text, formula_zero_text, sep = "; ")
       ),
       last_run_date = NA_character_,
       last_run_id = NA_character_,
@@ -424,7 +489,25 @@ build_model_config_table <- function(
       seed_attempt,
       sampling_seed,
       seed_change_reason,
-      dplyr::everything()
+      dplyr::everything(),
+      -dplyr::all_of(c("formula_mean_text", "formula_zero_text"))
+    ) %>%
+    dplyr::left_join(
+      data_family_sampler,
+      by = dplyr::join_by("family_key")
+    ) %>%
+    dplyr::mutate(
+      adapt_delta = dplyr::coalesce(
+        .data[["family_adapt_delta"]],
+        .data[["adapt_delta"]]
+      ),
+      max_treedepth = dplyr::coalesce(
+        .data[["family_max_treedepth"]],
+        as.numeric(.data[["max_treedepth"]])
+      )
+    ) %>%
+    dplyr::select(
+      -dplyr::all_of(c("family_adapt_delta", "family_max_treedepth"))
     ) %>%
     dplyr::arrange(analysis, variable)
 

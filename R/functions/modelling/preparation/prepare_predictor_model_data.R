@@ -11,7 +11,16 @@
 #' @param age_to Numeric upper age bound.
 #' @param min_records Integer minimum records per region-climatezone-variable.
 #' @param remove_private Logical passed to `prepare_filtered_hvarpart_data()`.
+#' @param data_human_proxies Optional data frame with columns `dataset_id`,
+#' `age`, `variable`, and `value`, from
+#' `prepare_human_proxy_temporal_model_input()`. Its variables (`sqrt_spd`,
+#' `kk10`, `hyde_3_5_land_use`) are added as predictor variables.
 #' @return A list with `data_model` and `data_constant` tibbles.
+#' @details
+#' Human-proxy rows pass the same record filter as the predictors (records of
+#' `data_predictors` kept by `prepare_filtered_hvarpart_data()` and outside
+#' Africa) and the same age limits, and are appended after the predictor rows,
+#' so the rows of the other variables do not change.
 #' @examples
 #' \dontrun{
 #' data_prepared <- prepare_predictor_model_data(
@@ -29,7 +38,8 @@ prepare_predictor_model_data <- function(
   age_from = 0,
   age_to = 8500,
   min_records = min_n_records_per_climate_zone,
-  remove_private = TRUE
+  remove_private = TRUE,
+  data_human_proxies = NULL
 ) {
   assertthat::assert_that(
     is.data.frame(data_predictors),
@@ -51,6 +61,19 @@ prepare_predictor_model_data <- function(
     assertthat::is.count(min_records),
     msg = "`min_records` must be a positive integer."
   )
+  assertthat::assert_that(
+    is.null(data_human_proxies) ||
+      (is.data.frame(data_human_proxies) &&
+        all(c("dataset_id", "age", "variable", "value") %in%
+          names(data_human_proxies))),
+    msg = paste(
+      "`data_human_proxies` must be NULL or a data frame with `dataset_id`,",
+      "`age`, `variable`, and `value`."
+    )
+  )
+
+  vec_human_proxy_variables <-
+    c("sqrt_spd", "kk10", "hyde_3_5_land_use")
 
   data_pre_filter <-
     prepare_filtered_hvarpart_data(
@@ -61,7 +84,7 @@ prepare_predictor_model_data <- function(
       remove_private = remove_private
     )
 
-  data_merge <-
+  data_merge_predictors <-
     dplyr::inner_join(
       data_regions,
       data_climatezones,
@@ -82,6 +105,43 @@ prepare_predictor_model_data <- function(
     ) %>%
     tidyr::drop_na(value)
 
+  data_merge <-
+    if (
+      is.null(data_human_proxies)
+    ) {
+      data_merge_predictors
+    } else {
+      data_record_strata <-
+        data_merge_predictors %>%
+        dplyr::distinct(dataset_id, region, climatezone)
+
+      data_merge_human <-
+        data_human_proxies %>%
+        dplyr::filter(
+          variable %in% vec_human_proxy_variables,
+          age >= age_from & age <= age_to
+        ) %>%
+        dplyr::mutate(
+          dataset_id = methods::as(
+            dataset_id,
+            class(data_record_strata[["dataset_id"]])[1]
+          )
+        ) %>%
+        dplyr::inner_join(
+          data_record_strata,
+          by = "dataset_id"
+        ) %>%
+        dplyr::select(
+          dplyr::all_of(names(data_merge_predictors))
+        ) %>%
+        tidyr::drop_na(value)
+
+      dplyr::bind_rows(
+        data_merge_predictors,
+        data_merge_human
+      )
+    }
+
   data_valid_variables <-
     data_merge %>%
     dplyr::filter(
@@ -100,7 +160,8 @@ prepare_predictor_model_data <- function(
         "weak",
         "medium",
         "strong",
-        "spd"
+        "spd",
+        vec_human_proxy_variables
       )
     ) %>%
     dplyr::mutate(
@@ -208,7 +269,8 @@ prepare_predictor_model_data <- function(
           "temp_cold",
           "prec_summer",
           "prec_win",
-          "spd"
+          "spd",
+          vec_human_proxy_variables
         ) ~ "predictor_temporal",
         .default = "event_temporal"
       ),

@@ -1,0 +1,183 @@
+human_proxy,window_id,region,climatezone,n_records,n_values,n_distinct_values,is_constant
+hyde_3_5_land_use,2000_8000,Asia,Arid,32,416,410,FALSE
+hyde_3_5_land_use,2000_8000,Asia,Cold_Dry_Summer,8,104,67,FALSE
+hyde_3_5_land_use,2000_8000,Asia,Cold_Dry_Winter,36,468,416,FALSE
+hyde_3_5_land_use,2000_8000,Asia,Cold_Without_dry_season_Cold_Summer,34,442,206,FALSE
+hyde_3_5_land_use,2000_8000,Asia,Cold_Without_dry_season_Warm_Summer,19,247,202,FALSE
+hyde_3_5_land_use,2000_8000,Asia,Polar,20,260,195,FALSE
+hyde_3_5_land_use,2000_8000,Asia,Temperate_Dry_Summer,5,65,65,FALSE
+hyde_3_5_land_use,2000_8000,Asia,Temperate_Dry_Winter,9,117,113,FALSE
+hyde_3_5_land_use,2000_8000,Asia,Temperate_Without_dry_season,9,117,73,FALSE
+hyde_3_5_land_use,2000_8000,Europe,Arid,7,91,65,FALSE
+hyde_3_5_land_use,2000_8000,Europe,Cold_Without_dry_season_Cold_Summer,95,1235,1012,FALSE
+hyde_3_5_land_use,2000_8000,Europe,Cold_Without_dry_season_Warm_Summer,153,1989,1763,FALSE
+hyde_3_5_land_use,2000_8000,Europe,Polar,30,390,338,FALSE
+hyde_3_5_land_use,2000_8000,Europe,Temperate_Dry_Summer,15,195,178,FALSE
+hyde_3_5_land_use,2000_8000,Europe,Temperate_Without_dry_season,93,1209,1043,FALSE
+hyde_3_5_land_use,2000_8000,Latin America,Arid,6,78,62,FALSE
+hyde_3_5_land_use,2000_8000,Latin America,Polar,27,351,238,FALSE
+hyde_3_5_land_use,2000_8000,Latin America,Temperate_Dry_Summer,9,117,77,FALSE
+hyde_3_5_land_use,2000_8000,Latin America,Temperate_Dry_Winter,6,78,38,FALSE
+hyde_3_5_land_use,2000_8000,Latin America,Temperate_Without_dry_season,18,234,113,FALSE
+hyde_3_5_land_use,2000_8000,Latin America,Tropical,20,260,124,FALSE
+hyde_3_5_land_use,2000_8000,North America,Arid,17,221,15,FALSE
+hyde_3_5_land_use,2000_8000,North America,Cold_Dry_Summer,51,663,17,FALSE
+hyde_3_5_land_use,2000_8000,North America,Cold_Without_dry_season_Cold_Summer,142,1846,59,FALSE
+hyde_3_5_land_use,2000_8000,North America,Cold_Without_dry_season_Hot_Summer,55,715,1,TRUE
+hyde_3_5_land_use,2000_8000,North America,Cold_Without_dry_season_Warm_Summer,195,2535,9,FALSE
+hyde_3_5_land_use,2000_8000,North America,Polar,38,494,7,FALSE
+hyde_3_5_land_use,2000_8000,North America,Temperate_Dry_Summer,17,221,1,TRUE
+hyde_3_5_land_use,2000_8000,North America,Temperate_Without_dry_season,42,546,1,TRUE
+hyde_3_5_land_use,2000_8000,Oceania,Temperate_Without_dry_season,32,416,1,TRUE
+hyde_3_5_land_use,2000_8000,Oceania,Tropical,7,91,45,FALSE
+hyde_3_5_land_use,500_8500,Asia,Arid,32,544,535,FALSE
+hyde_3_5_land_use,500_8500,Asia,Cold_Dry_Summer,8,136,92,FALSE
+hyde_3_5_land_use,500_8500,Asia,Cold_Dry_Winter,36,612,542,FALSE
+hyde_3_5_land_use,500_8500,Asia,Cold_Without_dry_season_Cold_Summer,34,578,275,FALSE
+hyde_3_5_land_use,500_8500,Asia,Cold_Without_dry_season_Warm_Summer,19,323,267,FALSE
+hyde_3_5_land_use,500_8500,Asia,Polar,20,340,257,FALSE
+hyde_3_5_land_use,500_8500,Asia,Temperate_Dry_Summer,5,85,85,FALSE
+hyde_3_5_land_use,500_8500,Asia,Temperate_Dry_Winter,9,153,148,FALSE
+hyde_3_5_land_use,500_8500,Asia,Temperate_Without_dry_season,9,153,104,FALSE
+hyde_3_5_land_use,500_8500,Europe,Arid,7,119,84,FALSE
+hyde_3_5_land_use,500_8500,Europe,Cold_Without_dry_season_Cold_Summer,95,1615,1328,FALSE
+hyde_3_5_land_use,500_8500,Europe,Cold_Without_dry_season_Warm_Summer,153,2601,2303,FALSE
+hyde_3_5_land_use,500_8500,Europe,Polar,30,510,441,FALSE
+hyde_3_5_land_use,500_8500,Europe,Temperate_Dry_Summer,15,255,229,FALSE
+hyde_3_5_land_use,500_8500,Europe,Temperate_Without_dry_season,93,1581,1359,FALSE
+hyde_3_5_land_use,500_8500,Latin America,Arid,6,102,83,FALSE
+hyde_3_5_land_use,500_8500,Latin America,Polar,27,459,327,FALSE
+hyde_3_5_land_use,500_8500,Latin America,Temperate_Dry_Summer,9,153,101,FALSE
+hyde_3_5_land_use,500_8500,Latin America,Temperate_Dry_Winter,6,102,56,FALSE
+hyde_3_5_land_use,500_8500,Latin America,Temperate_Without_dry_season,18,306,159,FALSE
+hyde_3_5_land_use,500_8500,Latin America,Tropical,20,340,183,FALSE
+hyde_3_5_land_use,500_8500,North America,Arid,17,289,40,FALSE
+hyde_3_5_land_use,500_8500,North America,Cold_Dry_Summer,51,867,41,FALSE
+hyde_3_5_land_use,500_8500,North America,Cold_Without_dry_season_Cold_Summer,142,2414,158,FALSE
+hyde_3_5_land_use,500_8500,North America,Cold_Without_dry_season_Hot_Summer,55,935,86,FALSE
+hyde_3_5_land_use,500_8500,North America,Cold_Without_dry_season_Warm_Summer,195,3315,241,FALSE
+hyde_3_5_land_use,500_8500,North America,Polar,38,646,16,FALSE
+hyde_3_5_land_use,500_8500,North America,Temperate_Dry_Summer,17,289,1,TRUE
+hyde_3_5_land_use,500_8500,North America,Temperate_Without_dry_season,42,714,45,FALSE
+hyde_3_5_land_use,500_8500,Oceania,Temperate_Without_dry_season,32,544,6,FALSE
+hyde_3_5_land_use,500_8500,Oceania,Tropical,7,119,60,FALSE
+kk10,2000_8000,Asia,Arid,32,416,416,FALSE
+kk10,2000_8000,Asia,Cold_Dry_Summer,8,104,104,FALSE
+kk10,2000_8000,Asia,Cold_Dry_Winter,36,468,455,FALSE
+kk10,2000_8000,Asia,Cold_Without_dry_season_Cold_Summer,34,442,403,FALSE
+kk10,2000_8000,Asia,Cold_Without_dry_season_Warm_Summer,19,247,234,FALSE
+kk10,2000_8000,Asia,Polar,20,260,260,FALSE
+kk10,2000_8000,Asia,Temperate_Dry_Summer,5,65,65,FALSE
+kk10,2000_8000,Asia,Temperate_Dry_Winter,9,117,117,FALSE
+kk10,2000_8000,Asia,Temperate_Without_dry_season,9,117,117,FALSE
+kk10,2000_8000,Europe,Arid,7,91,65,FALSE
+kk10,2000_8000,Europe,Cold_Without_dry_season_Cold_Summer,95,1235,1183,FALSE
+kk10,2000_8000,Europe,Cold_Without_dry_season_Warm_Summer,153,1989,1846,FALSE
+kk10,2000_8000,Europe,Polar,30,390,364,FALSE
+kk10,2000_8000,Europe,Temperate_Dry_Summer,15,195,182,FALSE
+kk10,2000_8000,Europe,Temperate_Without_dry_season,93,1209,1144,FALSE
+kk10,2000_8000,Latin America,Arid,6,78,78,FALSE
+kk10,2000_8000,Latin America,Polar,27,351,338,FALSE
+kk10,2000_8000,Latin America,Temperate_Dry_Summer,9,117,104,FALSE
+kk10,2000_8000,Latin America,Temperate_Dry_Winter,6,78,78,FALSE
+kk10,2000_8000,Latin America,Temperate_Without_dry_season,18,234,195,FALSE
+kk10,2000_8000,Latin America,Tropical,20,260,247,FALSE
+kk10,2000_8000,North America,Arid,17,221,208,FALSE
+kk10,2000_8000,North America,Cold_Dry_Summer,51,663,627,FALSE
+kk10,2000_8000,North America,Cold_Without_dry_season_Cold_Summer,142,1846,1780,FALSE
+kk10,2000_8000,North America,Cold_Without_dry_season_Hot_Summer,55,715,656,FALSE
+kk10,2000_8000,North America,Cold_Without_dry_season_Warm_Summer,195,2535,2486,FALSE
+kk10,2000_8000,North America,Polar,38,494,484,FALSE
+kk10,2000_8000,North America,Temperate_Dry_Summer,17,221,210,FALSE
+kk10,2000_8000,North America,Temperate_Without_dry_season,42,546,469,FALSE
+kk10,2000_8000,Oceania,Temperate_Without_dry_season,32,416,339,FALSE
+kk10,2000_8000,Oceania,Tropical,7,91,91,FALSE
+kk10,500_8000,Asia,Arid,32,512,512,FALSE
+kk10,500_8000,Asia,Cold_Dry_Summer,8,128,128,FALSE
+kk10,500_8000,Asia,Cold_Dry_Winter,36,576,560,FALSE
+kk10,500_8000,Asia,Cold_Without_dry_season_Cold_Summer,34,544,496,FALSE
+kk10,500_8000,Asia,Cold_Without_dry_season_Warm_Summer,19,304,288,FALSE
+kk10,500_8000,Asia,Polar,20,320,320,FALSE
+kk10,500_8000,Asia,Temperate_Dry_Summer,5,80,80,FALSE
+kk10,500_8000,Asia,Temperate_Dry_Winter,9,144,144,FALSE
+kk10,500_8000,Asia,Temperate_Without_dry_season,9,144,144,FALSE
+kk10,500_8000,Europe,Arid,7,112,80,FALSE
+kk10,500_8000,Europe,Cold_Without_dry_season_Cold_Summer,95,1520,1456,FALSE
+kk10,500_8000,Europe,Cold_Without_dry_season_Warm_Summer,153,2448,2272,FALSE
+kk10,500_8000,Europe,Polar,30,480,448,FALSE
+kk10,500_8000,Europe,Temperate_Dry_Summer,15,240,224,FALSE
+kk10,500_8000,Europe,Temperate_Without_dry_season,93,1488,1408,FALSE
+kk10,500_8000,Latin America,Arid,6,96,96,FALSE
+kk10,500_8000,Latin America,Polar,27,432,416,FALSE
+kk10,500_8000,Latin America,Temperate_Dry_Summer,9,144,128,FALSE
+kk10,500_8000,Latin America,Temperate_Dry_Winter,6,96,96,FALSE
+kk10,500_8000,Latin America,Temperate_Without_dry_season,18,288,240,FALSE
+kk10,500_8000,Latin America,Tropical,20,320,304,FALSE
+kk10,500_8000,North America,Arid,17,272,259,FALSE
+kk10,500_8000,North America,Cold_Dry_Summer,51,816,780,FALSE
+kk10,500_8000,North America,Cold_Without_dry_season_Cold_Summer,142,2272,2206,FALSE
+kk10,500_8000,North America,Cold_Without_dry_season_Hot_Summer,55,880,818,FALSE
+kk10,500_8000,North America,Cold_Without_dry_season_Warm_Summer,195,3120,3068,FALSE
+kk10,500_8000,North America,Polar,38,608,595,FALSE
+kk10,500_8000,North America,Temperate_Dry_Summer,17,272,261,FALSE
+kk10,500_8000,North America,Temperate_Without_dry_season,42,672,583,FALSE
+kk10,500_8000,Oceania,Temperate_Without_dry_season,32,512,427,FALSE
+kk10,500_8000,Oceania,Tropical,7,112,112,FALSE
+spd,2000_8000,Asia,Arid,23,299,198,FALSE
+spd,2000_8000,Asia,Cold_Dry_Winter,26,338,200,FALSE
+spd,2000_8000,Asia,Cold_Without_dry_season_Cold_Summer,9,117,55,FALSE
+spd,2000_8000,Asia,Cold_Without_dry_season_Warm_Summer,18,234,99,FALSE
+spd,2000_8000,Asia,Polar,10,130,73,FALSE
+spd,2000_8000,Asia,Temperate_Dry_Summer,5,65,61,FALSE
+spd,2000_8000,Asia,Temperate_Dry_Winter,7,91,62,FALSE
+spd,2000_8000,Asia,Temperate_Without_dry_season,8,104,70,FALSE
+spd,2000_8000,Europe,Arid,7,91,62,FALSE
+spd,2000_8000,Europe,Cold_Without_dry_season_Cold_Summer,95,1235,1038,FALSE
+spd,2000_8000,Europe,Cold_Without_dry_season_Warm_Summer,153,1989,1559,FALSE
+spd,2000_8000,Europe,Polar,30,390,323,FALSE
+spd,2000_8000,Europe,Temperate_Dry_Summer,15,195,154,FALSE
+spd,2000_8000,Europe,Temperate_Without_dry_season,93,1209,1045,FALSE
+spd,2000_8000,Latin America,Arid,6,78,65,FALSE
+spd,2000_8000,Latin America,Polar,26,338,190,FALSE
+spd,2000_8000,Latin America,Temperate_Dry_Summer,9,117,70,FALSE
+spd,2000_8000,Latin America,Temperate_Without_dry_season,18,234,151,FALSE
+spd,2000_8000,Latin America,Tropical,17,221,144,FALSE
+spd,2000_8000,North America,Arid,17,221,207,FALSE
+spd,2000_8000,North America,Cold_Dry_Summer,51,663,536,FALSE
+spd,2000_8000,North America,Cold_Without_dry_season_Cold_Summer,141,1833,1355,FALSE
+spd,2000_8000,North America,Cold_Without_dry_season_Hot_Summer,55,715,599,FALSE
+spd,2000_8000,North America,Cold_Without_dry_season_Warm_Summer,195,2535,1733,FALSE
+spd,2000_8000,North America,Polar,37,481,378,FALSE
+spd,2000_8000,North America,Temperate_Dry_Summer,17,221,209,FALSE
+spd,2000_8000,North America,Temperate_Without_dry_season,42,546,404,FALSE
+spd,2000_8000,Oceania,Temperate_Without_dry_season,27,351,197,FALSE
+spd,2000_8000,Oceania,Tropical,5,65,32,FALSE
+spd,2000_8500,Asia,Arid,23,322,208,FALSE
+spd,2000_8500,Asia,Cold_Dry_Winter,26,364,208,FALSE
+spd,2000_8500,Asia,Cold_Without_dry_season_Cold_Summer,9,126,58,FALSE
+spd,2000_8500,Asia,Cold_Without_dry_season_Warm_Summer,18,252,102,FALSE
+spd,2000_8500,Asia,Polar,10,140,76,FALSE
+spd,2000_8500,Asia,Temperate_Dry_Summer,5,70,66,FALSE
+spd,2000_8500,Asia,Temperate_Dry_Winter,7,98,65,FALSE
+spd,2000_8500,Asia,Temperate_Without_dry_season,8,112,74,FALSE
+spd,2000_8500,Europe,Arid,7,98,65,FALSE
+spd,2000_8500,Europe,Cold_Without_dry_season_Cold_Summer,95,1330,1108,FALSE
+spd,2000_8500,Europe,Cold_Without_dry_season_Warm_Summer,153,2142,1655,FALSE
+spd,2000_8500,Europe,Polar,30,420,346,FALSE
+spd,2000_8500,Europe,Temperate_Dry_Summer,15,210,165,FALSE
+spd,2000_8500,Europe,Temperate_Without_dry_season,93,1302,1120,FALSE
+spd,2000_8500,Latin America,Arid,6,84,70,FALSE
+spd,2000_8500,Latin America,Polar,26,364,207,FALSE
+spd,2000_8500,Latin America,Temperate_Dry_Summer,9,126,77,FALSE
+spd,2000_8500,Latin America,Temperate_Without_dry_season,18,252,159,FALSE
+spd,2000_8500,Latin America,Tropical,17,238,151,FALSE
+spd,2000_8500,North America,Arid,17,238,223,FALSE
+spd,2000_8500,North America,Cold_Dry_Summer,51,714,573,FALSE
+spd,2000_8500,North America,Cold_Without_dry_season_Cold_Summer,141,1974,1439,FALSE
+spd,2000_8500,North America,Cold_Without_dry_season_Hot_Summer,55,770,638,FALSE
+spd,2000_8500,North America,Cold_Without_dry_season_Warm_Summer,195,2730,1836,FALSE
+spd,2000_8500,North America,Polar,37,518,399,FALSE
+spd,2000_8500,North America,Temperate_Dry_Summer,17,238,222,FALSE
+spd,2000_8500,North America,Temperate_Without_dry_season,42,588,428,FALSE
+spd,2000_8500,Oceania,Temperate_Without_dry_season,27,378,209,FALSE
+spd,2000_8500,Oceania,Tropical,5,70,34,FALSE

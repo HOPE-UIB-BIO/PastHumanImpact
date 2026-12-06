@@ -321,3 +321,65 @@ testthat::test_that("fit_brms_model() reads init from a config row", {
     regexp = "init"
   )
 })
+
+testthat::test_that("fit_brms_model() passes the age-varying zero part", {
+  testthat::local_mocked_bindings(
+    brm = function(...) {
+      list(...)[["formula"]]
+    },
+    .package = "brms"
+  )
+
+  data_source <-
+    base::data.frame(
+      variable = "kk10",
+      region = "Europe",
+      climatezone = "Temperate",
+      dataset_id = c("d1", "d1", "d2", "d2"),
+      stratum = "s1",
+      age_ka = c(0, 1, 0, 1),
+      value = c(0, 0.2, 0.1, 0.3),
+      stringsAsFactors = FALSE
+    )
+
+  model_config_row <-
+    base::data.frame(
+      model_id = "predictor_temporal__kk10__Europe__Temperate",
+      variable = "kk10",
+      family_key = "zero_inflated_beta_logit_zero_by_age",
+      model_profile = "within_stratum_dataset_fs",
+      x_var = "age_ka",
+      x_model_var = "age_ka_scaled",
+      x_mean = 0.5,
+      x_sd = stats::sd(c(0, 1, 0, 1)),
+      y_var = "value",
+      group_var = "dataset_id",
+      stratum_var = "stratum",
+      smooth_basis = "cr",
+      common_k = 8,
+      group_k = 3,
+      is_model_eligible = TRUE,
+      formula_text = base::paste(
+        "value ~ s(age_ka_scaled, k = 8, bs = 'cr') +",
+        "s(age_ka_scaled, dataset_id, bs = 'fs', k = 3);",
+        "zi ~ s(age_ka_scaled, k = 8, bs = 'cr') + (1 | dataset_id)"
+      ),
+      total_iterations = 100,
+      min_iterations_per_chain = 100,
+      max_chains = 1,
+      adapt_delta = 0.9,
+      max_treedepth = 10,
+      sampling_seed = 1234L,
+      stringsAsFactors = FALSE
+    )
+
+  result <-
+    fit_brms_model(
+      data_source = data_source,
+      model_config_row = model_config_row,
+      verbose = FALSE
+    )
+
+  testthat::expect_s3_class(result, "brmsformula")
+  testthat::expect_named(result[["pforms"]], "zi")
+})

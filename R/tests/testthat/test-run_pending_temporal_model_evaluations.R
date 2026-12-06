@@ -73,7 +73,10 @@ testthat::test_that("evaluation runner passes the divergence tolerance", {
   rlang::local_bindings(
     evaluate_configured_temporal_model = function(model_id, ...) {
       list_calls[[model_id]] <<-
-        base::list(...)[["max_divergent_transitions"]]
+        base::list(...)[c(
+          "max_divergent_transitions",
+          "tolerate_max_treedepth"
+        )]
 
       base::invisible(NULL)
     },
@@ -86,9 +89,14 @@ testthat::test_that("evaluation runner passes the divergence tolerance", {
       model_dir = path_models_normalised,
       path_history = base::tempfile(),
       max_divergent_transitions = 5,
+      tolerate_max_treedepth = TRUE,
       verbose = FALSE
     )
 
   testthat::expect_identical(dplyr::pull(result, model_id), "model_a")
-  testthat::expect_identical(list_calls[["model_a"]], 5)
+  testthat::expect_identical(
+    list_calls[["model_a"]][["max_divergent_transitions"]],
+    5
+  )
+  testthat::expect_true(list_calls[["model_a"]][["tolerate_max_treedepth"]])
 })

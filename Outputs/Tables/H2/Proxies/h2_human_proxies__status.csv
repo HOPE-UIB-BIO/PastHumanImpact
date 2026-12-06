@@ -1,0 +1,187 @@
+profile_id,human_proxy,human_predictor,age_window,window_id,region,climatezone,n_ages,climate_set,is_constant_observed_proxy,is_estimable_design,design_exclusion_reason,fit_error,is_importance_eligible,is_estimable,has_accepted_predictor_model
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Asia,Arid,13,prec_summer + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Asia,Cold_Dry_Summer,13,prec_win + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Asia,Cold_Dry_Winter,13,temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,TRUE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Asia,Cold_Without_dry_season_Cold_Summer,13,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Asia,Cold_Without_dry_season_Warm_Summer,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Asia,Polar,13,temp_annual + temp_cold,FALSE,TRUE,,,FALSE,FALSE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Asia,Temperate_Dry_Summer,11,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Asia,Temperate_Dry_Winter,13,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Asia,Temperate_Without_dry_season,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Europe,Arid,13,prec_win + temp_annual,FALSE,TRUE,,,FALSE,FALSE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Europe,Cold_Without_dry_season_Cold_Summer,13,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Europe,Cold_Without_dry_season_Warm_Summer,13,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Europe,Polar,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Europe,Temperate_Dry_Summer,13,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Europe,Temperate_Without_dry_season,13,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Latin America,Arid,12,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Latin America,Polar,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Latin America,Temperate_Dry_Summer,13,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,FALSE,FALSE,TRUE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Latin America,Temperate_Dry_Winter,13,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Latin America,Temperate_Without_dry_season,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Latin America,Tropical,13,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,North America,Arid,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,North America,Cold_Dry_Summer,13,prec_win + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,North America,Cold_Without_dry_season_Cold_Summer,13,prec_win + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,North America,Cold_Without_dry_season_Hot_Summer,13,prec_summer + prec_win + temp_annual,TRUE,FALSE,constant_observed_proxy,,FALSE,FALSE,TRUE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,North America,Cold_Without_dry_season_Warm_Summer,13,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,North America,Polar,13,temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,TRUE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,North America,Temperate_Dry_Summer,0,prec_win + temp_annual,TRUE,FALSE,no_human_predictor,,FALSE,FALSE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,North America,Temperate_Without_dry_season,13,prec_win + temp_annual,TRUE,FALSE,constant_observed_proxy,,FALSE,FALSE,TRUE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Oceania,Temperate_Without_dry_season,13,prec_summer + temp_annual + temp_cold,TRUE,FALSE,constant_observed_proxy,,FALSE,FALSE,TRUE
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000_8000,Oceania,Tropical,13,prec_summer + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Asia,Arid,17,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Asia,Cold_Dry_Summer,17,prec_summer + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Asia,Cold_Dry_Winter,17,temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,TRUE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Asia,Cold_Without_dry_season_Cold_Summer,17,temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Asia,Cold_Without_dry_season_Warm_Summer,17,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Asia,Polar,17,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Asia,Temperate_Dry_Summer,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Asia,Temperate_Dry_Winter,17,prec_summer + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Asia,Temperate_Without_dry_season,17,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Europe,Arid,17,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Europe,Cold_Without_dry_season_Cold_Summer,17,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Europe,Cold_Without_dry_season_Warm_Summer,17,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Europe,Polar,17,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Europe,Temperate_Dry_Summer,17,prec_summer + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Europe,Temperate_Without_dry_season,17,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Latin America,Arid,15,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Latin America,Polar,17,prec_summer + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Latin America,Temperate_Dry_Summer,17,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,TRUE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Latin America,Temperate_Dry_Winter,16,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Latin America,Temperate_Without_dry_season,17,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Latin America,Tropical,17,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,North America,Arid,17,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,North America,Cold_Dry_Summer,17,prec_win + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,North America,Cold_Without_dry_season_Cold_Summer,17,temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,North America,Cold_Without_dry_season_Hot_Summer,17,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,TRUE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,North America,Cold_Without_dry_season_Warm_Summer,17,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,North America,Polar,17,temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,TRUE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,North America,Temperate_Dry_Summer,0,prec_win + temp_annual,TRUE,FALSE,no_human_predictor,,FALSE,FALSE,FALSE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,North America,Temperate_Without_dry_season,17,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,TRUE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Oceania,Temperate_Without_dry_season,17,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,TRUE
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500_8500,Oceania,Tropical,16,prec_summer + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Asia,Arid,13,prec_summer + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Asia,Cold_Dry_Summer,13,prec_win + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Asia,Cold_Dry_Winter,13,temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Asia,Cold_Without_dry_season_Cold_Summer,13,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Asia,Cold_Without_dry_season_Warm_Summer,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Asia,Polar,13,temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Asia,Temperate_Dry_Summer,11,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Asia,Temperate_Dry_Winter,13,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Asia,Temperate_Without_dry_season,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Europe,Arid,13,prec_win + temp_annual,FALSE,TRUE,,,FALSE,FALSE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Europe,Cold_Without_dry_season_Cold_Summer,13,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Europe,Cold_Without_dry_season_Warm_Summer,13,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Europe,Polar,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Europe,Temperate_Dry_Summer,13,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Europe,Temperate_Without_dry_season,13,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Latin America,Arid,12,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Latin America,Polar,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Latin America,Temperate_Dry_Summer,13,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Latin America,Temperate_Dry_Winter,13,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Latin America,Temperate_Without_dry_season,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Latin America,Tropical,13,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,North America,Arid,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,North America,Cold_Dry_Summer,13,prec_win + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,North America,Cold_Without_dry_season_Cold_Summer,13,prec_win + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,North America,Cold_Without_dry_season_Hot_Summer,13,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,North America,Cold_Without_dry_season_Warm_Summer,13,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,TRUE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,North America,Polar,13,temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,North America,Temperate_Dry_Summer,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,North America,Temperate_Without_dry_season,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Oceania,Temperate_Without_dry_season,13,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000_8000,Oceania,Tropical,13,prec_summer + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Asia,Arid,16,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Asia,Cold_Dry_Summer,16,prec_summer + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Asia,Cold_Dry_Winter,16,temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Asia,Cold_Without_dry_season_Cold_Summer,16,temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Asia,Cold_Without_dry_season_Warm_Summer,16,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Asia,Polar,16,prec_summer + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Asia,Temperate_Dry_Summer,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Asia,Temperate_Dry_Winter,16,prec_summer + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Asia,Temperate_Without_dry_season,16,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Europe,Arid,16,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Europe,Cold_Without_dry_season_Cold_Summer,16,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Europe,Cold_Without_dry_season_Warm_Summer,16,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Europe,Polar,16,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Europe,Temperate_Dry_Summer,16,prec_summer + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Europe,Temperate_Without_dry_season,16,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Latin America,Arid,15,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Latin America,Polar,16,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Latin America,Temperate_Dry_Summer,16,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Latin America,Temperate_Dry_Winter,15,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Latin America,Temperate_Without_dry_season,16,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Latin America,Tropical,16,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,North America,Arid,16,prec_summer + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,North America,Cold_Dry_Summer,16,prec_win + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,North America,Cold_Without_dry_season_Cold_Summer,16,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,North America,Cold_Without_dry_season_Hot_Summer,16,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,North America,Cold_Without_dry_season_Warm_Summer,16,prec_summer + temp_annual,FALSE,TRUE,,,TRUE,TRUE,TRUE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,North America,Polar,16,prec_win + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,North America,Temperate_Dry_Summer,16,prec_win + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,North America,Temperate_Without_dry_season,16,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Oceania,Temperate_Without_dry_season,16,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_kk10_spd_buffer_native,kk10,kk10,native,500_8000,Oceania,Tropical,16,prec_summer + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Asia,Arid,13,prec_summer + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Asia,Cold_Dry_Summer,0,prec_win + temp_annual + temp_cold,,FALSE,no_human_predictor,,FALSE,FALSE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Asia,Cold_Dry_Winter,13,temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Asia,Cold_Without_dry_season_Cold_Summer,13,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Asia,Cold_Without_dry_season_Warm_Summer,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,TRUE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Asia,Polar,13,temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Asia,Temperate_Dry_Summer,11,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Asia,Temperate_Dry_Winter,13,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Asia,Temperate_Without_dry_season,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Europe,Arid,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Europe,Cold_Without_dry_season_Cold_Summer,13,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Europe,Cold_Without_dry_season_Warm_Summer,13,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Europe,Polar,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Europe,Temperate_Dry_Summer,13,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Europe,Temperate_Without_dry_season,13,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Latin America,Arid,12,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Latin America,Polar,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Latin America,Temperate_Dry_Summer,13,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,FALSE,FALSE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Latin America,Temperate_Dry_Winter,0,temp_annual,,FALSE,no_human_predictor,,FALSE,FALSE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Latin America,Temperate_Without_dry_season,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Latin America,Tropical,13,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,North America,Arid,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,North America,Cold_Dry_Summer,13,prec_win + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,North America,Cold_Without_dry_season_Cold_Summer,13,prec_win + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,North America,Cold_Without_dry_season_Hot_Summer,13,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,North America,Cold_Without_dry_season_Warm_Summer,13,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,North America,Polar,13,temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,North America,Temperate_Dry_Summer,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,North America,Temperate_Without_dry_season,13,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Oceania,Temperate_Without_dry_season,13,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000_8000,Oceania,Tropical,13,prec_summer + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Asia,Arid,14,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Asia,Cold_Dry_Summer,0,prec_win + temp_annual + temp_cold,,FALSE,no_human_predictor,,FALSE,FALSE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Asia,Cold_Dry_Winter,14,temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Asia,Cold_Without_dry_season_Cold_Summer,14,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Asia,Cold_Without_dry_season_Warm_Summer,14,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,TRUE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Asia,Polar,14,temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Asia,Temperate_Dry_Summer,11,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Asia,Temperate_Dry_Winter,14,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Asia,Temperate_Without_dry_season,14,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Europe,Arid,14,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Europe,Cold_Without_dry_season_Cold_Summer,14,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Europe,Cold_Without_dry_season_Warm_Summer,14,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Europe,Polar,14,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Europe,Temperate_Dry_Summer,14,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Europe,Temperate_Without_dry_season,14,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Latin America,Arid,12,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Latin America,Polar,14,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Latin America,Temperate_Dry_Summer,14,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Latin America,Temperate_Dry_Winter,0,temp_annual,,FALSE,no_human_predictor,,FALSE,FALSE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Latin America,Temperate_Without_dry_season,14,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Latin America,Tropical,14,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,North America,Arid,14,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,North America,Cold_Dry_Summer,14,prec_win + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,North America,Cold_Without_dry_season_Cold_Summer,14,temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,North America,Cold_Without_dry_season_Hot_Summer,14,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,North America,Cold_Without_dry_season_Warm_Summer,14,prec_summer + prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,North America,Polar,14,temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,North America,Temperate_Dry_Summer,14,prec_win + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,North America,Temperate_Without_dry_season,14,temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Oceania,Temperate_Without_dry_season,14,prec_summer + temp_annual + temp_cold,FALSE,TRUE,,,TRUE,TRUE,FALSE
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000_8500,Oceania,Tropical,13,prec_summer + temp_annual,FALSE,TRUE,,,TRUE,TRUE,FALSE

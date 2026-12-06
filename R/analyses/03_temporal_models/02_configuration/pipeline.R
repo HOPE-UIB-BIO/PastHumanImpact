@@ -59,6 +59,20 @@ temporal_configuration_reference_hash <-
     )
   )
 
+# Sampler settings by family key. HYDE 3.5 land use (pooled zero part) needs
+#   adapt_delta 0.99 and tree depth 12 to sample its records that are zero at
+#   every age within the tolerated divergences (diagnostic refits of
+#   2026-12-05). They are
+#   kept out of the reference hash above, which would change the definition
+#   of every model; the family key and both settings enter each model's
+#   definition hash.
+temporal_family_sampler_settings <-
+  tibble::tibble(
+    family_key = "zero_inflated_beta_logit_zero_by_age_pooled",
+    adapt_delta = 0.99,
+    max_treedepth = 12
+  )
+
 store_inputs <-
   resolve_pipeline_store_path(
     data_storage_path = data_storage_path,
@@ -211,7 +225,8 @@ list(
       large_model_min_records = 100,
       large_model_total_iterations = 6400,
       large_model_adapt_delta = 0.95,
-      large_model_max_treedepth = 12
+      large_model_max_treedepth = 12,
+      family_sampler_settings = temporal_family_sampler_settings
     ) |>
       dplyr::left_join(
         data_temporal_model_input_hashes,

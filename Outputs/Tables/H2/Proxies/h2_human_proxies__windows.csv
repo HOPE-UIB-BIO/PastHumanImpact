@@ -1,0 +1,7 @@
+profile_id,human_proxy,human_predictor,age_window,age_from,age_to,window_id
+h2_spd_spd_buffer_common_cohort,spd,sqrt_spd,common_cohort,2000,8000,2000_8000
+h2_spd_spd_buffer_native,spd,sqrt_spd,native,2000,8500,2000_8500
+h2_kk10_spd_buffer_common_cohort,kk10,kk10,common_cohort,2000,8000,2000_8000
+h2_kk10_spd_buffer_native,kk10,kk10,native,500,8000,500_8000
+h2_hyde_3_5_land_use_spd_buffer_common_cohort,hyde_3_5_land_use,hyde_3_5_land_use,common_cohort,2000,8000,2000_8000
+h2_hyde_3_5_land_use_spd_buffer_native,hyde_3_5_land_use,hyde_3_5_land_use,native,500,8500,500_8500

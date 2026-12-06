@@ -14,6 +14,8 @@
 #' @param y_var Name of the response column.
 #' @param group_var Name of the repeated-record grouping column.
 #' @param family_key Stable family key used by `resolve_model_family()`.
+#' Keys with an age-varying zero part also add the zero part of
+#' `build_zero_part_formula()` to the model formula.
 #' @param smooth_basis Smooth basis type (`"cr"` or `"tp"`).
 #' @param sel_k Basis dimension for the common smooth.
 #' @param sel_m Optional smooth penalty order.
@@ -355,7 +357,7 @@ fit_brms_model <- function(
     )
   }
 
-  formula_model <-
+  formula_mean <-
     build_hgam_formula(
       y_var = y_var,
       x_var = x_model_var,
@@ -370,6 +372,24 @@ fit_brms_model <- function(
       stratum_k = stratum_k,
       group_k = group_k
     )
+
+  formula_zero <-
+    build_zero_part_formula(
+      family_key = family_key,
+      x_var = x_model_var,
+      group_var = group_var,
+      smooth_basis = smooth_basis,
+      sel_k = sel_k
+    )
+
+  formula_model <-
+    if (
+      is.na(formula_zero)
+    ) {
+      formula_mean
+    } else {
+      stringr::str_c(formula_mean, formula_zero, sep = "; ")
+    }
 
   if (
     isFALSE(is.null(model_config_row)) &&
@@ -409,7 +429,7 @@ fit_brms_model <- function(
     tryCatch(
       {
         brms::brm(
-          formula = brms::bf(stats::as.formula(formula_model)),
+          formula = build_brms_model_formula(formula_text = formula_model),
           data = data_source,
           family = resolve_model_family(family_key = family_key),
           silent = ifelse(isTRUE(verbose), 1, 2),

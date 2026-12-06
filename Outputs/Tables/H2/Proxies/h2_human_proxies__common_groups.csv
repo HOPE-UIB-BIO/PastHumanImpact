@@ -1,0 +1,51 @@
+age_window,region,climatezone,n_runs
+common_cohort,Asia,Arid,3
+common_cohort,Asia,Cold_Dry_Winter,3
+common_cohort,Asia,Cold_Without_dry_season_Cold_Summer,3
+common_cohort,Asia,Cold_Without_dry_season_Warm_Summer,3
+common_cohort,Asia,Temperate_Dry_Summer,3
+common_cohort,Asia,Temperate_Dry_Winter,3
+common_cohort,Asia,Temperate_Without_dry_season,3
+common_cohort,Europe,Cold_Without_dry_season_Cold_Summer,3
+common_cohort,Europe,Cold_Without_dry_season_Warm_Summer,3
+common_cohort,Europe,Polar,3
+common_cohort,Europe,Temperate_Dry_Summer,3
+common_cohort,Europe,Temperate_Without_dry_season,3
+common_cohort,Latin America,Arid,3
+common_cohort,Latin America,Polar,3
+common_cohort,Latin America,Temperate_Without_dry_season,3
+common_cohort,Latin America,Tropical,3
+common_cohort,North America,Arid,3
+common_cohort,North America,Cold_Dry_Summer,3
+common_cohort,North America,Cold_Without_dry_season_Cold_Summer,3
+common_cohort,North America,Cold_Without_dry_season_Warm_Summer,3
+common_cohort,North America,Polar,3
+common_cohort,Oceania,Tropical,3
+native,Asia,Arid,3
+native,Asia,Cold_Dry_Winter,3
+native,Asia,Cold_Without_dry_season_Cold_Summer,3
+native,Asia,Cold_Without_dry_season_Warm_Summer,3
+native,Asia,Polar,3
+native,Asia,Temperate_Dry_Summer,3
+native,Asia,Temperate_Dry_Winter,3
+native,Asia,Temperate_Without_dry_season,3
+native,Europe,Arid,3
+native,Europe,Cold_Without_dry_season_Cold_Summer,3
+native,Europe,Cold_Without_dry_season_Warm_Summer,3
+native,Europe,Polar,3
+native,Europe,Temperate_Dry_Summer,3
+native,Europe,Temperate_Without_dry_season,3
+native,Latin America,Arid,3
+native,Latin America,Polar,3
+native,Latin America,Temperate_Dry_Summer,3
+native,Latin America,Temperate_Without_dry_season,3
+native,Latin America,Tropical,3
+native,North America,Arid,3
+native,North America,Cold_Dry_Summer,3
+native,North America,Cold_Without_dry_season_Cold_Summer,3
+native,North America,Cold_Without_dry_season_Hot_Summer,3
+native,North America,Cold_Without_dry_season_Warm_Summer,3
+native,North America,Polar,3
+native,North America,Temperate_Without_dry_season,3
+native,Oceania,Temperate_Without_dry_season,3
+native,Oceania,Tropical,3

@@ -15,6 +15,9 @@
 #' trends or dataset-specific trajectories. Only general trends update the
 #' configuration prediction lifecycle state.
 #' @param config_file_name Character scalar configuration basename.
+#' @param accept_failed_evaluation Logical. If `TRUE`, predict the model even
+#' when its evaluation failed and it awaits a refit (`need_to_run`). A model
+#' awaiting evaluation is never predicted. Default `FALSE`.
 #' @param verbose Logical. If `TRUE`, print save progress.
 #' @return Prediction data frame, or `NULL` for ineligible or pending models.
 #' @examples
@@ -41,6 +44,7 @@ predict_configured_temporal_model <- function(
     "dataset_specific"
   ),
   config_file_name = "general_model_config_table",
+  accept_failed_evaluation = FALSE,
   verbose = TRUE
 ) {
   assertthat::assert_that(
@@ -87,6 +91,12 @@ predict_configured_temporal_model <- function(
     nzchar(config_file_name),
     msg = "`config_file_name` must be a non-empty character scalar."
   )
+  assertthat::assert_that(
+    is.logical(accept_failed_evaluation),
+    length(accept_failed_evaluation) == 1L,
+    !is.na(accept_failed_evaluation),
+    msg = "`accept_failed_evaluation` must be TRUE or FALSE."
+  )
 
   config_dir <-
     normalizePath(config_dir, winslash = "/", mustWork = TRUE)
@@ -112,7 +122,8 @@ predict_configured_temporal_model <- function(
 
   if (
     isFALSE(model_config_row[["is_model_eligible"]][1]) ||
-      isTRUE(model_config_row[["need_to_run"]][1]) ||
+      (isTRUE(model_config_row[["need_to_run"]][1]) &&
+        isFALSE(accept_failed_evaluation)) ||
       isTRUE(model_config_row[["need_to_be_evaluated"]][1])
   ) {
     res <-
