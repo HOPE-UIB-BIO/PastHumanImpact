@@ -38,8 +38,9 @@ path_run_history <-
 
 list(
   # Why: Materialize temporal model evaluations so downstream reporting uses an
-  #   auditable result. Up to five divergent transitions are tolerated in a
-  #   fit whose Rhat and LOO tests pass.
+  #   auditable result. Up to five divergent transitions, and any number of
+  #   transitions at the maximum tree depth (inefficient, not biased,
+  #   sampling), are tolerated in a fit whose Rhat and LOO tests pass.
   targets::tar_target(
     name = "table_temporal_model_evaluations",
     command = run_pending_temporal_model_evaluations(
@@ -47,6 +48,7 @@ list(
       model_dir = path_model_dir,
       path_history = path_run_history,
       max_divergent_transitions = 5,
+      tolerate_max_treedepth = TRUE,
       git_commit = load_git_state(
         repo_path = here::here(),
         verbose = FALSE

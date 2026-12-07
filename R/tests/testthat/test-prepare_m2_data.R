@@ -88,3 +88,50 @@ testthat::test_that("prepare_m2_data() validates required columns", {
     regexp = "data_merge"
   )
 })
+
+testthat::test_that("prepare_m2_data() orders ages numerically", {
+  testthat::skip_if_not_installed("vegan")
+
+  data_meta <-
+    base::data.frame(
+      dataset_id = c(1L, 2L, 3L, 4L),
+      region = "north",
+      climatezone = "temperate",
+      stringsAsFactors = FALSE
+    )
+
+  # The first record lacks the youngest age, so that age appears last; every
+  #   age has the same number of samples, so the PCAs have equal axes.
+  data_source <-
+    base::data.frame(
+      dataset_id = c(1L, 2L, 3L, 4L),
+      data_merge = base::I(base::list(
+        build_pap_properties_fixture(c(200, 300), 0),
+        build_pap_properties_fixture(c(100, 200, 300), 1),
+        build_pap_properties_fixture(c(100, 200, 300), 3),
+        build_pap_properties_fixture(100, 6)
+      )),
+      stringsAsFactors = FALSE
+    )
+
+  res_data <-
+    prepare_m2_data(
+      data_source = data_source,
+      data_meta = data_meta,
+      min_samples = 2,
+      select_vars = c(
+        "age", "n0", "n1", "n2", "n1_minus_n2", "n2_divided_by_n1",
+        "n1_divided_by_n0", "roc", "dcca_axis_1", "density_diversity"
+      )
+    )
+
+  mat_m2 <-
+    base::as.matrix(res_data[["m2"]][[1]])
+
+  testthat::expect_identical(base::colnames(mat_m2), c("100", "200", "300"))
+  testthat::expect_identical(base::rownames(mat_m2), c("100", "200", "300"))
+  testthat::expect_identical(
+    base::names(res_data[["m2_time"]][[1]]),
+    c("200", "300")
+  )
+})

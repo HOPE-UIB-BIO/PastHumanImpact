@@ -8,7 +8,7 @@ testthat::test_that(
       )
 
     result <-
-      add_temporal_configuration_reference(
+      resolve_temporal_configuration_reference(
         data_config = config,
         reference_hash = "new"
       )

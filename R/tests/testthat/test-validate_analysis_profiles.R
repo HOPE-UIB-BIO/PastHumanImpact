@@ -321,3 +321,36 @@ testthat::test_that(
     )
   }
 )
+
+testthat::test_that("validate_analysis_profiles() accepts H2 human proxies", {
+  data_profiles <-
+    tidyr::expand_grid(
+      human_proxy = c("spd", "kk10", "hyde_3_5_land_use"),
+      age_window = c("common_cohort", "native")
+    ) |>
+    dplyr::mutate(
+      profile_id = stringr::str_c(
+        "h2_", .data[["human_proxy"]], "_", .data[["age_window"]]
+      ),
+      analysis_family = "h2",
+      analytical_unit = "region_climatezone",
+      human_predictor_specification = .data[["human_proxy"]],
+      spd_radius_specification = "250_km_with_500_km_fallback",
+      structural_control = "none",
+      profile_role = "canonical",
+      enabled = TRUE,
+      seed = 1234L,
+      configuration_reference = "human_proxy_h2",
+      proxy_support = "spd_buffer"
+    )
+
+  testthat::expect_silent(
+    validate_analysis_profiles(data_profiles = data_profiles)
+  )
+  testthat::expect_error(
+    validate_analysis_profiles(
+      data_profiles = dplyr::mutate(data_profiles, structural_control = "time")
+    ),
+    regexp = "unsupported combination"
+  )
+})

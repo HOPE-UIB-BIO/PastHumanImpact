@@ -90,7 +90,10 @@ validate_analysis_profiles <- function(data_profiles) {
       "h1::within_dataset::spd_events::time",
       "h1::time_slice::spd_events::space",
       "h1::spatial_aggregation::spd_events::time_and_space",
-      "h1::spatial_aggregation::events::time_and_space"
+      "h1::spatial_aggregation::events::time_and_space",
+      "h2::region_climatezone::spd::none",
+      "h2::region_climatezone::kk10::none",
+      "h2::region_climatezone::hyde_3_5_land_use::none"
     )
 
   assertthat::assert_that(

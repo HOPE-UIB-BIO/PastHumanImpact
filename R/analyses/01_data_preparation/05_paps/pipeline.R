@@ -349,5 +349,42 @@ list(
         "density_turnover"
       )
     )
+  ),
+  # - filter data properties for the native-window H2 extension ----
+  # Why: Extend the H2 response to 500 cal yr BP so each human proxy can be
+  #   compared over its native coverage; the reference window stays above.
+  targets::tar_target(
+    name = "data_properties_filtered_native",
+    command = prepare_filtered_hvarpart_data(
+      data_source = data_properties,
+      data_meta = data_meta,
+      age_from = 500,
+      age_to = 8500,
+      remove_private = TRUE
+    )
+  ),
+  # Why: Compute m2 over the native-window ages with the same settings as the
+  #   reference m2, so overlapping ages can be checked against it.
+  targets::tar_target(
+    name = "data_m2_native",
+    command = prepare_m2_data(
+      data_source = data_properties_filtered_native,
+      data_meta = data_meta,
+      min_samples = 5,
+      select_vars = c(
+        "dataset_id",
+        "age",
+        "n0",
+        "n1",
+        "n2",
+        "n1_minus_n2",
+        "n2_divided_by_n1",
+        "n1_divided_by_n0",
+        "roc",
+        "dcca_axis_1",
+        "density_diversity",
+        "density_turnover"
+      )
+    )
   )
 ) # end of targets

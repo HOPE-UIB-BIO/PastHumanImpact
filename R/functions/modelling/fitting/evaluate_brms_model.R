@@ -13,13 +13,20 @@
 #' @param max_divergent_transitions Non-negative integer. Largest number of
 #' divergent transitions tolerated in a fit whose Rhat and LOO tests both
 #' pass. The default `0` tolerates none.
+#' @param tolerate_max_treedepth Logical scalar. If `TRUE`, transitions that
+#' reached the maximum tree depth do not request a rerun when the Rhat and
+#' LOO tests pass. The default `FALSE` requests a rerun after any such
+#' transition.
 #' @return Tibble with pass/fail diagnostic fields.
 #' @details
 #' A rerun is requested (`need_to_run = TRUE`) when the Rhat test fails, when
-#' any transition reached the maximum tree depth, or when divergent
-#' transitions occurred and either their number exceeds
+#' any transition reached the maximum tree depth (unless
+#' `tolerate_max_treedepth` is `TRUE` and the LOO test passes), or when
+#' divergent transitions occurred and either their number exceeds
 #' `max_divergent_transitions` or the LOO test did not pass (failed or could
 #' not be computed). A LOO failure alone does not request a rerun.
+#' Reaching the maximum tree depth signals inefficient sampling rather than
+#' biased draws, so it can be tolerated when convergence is otherwise shown.
 #' @examples
 #' \dontrun{
 #' diagnostics <- evaluate_brms_model(mod)
@@ -31,8 +38,16 @@ evaluate_brms_model <- function(
   rhat_threshold = 1.1,
   rhat_threshold_quantile = 0.9,
   max_treedepth_threshold = 10,
-  max_divergent_transitions = 0
+  max_divergent_transitions = 0,
+  tolerate_max_treedepth = FALSE
 ) {
+  assertthat::assert_that(
+    is.logical(tolerate_max_treedepth),
+    length(tolerate_max_treedepth) == 1L,
+    !is.na(tolerate_max_treedepth),
+    msg = "`tolerate_max_treedepth` must be TRUE or FALSE."
+  )
+
   if (
     is.atomic(mod) && all(is.na(mod))
   ) {
@@ -139,7 +154,8 @@ evaluate_brms_model <- function(
       last_run_loo_test_pass = pass_loo_test,
       last_run_loo_test_value = loo_value,
       need_to_run = isFALSE(pass_rhat_test) |
-        max_treedepth_transitions > 0 |
+        (max_treedepth_transitions > 0 &
+          (!tolerate_max_treedepth | !isTRUE(pass_loo_test))) |
         divergent_transitions > max_divergent_transitions |
         (divergent_transitions > 0 & !isTRUE(pass_loo_test))
     )

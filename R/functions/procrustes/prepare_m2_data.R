@@ -6,7 +6,9 @@
 #' @param data_meta Data frame with `dataset_id`, `region`, and `climatezone`.
 #' @param min_samples Minimum number of samples required per nested age group.
 #' @param select_vars Character vector of columns to keep from nested `data_merge`.
-#' @return Data frame with grouped PCA analyses and derived m2 summaries.
+#' @return Data frame with grouped PCA analyses and derived m2 summaries. The
+#' ages of each group are sorted in ascending order in `m2`, `m2_time`, and the
+#' derived summaries.
 prepare_m2_data <- function(data_source = data_for_hvar,
                         data_meta = data_meta,
                         min_samples = 5,
@@ -65,7 +67,10 @@ prepare_m2_data <- function(data_source = data_for_hvar,
         .f = ~ nrow(.x)
       )
     ) %>%
-    dplyr::filter(n_samples >= min_samples)
+    dplyr::filter(n_samples >= min_samples) %>%
+    # Sort ages so that m2 rows and columns, the lower triangle, and the
+    #   consecutive-age m2 series follow time, whatever the record order.
+    dplyr::arrange(region, climatezone, age)
 
   # Run PCA analyses; get procrustes sum of square matrices; extract difference with time
   pap_procrustes <-

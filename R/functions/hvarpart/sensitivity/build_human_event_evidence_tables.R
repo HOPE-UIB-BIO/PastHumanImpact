@@ -165,7 +165,7 @@ build_human_event_evidence_tables <- function(
     ) |>
     dplyr::group_split(.data[["proxy_variant"]], .keep = TRUE) |>
     purrr::map_dfr(
-      ~ add_human_event_predictor_provenance(
+      ~ prepare_human_event_predictor_provenance(
         data_source = .x,
         data_meta = data_meta,
         proxy_variant = unique(.x[["proxy_variant"]])
@@ -182,7 +182,7 @@ build_human_event_evidence_tables <- function(
     ) |>
     dplyr::group_split(.data[["proxy_variant"]], .keep = TRUE) |>
     purrr::map_dfr(
-      ~ add_human_event_predictor_provenance(
+      ~ prepare_human_event_predictor_provenance(
         data_source = .x,
         data_meta = data_meta,
         proxy_variant = unique(.x[["proxy_variant"]])

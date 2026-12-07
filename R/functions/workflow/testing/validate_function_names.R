@@ -35,7 +35,6 @@ validate_function_names <- function(
     "cluster",
     "deduplicate",
     "normalise",
-    "add",
     "cast",
     "initialize",
     "reconcile"

@@ -41,6 +41,30 @@ store_inputs <-
 runner_temporal <-
   "R/analyses/03_temporal_models/00_run.R"
 
+# Eligible models whose evaluation failed after repeated refits but which are
+#   predicted anyway: their predicted trends were checked without refitting
+#   (stable across chains and seeds, or no less stable than passing models of
+#   the same proxy) by
+#   `../99_manual_checks/diagnose_accepted_human_proxy_models.R`, which writes
+#   `human_proxy_predictors__accepted_model_diagnosis.csv` to
+#   `Outputs/Tables/Diagnostics/Temporal_models/`. Every other eligible model
+#   must pass evaluation. Downstream analyses flag these models and report a
+#   sensitivity run without them.
+temporal_accepted_model_ids <-
+  stringr::str_c(
+    "predictor_temporal__",
+    c(
+      "hyde_3_5_land_use__Asia__Cold_Dry_Winter",
+      "hyde_3_5_land_use__Latin_America__Temperate_Dry_Summer",
+      "hyde_3_5_land_use__North_America__Cold_Without_dry_season_Hot_Summer",
+      "hyde_3_5_land_use__North_America__Polar",
+      "hyde_3_5_land_use__North_America__Temperate_Without_dry_season",
+      "hyde_3_5_land_use__Oceania__Temperate_Without_dry_season",
+      "kk10__North_America__Cold_Without_dry_season_Warm_Summer",
+      "sqrt_spd__Asia__Cold_Without_dry_season_Warm_Summer"
+    )
+  )
+
 #----------------------------------------------------------#
 # 1. Define targets -----
 #----------------------------------------------------------#
@@ -83,6 +107,7 @@ list(
       rewrite = FALSE,
       max_prediction_draws = 1000L,
       prediction_range = "group_observed",
+      accepted_model_ids = temporal_accepted_model_ids,
       verbose = TRUE
     ),
     cue = targets::tar_cue(mode = "always")

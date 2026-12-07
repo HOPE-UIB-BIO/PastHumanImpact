@@ -1,0 +1,32 @@
+region,climatezone,n_ages_shared,is_same_missing_pattern,max_abs_difference,is_equal
+Asia,Arid,14,TRUE,0,TRUE
+Asia,Cold_Dry_Summer,14,TRUE,0,TRUE
+Asia,Cold_Dry_Winter,14,TRUE,0,TRUE
+Asia,Cold_Without_dry_season_Cold_Summer,14,TRUE,0,TRUE
+Asia,Cold_Without_dry_season_Warm_Summer,14,TRUE,0,TRUE
+Asia,Polar,14,TRUE,0,TRUE
+Asia,Temperate_Dry_Summer,11,TRUE,0,TRUE
+Asia,Temperate_Dry_Winter,14,TRUE,0,TRUE
+Asia,Temperate_Without_dry_season,14,TRUE,0,TRUE
+Europe,Arid,14,TRUE,0,TRUE
+Europe,Cold_Without_dry_season_Cold_Summer,14,TRUE,0,TRUE
+Europe,Cold_Without_dry_season_Warm_Summer,14,TRUE,0,TRUE
+Europe,Polar,14,TRUE,0,TRUE
+Europe,Temperate_Dry_Summer,14,TRUE,0,TRUE
+Europe,Temperate_Without_dry_season,14,TRUE,0,TRUE
+Latin America,Arid,12,TRUE,0,TRUE
+Latin America,Polar,14,TRUE,0,TRUE
+Latin America,Temperate_Dry_Summer,14,TRUE,0,TRUE
+Latin America,Temperate_Dry_Winter,14,TRUE,0,TRUE
+Latin America,Temperate_Without_dry_season,14,TRUE,0,TRUE
+Latin America,Tropical,14,TRUE,0,TRUE
+North America,Arid,14,TRUE,0,TRUE
+North America,Cold_Dry_Summer,14,TRUE,0,TRUE
+North America,Cold_Without_dry_season_Cold_Summer,14,TRUE,0,TRUE
+North America,Cold_Without_dry_season_Hot_Summer,14,TRUE,0,TRUE
+North America,Cold_Without_dry_season_Warm_Summer,14,TRUE,0,TRUE
+North America,Polar,14,TRUE,0,TRUE
+North America,Temperate_Dry_Summer,14,TRUE,0,TRUE
+North America,Temperate_Without_dry_season,14,TRUE,0,TRUE
+Oceania,Temperate_Without_dry_season,14,TRUE,0,TRUE
+Oceania,Tropical,13,TRUE,0,TRUE

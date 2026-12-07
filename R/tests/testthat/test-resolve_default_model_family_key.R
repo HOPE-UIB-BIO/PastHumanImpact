@@ -35,3 +35,25 @@ testthat::test_that("resolve_default_model_family_key() validates inputs", {
     regexp = "character scalars"
   )
 })
+
+testthat::test_that("resolve_default_model_family_key() maps human proxies", {
+  testthat::expect_identical(
+    resolve_default_model_family_key("sqrt_spd", "predictor_temporal"),
+    "hurdle_gamma_log_zero_by_age"
+  )
+  testthat::expect_identical(
+    resolve_default_model_family_key("kk10", "predictor_temporal"),
+    "zero_inflated_beta_logit_zero_by_age"
+  )
+  testthat::expect_identical(
+    resolve_default_model_family_key(
+      "hyde_3_5_land_use",
+      "predictor_temporal"
+    ),
+    "zero_inflated_beta_logit_zero_by_age_pooled"
+  )
+  testthat::expect_identical(
+    resolve_default_model_family_key("spd", "predictor_temporal"),
+    "hurdle_gamma_log"
+  )
+})
