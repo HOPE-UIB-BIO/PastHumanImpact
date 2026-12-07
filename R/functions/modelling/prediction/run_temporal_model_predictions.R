@@ -51,13 +51,15 @@ run_temporal_model_predictions <- function(
     length(rewrite) == 1L,
     msg = "Temporal-model prediction inputs are invalid."
   )
+
   assertthat::assert_that(
     is.character(accepted_model_ids),
     !anyNA(accepted_model_ids),
     !anyDuplicated(accepted_model_ids),
-    msg = paste(
+    msg = stringr::str_c(
       "`accepted_model_ids` must be a character vector of unique,",
-      "non-missing model IDs."
+      "non-missing model IDs.",
+      sep = " "
     )
   )
 
@@ -88,16 +90,22 @@ run_temporal_model_predictions <- function(
     ) |>
     dplyr::pull(.data[["model_id"]])
 
-  assertthat::assert_that(
-    all(accepted_model_ids %in% vec_failed_ids),
-    msg = paste(
-      "`accepted_model_ids` must name eligible models that failed evaluation:",
-      paste(
-        setdiff(accepted_model_ids, vec_failed_ids),
-        collapse = ", "
+  vec_not_failed_ids <-
+    setdiff(accepted_model_ids, vec_failed_ids)
+
+  if (
+    length(vec_not_failed_ids) > 0L
+  ) {
+    cli::cli_abort(
+      c(
+        stringr::str_c(
+          "`accepted_model_ids` must name eligible models that failed",
+          " evaluation."
+        ),
+        "x" = "Not failed or not eligible: {.val {vec_not_failed_ids}}."
       )
     )
-  )
+  }
 
   data_pending <-
     data_config |>
@@ -129,21 +137,23 @@ run_temporal_model_predictions <- function(
       )
     )
 
-  res_predictions <-
+  data_predictions <-
     list_predictions |>
     purrr::compact() |>
     dplyr::bind_rows()
 
   if (
-    "model_id" %in% names(res_predictions)
+    !"model_id" %in% names(data_predictions)
   ) {
-    res_predictions <-
-      res_predictions |>
-      dplyr::mutate(
-        is_evaluation_failure_accepted =
-          .data[["model_id"]] %in% accepted_model_ids
-      )
+    return(data_predictions)
   }
+
+  res_predictions <-
+    data_predictions |>
+    dplyr::mutate(
+      is_evaluation_failure_accepted =
+        .data[["model_id"]] %in% accepted_model_ids
+    )
 
   return(res_predictions)
 }

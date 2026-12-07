@@ -42,12 +42,16 @@ runner_temporal <-
   "R/analyses/03_temporal_models/00_run.R"
 
 # Eligible models whose evaluation failed after repeated refits but which are
-#   predicted anyway: their predicted trends were checked separately (stable
-#   across chains and seeds, or no less stable than passing models of the same
-#   proxy). Every other eligible model must pass evaluation. Downstream
-#   analyses flag these models and report a sensitivity run without them.
+#   predicted anyway: their predicted trends were checked without refitting
+#   (stable across chains and seeds, or no less stable than passing models of
+#   the same proxy) by
+#   `../99_manual_checks/diagnose_accepted_human_proxy_models.R`, which writes
+#   `human_proxy_predictors__accepted_model_diagnosis.csv` to
+#   `Outputs/Tables/Diagnostics/Temporal_models/`. Every other eligible model
+#   must pass evaluation. Downstream analyses flag these models and report a
+#   sensitivity run without them.
 temporal_accepted_model_ids <-
-  paste0(
+  stringr::str_c(
     "predictor_temporal__",
     c(
       "hyde_3_5_land_use__Asia__Cold_Dry_Winter",

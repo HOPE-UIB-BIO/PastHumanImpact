@@ -1,4 +1,4 @@
-testthat::test_that("prepare_human_proxy_temporal_model_input() selects values", {
+testthat::test_that("prepare_human_proxy_temporal_model_input() selects", {
   data_values <-
     tidyr::expand_grid(
       dataset_id = c("d1", "d2"),
@@ -46,7 +46,7 @@ testthat::test_that("prepare_human_proxy_temporal_model_input() selects values",
   )
 })
 
-testthat::test_that("prepare_human_proxy_temporal_model_input() drops records", {
+testthat::test_that("prepare_human_proxy_temporal_model_input() drops rows", {
   data_values <-
     tidyr::expand_grid(
       dataset_id = c("d1", "d2"),
@@ -127,4 +127,29 @@ testthat::test_that("prepare_human_proxy_temporal_model_input() edge cases", {
 
   testthat::expect_identical(base::nrow(res), 0L)
   testthat::expect_named(res, c("dataset_id", "age", "variable", "value"))
+})
+
+testthat::test_that("prepare_human_proxy_temporal_model_input() stops at 1", {
+  data_values <-
+    tibble::tibble(
+      dataset_id = "d1",
+      age_bp = c(2000, 2500),
+      proxy = "kk10",
+      support = "spd_buffer",
+      value = c(0.5, 1),
+      value_transformed = c(0.5, 1)
+    )
+
+  testthat::expect_error(
+    prepare_human_proxy_temporal_model_input(data_values = data_values),
+    regexp = "below 1"
+  )
+
+  res <-
+    prepare_human_proxy_temporal_model_input(
+      data_values = data_values,
+      fraction_variables = character(0)
+    )
+
+  testthat::expect_identical(dplyr::pull(res, "value"), c(0.5, 1))
 })

@@ -59,8 +59,10 @@ testthat::test_that("prediction runner predicts accepted failing models", {
       winslash = "/",
       mustWork = FALSE
     )
+
   path_models <-
     base::tempfile()
+
   path_predictions <-
     base::tempfile()
 
@@ -83,6 +85,7 @@ testthat::test_that("prediction runner predicts accepted failing models", {
 
   vec_called <-
     character(0)
+
   vec_accepted <-
     logical(0)
 
@@ -133,7 +136,7 @@ testthat::test_that("prediction runner predicts accepted failing models", {
       accepted_model_ids = c("model_a", "model_b"),
       verbose = FALSE
     ),
-    regexp = "must name eligible models that failed evaluation: model_b"
+    regexp = "failed evaluation[[:space:][:print:]]*model_b"
   )
 
   testthat::expect_error(
@@ -145,7 +148,7 @@ testthat::test_that("prediction runner predicts accepted failing models", {
       accepted_model_ids = c("model_a", "model_x"),
       verbose = FALSE
     ),
-    regexp = "must name eligible models that failed evaluation: model_x"
+    regexp = "failed evaluation[[:space:][:print:]]*model_x"
   )
 
   testthat::expect_error(

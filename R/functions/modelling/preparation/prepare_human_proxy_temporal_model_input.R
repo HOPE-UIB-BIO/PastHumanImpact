@@ -14,6 +14,10 @@
 #' the proxies of `data_values`.
 #' @param support
 #' Character scalar spatial support to use.
+#' @param fraction_variables
+#' Character vector of model variables that are land-use fractions. Their
+#' values must lie in \[0, 1), because they are modelled with a
+#' zero-inflated beta distribution, which has no mass at 1.
 #' @return
 #' A tibble with columns `dataset_id` (character), `age`, `variable`, and
 #' `value` (the transformed value), without missing values.
@@ -21,7 +25,8 @@
 #' `value_transformed` is used, so SPD enters as its square root and the
 #' land-use fractions untransformed, as defined by the data layer. Records
 #' listed in `data_spd_unavailable` are dropped only for the variable of
-#' proxy `"spd"`.
+#' proxy `"spd"`. The function stops when a fraction variable has a value
+#' outside \[0, 1).
 #' @examples
 #' \dontrun{
 #' prepare_human_proxy_temporal_model_input(data_values = data_values)
@@ -34,7 +39,8 @@ prepare_human_proxy_temporal_model_input <- function(
     kk10 = "kk10",
     hyde_3_5_land_use = "hyde_3_5_land_use"
   ),
-  support = "spd_buffer"
+  support = "spd_buffer",
+  fraction_variables = c("kk10", "hyde_3_5_land_use")
 ) {
   vec_value_columns <-
     c("dataset_id", "age_bp", "proxy", "support", "value_transformed")
@@ -42,9 +48,10 @@ prepare_human_proxy_temporal_model_input <- function(
   assertthat::assert_that(
     is.data.frame(data_values),
     all(vec_value_columns %in% names(data_values)),
-    msg = paste(
+    msg = stringr::str_c(
       "`data_values` must be a data frame with `dataset_id`, `age_bp`,",
-      "`proxy`, `support`, and `value_transformed`."
+      "`proxy`, `support`, and `value_transformed`.",
+      sep = " "
     )
   )
 
@@ -69,6 +76,12 @@ prepare_human_proxy_temporal_model_input <- function(
     is.character(support),
     length(support) == 1L,
     msg = "`support` must be a character scalar."
+  )
+
+  assertthat::assert_that(
+    is.character(fraction_variables),
+    !anyNA(fraction_variables),
+    msg = "`fraction_variables` must be a character vector without NA."
   )
 
   vec_spd_unavailable <-
@@ -113,6 +126,26 @@ prepare_human_proxy_temporal_model_input <- function(
       .data[["age"]]
     ) |>
     tibble::as_tibble()
+
+  vec_outside_variables <-
+    res |>
+    dplyr::filter(
+      .data[["variable"]] %in% fraction_variables,
+      .data[["value"]] < 0 | .data[["value"]] >= 1
+    ) |>
+    dplyr::pull("variable") |>
+    unique()
+
+  if (
+    length(vec_outside_variables) > 0L
+  ) {
+    cli::cli_abort(
+      c(
+        "Land-use fractions must be at least 0 and below 1.",
+        "x" = "Values outside [0, 1) in {.val {vec_outside_variables}}."
+      )
+    )
+  }
 
   return(res)
 }
