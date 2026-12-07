@@ -19,6 +19,10 @@
 #   structure of its records, the stability of its group trend across chains
 #   and divergent draws, its agreement with the observed equal-weighted dataset
 #   mean, and its agreement with earlier fit attempts.
+# The age windows are those of the single-proxy H2 runs, read from
+#   Outputs/Tables/H2/Proxies/h2_human_proxies__windows.csv, so the H2
+#   pipeline (`R/analyses/04_h2_multidimensional_shifts/human_proxies/`) must
+#   have been run first.
 # Writes:
 #   Outputs/Tables/Diagnostics/Temporal_models/
 #     human_proxy_predictors__accepted_model_diagnosis.csv
@@ -44,19 +48,14 @@ path_output <-
     "human_proxy_predictors__accepted_model_diagnosis.csv"
   )
 
-vec_proxy_variables <-
-  c("sqrt_spd", "kk10", "hyde_3_5_land_use")
-
-# Native windows of the H2 human-proxy runs (capped at the response window).
-list_native_windows <-
-  list(
-    sqrt_spd = c(2000, 8500),
-    kk10 = c(500, 8000),
-    hyde_3_5_land_use = c(500, 8500)
+path_h2_windows <-
+  here::here(
+    "Outputs", "Tables", "H2", "Proxies",
+    "h2_human_proxies__windows.csv"
   )
 
-common_window <-
-  c(2000, 8000)
+vec_proxy_variables <-
+  c("sqrt_spd", "kk10", "hyde_3_5_land_use")
 
 
 #----------------------------------------------------------#
@@ -69,6 +68,43 @@ data_config <-
     dir = path_temporal_models,
     verbose = FALSE
   )
+
+data_h2_windows <-
+  readr::read_csv(
+    file = path_h2_windows,
+    show_col_types = FALSE
+  )
+
+# The common window is the same for every proxy; the native window is that
+#   of the H2 run whose human predictor is the modelled variable.
+common_window <-
+  data_h2_windows |>
+  dplyr::filter(.data[["age_window"]] == "common_cohort") |>
+  dplyr::distinct(.data[["age_from"]], .data[["age_to"]]) |>
+  unlist(use.names = FALSE)
+
+assertthat::assert_that(
+  length(common_window) == 2L,
+  msg = "The H2 windows table must hold exactly one common window."
+)
+
+list_native_windows <-
+  vec_proxy_variables |>
+  rlang::set_names() |>
+  purrr::map(
+    .f = ~ data_h2_windows |>
+      dplyr::filter(
+        .data[["age_window"]] == "native",
+        .data[["human_predictor"]] == .x
+      ) |>
+      dplyr::distinct(.data[["age_from"]], .data[["age_to"]]) |>
+      unlist(use.names = FALSE)
+  )
+
+assertthat::assert_that(
+  all(purrr::map_int(list_native_windows, length) == 2L),
+  msg = "The H2 windows table must hold one native window per proxy."
+)
 
 data_temporal_model <-
   load_target_store_value(
