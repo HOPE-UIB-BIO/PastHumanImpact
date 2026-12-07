@@ -14,16 +14,17 @@
 #' A group missing from a run counts as not estimable in that run.
 #' @examples
 #' \dontrun{
-#' select_human_proxy_common_groups(status)
+#' select_human_proxy_common_groups(data_status = data_status)
 #' }
 select_human_proxy_common_groups <- function(data_status) {
   assertthat::assert_that(
     is.data.frame(data_status),
     all(c("age_window", "profile_id", "region", "climatezone",
       "is_estimable") %in% names(data_status)),
-    msg = paste(
+    msg = stringr::str_c(
       "`data_status` must contain `age_window`, `profile_id`, `region`,",
-      "`climatezone`, and `is_estimable`."
+      "`climatezone`, and `is_estimable`.",
+      sep = " "
     )
   )
 

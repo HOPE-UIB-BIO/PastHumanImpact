@@ -32,7 +32,20 @@
 #' of a triangular `m2` (each distance stored once) are first filled from the
 #' other triangle, so that ages stored out of order keep all their distances
 #' after sorting; the lower triangle read by `stats::as.dist()` is unchanged
-#' when the ages are already sorted.
+#' when the ages are already sorted. A matrix without age row names is kept
+#' only when every one of its ages is retained in its stored order;
+#' otherwise the function stops, because its rows cannot be matched to ages.
+#' @examples
+#' \dontrun{
+#' prepare_h2_hvarpart_data(
+#'   data_predictors = data_temporal_model_predictions,
+#'   data_m2 = data_m2_filtered,
+#'   human_predictor = "kk10",
+#'   climate_predictors = c("temp_annual", "prec_summer"),
+#'   age_from = 2000,
+#'   age_to = 8000
+#' )
+#' }
 prepare_h2_hvarpart_data <- function(
   data_predictors,
   data_m2,
@@ -56,9 +69,10 @@ prepare_h2_hvarpart_data <- function(
   assertthat::assert_that(
     all(c("region", "climatezone", "variable", "age", "value") %in%
       names(data_predictors)),
-    msg = paste(
+    msg = stringr::str_c(
       "`data_predictors` must contain `region`, `climatezone`, `variable`,",
-      "`age`, and `value`."
+      "`age`, and `value`.",
+      sep = " "
     )
   )
 
@@ -180,47 +194,55 @@ prepare_h2_hvarpart_data <- function(
         .x = .data[["m2"]],
         .y = .data[["data_merge"]],
         .f = ~ {
-          mat_m2 <- .x
-
           if (
             !"age" %in% names(.y) || nrow(.y) == 0L
           ) {
-            return(mat_m2)
+            return(.x)
           }
 
           vec_ages <-
             as.character(dplyr::pull(.y, "age"))
 
           is_age_rows <-
-            !is.null(rownames(mat_m2)) &&
-            setequal(rownames(mat_m2), colnames(mat_m2))
+            !is.null(rownames(.x)) &&
+            setequal(rownames(.x), colnames(.x))
 
-          vec_rows <-
+          if (
+            !is_age_rows
+          ) {
             if (
-              is_age_rows
+              !identical(vec_ages, colnames(.x))
             ) {
-              vec_ages
-            } else {
-              seq_len(nrow(mat_m2))
+              cli::cli_abort(
+                c(
+                  stringr::str_c(
+                    "`m2` without age row names cannot be restricted to",
+                    " a subset of its ages."
+                  ),
+                  "i" = "Give the rows the same age names as the columns."
+                )
+              )
             }
+
+            return(.x)
+          }
 
           # A triangular m2 stores each distance once; fill the other
           #   triangle so that reordering the ages keeps every distance.
-          if (
-            is_age_rows
-          ) {
-            mat_m2 <-
-              as.matrix(mat_m2)[colnames(mat_m2), , drop = FALSE]
-            mat_transposed <-
-              t(mat_m2)
-            is_fill <-
-              is.na(mat_m2) & !is.na(mat_transposed)
-            mat_m2[is_fill] <-
-              mat_transposed[is_fill]
-          }
+          mat_square <-
+            as.matrix(.x)[colnames(.x), , drop = FALSE]
+
+          mat_transposed <-
+            t(mat_square)
+
+          is_fill <-
+            is.na(mat_square) & !is.na(mat_transposed)
+
+          mat_filled <-
+            base::ifelse(is_fill, mat_transposed, mat_square)
 
           mat_res <-
-            mat_m2[vec_rows, vec_ages, drop = FALSE]
+            mat_filled[vec_ages, vec_ages, drop = FALSE]
 
           return(mat_res)
         }

@@ -1,4 +1,4 @@
-#' @title Flag runs that use an accepted failing predictor model
+#' @title Classify runs by use of an accepted failing predictor model
 #' @description
 #' Mark, per human-proxy run and group, whether the human predictor or any
 #' climate candidate of that group comes from a temporal model whose
@@ -18,9 +18,13 @@
 #' retained it, so the flag is conservative.
 #' @examples
 #' \dontrun{
-#' add_human_proxy_accepted_model_flag(status, accepted, "temp_annual")
+#' classify_human_proxy_accepted_model_use(
+#'   data_status = data_status,
+#'   data_accepted_models = data_accepted_models,
+#'   climate_predictors = "temp_annual"
+#' )
 #' }
-add_human_proxy_accepted_model_flag <- function(
+classify_human_proxy_accepted_model_use <- function(
   data_status,
   data_accepted_models,
   climate_predictors
@@ -29,9 +33,10 @@ add_human_proxy_accepted_model_flag <- function(
     is.data.frame(data_status),
     all(c("human_predictor", "region", "climatezone") %in%
       names(data_status)),
-    msg = paste(
+    msg = stringr::str_c(
       "`data_status` must contain `human_predictor`, `region`, and",
-      "`climatezone`."
+      "`climatezone`.",
+      sep = " "
     )
   )
 
@@ -39,9 +44,10 @@ add_human_proxy_accepted_model_flag <- function(
     is.data.frame(data_accepted_models),
     all(c("variable", "region", "climatezone") %in%
       names(data_accepted_models)),
-    msg = paste(
+    msg = stringr::str_c(
       "`data_accepted_models` must contain `variable`, `region`, and",
-      "`climatezone`."
+      "`climatezone`.",
+      sep = " "
     )
   )
 
@@ -63,7 +69,7 @@ add_human_proxy_accepted_model_flag <- function(
   vec_has_climate <-
     data_accepted_models |>
     dplyr::filter(.data[["variable"]] %in% climate_predictors) |>
-    dplyr::transmute(
+    dplyr::mutate(
       key = stringr::str_c(
         .data[["region"]], .data[["climatezone"]],
         sep = "\r"

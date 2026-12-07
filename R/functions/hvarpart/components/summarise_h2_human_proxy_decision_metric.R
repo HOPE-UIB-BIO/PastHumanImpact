@@ -27,7 +27,7 @@
 #' group lacks the human or the climate contribution or has one twice.
 #' @examples
 #' \dontrun{
-#' summarise_h2_human_proxy_decision_metric(importance)
+#' summarise_h2_human_proxy_decision_metric(data_importance = data_importance)
 #' }
 summarise_h2_human_proxy_decision_metric <- function(
   data_importance,
@@ -63,7 +63,7 @@ summarise_h2_human_proxy_decision_metric <- function(
     )
   }
 
-  res_units <-
+  data_units_wide <-
     data_importance |>
     dplyr::select(
       dplyr::all_of(c("region", "climatezone", "predictor", "individual"))
@@ -73,24 +73,23 @@ summarise_h2_human_proxy_decision_metric <- function(
       values_from = "individual"
     )
 
-  if (
-    nrow(res_units) == 0L
-  ) {
-    res_units <-
+  res_units <-
+    if (
+      nrow(data_units_wide) == 0L
+    ) {
       tibble::tibble(
         region = character(0),
         climatezone = character(0),
         human = numeric(0),
         climate = numeric(0)
       )
-  }
-
-  res_units <-
-    res_units |>
-    dplyr::select(
-      dplyr::all_of(c("region", "climatezone", "human", "climate"))
-    ) |>
-    dplyr::arrange(.data[["region"]], .data[["climatezone"]])
+    } else {
+      data_units_wide |>
+        dplyr::select(
+          dplyr::all_of(c("region", "climatezone", "human", "climate"))
+        ) |>
+        dplyr::arrange(.data[["region"]], .data[["climatezone"]])
+    }
 
   data_pooling <-
     res_units |>
@@ -124,7 +123,7 @@ summarise_h2_human_proxy_decision_metric <- function(
 
   res_metric <-
     data_estimates |>
-    dplyr::left_join(data_intervals, by = "profile") |>
+    dplyr::left_join(data_intervals, by = dplyr::join_by("profile")) |>
     dplyr::select(
       dplyr::all_of(c(
         "profile", "pooled_difference", "lwr_95", "upr_95",

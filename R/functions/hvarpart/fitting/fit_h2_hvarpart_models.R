@@ -20,7 +20,7 @@
 #' reference H2 analysis. A failed fit does not stop the run.
 #' @examples
 #' \dontrun{
-#' fit_h2_hvarpart_models(run, human_predictor = "kk10")
+#' fit_h2_hvarpart_models(data_source = data_run, human_predictor = "kk10")
 #' }
 fit_h2_hvarpart_models <- function(
   data_source,
@@ -30,9 +30,10 @@ fit_h2_hvarpart_models <- function(
     is.data.frame(data_source),
     all(c("data_merge", "m2", "climate_predictors", "is_estimable_design")
       %in% names(data_source)),
-    msg = paste(
+    msg = stringr::str_c(
       "`data_source` must contain `data_merge`, `m2`,",
-      "`climate_predictors`, and `is_estimable_design`."
+      "`climate_predictors`, and `is_estimable_design`.",
+      sep = " "
     )
   )
 
@@ -50,7 +51,19 @@ fit_h2_hvarpart_models <- function(
         climate_predictors = data_source[["climate_predictors"]],
         is_estimable = data_source[["is_estimable_design"]]
       ),
-      .f = function(data_merge, mat_m2, climate_predictors, is_estimable) {
+      .f = ~ {
+        data_merge <-
+          ..1
+
+        mat_m2 <-
+          ..2
+
+        climate_predictors <-
+          ..3
+
+        is_estimable <-
+          ..4
+
         if (
           !isTRUE(is_estimable)
         ) {
@@ -77,7 +90,7 @@ fit_h2_hvarpart_models <- function(
           error = function(err) {
             list(
               varhp = NULL,
-              fit_error = paste(conditionMessage(err), collapse = " ")
+              fit_error = stringr::str_c(conditionMessage(err), collapse = " ")
             )
           }
         )

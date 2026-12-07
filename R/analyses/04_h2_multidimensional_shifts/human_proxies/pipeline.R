@@ -13,8 +13,10 @@
 # Defines the single-proxy H2 target graph: one HVarPart run per H2 profile
 #   (square-root SPD, KK10, and HYDE 3.5 land use at the SPD buffer, each in
 #   the common-cohort and the native window), the decision metric on the
-#   groups estimable for every proxy, the same metric without groups that use
-#   an accepted failing predictor model, and the outcome table.
+#   groups estimable for every proxy and on all estimable groups of each run,
+#   the same metrics without groups that use an accepted failing predictor
+#   model, and the outcome table (main window on the common groups, native
+#   window on each proxy's estimable groups).
 # Run with:
 #   R/analyses/04_h2_multidimensional_shifts/human_proxies/00_run.R
 # Sourcing this script only declares targets; it does not execute them.
@@ -63,6 +65,20 @@ path_profiles <-
 path_tables <-
   here::here("Outputs", "Tables", "H2", "Proxies")
 
+vec_h2_table_names <-
+  c(
+    "outcome_table", "outcome_summary", "metrics", "group_contributions",
+    "status", "common_groups", "windows", "observed_variation",
+    "climate_selection", "m2_overlap_check"
+  )
+
+vec_h2_table_paths <-
+  file.path(
+    path_tables,
+    stringr::str_c("h2_human_proxies__", vec_h2_table_names, ".csv")
+  ) |>
+  rlang::set_names(vec_h2_table_names)
+
 path_fit_diagnostics <-
   here::here(
     "Outputs", "Tables", "Diagnostics", "Temporal_models",
@@ -88,7 +104,18 @@ config_h2_proxies <-
     n_bootstrap = 1999L,
     seed = as.integer(set_seed),
     headline_profile = "zero_truncated",
-    m2_tolerance = 1e-8
+    m2_tolerance = 1e-8,
+    group_sets = c(
+      "common_groups", "all_estimable_groups",
+      "common_groups_converged", "all_estimable_groups_converged"
+    ),
+    # Outcome-table cells: the main window compares the proxies on the
+    #   common groups; the extension uses each proxy's full data over its
+    #   native window, that is, all groups estimable for that proxy.
+    outcome_cells = tibble::tibble(
+      age_window = c("common_cohort", "native"),
+      group_set = c("common_groups", "all_estimable_groups")
+    )
   )
 
 # Profiles are read when the graph is declared, so each H2 profile gets its
@@ -123,40 +150,38 @@ list_profile_targets <-
           "profile_id", "human_proxy", "name_run", "name_fit", "name_m2"
         ))
       ),
-    .f = function(profile_id, human_proxy, name_run, name_fit, name_m2) {
-      list(
-        # Why: Attach one human predictor to the shared climate block of the
-        #   profile's window and flag the estimable groups.
-        targets::tar_target_raw(
-          name = name_run,
-          command = rlang::expr(
-            prepare_h2_human_proxy_run(
-              data_predictors = data_h2_proxy_predictions,
-              data_m2 = !!rlang::sym(name_m2),
-              data_window = dplyr::filter(
-                data_h2_proxy_windows,
-                .data[["profile_id"]] == !!profile_id
-              ),
-              data_units = data_h2_climate_units,
-              data_climate = data_h2_climate_selection,
-              data_variation = data_h2_proxy_variation
-            )
+    .f = ~ list(
+      # Why: Attach one human predictor to the shared climate block of the
+      #   profile's window and flag the estimable groups.
+      targets::tar_target_raw(
+        name = ..3,
+        command = rlang::expr(
+          prepare_h2_human_proxy_run(
+            data_predictors = data_h2_proxy_predictions,
+            data_m2 = !!rlang::sym(..5),
+            data_window = dplyr::filter(
+              data_h2_proxy_windows,
+              .data[["profile_id"]] == !!..1
+            ),
+            data_units = data_h2_climate_units,
+            data_climate = data_h2_climate_selection,
+            data_variation = data_h2_proxy_variation
           )
-        ),
-        # Why: Fit H2 once for this human proxy and window.
-        targets::tar_target_raw(
-          name = name_fit,
-          command = rlang::expr(
-            fit_h2_hvarpart_models(
-              data_source = !!rlang::sym(name_run),
-              human_predictor = !!unname(
-                config_h2_proxies[["proxy_predictors"]][human_proxy]
-              )
+        )
+      ),
+      # Why: Fit H2 once for this human proxy and window.
+      targets::tar_target_raw(
+        name = ..4,
+        command = rlang::expr(
+          fit_h2_hvarpart_models(
+            data_source = !!rlang::sym(..3),
+            human_predictor = !!unname(
+              config_h2_proxies[["proxy_predictors"]][..2]
             )
           )
         )
       )
-    }
+    )
   ) |>
   purrr::list_flatten()
 
@@ -237,28 +262,15 @@ list(
     command = {
       fingerprint_temporal_inputs
 
-      load_target_store_value(
-        store = store_temporal_inputs,
-        target_name = "data_temporal_model",
-        runner = runner_temporal
-      ) |>
-        dplyr::filter(
-          .data[["variable"]] %in% config_h2_proxies[["proxy_predictors"]]
-        ) |>
-        dplyr::transmute(
-          dataset_id = as.character(.data[["dataset_id"]]),
-          region = .data[["region"]],
-          climatezone = .data[["climatezone"]],
-          proxy = names(config_h2_proxies[["proxy_predictors"]])[
-            match(
-              .data[["variable"]],
-              config_h2_proxies[["proxy_predictors"]]
-            )
-          ],
-          support = config_h2_proxies[["support"]],
-          age_bp = .data[["age"]],
-          value_transformed = .data[["value"]]
-        )
+      prepare_h2_human_proxy_observed(
+        data_temporal_model = load_target_store_value(
+          store = store_temporal_inputs,
+          target_name = "data_temporal_model",
+          runner = runner_temporal
+        ),
+        proxy_predictors = config_h2_proxies[["proxy_predictors"]],
+        support = config_h2_proxies[["support"]]
+      )
     }
   ),
   # Why: Fingerprint the temporal exports so new predictor trends rerun this
@@ -323,34 +335,15 @@ list(
     command = {
       fingerprint_temporal_evaluation
 
-      RUtilpol::get_latest_file(
-        file_name = "general_model_config_table",
-        dir = file.path(data_storage_path, "Temporal_models"),
-        verbose = FALSE
-      ) |>
-        dplyr::filter(
-          .data[["variable"]] %in% config_h2_proxies[["proxy_predictors"]]
-        ) |>
-        dplyr::select(
-          dplyr::all_of(c(
-            "model_id", "variable", "region", "climatezone", "family_key",
-            "formula_text", "is_model_eligible", "ineligibility_reason",
-            "n_records", "seed_attempt", "last_run_date", "last_run_seed",
-            "last_run_time", "last_run_rhat_test_pass", "last_run_rhat_q90",
-            "last_run_rhat_max", "last_run_neff_ratio_min",
-            "last_run_divergent_transitions",
-            "last_run_max_treedepth_transitions", "last_run_loo_test_pass",
-            "last_run_loo_test_value", "need_to_run", "need_to_be_evaluated",
-            "prediction_written"
-          ))
-        ) |>
-        dplyr::mutate(
-          is_evaluation_failure_accepted = .data[["model_id"]] %in%
-            data_h2_proxy_accepted_models[["model_id"]]
-        ) |>
-        dplyr::arrange(
-          .data[["variable"]], .data[["region"]], .data[["climatezone"]]
-        )
+      summarise_human_proxy_fit_diagnostics(
+        data_config = RUtilpol::get_latest_file(
+          file_name = "general_model_config_table",
+          dir = file.path(data_storage_path, "Temporal_models"),
+          verbose = FALSE
+        ),
+        proxy_predictors = config_h2_proxies[["proxy_predictors"]],
+        accepted_model_ids = data_h2_proxy_accepted_models[["model_id"]]
+      )
     }
   ),
   # - windows, observed variation, and the shared climate block ----
@@ -409,72 +402,11 @@ list(
   #   shared ages, so the extension does not change the main-window response.
   targets::tar_target(
     name = "table_h2_m2_overlap_check",
-    command = data_m2_native |>
-      dplyr::select(
-        dplyr::all_of(c("region", "climatezone")),
-        m2_native = "m2"
-      ) |>
-      dplyr::full_join(
-        data_m2_filtered |>
-          dplyr::select(
-            dplyr::all_of(c("region", "climatezone")),
-            m2_reference = "m2"
-          ),
-        by = dplyr::join_by("region", "climatezone")
-      ) |>
-      dplyr::mutate(
-        vec_ages_shared = purrr::map2(
-          .x = .data[["m2_native"]],
-          .y = .data[["m2_reference"]],
-          .f = ~ intersect(colnames(.x), colnames(.y))
-        ),
-        n_ages_shared = lengths(.data[["vec_ages_shared"]]),
-        list_shared = purrr::pmap(
-          .l = list(
-            .data[["m2_native"]],
-            .data[["m2_reference"]],
-            .data[["vec_ages_shared"]]
-          ),
-          .f = function(mat_native, mat_reference, vec_ages) {
-            # m2 is stored as a lower triangle with NA above the diagonal.
-            list(
-              native = as.matrix(mat_native)[vec_ages, vec_ages, drop = FALSE],
-              reference = as.matrix(mat_reference)[
-                vec_ages, vec_ages,
-                drop = FALSE
-              ]
-            )
-          }
-        ),
-        is_same_missing_pattern = purrr::map_lgl(
-          .x = .data[["list_shared"]],
-          .f = ~ identical(is.na(.x[["native"]]), is.na(.x[["reference"]]))
-        ),
-        max_abs_difference = purrr::map_dbl(
-          .x = .data[["list_shared"]],
-          .f = ~ {
-            vec_difference <-
-              abs(.x[["native"]] - .x[["reference"]])
-
-            if (
-              all(is.na(vec_difference))
-            ) {
-              NA_real_
-            } else {
-              max(vec_difference, na.rm = TRUE)
-            }
-          }
-        ),
-        is_equal = .data[["is_same_missing_pattern"]] &
-          .data[["max_abs_difference"]] <= config_h2_proxies[["m2_tolerance"]]
-      ) |>
-      dplyr::select(
-        dplyr::all_of(c(
-          "region", "climatezone", "n_ages_shared", "is_same_missing_pattern",
-          "max_abs_difference", "is_equal"
-        ))
-      ) |>
-      dplyr::arrange(.data[["region"]], .data[["climatezone"]])
+    command = compute_m2_overlap_check(
+      data_m2_native = data_m2_native,
+      data_m2_reference = data_m2_filtered,
+      tolerance = config_h2_proxies[["m2_tolerance"]]
+    )
   ),
   # - per-profile runs ----
   list_profile_targets,
@@ -504,34 +436,12 @@ list(
   #   accepted despite a failed evaluation.
   targets::tar_target(
     name = "table_h2_proxy_status",
-    command = data_h2_proxy_fits |>
-      dplyr::select(
-        dplyr::all_of(c(
-          "profile_id", "human_proxy", "human_predictor", "age_window",
-          "window_id", "region", "climatezone", "n_ages", "climate_set",
-          "is_constant_observed_proxy", "is_estimable_design",
-          "design_exclusion_reason", "fit_error"
-        ))
-      ) |>
-      dplyr::left_join(
-        data_h2_proxy_importance |>
-          dplyr::summarise(
-            is_importance_eligible = all(.data[["is_importance_eligible"]]),
-            .by = dplyr::all_of(c("profile_id", "region", "climatezone"))
-          ),
-        by = dplyr::join_by("profile_id", "region", "climatezone")
-      ) |>
-      dplyr::mutate(
-        is_estimable = .data[["is_estimable_design"]] &
-          dplyr::coalesce(.data[["is_importance_eligible"]], FALSE)
-      ) |>
-      add_human_proxy_accepted_model_flag(
-        data_accepted_models = data_h2_proxy_accepted_models,
-        climate_predictors = config_h2_proxies[["climate_candidates"]]
-      ) |>
-      dplyr::arrange(
-        .data[["profile_id"]], .data[["region"]], .data[["climatezone"]]
-      )
+    command = summarise_h2_human_proxy_status(
+      data_fits = data_h2_proxy_fits,
+      data_importance = data_h2_proxy_importance,
+      data_accepted_models = data_h2_proxy_accepted_models,
+      climate_predictors = config_h2_proxies[["climate_candidates"]]
+    )
   ),
   # Why: Keep, per window, the groups estimable for every proxy, so the
   #   proxies are compared on identical groups.
@@ -548,77 +458,23 @@ list(
   #   same sets without groups that use an accepted failing predictor model.
   targets::tar_target(
     name = "data_h2_proxy_metrics",
-    command = tidyr::expand_grid(
-      profile_id = data_h2_proxy_profiles[["profile_id"]],
-      group_set = c(
-        "common_groups", "all_estimable_groups",
-        "common_groups_converged", "all_estimable_groups_converged"
-      )
-    ) |>
-      dplyr::mutate(
-        result = purrr::map2(
-          .x = .data[["profile_id"]],
-          .y = .data[["group_set"]],
-          .f = ~ {
-            data_status_profile <-
-              filter_human_proxy_group_set(
-                data_status = table_h2_proxy_status,
-                data_common_groups = table_h2_proxy_common_groups,
-                group_set = .y
-              ) |>
-              dplyr::filter(.data[["profile_id"]] == .x)
-
-            summarise_h2_human_proxy_decision_metric(
-              data_importance = data_h2_proxy_importance |>
-                dplyr::semi_join(
-                  data_status_profile,
-                  by = dplyr::join_by("profile_id", "region", "climatezone")
-                ) |>
-                dplyr::select(
-                  dplyr::all_of(c(
-                    "region", "climatezone", "predictor", "individual"
-                  ))
-                ),
-              n_bootstrap = config_h2_proxies[["n_bootstrap"]],
-              seed = config_h2_proxies[["seed"]]
-            )
-          }
-        )
-      )
+    command = compute_h2_human_proxy_metrics(
+      data_status = table_h2_proxy_status,
+      data_common_groups = table_h2_proxy_common_groups,
+      data_importance = data_h2_proxy_importance,
+      profile_ids = data_h2_proxy_profiles[["profile_id"]],
+      group_sets = config_h2_proxies[["group_sets"]],
+      n_bootstrap = config_h2_proxies[["n_bootstrap"]],
+      seed = config_h2_proxies[["seed"]]
+    )
   ),
   # Why: Publish one row per profile, group set, and allocation profile.
   targets::tar_target(
     name = "table_h2_proxy_metrics",
-    command = data_h2_proxy_metrics |>
-      dplyr::mutate(metric = purrr::map(.data[["result"]], "metric")) |>
-      dplyr::select(-dplyr::all_of("result")) |>
-      tidyr::unnest(cols = dplyr::all_of("metric")) |>
-      dplyr::left_join(
-        data_h2_proxy_windows,
-        by = dplyr::join_by("profile_id")
-      ) |>
-      dplyr::transmute(
-        analysis = "h2",
-        profile_id = .data[["profile_id"]],
-        human_proxy = .data[["human_proxy"]],
-        human_predictor = .data[["human_predictor"]],
-        age_window = .data[["age_window"]],
-        window_id = .data[["window_id"]],
-        group_set = .data[["group_set"]],
-        profile = .data[["profile"]],
-        estimate = .data[["pooled_difference"]],
-        lwr_95 = .data[["lwr_95"]],
-        upr_95 = .data[["upr_95"]],
-        mean_difference = .data[["mean_difference"]],
-        n_units = .data[["n_units"]],
-        n_human_greater = .data[["n_human_greater"]],
-        n_bootstrap = .data[["n_bootstrap"]],
-        n_failed_replicates = .data[["n_failed_replicates"]]
-      ) |>
-      dplyr::arrange(
-        .data[["group_set"]], .data[["human_proxy"]],
-        .data[["age_window"]], .data[["profile"]]
-      )
+    command = summarise_h2_human_proxy_metric_table(
+      data_metrics = data_h2_proxy_metrics,
+      data_windows = data_h2_proxy_windows
+    )
   ),
   # Why: Publish the group-level human and climate contributions behind
   #   every metric.
@@ -629,13 +485,18 @@ list(
       dplyr::select(-dplyr::all_of("result")) |>
       tidyr::unnest(cols = dplyr::all_of("units"))
   ),
-  # Why: Classify the common-group metrics and build the outcome table: one
-  #   row per proxy, one column per window.
+  # Why: Classify the metrics of the outcome-table cells (main window on the
+  #   common groups, native window on all estimable groups) and build the
+  #   outcome table: one row per proxy, one column per window.
   targets::tar_target(
     name = "output_h2_proxy_outcome_table",
     command = summarise_human_proxy_outcome_table(
       data_metrics = table_h2_proxy_metrics |>
-        dplyr::filter(.data[["group_set"]] == "common_groups"),
+        dplyr::semi_join(
+          config_h2_proxies[["outcome_cells"]],
+          by = dplyr::join_by("age_window", "group_set")
+        ) |>
+        dplyr::arrange(.data[["age_window"]]),
       headline_profile = config_h2_proxies[["headline_profile"]],
       row_columns = c("analysis", "human_proxy"),
       table_columns = "age_window",
@@ -656,37 +517,30 @@ list(
   # Why: Write the H2 per-proxy tables for reporting.
   targets::tar_target(
     name = "files_h2_proxy_tables",
-    command = {
-      list_tables <-
-        list(
-          h2_human_proxies__outcome_table = table_h2_proxy_outcome_table,
-          h2_human_proxies__outcome_summary = table_h2_proxy_outcome_summary,
-          h2_human_proxies__metrics = table_h2_proxy_metrics,
-          h2_human_proxies__group_contributions =
-            table_h2_proxy_group_contributions,
-          h2_human_proxies__status = table_h2_proxy_status,
-          h2_human_proxies__common_groups = table_h2_proxy_common_groups,
-          h2_human_proxies__windows = data_h2_proxy_windows,
-          h2_human_proxies__observed_variation = data_h2_proxy_variation,
-          h2_human_proxies__climate_selection = data_h2_climate_selection |>
-            dplyr::select(-dplyr::all_of("selection_audit")),
-          h2_human_proxies__m2_overlap_check = table_h2_m2_overlap_check
-        )
-
-      vec_paths <-
-        file.path(path_tables, stringr::str_c(names(list_tables), ".csv")) |>
-        rlang::set_names(names(list_tables))
-
-      save_collinearity_managed_hvarpart_tables(list_tables, vec_paths)
-    },
+    command = save_collinearity_managed_hvarpart_tables(
+      data_tables = list(
+        outcome_table = table_h2_proxy_outcome_table,
+        outcome_summary = table_h2_proxy_outcome_summary,
+        metrics = table_h2_proxy_metrics,
+        group_contributions = table_h2_proxy_group_contributions,
+        status = table_h2_proxy_status,
+        common_groups = table_h2_proxy_common_groups,
+        windows = data_h2_proxy_windows,
+        observed_variation = data_h2_proxy_variation,
+        climate_selection = data_h2_climate_selection |>
+          dplyr::select(-dplyr::all_of("selection_audit")),
+        m2_overlap_check = table_h2_m2_overlap_check
+      ),
+      file_paths = vec_h2_table_paths
+    ),
     format = "file"
   ),
   # Why: Write the fit diagnostics of every human-proxy predictor model.
   targets::tar_target(
     name = "file_h2_proxy_fit_diagnostics",
     command = save_collinearity_managed_hvarpart_tables(
-      list(fit_diagnostics = table_h2_proxy_fit_diagnostics),
-      c(fit_diagnostics = path_fit_diagnostics)
+      data_tables = list(fit_diagnostics = table_h2_proxy_fit_diagnostics),
+      file_paths = c(fit_diagnostics = path_fit_diagnostics)
     ),
     format = "file"
   )

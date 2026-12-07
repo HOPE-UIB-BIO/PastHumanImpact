@@ -23,7 +23,11 @@
 #' `"all_estimable_groups_converged"` drops only the run's own flagged groups.
 #' @examples
 #' \dontrun{
-#' filter_human_proxy_group_set(status, common_groups, "common_groups")
+#' filter_human_proxy_group_set(
+#'   data_status = data_status,
+#'   data_common_groups = data_common_groups,
+#'   group_set = "common_groups"
+#' )
 #' }
 filter_human_proxy_group_set <- function(
   data_status,
@@ -39,9 +43,9 @@ filter_human_proxy_group_set <- function(
   assertthat::assert_that(
     assertthat::is.string(group_set),
     group_set %in% vec_group_sets,
-    msg = paste(
-      "`group_set` must be one of:",
-      paste(vec_group_sets, collapse = ", ")
+    msg = stringr::str_c(
+      "`group_set` must be one of: ",
+      stringr::str_c(vec_group_sets, collapse = ", ")
     )
   )
 
@@ -50,9 +54,10 @@ filter_human_proxy_group_set <- function(
     all(c("age_window", "profile_id", "region", "climatezone",
       "is_estimable", "has_accepted_predictor_model") %in%
       names(data_status)),
-    msg = paste(
+    msg = stringr::str_c(
       "`data_status` must contain `age_window`, `profile_id`, `region`,",
-      "`climatezone`, `is_estimable`, and `has_accepted_predictor_model`."
+      "`climatezone`, `is_estimable`, and `has_accepted_predictor_model`.",
+      sep = " "
     )
   )
 
@@ -60,53 +65,55 @@ filter_human_proxy_group_set <- function(
     is.data.frame(data_common_groups),
     all(c("age_window", "region", "climatezone") %in%
       names(data_common_groups)),
-    msg = paste(
+    msg = stringr::str_c(
       "`data_common_groups` must contain `age_window`, `region`, and",
-      "`climatezone`."
+      "`climatezone`.",
+      sep = " "
     )
   )
 
   vec_group_keys <-
     c("age_window", "region", "climatezone")
 
+  is_common_set <-
+    group_set %in% c("common_groups", "common_groups_converged")
+
+  data_common_keys <-
+    data_common_groups |>
+    dplyr::distinct(dplyr::across(dplyr::all_of(vec_group_keys))) |>
+    dplyr::mutate(is_common_group = TRUE)
+
+  data_flagged_keys <-
+    data_status |>
+    dplyr::filter(.data[["has_accepted_predictor_model"]]) |>
+    dplyr::distinct(dplyr::across(dplyr::all_of(vec_group_keys))) |>
+    dplyr::mutate(is_flagged_group = TRUE)
+
   res <-
     data_status |>
-    dplyr::filter(.data[["is_estimable"]])
-
-  if (
-    group_set %in% c("common_groups", "common_groups_converged")
-  ) {
-    res <-
-      res |>
-      dplyr::semi_join(
-        data_common_groups,
-        by = dplyr::join_by(!!!rlang::syms(vec_group_keys))
+    dplyr::filter(.data[["is_estimable"]]) |>
+    dplyr::left_join(
+      data_common_keys,
+      by = dplyr::join_by(!!!rlang::syms(vec_group_keys))
+    ) |>
+    dplyr::left_join(
+      data_flagged_keys,
+      by = dplyr::join_by(!!!rlang::syms(vec_group_keys))
+    ) |>
+    dplyr::mutate(
+      dplyr::across(
+        .cols = dplyr::all_of(c("is_common_group", "is_flagged_group")),
+        .fns = ~ dplyr::coalesce(.x, FALSE)
       )
-  }
-
-  if (
-    identical(group_set, "common_groups_converged")
-  ) {
-    res <-
-      res |>
-      dplyr::anti_join(
-        data_status |>
-          dplyr::filter(.data[["has_accepted_predictor_model"]]) |>
-          dplyr::distinct(dplyr::across(dplyr::all_of(vec_group_keys))),
-        by = dplyr::join_by(!!!rlang::syms(vec_group_keys))
-      )
-  }
-
-  if (
-    identical(group_set, "all_estimable_groups_converged")
-  ) {
-    res <-
-      res |>
-      dplyr::filter(!.data[["has_accepted_predictor_model"]])
-  }
-
-  res <-
-    tibble::as_tibble(res)
+    ) |>
+    dplyr::filter(
+      !is_common_set | .data[["is_common_group"]],
+      group_set != "common_groups_converged" | !.data[["is_flagged_group"]],
+      group_set != "all_estimable_groups_converged" |
+        !.data[["has_accepted_predictor_model"]]
+    ) |>
+    dplyr::select(-dplyr::all_of(c("is_common_group", "is_flagged_group"))) |>
+    tibble::as_tibble()
 
   return(res)
 }

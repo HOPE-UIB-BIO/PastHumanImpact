@@ -12,7 +12,7 @@ testthat::test_that("compute_stratified_allocation_bootstrap() resamples", {
       data_units = data_units,
       profile = c("zero_truncated", "signed"),
       n_bootstrap = 199L,
-      seed = 1234L
+      seed = 900723L
     )
 
   res_again <-
@@ -20,7 +20,7 @@ testthat::test_that("compute_stratified_allocation_bootstrap() resamples", {
       data_units = data_units,
       profile = c("zero_truncated", "signed"),
       n_bootstrap = 199L,
-      seed = 1234L
+      seed = 900723L
     )
 
   testthat::expect_s3_class(res, "tbl_df")
@@ -53,7 +53,7 @@ testthat::test_that("compute_stratified_allocation_bootstrap() keeps strata", {
       data_units = data_units,
       profile = "signed",
       n_bootstrap = 99L,
-      seed = 1L
+      seed = 900723L
     )
 
   testthat::expect_equal(dplyr::pull(res, "lwr_95"), 0, tolerance = 1e-8)

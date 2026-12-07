@@ -45,7 +45,12 @@
 #' @examples
 #' \dontrun{
 #' prepare_h2_human_proxy_run(
-#'   predictions, m2, window, units, climate, variation
+#'   data_predictors = data_predictions,
+#'   data_m2 = data_m2,
+#'   data_window = data_window,
+#'   data_units = data_units,
+#'   data_climate = data_climate,
+#'   data_variation = data_variation
 #' )
 #' }
 prepare_h2_human_proxy_run <- function(
@@ -66,10 +71,11 @@ prepare_h2_human_proxy_run <- function(
     is.data.frame(data_window),
     nrow(data_window) == 1L,
     all(vec_window_columns %in% names(data_window)),
-    msg = paste(
+    msg = stringr::str_c(
       "`data_window` must be one row with `profile_id`, `human_proxy`,",
       "`human_predictor`, `age_window`, `age_from`, `age_to`, and",
-      "`window_id`."
+      "`window_id`.",
+      sep = " "
     )
   )
 
@@ -84,9 +90,10 @@ prepare_h2_human_proxy_run <- function(
     is.data.frame(data_climate),
     all(c("age_window", "window_id", "region", "climatezone",
       "climate_predictors", "climate_set") %in% names(data_climate)),
-    msg = paste(
+    msg = stringr::str_c(
       "`data_climate` must contain `age_window`, `window_id`, `region`,",
-      "`climatezone`, `climate_predictors`, and `climate_set`."
+      "`climatezone`, `climate_predictors`, and `climate_set`.",
+      sep = " "
     )
   )
 
@@ -94,9 +101,10 @@ prepare_h2_human_proxy_run <- function(
     is.data.frame(data_variation),
     all(c("human_proxy", "window_id", "region", "climatezone",
       "is_constant") %in% names(data_variation)),
-    msg = paste(
+    msg = stringr::str_c(
       "`data_variation` must contain `human_proxy`, `window_id`, `region`,",
-      "`climatezone`, and `is_constant`."
+      "`climatezone`, and `is_constant`.",
+      sep = " "
     )
   )
 
@@ -153,7 +161,15 @@ prepare_h2_human_proxy_run <- function(
     dplyr::mutate(
       climate_predictors = purrr::map(
         .x = .data[["climate_predictors"]],
-        .f = ~ if (is.null(.x)) character(0) else as.character(.x)
+        .f = ~ {
+          if (
+            is.null(.x)
+          ) {
+            return(character(0))
+          }
+
+          as.character(.x)
+        }
       )
     )
 
@@ -166,8 +182,22 @@ prepare_h2_human_proxy_run <- function(
         unit_merge = data_joined[["unit_merge"]],
         unit_m2 = data_joined[["unit_m2"]]
       ),
-      .f = function(region, climatezone, climate_predictors, unit_merge,
-                    unit_m2) {
+      .f = ~ {
+        region <-
+          ..1
+
+        climatezone <-
+          ..2
+
+        climate_predictors <-
+          ..3
+
+        unit_merge <-
+          ..4
+
+        unit_m2 <-
+          ..5
+
         list_empty <-
           list(data_merge = data.frame(), m2 = unit_m2, has_human = FALSE)
 

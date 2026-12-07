@@ -5,7 +5,7 @@ testthat::test_that("fit_h2_hvarpart_models() fits estimable groups only", {
     base::seq(2000, 8000, by = 500)
 
   data_merge <-
-    data.frame(
+    base::data.frame(
       age = vec_ages,
       temp_annual = stats::rnorm(base::length(vec_ages)),
       temp_cold = stats::rnorm(base::length(vec_ages)),
@@ -62,7 +62,7 @@ testthat::test_that("fit_h2_hvarpart_models() records fit errors", {
       region = "Europe",
       climatezone = "Polar",
       data_merge = base::list(
-        data.frame(age = c(1, 2), temp_annual = c(1, 2), kk10 = c(1, 2))
+        base::data.frame(age = c(1, 2), temp_annual = c(1, 2), kk10 = c(1, 2))
       ),
       m2 = base::list("not a matrix"),
       climate_predictors = base::list("temp_annual"),

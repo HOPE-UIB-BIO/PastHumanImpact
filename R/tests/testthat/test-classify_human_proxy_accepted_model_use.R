@@ -1,4 +1,4 @@
-testthat::test_that("add_human_proxy_accepted_model_flag() flags used models", {
+testthat::test_that("accepted-model use: flags used models", {
   data_status <-
     tibble::tibble(
       profile_id = c("spd_native", "kk10_native", "hyde_native", "spd_native"),
@@ -6,6 +6,7 @@ testthat::test_that("add_human_proxy_accepted_model_flag() flags used models", {
       region = c("Asia", "Asia", "Asia", "Europe"),
       climatezone = "Arid"
     )
+
   data_accepted <-
     tibble::tibble(
       variable = c("kk10", "temp_annual", "hyde"),
@@ -14,7 +15,7 @@ testthat::test_that("add_human_proxy_accepted_model_flag() flags used models", {
     )
 
   res <-
-    add_human_proxy_accepted_model_flag(
+    classify_human_proxy_accepted_model_use(
       data_status = data_status,
       data_accepted_models = data_accepted,
       climate_predictors = c("temp_annual", "prec_summer")
@@ -30,7 +31,7 @@ testthat::test_that("add_human_proxy_accepted_model_flag() flags used models", {
   )
 })
 
-testthat::test_that("add_human_proxy_accepted_model_flag() handles no models", {
+testthat::test_that("accepted-model use: handles no models", {
   data_status <-
     tibble::tibble(
       profile_id = "spd_native",
@@ -40,7 +41,7 @@ testthat::test_that("add_human_proxy_accepted_model_flag() handles no models", {
     )
 
   res <-
-    add_human_proxy_accepted_model_flag(
+    classify_human_proxy_accepted_model_use(
       data_status = data_status,
       data_accepted_models = tibble::tibble(
         variable = character(0),
@@ -53,7 +54,7 @@ testthat::test_that("add_human_proxy_accepted_model_flag() handles no models", {
   testthat::expect_false(dplyr::pull(res, "has_accepted_predictor_model"))
 })
 
-testthat::test_that("add_human_proxy_accepted_model_flag() validates input", {
+testthat::test_that("accepted-model use: validates input", {
   data_status <-
     tibble::tibble(
       human_predictor = "sqrt_spd",
@@ -62,7 +63,7 @@ testthat::test_that("add_human_proxy_accepted_model_flag() validates input", {
     )
 
   testthat::expect_error(
-    add_human_proxy_accepted_model_flag(
+    classify_human_proxy_accepted_model_use(
       data_status = dplyr::select(data_status, -"human_predictor"),
       data_accepted_models = tibble::tibble(
         variable = "kk10", region = "Asia", climatezone = "Arid"
@@ -72,7 +73,7 @@ testthat::test_that("add_human_proxy_accepted_model_flag() validates input", {
     regexp = "`data_status` must contain"
   )
   testthat::expect_error(
-    add_human_proxy_accepted_model_flag(
+    classify_human_proxy_accepted_model_use(
       data_status = data_status,
       data_accepted_models = tibble::tibble(variable = "kk10"),
       climate_predictors = "temp_annual"
@@ -80,7 +81,7 @@ testthat::test_that("add_human_proxy_accepted_model_flag() validates input", {
     regexp = "`data_accepted_models` must contain"
   )
   testthat::expect_error(
-    add_human_proxy_accepted_model_flag(
+    classify_human_proxy_accepted_model_use(
       data_status = data_status,
       data_accepted_models = tibble::tibble(
         variable = "kk10", region = "Asia", climatezone = "Arid"

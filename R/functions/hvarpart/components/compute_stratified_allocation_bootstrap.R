@@ -28,7 +28,10 @@
 #' stratum with a single unit contributes the same unit to every replicate.
 #' @examples
 #' \dontrun{
-#' compute_stratified_allocation_bootstrap(units, "zero_truncated")
+#' compute_stratified_allocation_bootstrap(
+#'   data_units = data_units,
+#'   profile = "zero_truncated"
+#' )
 #' }
 compute_stratified_allocation_bootstrap <- function(
   data_units,

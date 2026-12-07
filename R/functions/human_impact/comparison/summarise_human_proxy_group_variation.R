@@ -28,7 +28,11 @@
 #' groups that are zero at every record and age of the window.
 #' @examples
 #' \dontrun{
-#' summarise_human_proxy_group_variation(values, record_groups, windows)
+#' summarise_human_proxy_group_variation(
+#'   data_values = data_values,
+#'   data_record_groups = data_record_groups,
+#'   data_windows = data_windows
+#' )
 #' }
 summarise_human_proxy_group_variation <- function(
   data_values,
@@ -41,9 +45,10 @@ summarise_human_proxy_group_variation <- function(
     is.data.frame(data_values),
     all(c("dataset_id", "proxy", "support", "age_bp", "value_transformed")
       %in% names(data_values)),
-    msg = paste(
+    msg = stringr::str_c(
       "`data_values` must contain `dataset_id`, `proxy`, `support`,",
-      "`age_bp`, and `value_transformed`."
+      "`age_bp`, and `value_transformed`.",
+      sep = " "
     )
   )
 
@@ -51,9 +56,10 @@ summarise_human_proxy_group_variation <- function(
     is.data.frame(data_record_groups),
     all(c("dataset_id", "region", "climatezone") %in%
       names(data_record_groups)),
-    msg = paste(
+    msg = stringr::str_c(
       "`data_record_groups` must contain `dataset_id`, `region`, and",
-      "`climatezone`."
+      "`climatezone`.",
+      sep = " "
     )
   )
 
@@ -61,9 +67,10 @@ summarise_human_proxy_group_variation <- function(
     is.data.frame(data_windows),
     all(c("human_proxy", "window_id", "age_from", "age_to") %in%
       names(data_windows)),
-    msg = paste(
+    msg = stringr::str_c(
       "`data_windows` must contain `human_proxy`, `window_id`, `age_from`,",
-      "and `age_to`."
+      "and `age_to`.",
+      sep = " "
     )
   )
 
@@ -90,11 +97,8 @@ summarise_human_proxy_group_variation <- function(
 
   data_groups <-
     data_record_groups |>
-    dplyr::transmute(
-      dataset_id = as.character(.data[["dataset_id"]]),
-      region = .data[["region"]],
-      climatezone = .data[["climatezone"]]
-    ) |>
+    dplyr::mutate(dataset_id = as.character(.data[["dataset_id"]])) |>
+    dplyr::select(dplyr::all_of(c("dataset_id", "region", "climatezone"))) |>
     dplyr::distinct()
 
   data_observed <-
@@ -103,11 +107,13 @@ summarise_human_proxy_group_variation <- function(
       .data[["support"]] == .env[["support"]],
       !is.na(.data[["value_transformed"]])
     ) |>
-    dplyr::transmute(
+    dplyr::mutate(
       dataset_id = as.character(.data[["dataset_id"]]),
       human_proxy = .data[["proxy"]],
-      age_bp = .data[["age_bp"]],
       value = .data[["value_transformed"]]
+    ) |>
+    dplyr::select(
+      dplyr::all_of(c("dataset_id", "human_proxy", "age_bp", "value"))
     ) |>
     dplyr::filter(
       !(.data[["human_proxy"]] == "spd" &

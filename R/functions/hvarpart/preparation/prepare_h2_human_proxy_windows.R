@@ -29,7 +29,10 @@
 #' function stops with an error when that range is empty.
 #' @examples
 #' \dontrun{
-#' prepare_h2_human_proxy_windows(profiles, data_human_proxy_values)
+#' prepare_h2_human_proxy_windows(
+#'   data_profiles = data_profiles,
+#'   data_values = data_human_proxy_values
+#' )
 #' }
 prepare_h2_human_proxy_windows <- function(
   data_profiles,
@@ -47,9 +50,10 @@ prepare_h2_human_proxy_windows <- function(
     all(c("profile_id", "human_proxy", "age_window", "proxy_support") %in%
       names(data_profiles)),
     !anyDuplicated(data_profiles[["profile_id"]]),
-    msg = paste(
+    msg = stringr::str_c(
       "`data_profiles` must be a data frame with unique `profile_id` and",
-      "columns `human_proxy`, `age_window`, and `proxy_support`."
+      "columns `human_proxy`, `age_window`, and `proxy_support`.",
+      sep = " "
     )
   )
 
@@ -57,9 +61,10 @@ prepare_h2_human_proxy_windows <- function(
     is.data.frame(data_values),
     all(c("proxy", "support", "age_bp", "value_transformed") %in%
       names(data_values)),
-    msg = paste(
+    msg = stringr::str_c(
       "`data_values` must contain `proxy`, `support`, `age_bp`, and",
-      "`value_transformed`."
+      "`value_transformed`.",
+      sep = " "
     )
   )
 

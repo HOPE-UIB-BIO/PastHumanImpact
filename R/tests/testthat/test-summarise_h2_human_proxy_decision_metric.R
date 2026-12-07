@@ -11,7 +11,7 @@ testthat::test_that("summarise_h2_human_proxy_decision_metric() pools groups", {
     summarise_h2_human_proxy_decision_metric(
       data_importance = data_importance,
       n_bootstrap = 99L,
-      seed = 1234L
+      seed = 900723L
     )
 
   data_metric <-

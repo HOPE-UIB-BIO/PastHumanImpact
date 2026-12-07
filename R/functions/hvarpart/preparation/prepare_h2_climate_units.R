@@ -25,7 +25,11 @@
 #' `prepare_h2_hvarpart_data()` with `human_predictor = NULL`.
 #' @examples
 #' \dontrun{
-#' prepare_h2_climate_units(predictions, list(common_cohort = m2), windows)
+#' prepare_h2_climate_units(
+#'   data_predictors = data_predictions,
+#'   list_m2 = list(common_cohort = data_m2),
+#'   data_windows = data_windows
+#' )
 #' }
 prepare_h2_climate_units <- function(
   data_predictors,
@@ -39,9 +43,10 @@ prepare_h2_climate_units <- function(
     is.data.frame(data_windows),
     all(c("age_window", "window_id", "age_from", "age_to") %in%
       names(data_windows)),
-    msg = paste(
+    msg = stringr::str_c(
       "`data_windows` must contain `age_window`, `window_id`, `age_from`,",
-      "and `age_to`."
+      "and `age_to`.",
+      sep = " "
     )
   )
 
@@ -67,7 +72,19 @@ prepare_h2_climate_units <- function(
   res <-
     data_unique_windows |>
     purrr::pmap(
-      .f = function(age_window, window_id, age_from, age_to) {
+      .f = ~ {
+        age_window <-
+          ..1
+
+        window_id <-
+          ..2
+
+        age_from <-
+          ..3
+
+        age_to <-
+          ..4
+
         prepare_h2_hvarpart_data(
           data_predictors = data_predictors,
           data_m2 = list_m2[[age_window]],

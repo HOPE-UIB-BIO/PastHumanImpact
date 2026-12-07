@@ -327,7 +327,7 @@ testthat::test_that("prepare_h2_hvarpart_data() prepares climate-only units", {
 
 testthat::test_that("prepare_h2_hvarpart_data() validates the run settings", {
   data_predictors <-
-    data.frame(
+    base::data.frame(
       region = "Europe",
       climatezone = "Temperate",
       variable = "temp_annual",
@@ -337,10 +337,15 @@ testthat::test_that("prepare_h2_hvarpart_data() validates the run settings", {
     )
 
   data_m2 <-
-    data.frame(
+    base::data.frame(
       region = "Europe",
       climatezone = "Temperate",
-      m2 = I(list(matrix(1, nrow = 1, ncol = 1, dimnames = list("1", "1")))),
+      m2 = base::I(base::list(base::matrix(
+        1,
+        nrow = 1,
+        ncol = 1,
+        dimnames = base::list("1", "1")
+      ))),
       stringsAsFactors = FALSE
     )
 
@@ -380,14 +385,16 @@ testthat::test_that("prepare_h2_hvarpart_data() reorders triangular m2", {
     dplyr::mutate(
       region = "Asia",
       climatezone = "Arid",
-      value = seq_len(dplyr::n())
+      value = base::seq_len(dplyr::n())
     )
 
   # Lower triangle with NA above the diagonal; the youngest age is stored last.
+
   vec_ages_stored <-
     c("1000", "1500", "500")
+
   mat_stored <-
-    matrix(
+    base::matrix(
       c(
         0, NA, NA,
         0.1, 0, NA,
@@ -395,14 +402,14 @@ testthat::test_that("prepare_h2_hvarpart_data() reorders triangular m2", {
       ),
       nrow = 3,
       byrow = TRUE,
-      dimnames = list(vec_ages_stored, vec_ages_stored)
+      dimnames = base::list(vec_ages_stored, vec_ages_stored)
     )
 
   data_m2 <-
     tibble::tibble(
       region = "Asia",
       climatezone = "Arid",
-      m2 = list(mat_stored)
+      m2 = base::list(mat_stored)
     )
 
   result <-
@@ -416,11 +423,45 @@ testthat::test_that("prepare_h2_hvarpart_data() reorders triangular m2", {
   mat_m2 <-
     purrr::pluck(result, "m2", 1)
 
-  testthat::expect_identical(colnames(mat_m2), c("500", "1000", "1500"))
-  testthat::expect_identical(rownames(mat_m2), c("500", "1000", "1500"))
-  testthat::expect_false(anyNA(mat_m2[lower.tri(mat_m2)]))
+  testthat::expect_identical(base::colnames(mat_m2), c("500", "1000", "1500"))
+  testthat::expect_identical(base::rownames(mat_m2), c("500", "1000", "1500"))
+  testthat::expect_false(base::anyNA(mat_m2[base::lower.tri(mat_m2)]))
   testthat::expect_equal(
-    as.numeric(stats::as.dist(mat_m2)),
+    base::as.numeric(stats::as.dist(mat_m2)),
     c(0.2, 0.3, 0.1)
+  )
+})
+
+testthat::test_that("prepare_h2_hvarpart_data() stops on unnamed m2 subsets", {
+  data_predictors <-
+    tidyr::expand_grid(
+      variable = c("temp_annual", "kk10"),
+      age = c(500, 1000)
+    ) |>
+    dplyr::mutate(
+      region = "Asia",
+      climatezone = "Arid",
+      value = base::seq_len(4)
+    )
+
+  mat_unnamed_rows <-
+    base::matrix(
+      data = c(0, 0.1, 0.2, 0.1, 0, 0.3, 0.2, 0.3, 0),
+      nrow = 3,
+      dimnames = base::list(NULL, c("500", "1000", "1500"))
+    )
+
+  testthat::expect_error(
+    prepare_h2_hvarpart_data(
+      data_predictors = data_predictors,
+      data_m2 = tibble::tibble(
+        region = "Asia",
+        climatezone = "Arid",
+        m2 = base::list(mat_unnamed_rows)
+      ),
+      human_predictor = "kk10",
+      climate_predictors = "temp_annual"
+    ),
+    regexp = "age row names"
   )
 })
