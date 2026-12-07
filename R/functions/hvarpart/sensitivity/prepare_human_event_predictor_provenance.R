@@ -74,9 +74,13 @@ prepare_human_event_predictor_provenance <- function(
     dplyr::arrange(.data[[".provenance_row"]]) |>
     dplyr::select(-dplyr::all_of(".provenance_row"))
 
-  if (!had_region) {
-    result <- result |> dplyr::select(-dplyr::all_of("region"))
-  }
+  res <-
+    if (had_region) {
+      result
+    } else {
+      result |>
+        dplyr::select(-dplyr::all_of("region"))
+    }
 
-  result
+  return(res)
 }

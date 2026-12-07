@@ -28,24 +28,33 @@ resolve_temporal_configuration_reference <- function(
     msg = "Temporal configuration reference inputs are invalid."
   )
 
-  if (
-    !"configuration_reference_hash" %in% names(data_config)
-  ) {
-    data_config[["configuration_reference_hash"]] <- reference_hash
-  }
+  vec_current_reference <-
+    if ("configuration_reference_hash" %in% names(data_config)) {
+      as.character(data_config[["configuration_reference_hash"]])
+    } else {
+      rep(x = NA_character_, times = nrow(data_config))
+    }
 
-  if (
-    isTRUE(overwrite)
-  ) {
-    data_config[["configuration_reference_hash"]] <- reference_hash
-  } else {
-    missing_reference <-
-      is.na(data_config[["configuration_reference_hash"]]) |
-      !nzchar(data_config[["configuration_reference_hash"]])
+  vec_is_missing <-
+    is.na(vec_current_reference) |
+    !nzchar(vec_current_reference)
 
-    data_config[["configuration_reference_hash"]][missing_reference] <-
-      reference_hash
-  }
+  vec_reference <-
+    if (isTRUE(overwrite)) {
+      rep(x = reference_hash, times = nrow(data_config))
+    } else {
+      dplyr::if_else(
+        condition = vec_is_missing,
+        true = reference_hash,
+        false = vec_current_reference
+      )
+    }
 
-  return(data_config)
+  res <-
+    data_config |>
+    dplyr::mutate(
+      configuration_reference_hash = vec_reference
+    )
+
+  return(res)
 }

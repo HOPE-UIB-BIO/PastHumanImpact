@@ -61,10 +61,18 @@ compute_temporal_model_trend_draws <- function(
     mat_indicator /
     rep(colSums(mat_indicator), each = nrow(mat_indicator))
 
-  res <-
+  mat_trend <-
     mat_epred %*% mat_weights
 
-  colnames(res) <- as.character(vec_ages)
+  res <-
+    base::matrix(
+      data = mat_trend,
+      nrow = nrow(mat_trend),
+      dimnames = list(
+        rownames(mat_trend),
+        as.character(vec_ages)
+      )
+    )
 
   return(res)
 }

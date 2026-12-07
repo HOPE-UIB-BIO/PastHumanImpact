@@ -157,6 +157,7 @@ testthat::test_that("prepare_h2_hvarpart_data() validates predictor columns", {
     regexp = "data_predictors"
   )
 })
+
 testthat::test_that("prepare_h2_hvarpart_data() uses one human proxy per run", {
   vec_proxies <-
     c("sqrt_spd", "kk10", "hyde_3_5_land_use")
