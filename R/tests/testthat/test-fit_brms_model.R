@@ -116,9 +116,10 @@ testthat::test_that("fit_brms_model() accepts a config row", {
       common_k = 8,
       group_k = 3,
       is_model_eligible = TRUE,
-      formula_text = paste(
+      formula_text = stringr::str_c(
         "value ~ s(age_ka_scaled, k = 8, bs = 'cr') +",
-        "s(age_ka_scaled, dataset_id, bs = 'fs', k = 3)"
+        "s(age_ka_scaled, dataset_id, bs = 'fs', k = 3)",
+        sep = " "
       ),
       total_iterations = 100,
       min_iterations_per_chain = 100,
@@ -359,10 +360,11 @@ testthat::test_that("fit_brms_model() passes the age-varying zero part", {
       common_k = 8,
       group_k = 3,
       is_model_eligible = TRUE,
-      formula_text = base::paste(
+      formula_text = stringr::str_c(
         "value ~ s(age_ka_scaled, k = 8, bs = 'cr') +",
         "s(age_ka_scaled, dataset_id, bs = 'fs', k = 3);",
-        "zi ~ s(age_ka_scaled, k = 8, bs = 'cr') + (1 | dataset_id)"
+        "zi ~ s(age_ka_scaled, k = 8, bs = 'cr') + (1 | dataset_id)",
+        sep = " "
       ),
       total_iterations = 100,
       min_iterations_per_chain = 100,

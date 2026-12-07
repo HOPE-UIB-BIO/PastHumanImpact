@@ -66,9 +66,10 @@ prepare_predictor_model_data <- function(
       (is.data.frame(data_human_proxies) &&
         all(c("dataset_id", "age", "variable", "value") %in%
           names(data_human_proxies))),
-    msg = paste(
+    msg = stringr::str_c(
       "`data_human_proxies` must be NULL or a data frame with `dataset_id`,",
-      "`age`, `variable`, and `value`."
+      "`age`, `variable`, and `value`.",
+      sep = " "
     )
   )
 
@@ -129,7 +130,7 @@ prepare_predictor_model_data <- function(
         ) %>%
         dplyr::inner_join(
           data_record_strata,
-          by = "dataset_id"
+          by = dplyr::join_by("dataset_id")
         ) %>%
         dplyr::select(
           dplyr::all_of(names(data_merge_predictors))

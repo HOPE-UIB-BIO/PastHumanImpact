@@ -164,7 +164,9 @@ testthat::test_that("evaluate_brms_model() keeps other rerun triggers", {
 
 testthat::test_that("evaluate_brms_model() can tolerate tree-depth hits", {
   vec_rhat <- c(1.00, 1.01)
+
   vec_pareto_k <- c(0.2, 0.3)
+
   data_nuts <-
     tibble::tibble(
       Parameter = c(
@@ -187,37 +189,75 @@ testthat::test_that("evaluate_brms_model() can tolerate tree-depth hits", {
   mod <-
     base::structure(list(), class = "brmsfit")
 
-  get_need_to_run <- function(tolerate) {
-    res <-
-      evaluate_brms_model(
-        mod = mod,
-        max_treedepth_threshold = 12L,
-        max_divergent_transitions = 5,
-        tolerate_max_treedepth = tolerate
-      ) |>
-      dplyr::pull(need_to_run)
-
-    return(res)
-  }
-
   # Rhat and LOO pass, 3 divergences, 2 tree-depth hits
-  testthat::expect_false(get_need_to_run(TRUE))
-  testthat::expect_true(get_need_to_run(FALSE))
-  testthat::expect_true(
+  is_rerun_tolerant <-
+    evaluate_brms_model(
+      mod = mod,
+      max_treedepth_threshold = 12L,
+      max_divergent_transitions = 5,
+      tolerate_max_treedepth = TRUE
+    ) |>
+    dplyr::pull(need_to_run)
+
+  is_rerun_strict <-
+    evaluate_brms_model(
+      mod = mod,
+      max_treedepth_threshold = 12L,
+      max_divergent_transitions = 5,
+      tolerate_max_treedepth = FALSE
+    ) |>
+    dplyr::pull(need_to_run)
+
+  is_rerun_default <-
     evaluate_brms_model(mod = mod, max_treedepth_threshold = 12L) |>
-      dplyr::pull(need_to_run)
-  )
+    dplyr::pull(need_to_run)
+
+  testthat::expect_false(is_rerun_tolerant)
+  testthat::expect_true(is_rerun_strict)
+  testthat::expect_true(is_rerun_default)
 
   vec_pareto_k <- c(0.9, 0.9)
-  testthat::expect_true(get_need_to_run(TRUE))
+
+  is_rerun_loo_fail <-
+    evaluate_brms_model(
+      mod = mod,
+      max_treedepth_threshold = 12L,
+      max_divergent_transitions = 5,
+      tolerate_max_treedepth = TRUE
+    ) |>
+    dplyr::pull(need_to_run)
+
+  testthat::expect_true(is_rerun_loo_fail)
 
   vec_pareto_k <- c(0.2, 0.3)
+
   vec_rhat <- c(1.00, 1.50)
-  testthat::expect_true(get_need_to_run(TRUE))
+
+  is_rerun_rhat_fail <-
+    evaluate_brms_model(
+      mod = mod,
+      max_treedepth_threshold = 12L,
+      max_divergent_transitions = 5,
+      tolerate_max_treedepth = TRUE
+    ) |>
+    dplyr::pull(need_to_run)
+
+  testthat::expect_true(is_rerun_rhat_fail)
 
   vec_rhat <- c(1.00, 1.01)
+
   data_nuts[["Value"]][4:8] <- 1
-  testthat::expect_true(get_need_to_run(TRUE))
+
+  is_rerun_divergent <-
+    evaluate_brms_model(
+      mod = mod,
+      max_treedepth_threshold = 12L,
+      max_divergent_transitions = 5,
+      tolerate_max_treedepth = TRUE
+    ) |>
+    dplyr::pull(need_to_run)
+
+  testthat::expect_true(is_rerun_divergent)
 })
 
 testthat::test_that("evaluate_brms_model() validates tree-depth tolerance", {

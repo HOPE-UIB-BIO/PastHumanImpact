@@ -1,4 +1,4 @@
-#' Add regional predictor provenance to an H1 result table
+#' Prepare regional predictor provenance for an H1 result table
 #'
 #' @param data_source H1 result table containing `dataset_id` or `region`.
 #' @param data_meta Dataset metadata used to resolve dataset continents.
@@ -8,7 +8,7 @@
 #'   reference category appended when a region can be resolved.
 #'
 #' @export
-add_human_event_predictor_provenance <- function(
+prepare_human_event_predictor_provenance <- function(
   data_source,
   data_meta,
   proxy_variant

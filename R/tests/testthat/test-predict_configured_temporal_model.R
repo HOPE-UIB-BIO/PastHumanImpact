@@ -3,23 +3,24 @@ testthat::test_that("pending configured predictions are skipped", {
 
   path_test_root <-
     tempfile(pattern = "configured-prediction-")
+
+  dir.create(path_test_root)
+
+  path_test_root_normalised <-
+    normalizePath(path_test_root, winslash = "/")
+
   path_config_dir <-
-    file.path(path_test_root, "config")
+    file.path(path_test_root_normalised, "config")
+
   path_model_dir <-
-    file.path(path_test_root, "models")
+    file.path(path_test_root_normalised, "models")
+
   path_prediction_dir <-
-    file.path(path_test_root, "predictions")
+    file.path(path_test_root_normalised, "predictions")
 
   dir.create(path_config_dir, recursive = TRUE)
   dir.create(path_model_dir, recursive = TRUE)
   dir.create(path_prediction_dir, recursive = TRUE)
-
-  path_config_dir <-
-    normalizePath(path_config_dir, winslash = "/")
-  path_model_dir <-
-    normalizePath(path_model_dir, winslash = "/")
-  path_prediction_dir <-
-    normalizePath(path_prediction_dir, winslash = "/")
 
   data_config <-
     tibble::tibble(
@@ -55,23 +56,24 @@ testthat::test_that("configured predictions update lifecycle state", {
 
   path_test_root <-
     tempfile(pattern = "configured-prediction-")
+
+  dir.create(path_test_root)
+
+  path_test_root_normalised <-
+    normalizePath(path_test_root, winslash = "/")
+
   path_config_dir <-
-    file.path(path_test_root, "config")
+    file.path(path_test_root_normalised, "config")
+
   path_model_dir <-
-    file.path(path_test_root, "models")
+    file.path(path_test_root_normalised, "models")
+
   path_prediction_dir <-
-    file.path(path_test_root, "predictions")
+    file.path(path_test_root_normalised, "predictions")
 
   dir.create(path_config_dir, recursive = TRUE)
   dir.create(path_model_dir, recursive = TRUE)
   dir.create(path_prediction_dir, recursive = TRUE)
-
-  path_config_dir <-
-    normalizePath(path_config_dir, winslash = "/")
-  path_model_dir <-
-    normalizePath(path_model_dir, winslash = "/")
-  path_prediction_dir <-
-    normalizePath(path_prediction_dir, winslash = "/")
 
   data_config <-
     tibble::tibble(
@@ -299,23 +301,24 @@ testthat::test_that("stale configured predictions are regenerated", {
 
   path_test_root <-
     tempfile(pattern = "configured-prediction-")
+
+  dir.create(path_test_root)
+
+  path_test_root_normalised <-
+    normalizePath(path_test_root, winslash = "/")
+
   path_config_dir <-
-    file.path(path_test_root, "config")
+    file.path(path_test_root_normalised, "config")
+
   path_model_dir <-
-    file.path(path_test_root, "models")
+    file.path(path_test_root_normalised, "models")
+
   path_prediction_dir <-
-    file.path(path_test_root, "predictions")
+    file.path(path_test_root_normalised, "predictions")
 
   dir.create(path_config_dir, recursive = TRUE)
   dir.create(path_model_dir, recursive = TRUE)
   dir.create(path_prediction_dir, recursive = TRUE)
-
-  path_config_dir <-
-    normalizePath(path_config_dir, winslash = "/")
-  path_model_dir <-
-    normalizePath(path_model_dir, winslash = "/")
-  path_prediction_dir <-
-    normalizePath(path_prediction_dir, winslash = "/")
 
   data_config <-
     tibble::tibble(
@@ -388,23 +391,24 @@ testthat::test_that("accepted failed models are predicted", {
 
   path_test_root <-
     tempfile(pattern = "configured-prediction-")
+
+  dir.create(path_test_root)
+
+  path_test_root_normalised <-
+    normalizePath(path_test_root, winslash = "/")
+
   path_config_dir <-
-    file.path(path_test_root, "config")
+    file.path(path_test_root_normalised, "config")
+
   path_model_dir <-
-    file.path(path_test_root, "models")
+    file.path(path_test_root_normalised, "models")
+
   path_prediction_dir <-
-    file.path(path_test_root, "predictions")
+    file.path(path_test_root_normalised, "predictions")
 
   dir.create(path_config_dir, recursive = TRUE)
   dir.create(path_model_dir, recursive = TRUE)
   dir.create(path_prediction_dir, recursive = TRUE)
-
-  path_config_dir <-
-    normalizePath(path_config_dir, winslash = "/")
-  path_model_dir <-
-    normalizePath(path_model_dir, winslash = "/")
-  path_prediction_dir <-
-    normalizePath(path_prediction_dir, winslash = "/")
 
   data_config <-
     tibble::tibble(

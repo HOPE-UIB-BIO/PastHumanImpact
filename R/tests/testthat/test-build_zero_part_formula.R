@@ -1,4 +1,4 @@
-testthat::test_that("build_zero_part_formula() builds the zero-inflation part", {
+testthat::test_that("build_zero_part_formula() builds the zero part", {
   res_beta <-
     build_zero_part_formula(
       family_key = "zero_inflated_beta_logit_zero_by_age",

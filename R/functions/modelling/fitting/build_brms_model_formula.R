@@ -14,7 +14,8 @@
 #' @examples
 #' \dontrun{
 #' build_brms_model_formula(
-#'   "value ~ s(age, k = 8, bs = 'cr'); zi ~ s(age, k = 8, bs = 'cr')"
+#'   formula_text =
+#'     "value ~ s(age, k = 8, bs = 'cr'); zi ~ s(age, k = 8, bs = 'cr')"
 #' )
 #' }
 build_brms_model_formula <- function(formula_text) {

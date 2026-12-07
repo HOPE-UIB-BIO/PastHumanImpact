@@ -1,12 +1,12 @@
 testthat::test_that(
-  "add_human_event_predictor_provenance() records regional predictors",
+  "prepare_human_event_predictor_provenance() records regional predictors",
   {
     source <- tibble::tibble(
       region = c("Europe", "All"),
       age = c(2000, NA_real_)
     )
 
-    result <- add_human_event_predictor_provenance(
+    result <- prepare_human_event_predictor_provenance(
       data_source = source,
       data_meta = tibble::tibble(dataset_id = character(), region = character()),
       proxy_variant = "spd_events"

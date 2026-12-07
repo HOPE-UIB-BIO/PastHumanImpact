@@ -1,17 +1,17 @@
-#' @title Add a temporal configuration reference
+#' @title Resolve the temporal configuration reference
 #' @description
-#' Add the declared model-policy hash while preserving an existing non-missing
+#' Set the declared model-policy hash while preserving an existing non-missing
 #' reference unless replacement is explicitly requested.
 #' @param data_config Temporal-model configuration.
 #' @param reference_hash Character scalar policy hash.
 #' @param overwrite Logical scalar controlling replacement.
 #' @return Configuration tibble with configuration_reference_hash.
 #' @examples
-#' add_temporal_configuration_reference(
+#' resolve_temporal_configuration_reference(
 #'   data_config = tibble::tibble(model_id = "a"),
 #'   reference_hash = "policy"
 #' )
-add_temporal_configuration_reference <- function(
+resolve_temporal_configuration_reference <- function(
   data_config,
   reference_hash,
   overwrite = FALSE

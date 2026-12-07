@@ -236,7 +236,7 @@ list(
       dplyr::mutate(
         is_active_model = TRUE
       ) |>
-      add_temporal_configuration_reference(
+      resolve_temporal_configuration_reference(
         reference_hash = temporal_configuration_reference_hash,
         overwrite = TRUE
       ) |>
@@ -258,7 +258,7 @@ list(
       resolve_temporal_model_init(
         default_init = "random"
       ) |>
-      add_temporal_configuration_reference(
+      resolve_temporal_configuration_reference(
         reference_hash = temporal_configuration_reference_hash
       ) |>
       cast_temporal_model_configuration(

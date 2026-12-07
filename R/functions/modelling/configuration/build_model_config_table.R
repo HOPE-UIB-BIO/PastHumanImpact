@@ -172,9 +172,10 @@ build_model_config_table <- function(
           family_sampler_settings[["adapt_delta"]] < 1) &&
         all(family_sampler_settings[["max_treedepth"]] >= 1 &
           family_sampler_settings[["max_treedepth"]] %% 1 == 0)),
-    msg = paste(
+    msg = stringr::str_c(
       "`family_sampler_settings` must be NULL or a data frame with unique",
-      "`family_key`, `adapt_delta` in (0, 1), and integer `max_treedepth`."
+      "`family_key`, `adapt_delta` in (0, 1), and integer `max_treedepth`.",
+      sep = " "
     )
   )
 
@@ -189,10 +190,15 @@ build_model_config_table <- function(
       )
     } else {
       family_sampler_settings |>
-        dplyr::transmute(
+        dplyr::mutate(
           family_key = as.character(.data[["family_key"]]),
           family_adapt_delta = as.numeric(.data[["adapt_delta"]]),
           family_max_treedepth = as.numeric(.data[["max_treedepth"]])
+        ) |>
+        dplyr::select(
+          dplyr::all_of(c(
+            "family_key", "family_adapt_delta", "family_max_treedepth"
+          ))
         )
     }
 
@@ -272,9 +278,10 @@ build_model_config_table <- function(
       !is.null(names(family_key)),
       all(data_summary[["variable"]] %in% names(family_key)) ||
         all(data_summary[["model_id"]] %in% names(family_key)),
-      msg = paste(
+      msg = stringr::str_c(
         "Named `family_key` vectors must cover every model variable",
-        "or every model ID."
+        "or every model ID.",
+        sep = " "
       )
     )
 

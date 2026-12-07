@@ -92,7 +92,7 @@ run_human_event_h1_profile <- function(
 
   result |>
     purrr::map(
-      ~ add_human_event_predictor_provenance(
+      ~ prepare_human_event_predictor_provenance(
         data_source = .x,
         data_meta = data_meta,
         proxy_variant = proxy_variant

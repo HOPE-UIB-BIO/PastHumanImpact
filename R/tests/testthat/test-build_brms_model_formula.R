@@ -19,9 +19,10 @@ testthat::test_that("build_brms_model_formula() adds distributional parts", {
 
   res <-
     build_brms_model_formula(
-      formula_text = base::paste(
+      formula_text = stringr::str_c(
         "value ~ s(age, k = 8, bs = 'cr');",
-        "zi ~ s(age, k = 8, bs = 'cr') + (1 | dataset_id)"
+        "zi ~ s(age, k = 8, bs = 'cr') + (1 | dataset_id)",
+        sep = " "
       )
     )
 

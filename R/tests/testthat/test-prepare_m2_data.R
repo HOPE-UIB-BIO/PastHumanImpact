@@ -93,42 +93,23 @@ testthat::test_that("prepare_m2_data() orders ages numerically", {
   testthat::skip_if_not_installed("vegan")
 
   data_meta <-
-    data.frame(
+    base::data.frame(
       dataset_id = c(1L, 2L, 3L, 4L),
       region = "north",
       climatezone = "temperate",
       stringsAsFactors = FALSE
     )
 
-  build_properties <- function(age, shift) {
-    res <-
-      data.frame(
-        age = age,
-        n0 = 10 + shift + seq_along(age),
-        n1 = 9 + shift^2 / 3 + seq_along(age) * 1.5,
-        n2 = 8 + sqrt(shift + 1) * 2 + seq_along(age)^2,
-        n1_minus_n2 = 1 + sin(shift) - seq_along(age) / 3,
-        n2_divided_by_n1 = 0.8 + cos(shift) / 5 + seq_along(age) / 30,
-        n1_divided_by_n0 = 0.9 - log(shift + 2) / 4 + seq_along(age) / 25,
-        roc = 0.2 + exp(-shift) + seq_along(age) / 7,
-        dcca_axis_1 = 0.1 + (shift %% 2) / 5 - seq_along(age) / 9,
-        density_diversity = 0.3 + shift^3 / 80 + seq_along(age) / 11,
-        stringsAsFactors = FALSE
-      )
-
-    return(res)
-  }
-
   # The first record lacks the youngest age, so that age appears last; every
   #   age has the same number of samples, so the PCAs have equal axes.
   data_source <-
-    data.frame(
+    base::data.frame(
       dataset_id = c(1L, 2L, 3L, 4L),
-      data_merge = I(list(
-        build_properties(c(200, 300), 0),
-        build_properties(c(100, 200, 300), 1),
-        build_properties(c(100, 200, 300), 3),
-        build_properties(100, 6)
+      data_merge = base::I(base::list(
+        build_pap_properties_fixture(c(200, 300), 0),
+        build_pap_properties_fixture(c(100, 200, 300), 1),
+        build_pap_properties_fixture(c(100, 200, 300), 3),
+        build_pap_properties_fixture(100, 6)
       )),
       stringsAsFactors = FALSE
     )
@@ -145,12 +126,12 @@ testthat::test_that("prepare_m2_data() orders ages numerically", {
     )
 
   mat_m2 <-
-    as.matrix(res_data[["m2"]][[1]])
+    base::as.matrix(res_data[["m2"]][[1]])
 
-  testthat::expect_identical(colnames(mat_m2), c("100", "200", "300"))
-  testthat::expect_identical(rownames(mat_m2), c("100", "200", "300"))
+  testthat::expect_identical(base::colnames(mat_m2), c("100", "200", "300"))
+  testthat::expect_identical(base::rownames(mat_m2), c("100", "200", "300"))
   testthat::expect_identical(
-    names(res_data[["m2_time"]][[1]]),
+    base::names(res_data[["m2_time"]][[1]]),
     c("200", "300")
   )
 })
