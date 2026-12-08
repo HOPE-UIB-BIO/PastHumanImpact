@@ -1,0 +1,43 @@
+value,distance_km,n_records,n_connected,n_edges,moran_i,expected_i,p_greater,positive_autocorrelation,permutations,status,spatial_scope,spatial_group,stage,profile
+signed_difference,250,1145,1089,8690,0.10404815303536442,-8.741258741258741e-4,0.001,TRUE,999,estimated,global,All,unfiltered,signed
+signed_difference_residual,250,1145,1089,8690,0.017952904349808042,-8.741258741258741e-4,0.041,TRUE,999,estimated,global,All,residual,signed
+zero_balance,250,1145,1089,8690,0.09606696134316697,-8.741258741258741e-4,0.001,TRUE,999,estimated,global,All,unfiltered,zero_truncated
+zero_residual,250,1145,1089,8690,0.020926235695585438,-8.741258741258741e-4,0.026,TRUE,999,estimated,global,All,residual,zero_truncated
+signed_difference,500,1145,1133,22547,0.06701178373530745,-8.741258741258741e-4,0.001,TRUE,999,estimated,global,All,unfiltered,signed
+signed_difference_residual,500,1145,1133,22547,0.0028187361122814767,-8.741258741258741e-4,0.162,FALSE,999,estimated,global,All,residual,signed
+zero_balance,500,1145,1133,22547,0.07520267638573323,-8.741258741258741e-4,0.001,TRUE,999,estimated,global,All,unfiltered,zero_truncated
+zero_residual,500,1145,1133,22547,0.01295488648289483,-8.741258741258741e-4,0.026,TRUE,999,estimated,global,All,residual,zero_truncated
+signed_difference,411.41119655714897,390,390,8977,0.028357894605345924,-0.002570694087403599,0.009,TRUE,999,estimated,dbmem_connectivity,Europe,unfiltered,signed
+signed_difference_residual,411.41119655714897,390,390,8977,-0.006978581749272598,-0.002570694087403599,0.653,FALSE,999,estimated,dbmem_connectivity,Europe,residual,signed
+zero_balance,411.41119655714897,390,390,8977,0.02883742134001984,-0.002570694087403599,0.009,TRUE,999,estimated,dbmem_connectivity,Europe,unfiltered,zero_truncated
+zero_residual,411.41119655714897,390,390,8977,0.004119461040054672,-0.002570694087403599,0.217,FALSE,999,estimated,dbmem_connectivity,Europe,residual,zero_truncated
+signed_difference,890.1172404285654,548,548,23793,0.09495865478612281,-0.0018281535648994515,0.001,TRUE,999,estimated,dbmem_connectivity,North America,unfiltered,signed
+signed_difference_residual,890.1172404285654,548,548,23793,-0.003740859661802478,-0.0018281535648994515,0.569,FALSE,999,estimated,dbmem_connectivity,North America,residual,signed
+zero_balance,890.1172404285654,548,548,23793,0.11222046644989714,-0.0018281535648994515,0.001,TRUE,999,estimated,dbmem_connectivity,North America,unfiltered,zero_truncated
+zero_residual,890.1172404285654,548,548,23793,0.016976286608971623,-0.0018281535648994515,0.008,TRUE,999,estimated,dbmem_connectivity,North America,residual,zero_truncated
+signed_difference,1757.9132308461055,72,72,772,0.09538207170218588,-0.014084507042253521,0.003,TRUE,999,estimated,dbmem_connectivity,Latin America,unfiltered,signed
+signed_difference_residual,1757.9132308461055,72,72,772,-0.02910647481670341,-0.014084507042253521,0.677,FALSE,999,estimated,dbmem_connectivity,Latin America,residual,signed
+zero_balance,1757.9132308461055,72,72,772,0.0689797819785844,-0.014084507042253521,0.019,TRUE,999,estimated,dbmem_connectivity,Latin America,unfiltered,zero_truncated
+zero_residual,1757.9132308461055,72,72,772,-0.03258134335424255,-0.014084507042253521,0.72,FALSE,999,estimated,dbmem_connectivity,Latin America,residual,zero_truncated
+signed_difference,1599.3272958494965,101,101,1183,0.0194179530459487,-0.01,0.099,FALSE,999,estimated,dbmem_connectivity,Asia,unfiltered,signed
+signed_difference_residual,1599.3272958494965,101,101,1183,-0.03789359398979505,-0.01,0.91,FALSE,999,estimated,dbmem_connectivity,Asia,residual,signed
+zero_balance,1599.3272958494965,101,101,1183,0.0017658301964176772,-0.01,0.26,FALSE,999,estimated,dbmem_connectivity,Asia,unfiltered,zero_truncated
+zero_residual,1599.3272958494965,101,101,1183,-0.03852915238481388,-0.01,0.927,FALSE,999,estimated,dbmem_connectivity,Asia,residual,zero_truncated
+signed_difference,1178.1024675848141,34,34,319,-0.051906886469047564,-0.030303030303030304,0.791,FALSE,999,estimated,dbmem_connectivity,Oceania,unfiltered,signed
+signed_difference_residual,1178.1024675848141,34,34,319,-0.0703416502888733,-0.030303030303030304,0.975,FALSE,999,estimated,dbmem_connectivity,Oceania,residual,signed
+zero_balance,1178.1024675848141,34,34,319,-0.04637546905727694,-0.030303030303030304,0.702,FALSE,999,estimated,dbmem_connectivity,Oceania,unfiltered,zero_truncated
+zero_residual,1178.1024675848141,34,34,319,-0.07148950441920926,-0.030303030303030304,0.987,FALSE,999,estimated,dbmem_connectivity,Oceania,residual,zero_truncated
+zero_balance,250,1002,941,6743,0.07403577739965324,-9.99000999000999e-4,0.001,TRUE,999,estimated,global,All,unfiltered,exclude_negative
+zero_residual,250,1002,941,6743,0.0051420304260095025,-9.99000999000999e-4,0.259,FALSE,999,estimated,global,All,residual,exclude_negative
+zero_balance,500,1002,988,17611,0.05205839077536943,-9.99000999000999e-4,0.002,TRUE,999,estimated,global,All,unfiltered,exclude_negative
+zero_residual,500,1002,988,17611,0.00461550172855065,-9.99000999000999e-4,0.166,FALSE,999,estimated,global,All,residual,exclude_negative
+zero_balance,411.41119655714897,331,331,6486,0.04162962202988634,-0.0030303030303030303,0.002,TRUE,999,estimated,dbmem_connectivity,Europe,unfiltered,exclude_negative
+zero_residual,411.41119655714897,331,331,6486,0.005446449746845308,-0.0030303030303030303,0.176,FALSE,999,estimated,dbmem_connectivity,Europe,residual,exclude_negative
+zero_balance,907.2390371707627,482,482,19999,0.03342374957275076,-0.002079002079002079,0.002,TRUE,999,estimated,dbmem_connectivity,North America,unfiltered,exclude_negative
+zero_residual,907.2390371707627,482,482,19999,-0.00917251662460711,-0.002079002079002079,0.928,FALSE,999,estimated,dbmem_connectivity,North America,residual,exclude_negative
+zero_balance,1757.9132308461055,65,65,621,0.09294537850374807,-0.015625,0.007,TRUE,999,estimated,dbmem_connectivity,Latin America,unfiltered,exclude_negative
+zero_residual,1757.9132308461055,65,65,621,-0.03427221447502529,-0.015625,0.724,FALSE,999,estimated,dbmem_connectivity,Latin America,residual,exclude_negative
+zero_balance,1609.6568852910232,92,92,1019,-6.344184600602971e-5,-0.01098901098901099,0.29,FALSE,999,estimated,dbmem_connectivity,Asia,unfiltered,exclude_negative
+zero_residual,1609.6568852910232,92,92,1019,-0.04573182623360572,-0.01098901098901099,0.937,FALSE,999,estimated,dbmem_connectivity,Asia,residual,exclude_negative
+zero_balance,1178.1024675848141,32,32,287,-0.060794290815469706,-0.03225806451612903,0.872,FALSE,999,estimated,dbmem_connectivity,Oceania,unfiltered,exclude_negative
+zero_residual,1178.1024675848141,32,32,287,-0.05538179249964979,-0.03225806451612903,0.821,FALSE,999,estimated,dbmem_connectivity,Oceania,residual,exclude_negative

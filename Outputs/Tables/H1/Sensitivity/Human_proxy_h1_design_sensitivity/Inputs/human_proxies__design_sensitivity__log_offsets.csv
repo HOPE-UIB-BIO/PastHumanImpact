@@ -1,0 +1,7 @@
+design_variant,column,min_positive,offset_fraction,offset,offset_rule
+proxy_log_half_min_positive,spd__spd_buffer,3.175130778432901e-4,0.5,1.5875653892164504e-4,half_min_positive
+proxy_log_half_min_positive,kk10__spd_buffer,2.1361489337107206e-5,0.5,1.0680744668553603e-5,half_min_positive
+proxy_log_half_min_positive,hyde_3_5_land_use__spd_buffer,2.5294866887682067e-10,0.5,1.2647433443841034e-10,half_min_positive
+proxy_log_hyde_fixed_floor,spd__spd_buffer,3.175130778432901e-4,0.5,1.5875653892164504e-4,half_min_positive
+proxy_log_hyde_fixed_floor,kk10__spd_buffer,2.1361489337107206e-5,0.5,1.0680744668553603e-5,half_min_positive
+proxy_log_hyde_fixed_floor,hyde_3_5_land_use__spd_buffer,2.5294866887682067e-10,,1e-4,fixed_floor

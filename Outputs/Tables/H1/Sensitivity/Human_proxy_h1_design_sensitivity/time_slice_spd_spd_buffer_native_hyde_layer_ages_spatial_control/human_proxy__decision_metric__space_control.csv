@@ -1,0 +1,4 @@
+profile_id,analysis,design_variant,human_proxy,proxy_support,age_window,window_id,profile,pooled_difference,lwr_95,upr_95,mean_difference,n_units,n_human_greater,n_bootstrap,n_failed_replicates
+time_slice_spd_spd_buffer_native_hyde_layer_ages_spatial_control,temporal_h1,hyde_layer_ages,spd,spd_buffer,native,hyde_layer_ages__native_2000_11500,zero_truncated,-0.5404994542903176,-0.5871506334299189,-0.4893150391446129,-0.5551105191163431,49,0,1999,0
+time_slice_spd_spd_buffer_native_hyde_layer_ages_spatial_control,temporal_h1,hyde_layer_ages,spd,spd_buffer,native,hyde_layer_ages__native_2000_11500,signed,-0.5430858332791045,-0.5893982734392614,-0.4917123263503208,-0.5589832768004768,49,0,1999,0
+time_slice_spd_spd_buffer_native_hyde_layer_ages_spatial_control,temporal_h1,hyde_layer_ages,spd,spd_buffer,native,hyde_layer_ages__native_2000_11500,exclude_negative,-0.5038507023565721,-0.5631020283098825,-0.4636001186505467,-0.515214691419727,44,0,1999,0
