@@ -1,0 +1,7 @@
+units,existing_column,rebuilt_column,n_rows,n_compared,n_missing_mismatch,max_abs_difference
+records,kk10__radius_50km,rebuilt_kk10__radius_50km,83275,70416,0,0
+records,hyde_3_5_land_use__radius_50km,rebuilt_hyde_3_5_land_use__radius_50km,83275,82980,0,0
+records,spd__spd_buffer,rebuilt_spd__spd_buffer,83275,72460,0,0
+region_by_age,kk10__radius_50km,rebuilt_kk10__radius_50km,41083,34678,0,0
+region_by_age,hyde_3_5_land_use__radius_50km,rebuilt_hyde_3_5_land_use__radius_50km,41083,40973,0,0
+region_by_age,spd__spd_buffer,rebuilt_spd__spd_buffer,41083,36217,0,0
