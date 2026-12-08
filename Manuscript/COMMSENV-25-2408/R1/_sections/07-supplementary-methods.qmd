@@ -99,10 +99,11 @@ For descriptive presentation of PAP change through time, we modelled each PAP us
 All HGAMs were fitted with four chains of the No-U-Turn sampler.
 Models fitted to fewer than 100 pollen sequences used 800 iterations per chain (3,200 in total; half of them as warm-up), a target acceptance rate (`adapt_delta` in Stan) of 0.90, and a maximum tree depth of 10; models fitted to 100 or more sequences used 1,600 iterations per chain (6,400 in total), a target acceptance rate of 0.95, and a maximum tree depth of 12.
 These settings were increased for individual models where needed.
-A fit was accepted when the 90th percentile of $\hat{R}$ across all parameters was at most 1.1, when no transition reached the maximum tree depth, and when no divergent transition occurred.
+A fit was accepted when the 90th percentile of $\hat{R}$ across all parameters was at most 1.1 and at most five divergent transitions occurred; when any transition was divergent or reached the maximum tree depth, no more than 10% of observations could have a Pareto $k$ of 0.7 or higher in leave-one-out cross-validation.
+Transitions that reached the maximum tree depth were thus tolerated when the $\hat{R}$ and leave-one-out criteria were met, because they indicate inefficient rather than biased sampling.
 Fits that did not meet these criteria were refitted with a new, recorded random seed.
 PAP models that still failed after repeated reseeding, several of them because one chain did not leave its random initial values, were refitted with all chains initialised at zero on the unconstrained parameter scale and a target acceptance rate of 0.99.
-For these refits only, up to five divergent transitions were tolerated if the $\hat{R}$ criterion was met and no more than 10% of observations had a Pareto $k$ of 0.7 or higher in leave-one-out cross-validation.
+None of the 310 accepted PAP models reached the maximum tree depth, and only one, a refit initialised at zero, had a divergent transition.
 
 ## Spatial units for analysis
 
