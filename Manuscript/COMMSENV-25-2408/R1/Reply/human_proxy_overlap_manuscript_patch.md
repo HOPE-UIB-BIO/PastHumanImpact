@@ -9,7 +9,7 @@ Numbers are literal here; the section "Sources of the numbers" says where each c
 
 To follow the sentence that introduces the single-proxy H1 results.
 
-Demography and land-use proxies carried partly different signals: in spatial H1, the variation shared by square-root SPD and KK10 was about a fifth of all human-explained variation (22 %), about half the share found for HYDE 3.5 population and KK10 (40 %), two proxies that follow each other closely within sequences (Supplementary Fig. SX).
+Demography and land-use proxies carried partly different signals: in spatial H1, the variation shared by square-root SPD and KK10 was about a fifth of all human-explained variation (22 %; Supplementary Fig. SX).
 
 ## Supplementary Methods
 
@@ -19,7 +19,7 @@ New subsection under "Result-validation analyses", after the single-proxy H1 run
 
 The main H1 models contain one human proxy each.
 To test whether a demography proxy and a land-use proxy carry the same human signal, we refitted H1 with both proxies as separate predictor groups, next to climate and the structural control (time in spatial H1, spatial eigenvectors in temporal H1).
-We used two pairings: square-root SPD with KK10 land use [@main-ref-57], and square-root HYDE 3.5 population density with KK10 land use.
+We used two pairings: square-root SPD with KK10 land use [@main-ref-57; @new-ref-kk10], and square-root HYDE 3.5 population density [@new-ref-hyde35] with KK10 land use.
 All proxies were taken at the SPD neighbourhood, without age detrending, on the common cohort (2.0–8.0 cal ka BP).
 Sequences, ages, response variables, and the climate predictors of each analytical unit were those of the single-proxy runs.
 Each proxy was only checked for missing or constant values; the two proxies were not screened against each other, because their shared variation is the quantity of interest.
@@ -43,18 +43,19 @@ The HYDE 3.5 population and KK10 model was fitted for 1,111 sequences; 15 sequen
 All 65 continental-group–age units were fitted for both pairings; no spatial eigenvector was selected in 24 units with SPD and KK10 and in 26 units with HYDE 3.5 population and KK10.
 
 In spatial H1, SPD and KK10 jointly explained 0.34 (95 % interval 0.33–0.35) of a total adjusted R² of 0.46, but only 0.077 (0.069–0.084) was common to both, an overlap share of 22 % (20–25 %) (Supplementary Fig. SX).
-The overlap was lowest in Europe (9 %, 6–13 %) and Asia (11 %, 4–17 %) and highest in North America (31 %, 28–34 %).
+The overlap was lowest in Europe (9 %, 6–13 %) and Asia (11 %, 4–17 %) and highest in Oceania (45 %, 31–58 %; 32 sequences) and North America (31 %, 28–34 %).
 Most of the human-explained variation was shared with time: 0.21 (0.20–0.22) of the 0.34.
 The unique fraction of SPD, shared with no other predictor group, was small (mean 0.021, median 0.001) and smaller than that of KK10 (0.059).
 In temporal H1, both proxies together explained little (0.027 of 0.17), and the overlap share was 6 % (1–12 %).
 
 HYDE 3.5 population and KK10 overlapped more: 40 % (38–42 %) in spatial H1 and 7 % (−1 to 10 %) in temporal H1.
-The two proxies followed each other closely within sequences (median correlation 0.96, against 0.55 for SPD and KK10), consistent with both being derived from reconstructions of past population [@main-ref-57; @main-ref-58].
+The two proxies followed each other closely within sequences (median correlation 0.96, against 0.55 for SPD and KK10), consistent with both being built largely from the same historical population estimates [@new-ref-kk10; @main-ref-58].
 This pairing therefore checks the method rather than providing a second, independent measure of demography.
-Even for these closely related proxies the overlap share stayed well below 100 %, so we read the SPD and KK10 share against this 40 % rather than against complete overlap: SPD and KK10 shared about half as much of their explained variation as two proxies of nearly the same population signal.
+Its overlap share stayed well below the near-complete overlap expected for two proxies of nearly the same population signal; we have not identified why, so we do not use it as a reference value for the SPD and KK10 share.
 
 On the units shared by the three main proxies (573 sequences and 51 continental-group–age units), the overlap share of SPD and KK10 was 12 % (9–15 %) in spatial H1 and 7 % (2–16 %) in temporal H1.
-The common fraction was negative in 388 of the 1,132 sequences, so values for single sequences are imprecise; the conclusions rest on the means per continental group and overall.
+The common fraction was negative in 388 of the 1,132 sequences, mostly where SPD and KK10 ran in opposite directions within the sequence: in 190 of the 296 sequences with a negative within-sequence correlation of the two proxies, against 198 of the 836 with a positive correlation.
+In these sequences each proxy suppresses part of the variation explained by the other, which lowers the overlap share and is a further sign that the two proxies carry different signals.
 
 ## Supplementary figure caption
 
@@ -68,12 +69,13 @@ Negative parts are drawn below zero.
 
 ## Notes for the authors
 
-- The sentence on the common origin of KK10 and HYDE (both derived from population reconstructions) has not been checked against the source papers in this round; confirm it before submission. `main-ref-58` is the HYDE 3.2 paper; if the HYDE 3.5 release has its own reference, cite that instead.
+- The common population basis was checked against the source papers. KK10 population estimates "are based primarily on McEvedy and Jones (1978)" from 1000 BC onward, and before 3 ka they follow the global population simulated by GLUES (Kaplan et al. 2011, Methods). HYDE 3.2 pre-1950 estimates "were largely taken from McEvedy and Jones (1978), Livi-Bacci (2007), and Maddison (2001)" (`main-ref-58`, section 2.1). The HYDE 3.5 release describes its population only as "updated historical population estimates", so the shared basis is documented for HYDE 3.2; HYDE 3.5 is a later update of the same database. Within the common cohort, the KK10 population before 3 ka therefore comes from a model, not from historical estimates.
+- HYDE 3.5 has no peer-reviewed description yet: its readme (March 2025) gives "Klein Goldewijk, Beusen, Vander Linden, Doelman 2025, Earth System Science Data (in prep)". Cite the dataset (`new-ref-hyde35`) and, for the method, the HYDE 3.2 paper (`main-ref-58`); replace the dataset citation with the paper when it appears.
 - The figure exists in two versions: all estimable sequences (`...__all_records`, recommended for the Supplementary Information because the shared set has cells with two sequences or units) and sequences shared by the three main proxies (`...__shared_records`). The Main Text value ("about a fifth", 22 %) is the all-sequences value; on the shared sequences it is 12 %.
 - The temporal intervals of the HYDE pairing include negative overlap shares; the temporal means per continental group rest on 13 ages each, so do not interpret them individually.
 - "Supplementary Fig. SX" needs a number when the Supplementary Information is reassembled.
-- The HYDE 3.5 population and KK10 pairing was expected to overlap almost completely (issue #349) but reached 40 %. The text above therefore uses it as the benchmark for the SPD and KK10 share and softens the Main Text sentence ("partly different signals" instead of "largely different parts"). A possible reason, not tested on these data: small differences in the shapes of the two proxy curves through time can line up with non-linear trends in the assemblage properties and so lower the overlap share. Decide whether the benchmark reading and the softened wording are what you want to claim.
-- The design choices of this analysis (pairings, df minimum, bootstrap strata) were made by the authors; the code and this draft were written with generative AI and should be covered by the AI statement. The benchmark reading of the HYDE pairing was proposed in an AI-assisted review of the analysis, so it counts as AI-assisted interpretation.
+- The HYDE 3.5 population and KK10 pairing was expected to overlap almost completely (issue #349) but reached 40 %. In an exploratory simulation run during the review of this analysis (13 ages, three climate variables, time, two proxies correlated at about 0.96; not part of the repository), the same model function gave overlap shares of about 0.9. In the real sequences, the share rose with the within-sequence correlation of the two proxies but stayed below 0.6 even above r = 0.99. The cause is not known, so the HYDE pairing is not used as a benchmark, and the Main Text reports the SPD and KK10 share on its own. A positive control on the real sequences is planned as a follow-up.
+- The design choices of this analysis (pairings, df minimum, bootstrap strata) were made by the authors; the code and this draft were written with generative AI and should be covered by the AI statement. The reading of the negative common fractions as suppression between proxies that run in opposite directions was proposed in an AI-assisted review of the analysis, so it counts as AI-assisted interpretation.
 
 ## Sources of the numbers
 
@@ -82,9 +84,17 @@ All tables are in `Outputs/Tables/H1/Proxies/Overlap/`, written by the pipelines
 - Sequences fitted and lost (1,132 and 16; 1,111 and 15): `Summary/human_proxy_overlap__record_retention_summary__time_control.csv`, region `all`, classes `estimable_in_all_models` and `dropped_by_overlap_model`.
 - Fitted temporal units (65) and units without a selected eigenvector (24 and 26): column `status` of `model_status__space_control.csv` in each `time_slice_...` run folder (`no_spatial_terms_selected`).
 - Sum check: `commonality_total_check__*.csv` of each run folder (all rows `passed`).
-- Spatial means and intervals (0.34, 0.46, 0.077, 22 %, 0.21, unique fractions 0.021 and 0.059; HYDE 40 %, also in the Main Text): `Summary/human_proxy_overlap__continental_group_summary__time_control.csv`, record set `all_estimable`, region `all`, quantities `human_joint`, `total_fraction`, `human_common`, `overlap_share`, `human_structure`, `demography_unique`, `land_use_unique`; overlap shares per continental group from the same file and quantity.
+- Spatial means and intervals (0.34, 0.46, 0.077, 22 %, also in the Main Text; 0.21, unique fractions 0.021 and 0.059; HYDE 40 %): `Summary/human_proxy_overlap__continental_group_summary__time_control.csv`, record set `all_estimable`, region `all`, quantities `human_joint`, `total_fraction`, `human_common`, `overlap_share`, `human_structure`, `demography_unique`, `land_use_unique`; overlap shares per continental group from the same file and quantity.
 - The common fraction negative in 388 of 1,132 sequences: column `n_negative` of `human_common` in the same file.
+- The split of the negative common fractions by the sign of the within-sequence correlation (190 of 296; 198 of 836): join `human_proxy_overlap__fraction_categories__time_control.csv` (column `human_common`) and `human_proxy_overlap__proxy_correlation__time_control.csv` (column `correlation`) by `dataset_id` in the SPD and KK10 run folder `within_dataset_spd_kk10_overlap_spd_buffer_common_cohort_time_control/`.
 - Temporal means and intervals (0.027, 0.17, 6 %; HYDE 7 %): `Summary/human_proxy_overlap__continental_group_summary__space_control.csv`, record set `all_estimable`, region `all`.
 - Shared-set values (573, 51; 12 % and 7 %): the same two files, record set `main_shared`.
 - Correlations (0.96, 0.55): `Summary/human_proxy_overlap__proxy_correlation_summary.csv`, region `all`, column `median`.
 - Figure: `Outputs/Figures/H1/Proxies/Overlap/human_proxy_overlap__untruncated_commonality_fractions__all_records.png`, from `R/analyses/05_visualisations/h1/human_proxies/overlap_fractions.R`.
+
+## References to add
+
+Verified on 2026-12-09 against the article PDF and the DataCite record of the dataset.
+
+- `new-ref-kk10`: Kaplan, J. O., Krumhardt, K. M., Ellis, E. C., Ruddiman, W. F., Lemmen, C. & Klein Goldewijk, K. Holocene carbon emissions as a result of anthropogenic land cover change. The Holocene 21, 775–791 (2011) doi:10.1177/0959683610386983.
+- `new-ref-hyde35`: Klein Goldewijk, K. HYDE data for the Global Carbon Budget (2025), version 1.0. Utrecht University – Yoda (2025) doi:10.24416/UU01-F45D44.
