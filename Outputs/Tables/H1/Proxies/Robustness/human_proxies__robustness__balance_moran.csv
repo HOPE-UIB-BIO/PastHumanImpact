@@ -1,0 +1,61 @@
+profile_id,profile,spatial_scope,spatial_group,distance_km,n_records,moran_i_before,p_greater_before,positive_before,moran_i_after,p_greater_after,positive_after,moved_towards_zero
+within_dataset_spd_spd_buffer_common_cohort_time_control,signed,global,All,250,1115,0.12226147813200437,0.001,TRUE,0.03017793227047267,0.005,TRUE,TRUE
+within_dataset_spd_spd_buffer_common_cohort_time_control,zero_truncated,global,All,250,1115,0.09986129570594653,0.001,TRUE,0.023213857251540012,0.026,TRUE,TRUE
+within_dataset_spd_spd_buffer_common_cohort_time_control,signed,global,All,500,1115,0.0822650959297299,0.001,TRUE,0.00401766602474634,0.158,FALSE,TRUE
+within_dataset_spd_spd_buffer_common_cohort_time_control,zero_truncated,global,All,500,1115,0.06428879489575855,0.001,TRUE,-8.3652997816807e-5,0.296,FALSE,TRUE
+within_dataset_spd_spd_buffer_common_cohort_time_control,signed,dbmem_connectivity,Europe,411.41119655714897,375,0.047490967886008456,0.003,TRUE,-0.016682646232390064,0.972,FALSE,TRUE
+within_dataset_spd_spd_buffer_common_cohort_time_control,zero_truncated,dbmem_connectivity,Europe,411.41119655714897,375,0.02273821825617619,0.017,TRUE,-0.01906561234064711,0.982,FALSE,TRUE
+within_dataset_spd_spd_buffer_common_cohort_time_control,signed,dbmem_connectivity,North America,890.1172404285654,537,0.06346243141914533,0.001,TRUE,-0.007845839122522845,0.878,FALSE,TRUE
+within_dataset_spd_spd_buffer_common_cohort_time_control,zero_truncated,dbmem_connectivity,North America,890.1172404285654,537,0.053066263321122985,0.001,TRUE,-0.0054430608958663486,0.728,FALSE,TRUE
+within_dataset_spd_spd_buffer_common_cohort_time_control,signed,dbmem_connectivity,Latin America,1757.9132308461055,71,0.00495720001090119,0.202,FALSE,0.0019197091210911657,0.23,FALSE,TRUE
+within_dataset_spd_spd_buffer_common_cohort_time_control,zero_truncated,dbmem_connectivity,Latin America,1757.9132308461055,71,-0.016071004661078962,0.437,FALSE,-0.027113046215458667,0.666,FALSE,FALSE
+within_dataset_spd_spd_buffer_common_cohort_time_control,signed,dbmem_connectivity,Asia,1599.3272958494965,98,0.07278015472957212,0.006,TRUE,-0.036839450220936605,0.898,FALSE,TRUE
+within_dataset_spd_spd_buffer_common_cohort_time_control,zero_truncated,dbmem_connectivity,Asia,1599.3272958494965,98,0.03376912618217893,0.06,FALSE,-0.05361206071065135,0.989,FALSE,FALSE
+within_dataset_spd_spd_buffer_common_cohort_time_control,signed,dbmem_connectivity,Oceania,1178.1024675848141,34,-0.06300614985795833,0.934,FALSE,-0.06553542486890356,0.956,FALSE,FALSE
+within_dataset_spd_spd_buffer_common_cohort_time_control,zero_truncated,dbmem_connectivity,Oceania,1178.1024675848141,34,-0.06429742924512422,0.944,FALSE,-0.04682291523796064,0.692,FALSE,TRUE
+within_dataset_spd_spd_buffer_common_cohort_time_control,exclude_negative,global,All,250,853,0.10808147475834924,0.001,TRUE,0.027676067234255086,0.022,TRUE,TRUE
+within_dataset_spd_spd_buffer_common_cohort_time_control,exclude_negative,global,All,500,853,0.06061989575797565,0.001,TRUE,-0.0019614229366054286,0.396,FALSE,TRUE
+within_dataset_spd_spd_buffer_common_cohort_time_control,exclude_negative,dbmem_connectivity,Europe,448.51678383460415,266,0.060230892214558025,0.001,TRUE,-0.002614060756830682,0.401,FALSE,TRUE
+within_dataset_spd_spd_buffer_common_cohort_time_control,exclude_negative,dbmem_connectivity,North America,890.1172404285654,433,0.020586178977072496,0.005,TRUE,-0.012242365800618963,0.974,FALSE,TRUE
+within_dataset_spd_spd_buffer_common_cohort_time_control,exclude_negative,dbmem_connectivity,Latin America,1757.9132308461055,51,-0.009796255864845144,0.318,FALSE,5.091858635328985e-4,0.205,FALSE,TRUE
+within_dataset_spd_spd_buffer_common_cohort_time_control,exclude_negative,dbmem_connectivity,Asia,1599.3272958494965,75,0.0016169300105184047,0.276,FALSE,-0.07489876966896909,0.992,FALSE,FALSE
+within_dataset_spd_spd_buffer_common_cohort_time_control,exclude_negative,dbmem_connectivity,Oceania,1178.1024675848141,28,-0.05973247986718236,0.781,FALSE,-0.07173720584693175,0.912,FALSE,FALSE
+within_dataset_kk10_spd_buffer_common_cohort_time_control,signed,global,All,250,1142,0.12448404051233745,0.001,TRUE,0.017246460194152765,0.048,TRUE,TRUE
+within_dataset_kk10_spd_buffer_common_cohort_time_control,zero_truncated,global,All,250,1142,0.0924884432049259,0.001,TRUE,0.015371823786670473,0.059,FALSE,TRUE
+within_dataset_kk10_spd_buffer_common_cohort_time_control,signed,global,All,500,1142,0.08224403935211778,0.001,TRUE,-0.005776754089692911,0.703,FALSE,TRUE
+within_dataset_kk10_spd_buffer_common_cohort_time_control,zero_truncated,global,All,500,1142,0.06848720948327235,0.001,TRUE,0.001208040775395956,0.253,FALSE,TRUE
+within_dataset_kk10_spd_buffer_common_cohort_time_control,signed,dbmem_connectivity,Europe,411.41119655714897,388,0.06917193368997343,0.001,TRUE,-0.010157972646056645,0.799,FALSE,TRUE
+within_dataset_kk10_spd_buffer_common_cohort_time_control,zero_truncated,dbmem_connectivity,Europe,411.41119655714897,388,0.0496264257690258,0.002,TRUE,-0.011611238277574324,0.851,FALSE,TRUE
+within_dataset_kk10_spd_buffer_common_cohort_time_control,signed,dbmem_connectivity,North America,890.1172404285654,546,0.06064744711782158,0.001,TRUE,-0.006593464340010368,0.809,FALSE,TRUE
+within_dataset_kk10_spd_buffer_common_cohort_time_control,zero_truncated,dbmem_connectivity,North America,890.1172404285654,546,0.07705040038901739,0.001,TRUE,0.01412126232705689,0.015,TRUE,TRUE
+within_dataset_kk10_spd_buffer_common_cohort_time_control,signed,dbmem_connectivity,Latin America,1757.9132308461055,72,0.07204375473480655,0.017,TRUE,-0.025260554323258657,0.6,FALSE,TRUE
+within_dataset_kk10_spd_buffer_common_cohort_time_control,zero_truncated,dbmem_connectivity,Latin America,1757.9132308461055,72,0.04943032543782553,0.039,TRUE,-0.024906002314460312,0.585,FALSE,TRUE
+within_dataset_kk10_spd_buffer_common_cohort_time_control,signed,dbmem_connectivity,Asia,1599.3272958494965,102,0.045832970496935924,0.03,TRUE,-0.03477037688847106,0.879,FALSE,TRUE
+within_dataset_kk10_spd_buffer_common_cohort_time_control,zero_truncated,dbmem_connectivity,Asia,1599.3272958494965,102,0.038168166159490584,0.027,TRUE,-0.025954913726256384,0.767,FALSE,TRUE
+within_dataset_kk10_spd_buffer_common_cohort_time_control,signed,dbmem_connectivity,Oceania,1178.1024675848141,34,0.0014841196133065528,0.118,FALSE,-0.06285228522067102,0.921,FALSE,FALSE
+within_dataset_kk10_spd_buffer_common_cohort_time_control,zero_truncated,dbmem_connectivity,Oceania,1178.1024675848141,34,-0.01790193470396208,0.266,FALSE,-0.061096804040680276,0.922,FALSE,FALSE
+within_dataset_kk10_spd_buffer_common_cohort_time_control,exclude_negative,global,All,250,995,0.1226601282032035,0.001,TRUE,0.025829379345542223,0.012,TRUE,TRUE
+within_dataset_kk10_spd_buffer_common_cohort_time_control,exclude_negative,global,All,500,995,0.08730692277088911,0.001,TRUE,0.0023704280850092995,0.211,FALSE,TRUE
+within_dataset_kk10_spd_buffer_common_cohort_time_control,exclude_negative,dbmem_connectivity,Europe,411.41119655714897,332,0.08585006411030505,0.001,TRUE,0.00309922494319699,0.234,FALSE,TRUE
+within_dataset_kk10_spd_buffer_common_cohort_time_control,exclude_negative,dbmem_connectivity,North America,907.2390371707627,476,0.027207834142244827,0.001,TRUE,-0.009113608600746833,0.894,FALSE,TRUE
+within_dataset_kk10_spd_buffer_common_cohort_time_control,exclude_negative,dbmem_connectivity,Latin America,1757.9132308461055,66,0.030951625199084863,0.086,FALSE,-0.04127000468921883,0.825,FALSE,FALSE
+within_dataset_kk10_spd_buffer_common_cohort_time_control,exclude_negative,dbmem_connectivity,Asia,1609.6568852910232,91,0.017408544257820777,0.141,FALSE,-0.04574792100630377,0.93,FALSE,FALSE
+within_dataset_kk10_spd_buffer_common_cohort_time_control,exclude_negative,dbmem_connectivity,Oceania,1412.6608992653814,30,-0.041277545043654,0.536,FALSE,-0.054663273831992466,0.849,FALSE,FALSE
+within_dataset_hyde_3_5_land_use_spd_buffer_common_cohort_time_control,signed,global,All,250,605,0.05399323003818415,0.045,TRUE,0.03788712283167746,0.013,TRUE,TRUE
+within_dataset_hyde_3_5_land_use_spd_buffer_common_cohort_time_control,zero_truncated,global,All,250,605,0.04104889436084343,0.043,TRUE,0.026928234880853795,0.027,TRUE,TRUE
+within_dataset_hyde_3_5_land_use_spd_buffer_common_cohort_time_control,signed,global,All,500,605,0.031568911451197224,0.108,FALSE,0.020521166341583706,0.011,TRUE,TRUE
+within_dataset_hyde_3_5_land_use_spd_buffer_common_cohort_time_control,zero_truncated,global,All,500,605,0.01898697710750788,0.147,FALSE,0.00574100236046997,0.115,FALSE,TRUE
+within_dataset_hyde_3_5_land_use_spd_buffer_common_cohort_time_control,signed,dbmem_connectivity,Europe,411.41119655714897,388,0.03055143301841936,0.003,TRUE,0.011755742341814325,0.076,FALSE,TRUE
+within_dataset_hyde_3_5_land_use_spd_buffer_common_cohort_time_control,zero_truncated,dbmem_connectivity,Europe,411.41119655714897,388,0.016594087093988377,0.039,TRUE,0.0039771027103108186,0.188,FALSE,TRUE
+within_dataset_hyde_3_5_land_use_spd_buffer_common_cohort_time_control,signed,dbmem_connectivity,Latin America,2530.0485524709475,68,-0.011686958732698595,0.316,FALSE,-0.026526446421326986,0.71,FALSE,FALSE
+within_dataset_hyde_3_5_land_use_spd_buffer_common_cohort_time_control,zero_truncated,dbmem_connectivity,Latin America,2530.0485524709475,68,-0.015510833165636763,0.392,FALSE,-0.02604876644439401,0.712,FALSE,FALSE
+within_dataset_hyde_3_5_land_use_spd_buffer_common_cohort_time_control,signed,dbmem_connectivity,North America,486.33800269321426,44,0.0129403627858826,0.119,FALSE,-0.052513892659694174,0.829,FALSE,FALSE
+within_dataset_hyde_3_5_land_use_spd_buffer_common_cohort_time_control,zero_truncated,dbmem_connectivity,North America,486.33800269321426,44,-0.05231843981878603,0.843,FALSE,-0.06282601179508233,0.912,FALSE,FALSE
+within_dataset_hyde_3_5_land_use_spd_buffer_common_cohort_time_control,signed,dbmem_connectivity,Asia,1599.3272958494965,102,-0.003003555084476776,0.333,FALSE,-0.05572963252080284,0.994,FALSE,FALSE
+within_dataset_hyde_3_5_land_use_spd_buffer_common_cohort_time_control,zero_truncated,dbmem_connectivity,Asia,1599.3272958494965,102,-0.004645937610812268,0.332,FALSE,-0.04212905912925451,0.956,FALSE,FALSE
+within_dataset_hyde_3_5_land_use_spd_buffer_common_cohort_time_control,exclude_negative,global,All,250,527,0.07411890233471523,0.022,TRUE,0.013114150978326621,0.138,FALSE,TRUE
+within_dataset_hyde_3_5_land_use_spd_buffer_common_cohort_time_control,exclude_negative,global,All,500,527,0.04983506376564351,0.057,FALSE,-0.011398805214547557,0.79,FALSE,TRUE
+within_dataset_hyde_3_5_land_use_spd_buffer_common_cohort_time_control,exclude_negative,dbmem_connectivity,Europe,411.41119655714897,338,0.05109712940501806,0.001,TRUE,-0.008371618314493975,0.683,FALSE,TRUE
+within_dataset_hyde_3_5_land_use_spd_buffer_common_cohort_time_control,exclude_negative,dbmem_connectivity,Latin America,2530.0485524709475,62,-0.013970070880137138,0.321,FALSE,-0.025600503090063367,0.624,FALSE,FALSE
+within_dataset_hyde_3_5_land_use_spd_buffer_common_cohort_time_control,exclude_negative,dbmem_connectivity,North America,371.41779477350315,31,0.04621845486758486,0.111,FALSE,-0.011796263603414368,0.281,FALSE,TRUE
+within_dataset_hyde_3_5_land_use_spd_buffer_common_cohort_time_control,exclude_negative,dbmem_connectivity,Asia,1599.3272958494965,93,-0.018654378309325606,0.568,FALSE,-0.05478095428681486,0.985,FALSE,FALSE

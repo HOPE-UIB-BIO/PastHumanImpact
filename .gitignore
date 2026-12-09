@@ -23,3 +23,10 @@ Rplots.pdf
 
 # Large external human-impact rasters
 Data/Human_impact/External_proxies/
+
+# Large per-record robustness tables; regenerate them from the stores
+Outputs/Tables/H1/Proxies/Robustness/model_diagnostics/human_proxies__robustness__model_diagnostics__residual_moran.csv
+Outputs/Tables/H1/Proxies/Robustness/neighbourhood_size/human_proxies__robustness__neighbourhood_size__residual_moran.csv
+Outputs/Tables/H1/Proxies/Robustness/neighbourhood_size/human_proxies__robustness__neighbourhood_size__unique_adjusted_r2.csv
+Outputs/Tables/H1/Proxies/Robustness/reduced_paps/human_proxies__robustness__reduced_paps__residual_moran.csv
+Outputs/Tables/H1/Proxies/Robustness/reduced_paps/human_proxies__robustness__reduced_paps__unique_adjusted_r2.csv
