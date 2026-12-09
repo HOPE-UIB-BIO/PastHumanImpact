@@ -92,7 +92,7 @@ testthat::test_that(
     )
 
     testthat::expect_equal(
-      sum(dplyr::pull(data_periods, "n_samples")),
+      base::sum(dplyr::pull(data_periods, "n_samples")),
       10L
     )
 

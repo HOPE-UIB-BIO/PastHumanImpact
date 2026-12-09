@@ -63,6 +63,37 @@ testthat::test_that("load_pollen_count_filters() reads the project registry", {
   )
 })
 
+testthat::test_that("canonical registry row equals filter defaults", {
+  data_canonical <-
+    load_pollen_count_filters(
+      here::here("R", "analyses", "00_profiles", "pollen_count_filters.csv")
+    ) |>
+    dplyr::filter(.data[["filter_role"]] == "canonical")
+
+  list_defaults <-
+    base::formals(filter_all_data)
+
+  vec_settings <-
+    c(
+      "min_n_grains", "target_n_grains", "percentage_samples",
+      "maximum_age_extrapolation", "min_n_levels"
+    )
+
+  vec_registry <-
+    data_canonical |>
+    dplyr::select(dplyr::all_of(vec_settings)) |>
+    base::unlist()
+
+  vec_default <-
+    purrr::map_dbl(
+      vec_settings,
+      ~ base::eval(list_defaults[[.x]])
+    ) |>
+    rlang::set_names(vec_settings)
+
+  testthat::expect_equal(vec_registry, vec_default)
+})
+
 testthat::test_that("load_pollen_count_filters() validates the path", {
   testthat::expect_error(
     load_pollen_count_filters(path = 1),

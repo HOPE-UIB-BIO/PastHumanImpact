@@ -17,11 +17,12 @@
 #   or, for the stricter pollen-count filter,
 #   R/analyses/91_sensitivity_analyses/pollen_count_threshold/00_run.R
 # Sourcing this script only declares targets; it does not execute them.
-# One script serves every time-slice profile with configuration reference
-#   human_proxy_h1. The profile is declared per store in the script_profile
-#   column of R/analyses/00_profiles/pipeline_contracts.csv and is resolved
-#   from the store the runner passes; calls without a registered store, such
-#   as targets::tar_manifest(), see the default profile.
+# One script serves every time-slice profile of the single-proxy H1
+#   configuration references. The profile is declared per store in the
+#   script_profile column of R/analyses/00_profiles/pipeline_contracts.csv
+#   and is resolved from the store the runner passes; calls without a
+#   registered store, such as targets::tar_manifest(), see the default
+#   profile.
 
 #----------------------------------------------------------#
 # 0. Configure pipeline -----

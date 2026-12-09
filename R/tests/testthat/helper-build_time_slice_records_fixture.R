@@ -2,7 +2,7 @@ build_time_slice_records_fixture <- function(
   n_records = 30L,
   ages = c(2000, 2500, 3000)
 ) {
-  set.seed(900723)
+  base::set.seed(900723)
 
   vec_ids <-
     base::as.character(base::seq_len(n_records))

@@ -57,14 +57,13 @@ Three scripts in `R/analyses/05_visualisations/h1/human_proxies/` read the store
 
 The same scripts run square-root SPD on the common cohort under the stricter pollen-count filter `target_300_min_150` (rarefaction target 300 grains, sample minimum 150; `R/analyses/00_profiles/pollen_count_filters.csv`). Its two profiles (`..._pollen_target_300_min_150`, configuration reference `human_proxy_h1_pollen_target_300_min_150`) read the inputs store `analyses_h1/pollen_target_300_min_150/human_proxy_inputs`, which is built from that filter's PAP and predictor stores, and write to `analyses_h1/pollen_target_300_min_150/<base profile_id>`. The canonical runs are unchanged. The comparison with the canonical run is in `R/analyses/91_sensitivity_analyses/pollen_count_threshold/`, which also holds the runner of the whole chain.
 
-Decisions on this sensitivity (O. Mottl, 2026-12-09):
+Rules for this sensitivity:
 
 - The number of rate-of-change workers stays in the `data_roc` command of the PAP pipeline, because changing the command forces a 4.2 h rebuild of the canonical PAP store. Processors are limited from outside with process affinity.
 - Rate-of-change rarefaction stays at 150 grains in both settings, so that the count filter is the only difference.
 - Climate variables are selected on each refit's own units.
 - The comparison runner is not added to `R/analyses/91_sensitivity_analyses/00_run.R`.
-- The SPD store of the stricter filter is a copy of the canonical SPD store completed with the current SPD products; this is accepted for this sensitivity.
-- Scheduled tasks run with a hidden console window.
+- The SPD store of the stricter filter is a copy of the canonical SPD store completed with the current SPD products.
 
 ## Run
 

@@ -23,8 +23,8 @@ only these public targets.
 
 The pollen, events, SPD, PAP, predictor, and single-proxy H1 inputs pipelines resolve their filter from the store they run in: the `script_profile` column of `pipeline_contracts.csv` holds the filter identifier, and the upstream stores are looked up by script and filter. Canonical stores keep their paths and their target values; a sensitivity filter writes every store under its own path (for example `data_preparation/pollen_target_300_min_150`). Single-proxy H1 run profiles of a sensitivity filter carry that filter's configuration reference, which selects its inputs store (`resolve_human_proxy_h1_inputs_store()`).
 
-Decisions on the stricter filter (O. Mottl, 2026-12-09):
+Rules for the stricter filter:
 
-- `data_assembly_filtered` in the canonical pollen store now calls `filter_all_data()` with explicit arguments; this changed command is accepted, and the target rebuilds to an identical value.
-- Canonical single-proxy H1 targets that read the profile file rebuild when this registry changes; this is accepted.
+- `data_assembly_filtered` in the canonical pollen store calls `filter_all_data()` with explicit arguments, which equal the function defaults and the canonical row of the registry.
+- Canonical single-proxy H1 targets that read the profile file rebuild when this registry changes.
 - `data_meta` from the canonical filter is kept for every filter.

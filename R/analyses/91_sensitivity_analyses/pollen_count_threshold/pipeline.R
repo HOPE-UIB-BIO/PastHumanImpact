@@ -60,7 +60,10 @@ config_pollen_count_threshold <-
       measure = c("n_sequences", "n_samples", "n_window_sequences"),
       reference = c(1106L, 67535L, 1089L)
     ),
-    reproduction_tolerance = 1e-8
+    reproduction_tolerance = 1e-8,
+    # Window and SPD column of the predictor value check between filters.
+    predictor_check_window_id = "common_cohort_2000_8000",
+    predictor_check_spd_column = "spd__spd_buffer"
   )
 
 vec_pollen_count_filter_ids <-
@@ -776,6 +779,38 @@ list(
             .data[[config_pollen_count_threshold[["sensitivity_filter_id"]]]]
       )
   ),
+  # Why: Check that the climate and SPD values the two runs use are identical
+  #   on the record-ages retained under both filters, so the count filter is
+  #   the only difference between the runs.
+  targets::tar_target(
+    name = "table_pollen_count_predictor_check",
+    command = summarise_record_unit_predictor_agreement(
+      data_reference = list_pollen_count_h1[[
+        config_pollen_count_threshold[["canonical_filter_id"]]
+      ]][["inputs"]][["data_h1_proxy_record_units"]],
+      data_comparison = list_pollen_count_h1[[
+        config_pollen_count_threshold[["sensitivity_filter_id"]]
+      ]][["inputs"]][["data_h1_proxy_record_units"]],
+      value_columns = c(
+        list_pollen_count_h1[[
+          config_pollen_count_threshold[["canonical_filter_id"]]
+        ]][["inputs"]][["h1_proxy_config"]][["climate_candidates"]],
+        config_pollen_count_threshold[["predictor_check_spd_column"]]
+      ),
+      window_ids = config_pollen_count_threshold[[
+        "predictor_check_window_id"
+      ]]
+    ) |>
+      dplyr::mutate(
+        variable_group = dplyr::if_else(
+          .data[["variable"]] ==
+            config_pollen_count_threshold[["predictor_check_spd_column"]],
+          "spd",
+          "climate"
+        ),
+        .before = 1L
+      )
+  ),
   # Why: Publish the region-by-age units of every run and refit with their
   #   record counts and whether each unit was estimable.
   targets::tar_target(
@@ -1015,7 +1050,9 @@ list(
           pollen_count__temporal_reproduction =
             table_pollen_count_temporal_reproduction,
           pollen_count__temporal_climate_check =
-            table_pollen_count_temporal_climate_check
+            table_pollen_count_temporal_climate_check,
+          pollen_count__predictor_check =
+            table_pollen_count_predictor_check
         )
 
       vec_paths <-
