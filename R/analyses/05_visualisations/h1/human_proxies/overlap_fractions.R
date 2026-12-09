@@ -8,7 +8,7 @@
 #                         2026
 #
 #----------------------------------------------------------#
-# Plots the mean adjusted R2 of the overlap models per continental region,
+# Plots the mean adjusted R2 of the overlap models per continental group,
 #   split into demography only, shared, land use only, and other explained
 #   variation, for both scales and both proxy pairings. Draws one figure for
 #   all estimable units and one for the units shared by the three main
@@ -79,13 +79,13 @@ purrr::pwalk(
     ),
     fig_name = stringr::str_c(
       "human_proxy_overlap",
-      "adjusted_r2_composition",
+      "untruncated_commonality_fractions",
       ..2,
       sep = "__"
     ),
     path_figures = path_figures,
     width = image_width_vec[["2col"]],
-    height = 150,
+    height = image_height_vec[["2row"]],
     units = image_units
   )
 )
