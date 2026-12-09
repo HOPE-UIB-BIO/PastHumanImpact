@@ -11,15 +11,15 @@ Each run is one row of `R/analyses/00_profiles/analysis_profiles.csv` with `conf
 | `spd_kk10` | square-root SPD | KK10 land-use fraction | main |
 | `hyde_3_5_population_kk10` | square-root HYDE 3.5 population density | KK10 land-use fraction | check |
 
-- Both pairings use the common cohort (2,000–8,000 BP) and the SPD buffer for every proxy (KK10 at the SPD buffer, decision D14), with original (not detrended) proxies.
-- Records, ages, response variables, and the climate block of every unit are those of the single-proxy runs, read from `analyses_h1/human_proxy_inputs`. Each proxy is filtered separately against that climate block, as in the single-proxy runs.
+- Both pairings use the common cohort (2,000–8,000 cal yr BP) and the SPD buffer for every proxy (KK10 at the SPD buffer, decision D14), with original (not detrended) proxies.
+- Records, ages, response variables, and the climate block of every unit are those of the single-proxy runs, read from `analyses_h1/human_proxy_inputs`. The climate block is reused unchanged. Each proxy is only checked for non-finite or constant values; the proxies are not filtered against climate or against each other, because their shared variation is the quantity of interest.
 - Spatial H1 (`01_time_control/`): one time-controlled HVarPart model per record. A record is fitted only when both proxies vary and the model with both proxies keeps at least five residual degrees of freedom; otherwise it gets an explicit status.
-- Temporal H1 (`02_spatial_control/`): one model per continental region and 500-year age. dbMEMs are selected conditional on all focal groups with the thresholds of the single-proxy runs.
+- Temporal H1 (`02_spatial_control/`): one model per continental group and 500-year age. dbMEMs are selected conditional on all focal groups with the thresholds of the single-proxy runs. Units where no dbMEM is selected (status `no_spatial_terms_selected`) are fitted without space, as three-group models.
 - Every run has its own store, `analyses_h1/human_proxy_overlap/<profile_id>`, and its own output folder, `Outputs/Tables/H1/Proxies/Overlap/<profile_id>/`.
 
 ## Fractions
 
-With four groups, each model has 15 commonality fractions. Their sum is checked against the total adjusted R² of the model, computed independently. The fractions are reduced to additive categories: the unique fractions of demography, land use, climate, and the structural control; the demography–land-use common fraction; the fractions shared by each proxy with climate; the fraction shared by both proxies and climate; and the human fractions shared with the structural control.
+With four groups, each model has 15 commonality fractions; temporal units fitted without space have three groups and 7 fractions. Their sum is checked against the total adjusted R² of the model, computed independently. The fractions are reduced to additive categories: the unique fractions of demography, land use, climate, and the structural control; the demography–land-use common fraction; the fractions shared by each proxy with climate; the fraction shared by both proxies and climate; and the human fractions shared with the structural control.
 
 - `demography_marginal`, `land_use_marginal`: all fractions containing that proxy.
 - `human_joint`: all fractions containing either proxy.
@@ -32,13 +32,17 @@ Negative fractions are reported signed, without truncation, and counted.
 
 `03_summary/pipeline.R` (store `analyses_h1/human_proxy_overlap/summary`, tables in `Outputs/Tables/H1/Proxies/Overlap/Summary/`):
 
-- record retention in spatial H1: records estimable in both single-proxy runs of the pairing but not in the overlap model are reported by region and status;
-- means and medians of every category per continental region and overall, with 95 % and 50 % descriptive percentile bootstrap intervals (1,999 replicates, no refitting). Records are resampled within region-by-climate-zone strata; region-by-age units are resampled in moving blocks of three consecutive ages within regions. The overall `overlap_share` is a ratio of sums;
-- the same summaries for the units shared by the three main proxies in the single-proxy outcome table (`main_shared`; 580 records and 51 region-by-age units);
+- record retention in spatial H1: records estimable in both single-proxy runs of the pairing but not in the overlap model are reported by continental group and status;
+- means of every category per continental group and overall, with 95 % percentile bootstrap intervals of the mean (1,999 replicates, no refitting), and medians with the interquartile range of the unit values. Records are resampled within continental-group-by-region strata (data columns `region` and `climatezone`); continental-group-by-age units are resampled in moving blocks of three consecutive ages within continental groups. The overall `overlap_share` is a ratio of sums;
+- the same summaries for the units shared by the three main proxies in the single-proxy outcome table (`main_shared`: 580 records and 51 continental-group-by-age units, of which those estimable in the overlap model are summarised);
 - the within-unit correlation of the two proxies;
-- the fraction values of every region-by-age unit for figures through time.
+- the fraction values of every continental-group-by-age unit for figures through time.
 
 No outcome classes are assigned. The means are recommended for stacked-bar figures because they are additive across categories; the medians are not.
+
+## Figure
+
+`R/analyses/05_visualisations/h1/human_proxies/overlap_fractions.R` draws the mean total adjusted R² per continental group, split into demography only, shared by both proxies, land use only, and other explained variation (`plot_human_proxy_overlap_fractions()`), for all estimable units and for the shared units. Output: `Outputs/Figures/H1/Proxies/Overlap/`.
 
 ## Run
 
