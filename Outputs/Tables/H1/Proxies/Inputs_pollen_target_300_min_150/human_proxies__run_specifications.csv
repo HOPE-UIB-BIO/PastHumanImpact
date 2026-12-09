@@ -1,0 +1,3 @@
+model_id,model_label,human_candidates,human_preference,exploratory,analytical_unit,human_proxy,proxy_support,age_window,window_id,age_min_bp,age_max_bp
+within_dataset_spd_spd_buffer_common_cohort_time_control_pollen_target_300_min_150,"spd (spd_buffer, common_cohort window)",spd__spd_buffer,spd__spd_buffer,FALSE,within_dataset,spd,spd_buffer,common_cohort,common_cohort_2000_8000,2000,8000
+time_slice_spd_spd_buffer_common_cohort_spatial_control_pollen_target_300_min_150,"spd (spd_buffer, common_cohort window)",spd__spd_buffer,spd__spd_buffer,FALSE,time_slice,spd,spd_buffer,common_cohort,common_cohort_2000_8000,2000,8000

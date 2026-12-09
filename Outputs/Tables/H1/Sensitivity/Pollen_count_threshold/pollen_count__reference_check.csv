@@ -1,0 +1,4 @@
+measure,observed,reference,matches_reference
+n_sequences,1106,1106,TRUE
+n_samples,67535,67535,TRUE
+n_window_sequences,1089,1089,TRUE

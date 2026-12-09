@@ -1,0 +1,66 @@
+region,age,target_150_min_25,target_300_min_150,is_identical
+Asia,2000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Asia,2500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Asia,3000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Asia,3500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Asia,4000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Asia,4500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Asia,5000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Asia,5500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Asia,6000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Asia,6500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Asia,7000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Asia,7500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Asia,8000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Europe,2000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Europe,2500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Europe,3000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Europe,3500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Europe,4000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Europe,4500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Europe,5000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Europe,5500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Europe,6000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Europe,6500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Europe,7000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Europe,7500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Europe,8000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Latin America,2000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Latin America,2500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Latin America,3000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Latin America,3500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Latin America,4000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Latin America,4500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Latin America,5000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Latin America,5500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Latin America,6000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Latin America,6500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Latin America,7000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Latin America,7500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Latin America,8000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+North America,2000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+North America,2500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+North America,3000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+North America,3500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+North America,4000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+North America,4500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+North America,5000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+North America,5500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+North America,6000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+North America,6500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+North America,7000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+North America,7500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+North America,8000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Oceania,2000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Oceania,2500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Oceania,3000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Oceania,3500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Oceania,4000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Oceania,4500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Oceania,5000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Oceania,5500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Oceania,6000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Oceania,6500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Oceania,7000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Oceania,7500,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE
+Oceania,8000,prec_summer + prec_win + temp_annual,prec_summer + prec_win + temp_annual,TRUE

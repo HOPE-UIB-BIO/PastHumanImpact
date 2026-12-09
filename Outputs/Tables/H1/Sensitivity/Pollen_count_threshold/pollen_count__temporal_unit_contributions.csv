@@ -1,0 +1,183 @@
+pollen_count_filter_id,record_set,region,age,human,climate,space
+target_150_min_25,shared_records,Asia,2000,0.0335,0.1205,0
+target_150_min_25,shared_records,Asia,2500,0.0118,0.1546,0.0247
+target_150_min_25,shared_records,Asia,3000,0.0114,0.1764,0.0107
+target_150_min_25,shared_records,Asia,3500,0.0051,0.1597,0
+target_150_min_25,shared_records,Asia,4000,0.0032,0.1565,0.0131
+target_150_min_25,shared_records,Asia,4500,0.0097,0.1371,0.0074
+target_150_min_25,shared_records,Asia,5000,0.0113,0.133,0.0122
+target_150_min_25,shared_records,Asia,5500,0.0047,0.1314,0
+target_150_min_25,shared_records,Asia,6000,0.0233,0.1162,0
+target_150_min_25,shared_records,Asia,6500,0.0069,0.1067,0
+target_150_min_25,shared_records,Asia,7000,0.0259,0.096,0
+target_150_min_25,shared_records,Asia,7500,0.0207,0.1242,0
+target_150_min_25,shared_records,Asia,8000,0.0191,0.1326,0
+target_150_min_25,shared_records,Europe,2000,0.0132,0.0861,0.0801
+target_150_min_25,shared_records,Europe,2500,0.0081,0.0721,0.0766
+target_150_min_25,shared_records,Europe,3000,0.0077,0.053900000000000003,0.0765
+target_150_min_25,shared_records,Europe,3500,0.0109,0.059,0.0983
+target_150_min_25,shared_records,Europe,4000,0.0127,0.0578,0.1123
+target_150_min_25,shared_records,Europe,4500,0.0121,0.0659,0.1081
+target_150_min_25,shared_records,Europe,5000,0.0105,0.0514,0.0965
+target_150_min_25,shared_records,Europe,5500,0.0054,0.0695,0.1056
+target_150_min_25,shared_records,Europe,6000,0.0109,0.0592,0.0937
+target_150_min_25,shared_records,Europe,6500,0.0282,0.053,0.0966
+target_150_min_25,shared_records,Europe,7000,0.0182,0.0629,0.0869
+target_150_min_25,shared_records,Europe,7500,0.0343,0.0645,0.0741
+target_150_min_25,shared_records,Europe,8000,0.0082,0.0875,0.0681
+target_150_min_25,shared_records,Latin America,2000,0.0062,0.1758,0.017
+target_150_min_25,shared_records,Latin America,2500,0.0076,0.1683,0.0292
+target_150_min_25,shared_records,Latin America,3000,0.0203,0.2252,0
+target_150_min_25,shared_records,Latin America,3500,0.0023,0.2086,0
+target_150_min_25,shared_records,Latin America,4000,0.0273,0.1156,0.1069
+target_150_min_25,shared_records,Latin America,4500,0.0235,0.1949,0
+target_150_min_25,shared_records,Latin America,5000,0.029,0.1919,0
+target_150_min_25,shared_records,Latin America,5500,0.0053,0.1575,0
+target_150_min_25,shared_records,Latin America,6000,-0.0048,0.1259,0
+target_150_min_25,shared_records,Latin America,6500,-0.0014,0.0996,0
+target_150_min_25,shared_records,Latin America,7000,0.0119,0.129,0
+target_150_min_25,shared_records,Latin America,7500,6e-4,0.0982,0.0187
+target_150_min_25,shared_records,Latin America,8000,0.0334,0.1119,0.0461
+target_150_min_25,shared_records,North America,2000,0.0112,0.0599,0.1223
+target_150_min_25,shared_records,North America,2500,0.0155,0.062,0.1382
+target_150_min_25,shared_records,North America,3000,0.0173,0.0584,0.0993
+target_150_min_25,shared_records,North America,3500,0.0044,0.0589,0.1247
+target_150_min_25,shared_records,North America,4000,0.0066,0.0536,0.1181
+target_150_min_25,shared_records,North America,4500,0.0058,0.0574,0.1169
+target_150_min_25,shared_records,North America,5000,0.0028,0.0684,0.0861
+target_150_min_25,shared_records,North America,5500,0.0085,0.0599,0.0804
+target_150_min_25,shared_records,North America,6000,0.0121,0.0713,0.0718
+target_150_min_25,shared_records,North America,6500,0.0085,0.0705,0.0723
+target_150_min_25,shared_records,North America,7000,0.0064,0.0587,0.1028
+target_150_min_25,shared_records,North America,7500,0.0152,0.0588,0.0764
+target_150_min_25,shared_records,North America,8000,0.0084,0.0669,0.0427
+target_150_min_25,shared_records,Oceania,2000,0.0449,0.021,0
+target_150_min_25,shared_records,Oceania,2500,0.0158,0.1236,0
+target_150_min_25,shared_records,Oceania,3000,0.0462,0.1389,0
+target_150_min_25,shared_records,Oceania,3500,0.0298,0.1818,0.1425
+target_150_min_25,shared_records,Oceania,4000,0.0348,0.1262,0
+target_150_min_25,shared_records,Oceania,4500,0.0023,0.1701,0
+target_150_min_25,shared_records,Oceania,5000,0.0308,0.1106,0
+target_150_min_25,shared_records,Oceania,5500,0.0262,0.0994,0
+target_150_min_25,shared_records,Oceania,6000,0.0126,0.0755,0
+target_150_min_25,shared_records,Oceania,6500,-0.0109,0.1237,0
+target_150_min_25,shared_records,Oceania,7000,-0.0069,0.0501,0
+target_150_min_25,shared_records,Oceania,7500,-0.0199,0.0532,0
+target_150_min_25,shared_records,Oceania,8000,0.0102,0.04,0
+target_300_min_150,shared_records,Asia,2000,0.0343,0.1199,0
+target_300_min_150,shared_records,Asia,2500,0.0113,0.1547,0.0251
+target_300_min_150,shared_records,Asia,3000,0.0116,0.1772,0.0097
+target_300_min_150,shared_records,Asia,3500,0.0042,0.1638,0
+target_300_min_150,shared_records,Asia,4000,0.0018,0.1567,0.0129
+target_300_min_150,shared_records,Asia,4500,0.007,0.1429,0.0174
+target_300_min_150,shared_records,Asia,5000,0.009,0.1313,0.0114
+target_300_min_150,shared_records,Asia,5500,0.0037,0.13,0
+target_300_min_150,shared_records,Asia,6000,0.021,0.1176,0
+target_300_min_150,shared_records,Asia,6500,0.0052,0.1077,0
+target_300_min_150,shared_records,Asia,7000,0.0233,0.0955,0
+target_300_min_150,shared_records,Asia,7500,0.0186,0.1236,0
+target_300_min_150,shared_records,Asia,8000,0.0166,0.1317,0
+target_300_min_150,shared_records,Europe,2000,0.0171,0.091,0.0694
+target_300_min_150,shared_records,Europe,2500,0.0071,0.077,0.0755
+target_300_min_150,shared_records,Europe,3000,0.0096,0.0558,0.0697
+target_300_min_150,shared_records,Europe,3500,0.0133,0.0606,0.1015
+target_300_min_150,shared_records,Europe,4000,0.01,0.0621,0.1059
+target_300_min_150,shared_records,Europe,4500,0.0096,0.0702,0.1077
+target_300_min_150,shared_records,Europe,5000,0.0108,0.053900000000000003,0.0917
+target_300_min_150,shared_records,Europe,5500,0.0074,0.0672,0.1088
+target_300_min_150,shared_records,Europe,6000,0.0123,0.0604,0.1132
+target_300_min_150,shared_records,Europe,6500,0.0299,0.0541,0.096
+target_300_min_150,shared_records,Europe,7000,0.0206,0.0691,0.0834
+target_300_min_150,shared_records,Europe,7500,0.0374,0.0694,0.0694
+target_300_min_150,shared_records,Europe,8000,0.0084,0.0901,0.0711
+target_300_min_150,shared_records,Latin America,2000,0.0109,0.2285,0.0419
+target_300_min_150,shared_records,Latin America,2500,0.0079,0.1597,0.0996
+target_300_min_150,shared_records,Latin America,3000,0.0277,0.2548,0
+target_300_min_150,shared_records,Latin America,3500,-9e-4,0.2374,0
+target_300_min_150,shared_records,Latin America,4000,0.0144,0.2232,0
+target_300_min_150,shared_records,Latin America,4500,0.0085,0.2231,0
+target_300_min_150,shared_records,Latin America,5000,0.009,0.2138,0
+target_300_min_150,shared_records,Latin America,5500,0.0015,0.1868,0
+target_300_min_150,shared_records,Latin America,6000,-0.0059,0.1624,0
+target_300_min_150,shared_records,Latin America,6500,3e-4,0.1328,0
+target_300_min_150,shared_records,Latin America,7000,0.01,0.1605,0
+target_300_min_150,shared_records,Latin America,7500,-0.0011,0.132,0.014
+target_300_min_150,shared_records,Latin America,8000,0.0248,0.1425,0.0379
+target_300_min_150,shared_records,North America,2000,0.0183,0.0714,0.0933
+target_300_min_150,shared_records,North America,2500,0.0206,0.0725,0.1014
+target_300_min_150,shared_records,North America,3000,0.0101,0.059,0.1261
+target_300_min_150,shared_records,North America,3500,0.0098,0.0709,0.0906
+target_300_min_150,shared_records,North America,4000,0.0113,0.0654,0.0828
+target_300_min_150,shared_records,North America,4500,0.0117,0.0686,0.0819
+target_300_min_150,shared_records,North America,5000,0.0014,0.0707,0.0922
+target_300_min_150,shared_records,North America,5500,0.0071,0.0624,0.0859
+target_300_min_150,shared_records,North America,6000,0.0077,0.067,0.0841
+target_300_min_150,shared_records,North America,6500,0.0094,0.0732,0.0758
+target_300_min_150,shared_records,North America,7000,0.006,0.061,0.1081
+target_300_min_150,shared_records,North America,7500,0.0159,0.0623,0.0795
+target_300_min_150,shared_records,North America,8000,0.0108,0.0635,0.0449
+target_300_min_150,shared_records,Oceania,2000,0.0562,0.0233,0
+target_300_min_150,shared_records,Oceania,2500,0.0266,0.1369,0
+target_300_min_150,shared_records,Oceania,3000,0.0574,0.1483,0
+target_300_min_150,shared_records,Oceania,3500,0.0452,0.2293,0.0879
+target_300_min_150,shared_records,Oceania,4000,0.0572,0.1278,0
+target_300_min_150,shared_records,Oceania,4500,0.0172,0.1703,0
+target_300_min_150,shared_records,Oceania,5000,0.0373,0.112,0
+target_300_min_150,shared_records,Oceania,5500,0.0229,0.1107,0
+target_300_min_150,shared_records,Oceania,6000,0.0225,0.1236,0.0509
+target_300_min_150,shared_records,Oceania,6500,-0,0.1356,0
+target_300_min_150,shared_records,Oceania,7000,0.0079,0.102,0.0558
+target_300_min_150,shared_records,Oceania,7500,-5e-4,0.1036,0.1137
+target_300_min_150,shared_records,Oceania,8000,0.0389,0.071,0.1171
+target_300_min_150,all_records_without_percentage_only,Asia,2000,0.0293,0.0903,0
+target_300_min_150,all_records_without_percentage_only,Asia,2500,0.0039,0.1315,0
+target_300_min_150,all_records_without_percentage_only,Asia,3000,0.0126,0.1454,0
+target_300_min_150,all_records_without_percentage_only,Asia,3500,0.0068,0.1538,0
+target_300_min_150,all_records_without_percentage_only,Asia,4000,0.007,0.1431,0.037
+target_300_min_150,all_records_without_percentage_only,Asia,4500,0.0069,0.1326,0
+target_300_min_150,all_records_without_percentage_only,Asia,5000,0.0109,0.1496,0
+target_300_min_150,all_records_without_percentage_only,Asia,5500,-0.0056,0.1337,0
+target_300_min_150,all_records_without_percentage_only,Asia,6000,0.0074,0.1102,0.036
+target_300_min_150,all_records_without_percentage_only,Asia,6500,-0.0043,0.1033,0
+target_300_min_150,all_records_without_percentage_only,Asia,7000,0.0164,0.0932,0
+target_300_min_150,all_records_without_percentage_only,Asia,7500,0.0174,0.1214,0
+target_300_min_150,all_records_without_percentage_only,Asia,8000,-0.0027,0.1288,0
+target_300_min_150,all_records_without_percentage_only,Europe,2000,0.0171,0.091,0.0694
+target_300_min_150,all_records_without_percentage_only,Europe,2500,0.0071,0.077,0.0755
+target_300_min_150,all_records_without_percentage_only,Europe,3000,0.0096,0.0558,0.0697
+target_300_min_150,all_records_without_percentage_only,Europe,3500,0.0133,0.0606,0.1015
+target_300_min_150,all_records_without_percentage_only,Europe,4000,0.01,0.0621,0.1059
+target_300_min_150,all_records_without_percentage_only,Europe,4500,0.0096,0.0702,0.1077
+target_300_min_150,all_records_without_percentage_only,Europe,5000,0.0108,0.053900000000000003,0.0917
+target_300_min_150,all_records_without_percentage_only,Europe,5500,0.0074,0.0672,0.1088
+target_300_min_150,all_records_without_percentage_only,Europe,6000,0.0123,0.0604,0.1132
+target_300_min_150,all_records_without_percentage_only,Europe,6500,0.0299,0.0541,0.096
+target_300_min_150,all_records_without_percentage_only,Europe,7000,0.0206,0.0691,0.0834
+target_300_min_150,all_records_without_percentage_only,Europe,7500,0.0374,0.0694,0.0694
+target_300_min_150,all_records_without_percentage_only,Europe,8000,0.0084,0.0901,0.0711
+target_300_min_150,all_records_without_percentage_only,Latin America,2000,0.0109,0.2285,0.0419
+target_300_min_150,all_records_without_percentage_only,Latin America,2500,0.0079,0.1597,0.0996
+target_300_min_150,all_records_without_percentage_only,Latin America,3000,0.0277,0.2548,0
+target_300_min_150,all_records_without_percentage_only,Latin America,3500,-9e-4,0.2374,0
+target_300_min_150,all_records_without_percentage_only,Latin America,4000,0.0144,0.2232,0
+target_300_min_150,all_records_without_percentage_only,Latin America,4500,0.0085,0.2231,0
+target_300_min_150,all_records_without_percentage_only,Latin America,5000,0.009,0.2138,0
+target_300_min_150,all_records_without_percentage_only,Latin America,5500,0.0015,0.1868,0
+target_300_min_150,all_records_without_percentage_only,Latin America,6000,-0.0059,0.1624,0
+target_300_min_150,all_records_without_percentage_only,Latin America,6500,3e-4,0.1328,0
+target_300_min_150,all_records_without_percentage_only,Latin America,7000,0.01,0.1605,0
+target_300_min_150,all_records_without_percentage_only,Latin America,7500,-0.0011,0.132,0.014
+target_300_min_150,all_records_without_percentage_only,Latin America,8000,0.0248,0.1425,0.0379
+target_300_min_150,all_records_without_percentage_only,North America,2000,0.0183,0.0714,0.0933
+target_300_min_150,all_records_without_percentage_only,North America,2500,0.0206,0.0725,0.1014
+target_300_min_150,all_records_without_percentage_only,North America,3000,0.0101,0.059,0.1261
+target_300_min_150,all_records_without_percentage_only,North America,3500,0.0098,0.0709,0.0906
+target_300_min_150,all_records_without_percentage_only,North America,4000,0.0113,0.0654,0.0828
+target_300_min_150,all_records_without_percentage_only,North America,4500,0.0117,0.0686,0.0819
+target_300_min_150,all_records_without_percentage_only,North America,5000,0.0014,0.0707,0.0922
+target_300_min_150,all_records_without_percentage_only,North America,5500,0.0071,0.0624,0.0859
+target_300_min_150,all_records_without_percentage_only,North America,6000,0.0077,0.067,0.0841
+target_300_min_150,all_records_without_percentage_only,North America,6500,0.0094,0.0732,0.0758
+target_300_min_150,all_records_without_percentage_only,North America,7000,0.006,0.061,0.1081
+target_300_min_150,all_records_without_percentage_only,North America,7500,0.0159,0.0623,0.0795
+target_300_min_150,all_records_without_percentage_only,North America,8000,0.0108,0.0635,0.0449

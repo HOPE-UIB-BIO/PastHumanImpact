@@ -1,0 +1,137 @@
+pollen_count_filter_id,region,period_start,n_sequences,n_samples,share_samples_retained
+target_150_min_25,Asia,-1000,20,75,1
+target_150_min_25,Asia,0,176,1147,1
+target_150_min_25,Asia,1000,169,1111,1
+target_150_min_25,Asia,2000,172,963,1
+target_150_min_25,Asia,3000,168,793,1
+target_150_min_25,Asia,4000,164,726,1
+target_150_min_25,Asia,5000,174,750,1
+target_150_min_25,Asia,6000,174,808,1
+target_150_min_25,Asia,7000,156,783,1
+target_150_min_25,Asia,8000,145,645,1
+target_150_min_25,Asia,9000,131,639,1
+target_150_min_25,Asia,10000,120,520,1
+target_150_min_25,Asia,11000,102,399,1
+target_150_min_25,Asia,12000,1,1,1
+target_150_min_25,Europe,-1000,112,271,1
+target_150_min_25,Europe,0,396,3644,1
+target_150_min_25,Europe,1000,395,3307,1
+target_150_min_25,Europe,2000,392,2970,1
+target_150_min_25,Europe,3000,393,3005,1
+target_150_min_25,Europe,4000,392,2797,1
+target_150_min_25,Europe,5000,394,3018,1
+target_150_min_25,Europe,6000,391,2864,1
+target_150_min_25,Europe,7000,392,2910,1
+target_150_min_25,Europe,8000,385,2734,1
+target_150_min_25,Europe,9000,335,2436,1
+target_150_min_25,Europe,10000,290,2147,1
+target_150_min_25,Europe,11000,215,1368,1
+target_150_min_25,Europe,12000,2,2,1
+target_150_min_25,Latin America,-1000,30,52,1
+target_150_min_25,Latin America,0,86,621,1
+target_150_min_25,Latin America,1000,85,500,1
+target_150_min_25,Latin America,2000,86,373,1
+target_150_min_25,Latin America,3000,86,298,1
+target_150_min_25,Latin America,4000,82,290,1
+target_150_min_25,Latin America,5000,80,326,1
+target_150_min_25,Latin America,6000,81,311,1
+target_150_min_25,Latin America,7000,78,320,1
+target_150_min_25,Latin America,8000,71,264,1
+target_150_min_25,Latin America,9000,62,216,1
+target_150_min_25,Latin America,10000,60,192,1
+target_150_min_25,Latin America,11000,51,153,1
+target_150_min_25,Latin America,12000,1,1,1
+target_150_min_25,North America,-1000,228,385,1
+target_150_min_25,North America,0,547,3257,1
+target_150_min_25,North America,1000,547,2490,1
+target_150_min_25,North America,2000,539,2203,1
+target_150_min_25,North America,3000,539,2174,1
+target_150_min_25,North America,4000,540,2166,1
+target_150_min_25,North America,5000,540,2171,1
+target_150_min_25,North America,6000,538,2157,1
+target_150_min_25,North America,7000,543,2237,1
+target_150_min_25,North America,8000,549,2083,1
+target_150_min_25,North America,9000,512,1932,1
+target_150_min_25,North America,10000,457,1725,1
+target_150_min_25,North America,11000,405,1451,1
+target_150_min_25,Oceania,-1000,21,42,1
+target_150_min_25,Oceania,0,47,372,1
+target_150_min_25,Oceania,1000,45,239,1
+target_150_min_25,Oceania,2000,45,208,1
+target_150_min_25,Oceania,3000,44,192,1
+target_150_min_25,Oceania,4000,46,198,1
+target_150_min_25,Oceania,5000,43,157,1
+target_150_min_25,Oceania,6000,45,167,1
+target_150_min_25,Oceania,7000,42,186,1
+target_150_min_25,Oceania,8000,40,117,1
+target_150_min_25,Oceania,9000,31,99,1
+target_150_min_25,Oceania,10000,35,123,1
+target_150_min_25,Oceania,11000,29,102,1
+target_300_min_150,Asia,-1000,18,71,0.9466666666666667
+target_300_min_150,Asia,0,152,1059,0.923278116826504
+target_300_min_150,Asia,1000,146,1034,0.9306930693069307
+target_300_min_150,Asia,2000,150,878,0.9117341640706127
+target_300_min_150,Asia,3000,144,697,0.8789407313997478
+target_300_min_150,Asia,4000,143,631,0.8691460055096418
+target_300_min_150,Asia,5000,150,643,0.8573333333333333
+target_300_min_150,Asia,6000,151,695,0.8601485148514851
+target_300_min_150,Asia,7000,136,685,0.8748403575989783
+target_300_min_150,Asia,8000,124,571,0.8852713178294573
+target_300_min_150,Asia,9000,116,574,0.8982785602503912
+target_300_min_150,Asia,10000,106,479,0.9211538461538461
+target_300_min_150,Asia,11000,88,365,0.9147869674185464
+target_300_min_150,Asia,12000,1,1,1
+target_300_min_150,Europe,-1000,106,258,0.9520295202952029
+target_300_min_150,Europe,0,365,3442,0.9445664105378705
+target_300_min_150,Europe,1000,363,3114,0.9416389476867252
+target_300_min_150,Europe,2000,360,2815,0.9478114478114478
+target_300_min_150,Europe,3000,362,2857,0.9507487520798669
+target_300_min_150,Europe,4000,361,2641,0.9442259563818377
+target_300_min_150,Europe,5000,363,2833,0.93870112657389
+target_300_min_150,Europe,6000,360,2696,0.9413407821229051
+target_300_min_150,Europe,7000,362,2702,0.9285223367697595
+target_300_min_150,Europe,8000,355,2542,0.9297732260424286
+target_300_min_150,Europe,9000,311,2221,0.9117405582922824
+target_300_min_150,Europe,10000,272,1954,0.9101071262226362
+target_300_min_150,Europe,11000,201,1220,0.8918128654970761
+target_300_min_150,Europe,12000,2,2,1
+target_300_min_150,Latin America,-1000,23,33,0.6346153846153846
+target_300_min_150,Latin America,0,64,461,0.7423510466988728
+target_300_min_150,Latin America,1000,63,375,0.75
+target_300_min_150,Latin America,2000,64,281,0.7533512064343163
+target_300_min_150,Latin America,3000,64,227,0.761744966442953
+target_300_min_150,Latin America,4000,61,216,0.7448275862068966
+target_300_min_150,Latin America,5000,58,238,0.7300613496932515
+target_300_min_150,Latin America,6000,58,202,0.6495176848874598
+target_300_min_150,Latin America,7000,56,216,0.675
+target_300_min_150,Latin America,8000,54,199,0.7537878787878788
+target_300_min_150,Latin America,9000,51,184,0.8518518518518519
+target_300_min_150,Latin America,10000,46,147,0.765625
+target_300_min_150,Latin America,11000,37,118,0.7712418300653595
+target_300_min_150,Latin America,12000,1,1,1
+target_300_min_150,North America,-1000,190,330,0.8571428571428571
+target_300_min_150,North America,0,472,2780,0.8535462081670249
+target_300_min_150,North America,1000,472,2136,0.8578313253012049
+target_300_min_150,North America,2000,467,1901,0.8629142078983205
+target_300_min_150,North America,3000,466,1896,0.8721251149954001
+target_300_min_150,North America,4000,467,1894,0.8744228993536473
+target_300_min_150,North America,5000,469,1915,0.8820819898664211
+target_300_min_150,North America,6000,469,1918,0.8891979601298099
+target_300_min_150,North America,7000,469,1996,0.8922664282521234
+target_300_min_150,North America,8000,477,1837,0.8819011041766682
+target_300_min_150,North America,9000,441,1706,0.8830227743271222
+target_300_min_150,North America,10000,395,1504,0.8718840579710145
+target_300_min_150,North America,11000,349,1243,0.8566505858028945
+target_300_min_150,Oceania,-1000,17,34,0.8095238095238095
+target_300_min_150,Oceania,0,37,323,0.8682795698924731
+target_300_min_150,Oceania,1000,36,211,0.8828451882845189
+target_300_min_150,Oceania,2000,37,183,0.8798076923076923
+target_300_min_150,Oceania,3000,34,161,0.8385416666666666
+target_300_min_150,Oceania,4000,37,164,0.8282828282828283
+target_300_min_150,Oceania,5000,35,134,0.8535031847133758
+target_300_min_150,Oceania,6000,36,142,0.8502994011976048
+target_300_min_150,Oceania,7000,33,145,0.7795698924731183
+target_300_min_150,Oceania,8000,33,103,0.8803418803418803
+target_300_min_150,Oceania,9000,25,90,0.9090909090909091
+target_300_min_150,Oceania,10000,30,115,0.9349593495934959
+target_300_min_150,Oceania,11000,26,96,0.9411764705882353

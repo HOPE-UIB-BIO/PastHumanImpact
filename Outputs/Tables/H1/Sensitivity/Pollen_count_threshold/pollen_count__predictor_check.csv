@@ -1,0 +1,6 @@
+variable_group,variable,n_record_ages_compared,n_identical,n_missing_mismatch,max_abs_difference
+climate,temp_annual,13297,13297,0,0
+climate,temp_cold,13297,13297,0,0
+climate,prec_summer,13297,13297,0,0
+climate,prec_win,13297,13297,0,0
+spd,spd__spd_buffer,13297,13297,0,0

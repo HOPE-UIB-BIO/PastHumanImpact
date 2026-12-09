@@ -13,6 +13,8 @@
 # Defines the inputs of the single-proxy H1 runs.
 # Run with:
 #   R/analyses/02_h1_spatiotemporal_hvarpart/human_proxies/00_run.R
+#   or, for the stricter pollen-count filter,
+#   R/analyses/91_sensitivity_analyses/pollen_count_threshold/00_run.R
 # Sourcing this script only declares targets; it does not execute them.
 # Reads the uncut PAPs and predictors (0-12 ka) and the human-proxy data
 #   layer; the PAP, predictor, and data-layer stores are read only.
@@ -28,16 +30,48 @@ source(here::here("R/00_Config_file.R"))
 runner_data_preparation <-
   "R/analyses/01_data_preparation/00_run.R"
 
+data_pipeline_contracts <-
+  readr::read_csv(
+    here::here("R", "analyses", "00_profiles", "pipeline_contracts.csv"),
+    show_col_types = FALSE
+  )
+
+# - Resolve the pollen-count filter of the active store. The canonical
+#     store reads the canonical PAPs and predictors and selects the
+#     human_proxy_h1 profiles; a pollen-count sensitivity store reads the
+#     PAPs and predictors of its filter and selects that filter's profiles.
+pollen_count_filter <-
+  resolve_store_pollen_count_filter(
+    data_filters = load_pollen_count_filters(
+      here::here("R", "analyses", "00_profiles", "pollen_count_filters.csv")
+    ),
+    data_contracts = data_pipeline_contracts,
+    script = stringr::str_c(
+      "R/analyses/02_h1_spatiotemporal_hvarpart/human_proxies/01_inputs/",
+      "pipeline.R"
+    ),
+    store = targets::tar_path_store(),
+    data_storage_path = data_storage_path
+  )
+
 store_paps <-
   resolve_pipeline_store_path(
     data_storage_path = data_storage_path,
-    store_relative_path = "data_preparation/paps"
+    store_relative_path = resolve_pipeline_profile_store(
+      data_contracts = data_pipeline_contracts,
+      script = "R/analyses/01_data_preparation/05_paps/pipeline.R",
+      script_profile = pollen_count_filter[["pollen_count_filter_id"]]
+    )
   )
 
 store_predictors <-
   resolve_pipeline_store_path(
     data_storage_path = data_storage_path,
-    store_relative_path = "data_preparation/predictors"
+    store_relative_path = resolve_pipeline_profile_store(
+      data_contracts = data_pipeline_contracts,
+      script = "R/analyses/01_data_preparation/06_predictors/pipeline.R",
+      script_profile = pollen_count_filter[["pollen_count_filter_id"]]
+    )
   )
 
 store_human_proxies <-
@@ -56,11 +90,15 @@ path_profiles <-
   here::here("R", "analyses", "00_profiles", "analysis_profiles.csv")
 
 path_tables <-
-  here::here("Outputs", "Tables", "H1", "Proxies", "Inputs")
+  here::here(
+    "Outputs", "Tables", "H1", "Proxies",
+    pollen_count_filter[["h1_inputs_table_folder"]]
+  )
 
 config_h1_human_proxies <-
   list(
-    configuration_reference = "human_proxy_h1",
+    configuration_reference =
+      pollen_count_filter[["h1_configuration_reference"]],
     common_window_bp = c(2000, 8000),
     events_window_bp = c(500, 11500),
     common_slice_set = "common_cohort_2000_8000",

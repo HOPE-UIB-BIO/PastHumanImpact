@@ -1,0 +1,11 @@
+analysis,record_set,pollen_count_filter_id,profile,estimate,lwr_95,upr_95,n_units,n_human_greater,share_human_greater,mean_difference,outcome_class,outcome_class_exclude_negative,outcome_class_signed,class_changes_between_profiles
+spatial_h1,all_records,target_150_min_25,zero_truncated,-0.30164693834037515,-0.3298667336964956,-0.273900714973297,1115,335,0.3004484304932735,,climate,climate,climate,FALSE
+spatial_h1,all_records,target_300_min_150,zero_truncated,-0.3038064360251653,-0.33389103533642095,-0.2736914884740964,977,299,0.3060388945752303,,climate,climate,climate,FALSE
+spatial_h1,all_records_without_percentage_only,target_300_min_150,zero_truncated,-0.30208390135023666,-0.33314955491880716,-0.2712522258450965,927,284,0.3063646170442287,,climate,climate,climate,FALSE
+spatial_h1,shared_records,target_150_min_25,zero_truncated,-0.3032470296652771,-0.33282778679236147,-0.27175261548092844,976,301,0.3084016393442623,,climate,climate,climate,FALSE
+spatial_h1,shared_records,target_300_min_150,zero_truncated,-0.3026502008792752,-0.33283868342511896,-0.27145555488360734,976,299,0.30635245901639346,,climate,climate,climate,FALSE
+temporal_h1,all_records,target_150_min_25,zero_truncated,-0.56478535462111,-0.6088785892981768,-0.5395875449302212,65,0,0,-0.5823572152278709,climate,climate,climate,FALSE
+temporal_h1,all_records,target_300_min_150,zero_truncated,-0.5662227602905568,-0.6127528767847172,-0.5478315583227422,65,1,0.015384615384615385,-0.5575107019960077,climate,climate,climate,FALSE
+temporal_h1,all_records_without_percentage_only,target_300_min_150,zero_truncated,-0.5870898104977355,-0.6229091291177357,-0.5600353884473838,52,0,0,-0.58671108981451,climate,climate,climate,FALSE
+temporal_h1,shared_records,target_150_min_25,zero_truncated,-0.5536067217262616,-0.5966296731357197,-0.5236487983526299,65,1,0.015384615384615385,-0.5675303533029652,climate,climate,climate,FALSE
+temporal_h1,shared_records,target_300_min_150,zero_truncated,-0.5662227602905568,-0.6127528767847172,-0.5478315583227422,65,1,0.015384615384615385,-0.5575107019960077,climate,climate,climate,FALSE

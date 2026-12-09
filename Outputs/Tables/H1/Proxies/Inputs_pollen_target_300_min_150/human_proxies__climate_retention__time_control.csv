@@ -1,0 +1,97 @@
+window_id,region,predictor,n_units,n_retained,share_retained
+common_cohort_2000_8000,All,prec_summer,1032,888,0.8604651162790697
+common_cohort_2000_8000,All,prec_win,1032,925,0.8963178294573644
+common_cohort_2000_8000,All,temp_annual,1032,1032,1
+common_cohort_2000_8000,All,temp_cold,1032,329,0.3187984496124031
+common_cohort_2000_8000,Asia,prec_summer,103,79,0.7669902912621359
+common_cohort_2000_8000,Asia,prec_win,103,84,0.8155339805825242
+common_cohort_2000_8000,Asia,temp_annual,103,103,1
+common_cohort_2000_8000,Asia,temp_cold,103,24,0.23300970873786409
+common_cohort_2000_8000,Europe,prec_summer,365,278,0.7616438356164383
+common_cohort_2000_8000,Europe,prec_win,365,305,0.8356164383561644
+common_cohort_2000_8000,Europe,temp_annual,365,365,1
+common_cohort_2000_8000,Europe,temp_cold,365,41,0.11232876712328767
+common_cohort_2000_8000,Latin America,prec_summer,58,55,0.9482758620689655
+common_cohort_2000_8000,Latin America,prec_win,58,54,0.9310344827586207
+common_cohort_2000_8000,Latin America,temp_annual,58,58,1
+common_cohort_2000_8000,Latin America,temp_cold,58,45,0.7758620689655172
+common_cohort_2000_8000,North America,prec_summer,475,451,0.9494736842105264
+common_cohort_2000_8000,North America,prec_win,475,454,0.9557894736842105
+common_cohort_2000_8000,North America,temp_annual,475,475,1
+common_cohort_2000_8000,North America,temp_cold,475,200,0.42105263157894735
+common_cohort_2000_8000,Oceania,prec_summer,31,25,0.8064516129032258
+common_cohort_2000_8000,Oceania,prec_win,31,28,0.9032258064516129
+common_cohort_2000_8000,Oceania,temp_annual,31,31,1
+common_cohort_2000_8000,Oceania,temp_cold,31,19,0.6129032258064516
+native_2000_11500,All,prec_summer,1099,784,0.7133757961783439
+native_2000_11500,All,prec_win,1099,813,0.7397634212920837
+native_2000_11500,All,temp_annual,1099,1099,1
+native_2000_11500,All,temp_cold,1099,284,0.2584167424931756
+native_2000_11500,Asia,prec_summer,153,114,0.7450980392156863
+native_2000_11500,Asia,prec_win,153,109,0.7124183006535948
+native_2000_11500,Asia,temp_annual,153,153,1
+native_2000_11500,Asia,temp_cold,153,60,0.39215686274509803
+native_2000_11500,Europe,prec_summer,365,158,0.4328767123287671
+native_2000_11500,Europe,prec_win,365,253,0.6931506849315069
+native_2000_11500,Europe,temp_annual,365,365,1
+native_2000_11500,Europe,temp_cold,365,9,0.024657534246575342
+native_2000_11500,Latin America,prec_summer,64,61,0.953125
+native_2000_11500,Latin America,prec_win,64,52,0.8125
+native_2000_11500,Latin America,temp_annual,64,64,1
+native_2000_11500,Latin America,temp_cold,64,47,0.734375
+native_2000_11500,North America,prec_summer,479,420,0.8768267223382046
+native_2000_11500,North America,prec_win,479,371,0.7745302713987474
+native_2000_11500,North America,temp_annual,479,479,1
+native_2000_11500,North America,temp_cold,479,142,0.2964509394572025
+native_2000_11500,Oceania,prec_summer,38,31,0.8157894736842105
+native_2000_11500,Oceania,prec_win,38,28,0.7368421052631579
+native_2000_11500,Oceania,temp_annual,38,38,1
+native_2000_11500,Oceania,temp_cold,38,26,0.6842105263157895
+native_500_11500,All,prec_summer,1099,833,0.7579617834394905
+native_500_11500,All,prec_win,1099,841,0.7652411282984531
+native_500_11500,All,temp_annual,1099,1099,1
+native_500_11500,All,temp_cold,1099,294,0.267515923566879
+native_500_11500,Asia,prec_summer,153,115,0.7516339869281046
+native_500_11500,Asia,prec_win,153,124,0.8104575163398693
+native_500_11500,Asia,temp_annual,153,153,1
+native_500_11500,Asia,temp_cold,153,55,0.35947712418300654
+native_500_11500,Europe,prec_summer,365,190,0.5205479452054794
+native_500_11500,Europe,prec_win,365,275,0.7534246575342466
+native_500_11500,Europe,temp_annual,365,365,1
+native_500_11500,Europe,temp_cold,365,20,0.0547945205479452
+native_500_11500,Latin America,prec_summer,64,62,0.96875
+native_500_11500,Latin America,prec_win,64,55,0.859375
+native_500_11500,Latin America,temp_annual,64,64,1
+native_500_11500,Latin America,temp_cold,64,38,0.59375
+native_500_11500,North America,prec_summer,479,433,0.9039665970772442
+native_500_11500,North America,prec_win,479,360,0.7515657620041754
+native_500_11500,North America,temp_annual,479,479,1
+native_500_11500,North America,temp_cold,479,152,0.3173277661795407
+native_500_11500,Oceania,prec_summer,38,33,0.868421052631579
+native_500_11500,Oceania,prec_win,38,27,0.7105263157894737
+native_500_11500,Oceania,temp_annual,38,38,1
+native_500_11500,Oceania,temp_cold,38,29,0.7631578947368421
+native_500_8000,All,prec_summer,1099,974,0.8862602365787079
+native_500_8000,All,prec_win,1099,997,0.9071883530482256
+native_500_8000,All,temp_annual,1099,1099,1
+native_500_8000,All,temp_cold,1099,408,0.37124658780709735
+native_500_8000,Asia,prec_summer,153,119,0.7777777777777778
+native_500_8000,Asia,prec_win,153,131,0.8562091503267973
+native_500_8000,Asia,temp_annual,153,153,1
+native_500_8000,Asia,temp_cold,153,65,0.42483660130718953
+native_500_8000,Europe,prec_summer,365,325,0.8904109589041096
+native_500_8000,Europe,prec_win,365,318,0.8712328767123287
+native_500_8000,Europe,temp_annual,365,365,1
+native_500_8000,Europe,temp_cold,365,56,0.15342465753424658
+native_500_8000,Latin America,prec_summer,64,56,0.875
+native_500_8000,Latin America,prec_win,64,57,0.890625
+native_500_8000,Latin America,temp_annual,64,64,1
+native_500_8000,Latin America,temp_cold,64,31,0.484375
+native_500_8000,North America,prec_summer,479,444,0.9269311064718163
+native_500_8000,North America,prec_win,479,457,0.954070981210856
+native_500_8000,North America,temp_annual,479,479,1
+native_500_8000,North America,temp_cold,479,230,0.4801670146137787
+native_500_8000,Oceania,prec_summer,38,30,0.7894736842105263
+native_500_8000,Oceania,prec_win,38,34,0.8947368421052632
+native_500_8000,Oceania,temp_annual,38,38,1
+native_500_8000,Oceania,temp_cold,38,26,0.6842105263157895
