@@ -1,16 +1,26 @@
 #' @title Build a summary fixture for the overlap-fraction plot
 #' @description
 #' Long-format means of the overlap quantities for two scales, two pairings,
-#' two record sets, and three regions. Asia has a negative common fraction.
-#' @return A tibble with columns analysis, pairing, record_set, region,
-#'   n_units, quantity, and mean.
+#' two record sets, and three continental groups. Asia has a negative common
+#' fraction.
+#' @return
+#' A tibble with columns `analysis`, `pairing`, `record_set`, `region`,
+#' `n_units`, `quantity`, and `mean`.
+#' @examples
+#' \dontrun{
+#' build_overlap_summary_fixture()
+#' }
 build_overlap_summary_fixture <- function() {
-  tidyr::expand_grid(
-    analysis = c("spatial_h1", "temporal_h1"),
-    pairing = c("spd_kk10", "hyde_3_5_population_kk10"),
-    record_set = c("all_estimable", "main_shared"),
-    region = c("all", "Europe", "Asia")
-  ) |>
+  data_grid <-
+    tidyr::expand_grid(
+      analysis = c("spatial_h1", "temporal_h1"),
+      pairing = c("spd_kk10", "hyde_3_5_population_kk10"),
+      record_set = c("all_estimable", "main_shared"),
+      region = c("all", "Europe", "Asia")
+    )
+
+  res <-
+    data_grid |>
     dplyr::mutate(
       n_units = 10L,
       demography_marginal = 0.10,
@@ -35,4 +45,6 @@ build_overlap_summary_fixture <- function() {
       names_to = "quantity",
       values_to = "mean"
     )
+
+  return(res)
 }

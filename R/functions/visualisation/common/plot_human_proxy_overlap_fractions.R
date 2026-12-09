@@ -21,15 +21,19 @@
 #' names select and order the pairings.
 #' @param analysis_labels
 #' Named character vector of displayed scale names (panel rows).
+#' @param region_labels
+#' Named character vector of displayed continental-group names; its names
+#' are the `region` values of the data and its order is the drawing order.
+#' Defaults to `region_labeller` from the project configuration.
 #' @param region_all
 #' Character scalar; the `region` value of the overall summary, drawn first
-#' and labelled "All regions".
+#' and labelled "All continental groups".
 #' @return
-#' A ggplot object. Its data hold one row per scale, pairing, region, and
-#' part, with the part value in `value`; the four parts of a bar sum to the
-#' mean total adjusted R2. Negative parts are drawn below zero. The label
-#' above each bar gives the overlap share (pooled common over joint human
-#' fraction) and the number of units.
+#' A ggplot object. Its data hold one row per scale, pairing, continental
+#' group, and part, with the part value in `value`; the four parts of a bar
+#' sum to the mean total adjusted R2. Negative parts are drawn below zero.
+#' The label above each bar gives the overlap share (pooled common over
+#' joint human fraction) and the number of units.
 #' @details
 #' Demography only is `demography_marginal - human_common`, land use only is
 #' `land_use_marginal - human_common`, shared is `human_common`, and the
@@ -53,6 +57,7 @@ plot_human_proxy_overlap_fractions <- function(
     spatial_h1 = "Spatial H1 (among records)",
     temporal_h1 = "Temporal H1 (through time)"
   ),
+  region_labels = region_labeller,
   region_all = "all"
 ) {
   vec_required <-
@@ -77,6 +82,8 @@ plot_human_proxy_overlap_fractions <- function(
     !is.null(names(pairing_labels)),
     is.character(analysis_labels),
     !is.null(names(analysis_labels)),
+    is.character(region_labels),
+    !is.null(names(region_labels)),
     assertthat::is.string(region_all),
     msg = "The overlap-fraction plot inputs do not satisfy the specification."
   )
@@ -128,19 +135,22 @@ plot_human_proxy_overlap_fractions <- function(
     ) |>
     tidyr::pivot_wider(names_from = "quantity", values_from = "mean")
 
-  vec_regions <-
-    c(
-      region_all,
-      sort(setdiff(unique(dplyr::pull(data_wide, "region")), region_all))
-    )
+  vec_groups_present <-
+    setdiff(unique(dplyr::pull(data_wide, "region")), region_all)
 
+  assertthat::assert_that(
+    all(vec_groups_present %in% names(region_labels)),
+    msg = "The overlap-fraction plot has continental groups without a label."
+  )
+
+  # Continental groups follow the configured order, not the alphabet.
   vec_region_labels <-
-    rlang::set_names(
-      dplyr::if_else(vec_regions == region_all, "All regions", vec_regions),
-      vec_regions
+    c(
+      rlang::set_names("All continental groups", region_all),
+      region_labels[names(region_labels) %in% vec_groups_present]
     )
 
-  data_wide <-
+  data_parts <-
     data_wide |>
     dplyr::mutate(
       demography_only = .data[["demography_marginal"]] -
@@ -164,7 +174,7 @@ plot_human_proxy_overlap_fractions <- function(
     )
 
   data_plot <-
-    data_wide |>
+    data_parts |>
     tidyr::pivot_longer(
       cols = dplyr::all_of(names(vec_part_labels)),
       names_to = "part",
@@ -196,11 +206,12 @@ plot_human_proxy_overlap_fractions <- function(
       ))
     ) |>
     dplyr::left_join(
-      data_wide |>
+      data_parts |>
         dplyr::select(
           dplyr::all_of(c("analysis", "pairing", "region", "overlap_share"))
         ),
-      by = c("analysis", "pairing", "region")
+      by = dplyr::join_by("analysis", "pairing", "region"),
+      relationship = "one-to-one"
     ) |>
     dplyr::mutate(
       label = stringr::str_c(
@@ -243,13 +254,13 @@ plot_human_proxy_overlap_fractions <- function(
     ) +
     ggplot2::labs(
       x = NULL,
-      y = "Mean adjusted R² (signed)",
+      y = "Mean adjusted R\u00b2 (signed)",
       fill = NULL,
       caption = stringr::str_c(
         "Each part includes variation shared with climate and the ",
         "structural control (time in spatial H1, dbMEMs in temporal H1).\n",
         "Labels: overlap share (shared over all human-explained variation) ",
-        "and number of records or region-by-age units."
+        "and number of sequences or continental-group-by-age units."
       )
     ) +
     ggplot2::theme_classic(base_size = text_size) +
@@ -268,7 +279,9 @@ plot_human_proxy_overlap_fractions <- function(
         size = text_size * 0.7,
         colour = common_gray
       ),
-      panel.spacing = grid::unit(4, "mm")
+      panel.spacing = grid::unit(4, "mm"),
+      # Room for the rotated label of the first bar.
+      plot.margin = ggplot2::margin(t = 2, r = 2, b = 2, l = 14, unit = "mm")
     ) +
     ggplot2::guides(
       fill = ggplot2::guide_legend(nrow = 2, byrow = TRUE)

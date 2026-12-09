@@ -1,7 +1,8 @@
 testthat::test_that(
   "plot_human_proxy_overlap_fractions() splits each bar into four parts",
   {
-    data_summary <- build_overlap_summary_fixture()
+    data_summary <-
+      build_overlap_summary_fixture()
 
     res <-
       plot_human_proxy_overlap_fractions(data_summary = data_summary)
@@ -13,7 +14,8 @@ testthat::test_that(
 
     testthat::expect_equal(base::nrow(data_built[["layout"]][["layout"]]), 4L)
 
-    data_plot <- res[["data"]]
+    data_plot <-
+      res[["data"]]
 
     testthat::expect_true(
       base::all(dplyr::pull(data_plot, "record_set") == "all_estimable")
@@ -105,6 +107,29 @@ testthat::test_that(
         record_set = "missing_set"
       ),
       "overlap-fraction plot"
+    )
+  }
+)
+
+testthat::test_that(
+  "plot_human_proxy_overlap_fractions() orders and names continental groups",
+  {
+    data_summary <-
+      build_overlap_summary_fixture() |>
+      dplyr::mutate(
+        region = dplyr::if_else(
+          .data[["region"]] == "Asia",
+          "Latin America",
+          .data[["region"]]
+        )
+      )
+
+    data_plot <-
+      plot_human_proxy_overlap_fractions(data_summary = data_summary)[["data"]]
+
+    testthat::expect_equal(
+      base::levels(dplyr::pull(data_plot, "region_label")),
+      c("All continental groups", "Central & South America", "Europe")
     )
   }
 )
