@@ -1,0 +1,86 @@
+# Overlap between demography and land-use proxies in H1 (manuscript patch)
+
+This patch is kept separate from the live manuscript for author review.
+It holds the Supplementary Methods, Supplementary Results, and figure caption for the analysis that measures how much of the human-explained variation in H1 is shared between a demography proxy and a land-use proxy, and one sentence for the Main Text.
+The live manuscript does not yet describe the single-proxy design; the paragraphs below are written to sit in that description when it is added.
+Numbers are literal here; the section "Sources of the numbers" says where each comes from, and the `.qmd` version should read them from those files with inline R.
+
+## Main Text
+
+To follow the sentence that introduces the single-proxy H1 results.
+
+Demography and land-use proxies explained largely different parts of the variation in pollen assemblage properties: within records, the variation shared by square-root SPD and KK10 was about a fifth of all human-explained variation (Supplementary Fig. SX).
+
+## Supplementary Methods
+
+New subsection under "Result-validation analyses", after the single-proxy H1 runs are described.
+
+### Overlap between demography and land-use proxies
+
+The main H1 models contain one human proxy each.
+To test whether a demography proxy and a land-use proxy carry the same human signal, we refitted H1 with both proxies as separate predictor groups, next to climate and the structural control (time in spatial H1, spatial eigenvectors in temporal H1).
+We used two pairings: square-root SPD with KK10 land use [@main-ref-57], and square-root HYDE 3.5 population density with KK10 land use.
+All proxies were taken at the SPD neighbourhood, without age detrending, on the common cohort (2.0–8.0 cal ka BP).
+Records, ages, response variables, and the climate predictors of each analytical unit were those of the single-proxy runs, and each proxy was screened against the climate predictors as in those runs.
+A record was fitted only when both proxies varied and the model kept at least five residual degrees of freedom; in temporal H1, spatial eigenvectors were selected conditional on all three predictor groups.
+
+With four predictor groups, hierarchical variation partitioning gives 15 commonality fractions per model; their sum equals the model's total adjusted R², which we checked against an independent fit of every model.
+We summarised the fractions as the variation explained by demography but not land use, by land use but not demography, and by both (the common human fraction); each of these includes the variation the proxy shares with climate and the structural control.
+The overlap share is the common human fraction divided by all variation that involves either proxy (the joint human fraction).
+Negative fractions were kept with their sign.
+We report means per continental group and overall, with the overlap share as a ratio of summed fractions.
+Their 95 % intervals are percentile bootstrap intervals (1,999 replicates) of the summaries, without refitting: records were resampled within continental-group-by-climate-zone strata, and continental-group–age units in moving blocks of three consecutive ages within continental groups.
+These intervals describe the uncertainty of the summaries, not of the fractions of single models.
+
+## Supplementary Results
+
+To follow the single-proxy H1 results in "Result validation".
+
+The overlap model with SPD and KK10 was fitted for 1,132 records; 16 records that were estimable in both single-proxy runs fell below the residual-degrees-of-freedom minimum once both proxies were in the model.
+The HYDE 3.5 population and KK10 model was fitted for 1,111 records; 15 records estimable in both single-proxy runs were lost.
+All 65 continental-group–age units were fitted for both pairings.
+
+Within records (spatial H1), SPD and KK10 jointly explained 0.34 (95 % interval 0.33–0.35) of a total adjusted R² of 0.46, but only 0.077 (0.069–0.084) was common to both, an overlap share of 22 % (20–25 %) (Supplementary Fig. SX).
+The overlap was lowest in Europe (9 %, 6–13 %) and Asia (11 %, 4–17 %) and highest in North America (31 %, 28–34 %).
+Most of the human-explained variation was shared with time: 0.21 (0.20–0.22) of the 0.34.
+The unique fraction of SPD, shared with no other predictor group, was small (mean 0.021, median 0.001) and smaller than that of KK10 (0.059).
+Among records (temporal H1), both proxies together explained little (0.027 of 0.17), and the overlap share was 6 % (1–12 %).
+
+HYDE 3.5 population and KK10 overlapped more: 40 % (38–42 %) within records and 7 % (−1 to 10 %) among records.
+The two proxies followed each other closely within records (median correlation 0.96, against 0.55 for SPD and KK10), consistent with both being derived from reconstructions of past population [@main-ref-57; @main-ref-58].
+This pairing therefore checks the method rather than providing a second, independent measure of demography.
+
+On the 573 records and 51 units shared by the three main proxies, the overlap share of SPD and KK10 was 12 % (9–15 %) within records and 7 % (2–16 %) among records.
+The common fraction was negative in 388 of the 1,132 records, so single-record values are imprecise; the conclusions rest on the regional and overall means.
+
+## Supplementary figure caption
+
+**Supplementary Fig. SX | Overlap between demography and land-use proxies in H1.**
+Mean adjusted R² of the H1 models with a demography proxy and a land-use proxy as separate predictor groups, per continental group and overall, on the common cohort (2.0–8.0 cal ka BP).
+Bars are split into variation explained by demography but not land use (dark), by both proxies (medium), by land use but not demography (light), and by climate and the structural control without either proxy (grey); each human part includes variation shared with climate and the structural control.
+Columns: square-root SPD with KK10 land use, and square-root HYDE 3.5 population density with KK10 land use.
+Rows: spatial H1 (one model per record, controlled for time) and temporal H1 (one model per continental group and age, controlled for space).
+Labels give the overlap share (common over joint human fraction) and the number of records or continental-group–age units.
+Negative parts are drawn below zero.
+
+## Notes for the authors
+
+- The sentence on the common origin of KK10 and HYDE (both derived from population reconstructions) has not been checked against the source papers in this round; confirm it before submission. `main-ref-58` is the HYDE 3.2 paper; if the HYDE 3.5 release has its own reference, cite that instead.
+- The figure exists in two versions: all estimable records (`...__all_records`, recommended for the Supplementary Information because the shared set has cells with two records or units) and records shared by the three main proxies (`...__shared_records`).
+- The temporal intervals of the HYDE pairing include negative overlap shares; the regional means of temporal H1 rest on 13 ages per continental group, so do not interpret regional temporal values.
+- "Supplementary Fig. SX" needs a number when the Supplementary Information is reassembled.
+- The design choices of this analysis (pairings, df minimum, bootstrap strata) were made by the authors; the code and this draft were written with generative AI and should be covered by the AI statement.
+
+## Sources of the numbers
+
+All tables are in `Outputs/Tables/H1/Proxies/Overlap/`, written by the pipelines in `R/analyses/02_h1_spatiotemporal_hvarpart/human_proxy_overlap/`.
+
+- Records fitted and lost (1,132 and 16; 1,111 and 15): `Summary/human_proxy_overlap__record_retention_summary__time_control.csv`, region `all`, classes `estimable_in_all_models` and `dropped_by_overlap_model`.
+- Fitted temporal units (65): `model_status__space_control.csv` of each `time_slice_...` run folder.
+- Sum check: `commonality_total_check__*.csv` of each run folder (all rows `passed`).
+- Spatial means and intervals (0.34, 0.46, 0.077, 22 %, 0.21, unique fractions 0.021 and 0.059; HYDE 40 %): `Summary/human_proxy_overlap__region_summary__time_control.csv`, record set `all_estimable`, region `all`, quantities `human_joint`, `total_fraction`, `human_common`, `overlap_share`, `human_structure`, `demography_unique`, `land_use_unique`; regional overlap shares from the same file and quantity per region.
+- The common fraction negative in 388 of 1,132 records: column `n_negative` of `human_common` in the same file.
+- Temporal means and intervals (0.027, 0.17, 6 %; HYDE 7 %): `Summary/human_proxy_overlap__region_summary__space_control.csv`, record set `all_estimable`, region `all`.
+- Shared-set values (573, 51; 12 % and 7 %): the same two files, record set `main_shared`.
+- Correlations (0.96, 0.55): `Summary/human_proxy_overlap__proxy_correlation_summary.csv`, region `all`, column `median`.
+- Figure: `Outputs/Figures/H1/Proxies/Overlap/human_proxy_overlap__adjusted_r2_composition__all_records.png`, from `R/analyses/05_visualisations/h1/human_proxies/overlap_fractions.R`.
