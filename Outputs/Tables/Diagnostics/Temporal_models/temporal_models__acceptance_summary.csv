@@ -1,0 +1,4 @@
+analysis,n_eligible,n_accepted,n_accepted_max_treedepth,n_accepted_divergent,n_accepted_divergent_init_zero,config_file
+event_temporal,99,99,0,0,0,general_model_config_table_2026-12-07.csv
+pap_temporal,310,310,0,1,1,general_model_config_table_2026-12-07.csv
+predictor_temporal,245,237,9,31,0,general_model_config_table_2026-12-07.csv
