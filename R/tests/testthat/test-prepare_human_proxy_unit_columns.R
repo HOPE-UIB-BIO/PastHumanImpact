@@ -3,18 +3,18 @@ testthat::test_that(
   {
     data_units <-
       tibble::tibble(
-        dataset_id = c("a", "b"),
+        dataset_id = base::c("a", "b"),
         data_merge = base::list(
-          tibble::tibble(age = c(2000, 2500), n0 = c(1, 2)),
-          tibble::tibble(age = c(2000, 2500, 3000), n0 = c(3, 4, 5))
+          tibble::tibble(age = base::c(2000, 2500), n0 = base::c(1, 2)),
+          tibble::tibble(age = base::c(2000, 2500, 3000), n0 = base::c(3, 4, 5))
         )
       )
 
     data_columns <-
       tibble::tibble(
-        dataset_id = c("a", "a", "b"),
-        age = c(2000, 2500, 2500),
-        kk10__cell = c(0.1, 0.2, 0.3)
+        dataset_id = base::c("a", "a", "b"),
+        age = base::c(2000, 2500, 2500),
+        kk10__cell = base::c(0.1, 0.2, 0.3)
       )
 
     res <-
@@ -25,22 +25,22 @@ testthat::test_that(
       )
 
     testthat::expect_equal(base::nrow(res), 2L)
-    testthat::expect_named(res, c("dataset_id", "data_merge"))
+    testthat::expect_named(res, base::c("dataset_id", "data_merge"))
     testthat::expect_named(
       res[["data_merge"]][[1]],
-      c("age", "n0", "kk10__cell")
+      base::c("age", "n0", "kk10__cell")
     )
     testthat::expect_equal(
       dplyr::pull(res[["data_merge"]][[1]], "kk10__cell"),
-      c(0.1, 0.2)
+      base::c(0.1, 0.2)
     )
     testthat::expect_equal(
       dplyr::pull(res[["data_merge"]][[2]], "kk10__cell"),
-      c(NA, 0.3, NA)
+      base::c(NA, 0.3, NA)
     )
     testthat::expect_equal(
       dplyr::pull(res[["data_merge"]][[2]], "n0"),
-      c(3, 4, 5)
+      base::c(3, 4, 5)
     )
   }
 )
@@ -50,19 +50,19 @@ testthat::test_that(
   {
     data_units <-
       tibble::tibble(
-        region = c("Europe", "Europe"),
-        age = c(2000, 2500),
+        region = base::c("Europe", "Europe"),
+        age = base::c(2000, 2500),
         data_merge = base::list(
-          tibble::tibble(dataset_id = c("a", "b"), n0 = c(1, 2)),
-          tibble::tibble(dataset_id = c("b", "c"), n0 = c(3, 4))
+          tibble::tibble(dataset_id = base::c("a", "b"), n0 = base::c(1, 2)),
+          tibble::tibble(dataset_id = base::c("b", "c"), n0 = base::c(3, 4))
         )
       )
 
     data_columns <-
       tibble::tibble(
-        dataset_id = c("a", "b", "b"),
-        age = c(2000, 2000, 2500),
-        spd__radius_250km = c(1, 2, 3)
+        dataset_id = base::c("a", "b", "b"),
+        age = base::c(2000, 2000, 2500),
+        spd__radius_250km = base::c(1, 2, 3)
       )
 
     res <-
@@ -74,15 +74,15 @@ testthat::test_that(
 
     testthat::expect_equal(
       dplyr::pull(res[["data_merge"]][[1]], "spd__radius_250km"),
-      c(1, 2)
+      base::c(1, 2)
     )
     testthat::expect_equal(
       dplyr::pull(res[["data_merge"]][[2]], "spd__radius_250km"),
-      c(3, NA)
+      base::c(3, NA)
     )
     testthat::expect_named(
       res[["data_merge"]][[2]],
-      c("dataset_id", "n0", "spd__radius_250km")
+      base::c("dataset_id", "n0", "spd__radius_250km")
     )
   }
 )

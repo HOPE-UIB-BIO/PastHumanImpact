@@ -10,10 +10,10 @@
 #                         2026
 #
 #----------------------------------------------------------#
-# Assembles one comparison table per robustness check and human proxy
-#   (issue #353): share of human-dominant units, overall adjusted balance,
-#   and outcome class against the main run, plus residual Moran's I and
-#   adjusted R2 of the main runs.
+# Assembles one comparison table per robustness check and human proxy:
+#   share of human-dominant units, overall adjusted balance, and outcome
+#   class against the main run, plus residual Moran's I and adjusted R2 of
+#   the main runs.
 # Run with:
 #   R/analyses/91_sensitivity_analyses/human_proxy_robustness/00_run.R
 # Sourcing this script only declares targets; it does not execute them.

@@ -20,3 +20,11 @@ Variant runs are listed in `robustness_runs.csv`. Run everything with `00_run.R`
 4. The reduced PAP set is selected with VIF and |r| and kept unchanged. The check is supplementary, at reviewers' request, and is not evidence that redundancy among PAPs matters.
 5. Temporal H1 thinning and leave-one-climate-zone-out are not run, because R1 covered spatial H1 only.
 6. The spatial human class of KK10 and HYDE 3.5 land use is described as weak and dependent on Europe and on the neighbourhood size (support).
+
+## Decisions (O. Mottl, 2026-12-09)
+
+1. R code and comments carry no issue numbers; the header comments of the four scripts were changed accordingly.
+2. The residual Moran's I summary reports, per group, the number of permutations (`min_permutations`, `max_permutations`), the smallest attainable p-value (`min_attainable_p`) and the smallest observed p-value (`min_p_greater`, informative only). The smallest attainable p-value is 1 / (permutations + 1) for the region-by-age spatial tests and 2 / (permutations + 1) for the within-record temporal series tests, because the mirror permutation of an ordered series always reproduces the observed statistic (symmetric weights). Where a group's smallest attainable p-value is above alpha (0.05), only Moran's I is reported: `n_positive` and `share_positive` are `NA` and `positive_reporting` is `attainable_p_above_alpha` (otherwise `reported`). In the current table this applies to the 12 within-record groups (19 to 25 permutations, smallest attainable p-value 0.0769, the same as the smallest observed one); the 27 spatial groups (999 permutations) are reported.
+3. Five per-record tables are written by the pipelines but not committed, because of their size; they are listed in `.gitignore` and can be regenerated from the stores: `residual_moran` of `model_diagnostics`, `neighbourhood_size` and `reduced_paps`, and `unique_adjusted_r2` of `neighbourhood_size` and `reduced_paps` (files `human_proxies__robustness__<store>__<table>.csv` in the store subfolders).
+4. The reduced-PAP rows stay in the combined comparison and class-change tables, labelled by the `check` column.
+5. Long multi-step code inside target commands stays as it is until after resubmission; a follow-up issue asks for it to be moved into tested functions.

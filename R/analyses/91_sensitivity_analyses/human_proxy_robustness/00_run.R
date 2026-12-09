@@ -10,7 +10,7 @@
 #                         2026
 #
 #----------------------------------------------------------#
-# Runs the robustness checks of the single-proxy H1 runs (issue #353), each
+# Runs the robustness checks of the single-proxy H1 runs, each
 #   in its own store under sensitivity_analyses/human_proxy_robustness/.
 #   Requires the single-proxy H1 stores of
 #   R/analyses/02_h1_spatiotemporal_hvarpart/human_proxies/00_run.R.

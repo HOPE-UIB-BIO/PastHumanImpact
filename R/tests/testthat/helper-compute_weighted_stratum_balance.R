@@ -1,7 +1,7 @@
 compute_weighted_stratum_balance <- function(data_subset) {
   mod <-
     stats::lm(
-      zero_balance ~ 0 + interaction(region, climatezone) + mem,
+      zero_balance ~ 0 + base::interaction(region, climatezone) + mem,
       data = data_subset,
       weights = zero_weight
     )
@@ -15,7 +15,7 @@ compute_weighted_stratum_balance <- function(data_subset) {
 
   mat_adjusted <-
     stats::model.matrix(
-      ~ 0 + interaction(region, climatezone) + mem,
+      ~ 0 + base::interaction(region, climatezone) + mem,
       data = data_adjusted
     )
 

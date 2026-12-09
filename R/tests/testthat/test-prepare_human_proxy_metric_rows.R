@@ -29,20 +29,23 @@ testthat::test_that(
         data_metric = dplyr::bind_rows(data_spatial, data_temporal)
       )
 
-    testthat::expect_equal(dplyr::pull(res, "estimate"), c(-0.3, 0.1))
-    testthat::expect_equal(dplyr::pull(res, "n_units"), c(100L, 40L))
-    testthat::expect_equal(dplyr::pull(res, "n_human_greater"), c(20L, 10L))
+    testthat::expect_equal(dplyr::pull(res, "estimate"), base::c(-0.3, 0.1))
+    testthat::expect_equal(dplyr::pull(res, "n_units"), base::c(100L, 40L))
+    testthat::expect_equal(
+      dplyr::pull(res, "n_human_greater"),
+      base::c(20L, 10L)
+    )
     testthat::expect_equal(
       dplyr::pull(res, "share_human_greater"),
-      c(0.2, 0.25)
+      base::c(0.2, 0.25)
     )
     testthat::expect_equal(
       dplyr::pull(res, "outcome_class"),
-      c("climate", "no_clear_dominance")
+      base::c("climate", "no_clear_dominance")
     )
     testthat::expect_false(
       base::any(
-        c("adjusted_balance", "pooled_difference", "n_records") %in%
+        base::c("adjusted_balance", "pooled_difference", "n_records") %in%
           base::names(res)
       )
     )

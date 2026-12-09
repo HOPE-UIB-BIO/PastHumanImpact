@@ -3,12 +3,12 @@ testthat::test_that(
   {
     data_variant <-
       tidyr::expand_grid(
-        region = c("A", "B"),
-        age = c(2000, 2500, 3000, 3500)
+        region = base::c("A", "B"),
+        age = base::c(2000, 2500, 3000, 3500)
       ) |>
       dplyr::mutate(human = 0.2, climate = 0.1, space = 0.05) |>
       tidyr::pivot_longer(
-        cols = c("human", "climate", "space"),
+        cols = base::c("human", "climate", "space"),
         names_to = "predictor",
         values_to = "individual"
       )
@@ -37,7 +37,7 @@ testthat::test_that(
 
     testthat::expect_equal(
       base::unique(dplyr::pull(res, "run_role")),
-      c("variant", "baseline")
+      base::c("variant", "baseline")
     )
     testthat::expect_true(base::all(dplyr::pull(res, "n_shared_units") == 6L))
     testthat::expect_true(base::all(dplyr::pull(res, "n_units") == 6L))

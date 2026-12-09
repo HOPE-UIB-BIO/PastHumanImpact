@@ -13,7 +13,7 @@
 # Re-estimates the decision metric of the main single-proxy runs (square-
 #   root SPD, KK10, and HYDE 3.5 land use at the SPD buffer) on spatially
 #   thinned record sets and after omitting one continental region or one
-#   climate zone (issue #353). Record and unit models are not refitted.
+#   climate zone. Record and unit models are not refitted.
 # Run with:
 #   R/analyses/91_sensitivity_analyses/human_proxy_robustness/00_run.R
 # Sourcing this script only declares targets; it does not execute them.

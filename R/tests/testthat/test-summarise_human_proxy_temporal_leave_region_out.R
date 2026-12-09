@@ -3,19 +3,19 @@ testthat::test_that(
   {
     data_units <-
       tidyr::expand_grid(
-        region = c("A", "B", "C"),
-        age = c(2000, 2500, 3000, 3500)
+        region = base::c("A", "B", "C"),
+        age = base::c(2000, 2500, 3000, 3500)
       ) |>
       dplyr::mutate(
-        human = base::rep(c(0.1, 0.4, 0.2), each = 4),
-        climate = base::rep(c(0.3, 0.1, 0.2), each = 4),
+        human = base::rep(base::c(0.1, 0.4, 0.2), each = 4),
+        climate = base::rep(base::c(0.3, 0.1, 0.2), each = 4),
         space = 0.05
       )
 
     data_composition <-
       data_units |>
       tidyr::pivot_longer(
-        cols = c("human", "climate", "space"),
+        cols = base::c("human", "climate", "space"),
         names_to = "predictor",
         values_to = "individual"
       )
@@ -29,7 +29,7 @@ testthat::test_that(
 
     testthat::expect_equal(
       base::sort(base::unique(dplyr::pull(res, "omitted_group"))),
-      c("A", "B", "C")
+      base::c("A", "B", "C")
     )
     testthat::expect_equal(base::nrow(res), 9L)
 

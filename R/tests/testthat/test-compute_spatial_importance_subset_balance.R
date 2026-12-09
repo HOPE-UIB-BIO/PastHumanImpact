@@ -1,13 +1,13 @@
 testthat::test_that(
   "compute_spatial_importance_subset_balance() matches a weighted lm",
   {
-    set.seed(900723)
+    base::set.seed(900723)
 
     data_records <-
       tibble::tibble(
         model_id = stringr::str_c("m", base::seq_len(24)),
-        region = base::rep(c("A", "B"), each = 12),
-        climatezone = base::rep(c("cold", "warm"), times = 12),
+        region = base::rep(base::c("A", "B"), each = 12),
+        climatezone = base::rep(base::c("cold", "warm"), times = 12),
         zero_balance = stats::runif(24, min = -1, max = 1),
         zero_weight = stats::runif(24, min = 0.1, max = 1),
         signed_difference = stats::runif(24, min = -0.2, max = 0.2),
@@ -15,7 +15,7 @@ testthat::test_that(
       )
 
     vec_mem <-
-      c(stats::rnorm(12), base::rep(0, 12))
+      base::c(stats::rnorm(12), base::rep(0, 12))
 
     data_full <-
       dplyr::mutate(data_records, mem = vec_mem)
@@ -46,7 +46,7 @@ testthat::test_that(
         ),
         tibble::tibble(
           subset_id = "thinned",
-          model_id = stringr::str_c("m", c(1:8, 13:20))
+          model_id = stringr::str_c("m", base::c(1:8, 13:20))
         )
       )
 
@@ -61,7 +61,7 @@ testthat::test_that(
 
     testthat::expect_named(
       res,
-      c(
+      base::c(
         "subset_id", "profile", "adjusted_balance", "lwr_95", "upr_95",
         "n_records", "n_human_dominant", "n_bootstrap",
         "n_failed_replicates"
@@ -69,11 +69,11 @@ testthat::test_that(
     )
     testthat::expect_equal(
       dplyr::pull(res, "subset_id"),
-      c("all", "without_a", "thinned")
+      base::c("all", "without_a", "thinned")
     )
     testthat::expect_equal(
       dplyr::pull(res, "adjusted_balance"),
-      c(
+      base::c(
         value_full,
         compute_weighted_stratum_balance(
           dplyr::filter(data_full, .data[["region"]] == "B")
@@ -81,7 +81,7 @@ testthat::test_that(
         compute_weighted_stratum_balance(
           dplyr::filter(
             data_full,
-            .data[["model_id"]] %in% stringr::str_c("m", c(1:8, 13:20))
+            .data[["model_id"]] %in% stringr::str_c("m", base::c(1:8, 13:20))
           )
         )
       ),
@@ -89,7 +89,7 @@ testthat::test_that(
     )
     testthat::expect_equal(
       dplyr::pull(res, "n_records"),
-      c(24L, 12L, 16L)
+      base::c(24L, 12L, 16L)
     )
     testthat::expect_equal(
       dplyr::pull(res, "n_human_dominant")[1],
@@ -104,13 +104,13 @@ testthat::test_that(
 testthat::test_that(
   "compute_spatial_importance_subset_balance() bootstraps like the full",
   {
-    set.seed(900723)
+    base::set.seed(900723)
 
     data_records <-
       tibble::tibble(
         model_id = stringr::str_c("m", base::seq_len(20)),
-        region = base::rep(c("A", "B"), each = 10),
-        climatezone = base::rep(c("cold", "warm"), times = 10),
+        region = base::rep(base::c("A", "B"), each = 10),
+        climatezone = base::rep(base::c("cold", "warm"), times = 10),
         zero_balance = stats::runif(20, min = -1, max = 1),
         zero_weight = stats::runif(20, min = 0.1, max = 1),
         signed_difference = stats::runif(20, min = -0.2, max = 0.2),
@@ -173,16 +173,16 @@ testthat::test_that(
   {
     data_records <-
       tibble::tibble(
-        model_id = c("m1", "m2"),
+        model_id = base::c("m1", "m2"),
         region = "A",
-        climatezone = c("cold", "warm"),
-        zero_balance = c(0.1, -0.2),
-        zero_weight = c(1, 1)
+        climatezone = base::c("cold", "warm"),
+        zero_balance = base::c(0.1, -0.2),
+        zero_weight = base::c(1, 1)
       )
 
     list_fit <-
       base::list(
-        dbmem = base::list(basis = tibble::tibble(MEM1 = c(0, 0))),
+        dbmem = base::list(basis = tibble::tibble(MEM1 = base::c(0, 0))),
         selection = base::list(selected_names = base::character()),
         estimates = tibble::tibble(
           aggregation_level = "overall",

@@ -1,7 +1,7 @@
 testthat::test_that(
   "fit_human_proxy_temporal_h1_run() returns unit and metric tables",
   {
-    set.seed(900723)
+    base::set.seed(900723)
 
     list_fixture <-
       build_human_proxy_run_fixture()
@@ -23,14 +23,14 @@ testthat::test_that(
         ),
         data_slice_climate = list_fixture[["slice_climate"]],
         specification = data_spec,
-        response_vars = c("r1", "r2"),
+        response_vars = base::c("r1", "r2"),
         config = list_fixture[["config"]]
       )
 
     testthat::expect_type(res, "list")
     testthat::expect_named(
       res,
-      c(
+      base::c(
         "status", "selection", "components", "unique_adjusted_r2",
         "residual_moran", "remaining_spatial_test", "compositions",
         "estimable_units", "climate_used", "metric", "units"
@@ -45,7 +45,7 @@ testthat::test_that(
     )
     testthat::expect_equal(
       dplyr::pull(res[["metric"]], "profile"),
-      c("zero_truncated", "signed", "exclude_negative")
+      base::c("zero_truncated", "signed", "exclude_negative")
     )
     testthat::expect_true(
       base::all(dplyr::pull(res[["units"]], "profile_id") == "slice_run")
@@ -60,7 +60,7 @@ testthat::test_that(
 testthat::test_that(
   "fit_human_proxy_temporal_h1_run() restricts ages and checks inputs",
   {
-    set.seed(900723)
+    base::set.seed(900723)
 
     list_fixture <-
       build_human_proxy_run_fixture()

@@ -5,11 +5,11 @@ build_human_proxy_run_fixture <- function(n_records = 24L) {
   data_meta <-
     tibble::tibble(
       dataset_id = stringr::str_c("d", base::seq_len(n_records)),
-      region = base::rep(c("A", "B"), each = n_records / 2),
-      climatezone = base::rep(c("cold", "warm"), times = n_records / 2),
+      region = base::rep(base::c("A", "B"), each = n_records / 2),
+      climatezone = base::rep(base::c("cold", "warm"), times = n_records / 2),
       long = base::rep(base::seq(0, 22, length.out = n_records / 2), 2),
-      lat = base::rep(c(45, 55), each = n_records / 2) +
-        base::rep(c(0, 1), times = n_records / 2)
+      lat = base::rep(base::c(45, 55), each = n_records / 2) +
+        base::rep(base::c(0, 1), times = n_records / 2)
     )
 
   data_record_units <-
@@ -45,13 +45,13 @@ build_human_proxy_run_fixture <- function(n_records = 24L) {
   data_record_climate <-
     select_shared_climate_predictors(
       data_units = data_record_units,
-      unit_columns = c("window_id", "dataset_id")
+      unit_columns = base::c("window_id", "dataset_id")
     )
 
   data_slice_units <-
     prepare_hvarpart_timebin_data(
       data_source = data_record_units |>
-        dplyr::select(dplyr::all_of(c("dataset_id", "data_merge"))),
+        dplyr::select(dplyr::all_of(base::c("dataset_id", "data_merge"))),
       data_meta = data_meta
     ) |>
     dplyr::mutate(slice_set = "common_set", .before = 1L)
@@ -59,13 +59,13 @@ build_human_proxy_run_fixture <- function(n_records = 24L) {
   data_slice_climate <-
     select_shared_climate_predictors(
       data_units = data_slice_units,
-      unit_columns = c("slice_set", "region", "age")
+      unit_columns = base::c("slice_set", "region", "age")
     )
 
   data_profiles <-
     tibble::tibble(
-      profile_id = c("record_run", "slice_run"),
-      analytical_unit = c("within_dataset", "time_slice"),
+      profile_id = base::c("record_run", "slice_run"),
+      analytical_unit = base::c("within_dataset", "time_slice"),
       human_proxy = "spd",
       proxy_support = "spd_buffer",
       age_window = "common_cohort"

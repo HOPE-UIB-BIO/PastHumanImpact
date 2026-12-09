@@ -1,7 +1,7 @@
 testthat::test_that(
   "fit_human_proxy_spatial_h1_run() returns record and metric tables",
   {
-    set.seed(900723)
+    base::set.seed(900723)
 
     list_fixture <-
       build_human_proxy_run_fixture()
@@ -24,14 +24,14 @@ testthat::test_that(
         data_record_climate = list_fixture[["record_climate"]],
         data_meta = list_fixture[["meta"]],
         specification = data_spec,
-        response_vars = c("r1", "r2"),
+        response_vars = base::c("r1", "r2"),
         config = list_fixture[["config"]]
       )
 
     testthat::expect_type(res, "list")
     testthat::expect_named(
       res,
-      c(
+      base::c(
         "status", "components", "unique_adjusted_r2", "residual_moran",
         "balance_records", "estimable_units", "climate_used", "metric",
         "estimates", "moran_diagnostics"
@@ -46,7 +46,7 @@ testthat::test_that(
     )
     testthat::expect_equal(
       dplyr::pull(res[["metric"]], "profile"),
-      c("zero_truncated", "signed", "exclude_negative")
+      base::c("zero_truncated", "signed", "exclude_negative")
     )
     testthat::expect_true(
       base::all(dplyr::pull(res[["metric"]], "analysis") == "spatial_h1")
@@ -65,7 +65,7 @@ testthat::test_that(
 testthat::test_that(
   "fit_human_proxy_spatial_h1_run() is reproducible and checks inputs",
   {
-    set.seed(900723)
+    base::set.seed(900723)
 
     list_fixture <-
       build_human_proxy_run_fixture()

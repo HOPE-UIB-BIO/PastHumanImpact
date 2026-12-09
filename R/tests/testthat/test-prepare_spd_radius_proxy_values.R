@@ -3,21 +3,33 @@ testthat::test_that(
   {
     data_spd <-
       tibble::tibble(
-        dataset_id = c("a", "a", "b", "b"),
-        radius_km = c(250L, 500L, 250L, 500L),
-        available = c(TRUE, TRUE, FALSE, TRUE),
+        dataset_id = base::c("a", "a", "b", "b"),
+        radius_km = base::c(250L, 500L, 250L, 500L),
+        available = base::c(TRUE, TRUE, FALSE, TRUE),
         spd = base::list(
-          tibble::tibble(age = c(2000, 2500, 3000), value = c(4, 9, 16)),
-          tibble::tibble(age = c(2000, 2500, 3000), value = c(1, 4, 9)),
-          tibble::tibble(age = c(2000, 2500, 3000), value = c(0, 0, 0)),
-          tibble::tibble(age = c(2000, 2500, 3000), value = c(25, 36, 49))
+          tibble::tibble(
+            age = base::c(2000, 2500, 3000),
+            value = base::c(4, 9, 16)
+          ),
+          tibble::tibble(
+            age = base::c(2000, 2500, 3000),
+            value = base::c(1, 4, 9)
+          ),
+          tibble::tibble(
+            age = base::c(2000, 2500, 3000),
+            value = base::c(0, 0, 0)
+          ),
+          tibble::tibble(
+            age = base::c(2000, 2500, 3000),
+            value = base::c(25, 36, 49)
+          )
         )
       )
 
     res <-
       prepare_spd_radius_proxy_values(
         data_spd_by_radius = data_spd,
-        radius_km = c(250, 500),
+        radius_km = base::c(250, 500),
         age_min = 2000,
         age_max = 2500,
         age_step = 500
@@ -26,7 +38,7 @@ testthat::test_that(
     testthat::expect_s3_class(res, "data.frame")
     testthat::expect_named(
       res,
-      c(
+      base::c(
         "dataset_id", "age_bp", "proxy", "support", "radius_km", "value",
         "value_transformed", "is_native_layer"
       )
@@ -34,7 +46,7 @@ testthat::test_that(
     testthat::expect_equal(base::nrow(res), 8L)
     testthat::expect_setequal(
       base::unique(dplyr::pull(res, "support")),
-      c("radius_250km", "radius_500km")
+      base::c("radius_250km", "radius_500km")
     )
 
     res_a_250 <-
@@ -47,7 +59,7 @@ testthat::test_that(
 
     testthat::expect_equal(
       dplyr::pull(res_a_250, "value_transformed"),
-      c(2, 3)
+      base::c(2, 3)
     )
 
     res_b <-
@@ -70,7 +82,7 @@ testthat::test_that(
         dplyr::filter(res_b, .data[["support"]] == "radius_500km"),
         "value_transformed"
       ),
-      c(5, 6)
+      base::c(5, 6)
     )
     testthat::expect_true(
       base::all(dplyr::pull(res, "proxy") == "spd")

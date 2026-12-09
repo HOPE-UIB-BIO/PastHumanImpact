@@ -1,32 +1,32 @@
-testthat::test_that("diagnose_human_proxy_unit_columns() matches rebuilt columns", {
+testthat::test_that("diagnose_human_proxy_unit_columns() matches columns", {
   data_units <-
     tibble::tibble(
-      dataset_id = c("a", "b"),
-      data_merge = list(
-        tibble::tibble(age = c(1000, 1500), x__old = c(1, 2)),
-        tibble::tibble(age = c(1000, 1500), x__old = c(NA, 4))
+      dataset_id = base::c("a", "b"),
+      data_merge = base::list(
+        tibble::tibble(age = base::c(1000, 1500), x__old = base::c(1, 2)),
+        tibble::tibble(age = base::c(1000, 1500), x__old = base::c(NA, 4))
       )
     )
 
   data_columns <-
     tibble::tibble(
-      dataset_id = c("a", "a", "b", "b"),
-      age = c(1000, 1500, 1000, 1500),
-      x__new = c(1, 2, NA, 4)
+      dataset_id = base::c("a", "a", "b", "b"),
+      age = base::c(1000, 1500, 1000, 1500),
+      x__new = base::c(1, 2, NA, 4)
     )
 
   res <-
     diagnose_human_proxy_unit_columns(
       data_units = data_units,
       data_proxy_columns = data_columns,
-      column_pairs = c(x__old = "x__new"),
+      column_pairs = base::c(x__old = "x__new"),
       outer_column = "dataset_id"
     )
 
   testthat::expect_s3_class(res, "tbl_df")
   testthat::expect_identical(
-    names(res),
-    c(
+    base::names(res),
+    base::c(
       "existing_column", "rebuilt_column", "n_rows", "n_compared",
       "n_missing_mismatch", "max_abs_difference"
     )
@@ -41,23 +41,23 @@ testthat::test_that("diagnose_human_proxy_unit_columns() reports differences", {
   data_units <-
     tibble::tibble(
       age = 1000,
-      data_merge = list(
-        tibble::tibble(dataset_id = c("a", "b"), x__old = c(1, NA))
+      data_merge = base::list(
+        tibble::tibble(dataset_id = base::c("a", "b"), x__old = base::c(1, NA))
       )
     )
 
   data_columns <-
     tibble::tibble(
-      dataset_id = c("a", "b"),
-      age = c(1000, 1000),
-      x__new = c(1.5, 3)
+      dataset_id = base::c("a", "b"),
+      age = base::c(1000, 1000),
+      x__new = base::c(1.5, 3)
     )
 
   res <-
     diagnose_human_proxy_unit_columns(
       data_units = data_units,
       data_proxy_columns = data_columns,
-      column_pairs = c(x__old = "x__new"),
+      column_pairs = base::c(x__old = "x__new"),
       outer_column = "age"
     )
 
@@ -70,7 +70,7 @@ testthat::test_that("diagnose_human_proxy_unit_columns() checks its inputs", {
   data_units <-
     tibble::tibble(
       dataset_id = "a",
-      data_merge = list(tibble::tibble(age = 1000, x__old = 1))
+      data_merge = base::list(tibble::tibble(age = 1000, x__old = 1))
     )
 
   data_columns <-
@@ -80,7 +80,7 @@ testthat::test_that("diagnose_human_proxy_unit_columns() checks its inputs", {
     diagnose_human_proxy_unit_columns(
       data_units = data_units,
       data_proxy_columns = data_columns,
-      column_pairs = c(x__missing = "x__new"),
+      column_pairs = base::c(x__missing = "x__new"),
       outer_column = "dataset_id"
     ),
     "contract"

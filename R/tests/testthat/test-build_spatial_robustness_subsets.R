@@ -3,16 +3,16 @@ testthat::test_that(
   {
     data_records <-
       tibble::tibble(
-        model_id = c("m1", "m2", "m3", "m4"),
-        region = c("A", "A", "B", "B"),
-        climatezone = c("cold", "warm", "cold", "warm")
+        model_id = base::c("m1", "m2", "m3", "m4"),
+        region = base::c("A", "A", "B", "B"),
+        climatezone = base::c("cold", "warm", "cold", "warm")
       )
 
     data_thinning <-
       tibble::tibble(
-        model_id = c("m1", "m3", "m2", "m4"),
-        distance_km = c(250, 250, 250, 500),
-        repetition = c(1L, 1L, 2L, 1L)
+        model_id = base::c("m1", "m3", "m2", "m4"),
+        distance_km = base::c(250, 250, 250, 500),
+        repetition = base::c(1L, 1L, 2L, 1L)
       )
 
     res <-
@@ -23,7 +23,7 @@ testthat::test_that(
 
     testthat::expect_named(
       res,
-      c(
+      base::c(
         "subset_id", "check", "distance_km", "repetition", "omitted_group",
         "model_id"
       )
@@ -35,7 +35,7 @@ testthat::test_that(
 
     testthat::expect_setequal(
       dplyr::pull(data_counts, "subset_id"),
-      c(
+      base::c(
         "all_records", "thinning__250km__001", "thinning__250km__002",
         "thinning__500km__001", "leave_region_out__A",
         "leave_region_out__B", "leave_climatezone_out__cold",
@@ -47,14 +47,14 @@ testthat::test_that(
         dplyr::filter(res, .data[["subset_id"]] == "all_records"),
         "model_id"
       ),
-      c("m1", "m2", "m3", "m4")
+      base::c("m1", "m2", "m3", "m4")
     )
     testthat::expect_equal(
       dplyr::pull(
         dplyr::filter(res, .data[["subset_id"]] == "leave_region_out__A"),
         "model_id"
       ),
-      c("m3", "m4")
+      base::c("m3", "m4")
     )
     testthat::expect_equal(
       dplyr::pull(
@@ -64,14 +64,14 @@ testthat::test_that(
         ),
         "omitted_group"
       ),
-      c("cold", "cold")
+      base::c("cold", "cold")
     )
     testthat::expect_equal(
       dplyr::pull(
         dplyr::filter(res, .data[["subset_id"]] == "thinning__250km__001"),
         "model_id"
       ),
-      c("m1", "m3")
+      base::c("m1", "m3")
     )
   }
 )

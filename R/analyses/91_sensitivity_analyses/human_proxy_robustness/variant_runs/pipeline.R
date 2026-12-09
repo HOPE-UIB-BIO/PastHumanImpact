@@ -13,7 +13,7 @@
 #----------------------------------------------------------#
 # Refits single-proxy spatial and temporal H1 runs that differ from the main
 #   runs in one setting and compares their decision metrics with the main
-#   runs (issue #353).
+#   runs.
 # Run with:
 #   R/analyses/91_sensitivity_analyses/human_proxy_robustness/00_run.R
 # Sourcing this script only declares targets; it does not execute them.
