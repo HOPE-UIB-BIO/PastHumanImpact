@@ -284,7 +284,7 @@ Follow `.ai/analysis-structure.md` for canonical visualisation-script and output
 
 Follow `.ai/visualisation-style.md` for semantic colours, legends, and the
 final figure review. Follow `.ai/visualisation-geographic-style.md` whenever
-a figure displays continental regions or regions.
+a figure displays continental groups or regions.
 
 Use constants from `R/00_Config_file.R` for figure style and size:
 
