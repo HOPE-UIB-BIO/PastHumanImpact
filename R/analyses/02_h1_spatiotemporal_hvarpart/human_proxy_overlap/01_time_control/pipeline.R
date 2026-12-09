@@ -335,7 +335,10 @@ list(
         file.path(path_tables, stringr::str_c(names(list_tables), ".csv")) |>
         rlang::set_names(names(list_tables))
 
-      save_collinearity_managed_hvarpart_tables(list_tables, vec_paths)
+      save_collinearity_managed_hvarpart_tables(
+        data_tables = list_tables,
+        file_paths = vec_paths
+      )
     },
     format = "file"
   )

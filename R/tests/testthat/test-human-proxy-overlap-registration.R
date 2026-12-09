@@ -12,23 +12,29 @@ testthat::test_that("overlap profiles cover both pairings and scales", {
     )
 
   testthat::expect_equal(base::nrow(data_selected), 4L)
+
   testthat::expect_setequal(
     dplyr::pull(data_selected, "human_proxy"),
     c("spd_kk10", "hyde_3_5_population_kk10")
   )
+
   testthat::expect_setequal(
     dplyr::pull(data_selected, "analytical_unit"),
     c("within_dataset", "time_slice")
   )
+
   testthat::expect_true(
     base::all(dplyr::pull(data_selected, "profile_role") == "sensitivity")
   )
+
   testthat::expect_true(
     base::all(dplyr::pull(data_selected, "age_window") == "common_cohort")
   )
+
   testthat::expect_true(
     base::all(dplyr::pull(data_selected, "proxy_support") == "spd_buffer")
   )
+
   testthat::expect_invisible(validate_analysis_profiles(data_profiles))
 })
 
@@ -54,6 +60,7 @@ testthat::test_that("overlap profiles resolve to existing single-proxy runs", {
     )
 
   testthat::expect_equal(base::nrow(data_specs), 4L)
+
   testthat::expect_true(
     base::all(
       c(
@@ -88,6 +95,7 @@ testthat::test_that("overlap pipelines are registered", {
     )
 
   testthat::expect_equal(base::nrow(data_runs), 4L)
+
   testthat::expect_equal(
     dplyr::pull(data_runs, "store_relative_path"),
     stringr::str_c(
@@ -95,14 +103,17 @@ testthat::test_that("overlap pipelines are registered", {
       dplyr::pull(data_runs, "pipeline_id")
     )
   )
+
   testthat::expect_equal(
     dplyr::pull(data_runs, "script_profile"),
     dplyr::pull(data_runs, "pipeline_id")
   )
+
   testthat::expect_true(
     "h1_human_proxy_overlap_summary" %in%
       dplyr::pull(data_contracts, "pipeline_id")
   )
+
   testthat::expect_invisible(
     withr::with_dir(
       new = here::here(),

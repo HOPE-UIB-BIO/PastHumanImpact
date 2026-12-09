@@ -14,7 +14,9 @@ testthat::test_that("build_bootstrap_row_indices() keeps strata sizes", {
     )
 
   testthat::expect_type(res, "list")
+
   testthat::expect_length(res, 50L)
+
   testthat::expect_true(
     base::all(purrr::map_int(res, base::length) == 9L)
   )
@@ -29,6 +31,7 @@ testthat::test_that("build_bootstrap_row_indices() keeps strata sizes", {
     )
 
   testthat::expect_true(base::all(vec_strata_ok))
+
   testthat::expect_true(
     base::all(purrr::map_lgl(res, ~ 9L %in% .x))
   )
@@ -107,6 +110,7 @@ testthat::test_that("build_bootstrap_row_indices() validates inputs", {
     ),
     regexp = "contract"
   )
+
   testthat::expect_error(
     build_bootstrap_row_indices(
       data_source = data_units,
@@ -114,6 +118,7 @@ testthat::test_that("build_bootstrap_row_indices() validates inputs", {
     ),
     regexp = "contract"
   )
+
   testthat::expect_error(
     build_bootstrap_row_indices(
       data_source = data_units[0, ]

@@ -96,7 +96,7 @@ build_bootstrap_row_indices <- function(
     withr::with_seed(
       seed = seed,
       code = purrr::map(
-        seq_len(n_bootstrap),
+        .x = seq_len(n_bootstrap),
         .f = ~ list_strata_rows |>
           purrr::map(
             .f = ~ {

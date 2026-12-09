@@ -1,6 +1,6 @@
 #' @title Plot the demography and land-use overlap fractions
 #' @description
-#' Show, per continental region and overall, the mean total adjusted R2 of
+#' Show, per continental group and overall, the mean total adjusted R2 of
 #' the overlap models split into four additive parts: variation explained by
 #' demography but not land use, variation shared by both proxies, variation
 #' explained by land use but not demography, and the remaining explained
@@ -21,11 +21,11 @@
 #' names select and order the pairings.
 #' @param analysis_labels
 #' Named character vector of displayed scale names (panel rows).
-#' @param region_labels
+#' @param continental_group_labels
 #' Named character vector of displayed continental-group names; its names
 #' are the `region` values of the data and its order is the drawing order.
 #' Defaults to `region_labeller` from the project configuration.
-#' @param region_all
+#' @param continental_group_overall
 #' Character scalar; the `region` value of the overall summary, drawn first
 #' and labelled "All continental groups".
 #' @return
@@ -57,8 +57,8 @@ plot_human_proxy_overlap_fractions <- function(
     spatial_h1 = "Spatial H1 (among records)",
     temporal_h1 = "Temporal H1 (through time)"
   ),
-  region_labels = region_labeller,
-  region_all = "all"
+  continental_group_labels = region_labeller,
+  continental_group_overall = "all"
 ) {
   vec_required <-
     c(
@@ -82,9 +82,9 @@ plot_human_proxy_overlap_fractions <- function(
     !is.null(names(pairing_labels)),
     is.character(analysis_labels),
     !is.null(names(analysis_labels)),
-    is.character(region_labels),
-    !is.null(names(region_labels)),
-    assertthat::is.string(region_all),
+    is.character(continental_group_labels),
+    !is.null(names(continental_group_labels)),
+    assertthat::is.string(continental_group_overall),
     msg = "The overlap-fraction plot inputs do not satisfy the specification."
   )
 
@@ -136,18 +136,20 @@ plot_human_proxy_overlap_fractions <- function(
     tidyr::pivot_wider(names_from = "quantity", values_from = "mean")
 
   vec_groups_present <-
-    setdiff(unique(dplyr::pull(data_wide, "region")), region_all)
+    setdiff(unique(dplyr::pull(data_wide, "region")), continental_group_overall)
 
   assertthat::assert_that(
-    all(vec_groups_present %in% names(region_labels)),
+    all(vec_groups_present %in% names(continental_group_labels)),
     msg = "The overlap-fraction plot has continental groups without a label."
   )
 
   # Continental groups follow the configured order, not the alphabet.
-  vec_region_labels <-
+  vec_continental_group_labels <-
     c(
-      rlang::set_names("All continental groups", region_all),
-      region_labels[names(region_labels) %in% vec_groups_present]
+      rlang::set_names("All continental groups", continental_group_overall),
+      continental_group_labels[
+        names(continental_group_labels) %in% vec_groups_present
+      ]
     )
 
   data_parts <-
@@ -160,8 +162,8 @@ plot_human_proxy_overlap_fractions <- function(
         .data[["human_common"]],
       other_explained = .data[["total_fraction"]] - .data[["human_joint"]],
       region_label = factor(
-        unname(vec_region_labels[.data[["region"]]]),
-        levels = unname(vec_region_labels)
+        unname(vec_continental_group_labels[.data[["region"]]]),
+        levels = unname(vec_continental_group_labels)
       ),
       analysis_label = factor(
         unname(analysis_labels[.data[["analysis"]]]),

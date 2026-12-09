@@ -1,10 +1,10 @@
 #' @title Fit one spatially controlled demography and land-use overlap model
 #' @description
-#' Fit the overlap model of one region-by-age unit (temporal H1):
+#' Fit the overlap model of one continental-group-by-age unit (temporal H1):
 #' demography, land use, and climate as separate focal groups, with dbMEMs
 #' selected conditional on all three groups as the structural control.
 #' @param data_group
-#' One region-by-age data frame with one row per record.
+#' One continental-group-by-age data frame with one row per record.
 #' @param response_vars
 #' Character vector of response columns.
 #' @param predictor_vars
@@ -88,8 +88,11 @@ fit_human_overlap_slice_model <- function(
   list_active <-
     predictor_vars[c("demography", "land_use", "climate")] |>
     purrr::map(
-      .f = ~ .x |>
+      .f = ~ {
+        vec_group_predictors <- .x
+
         purrr::keep(
+          .x = vec_group_predictors,
           .p = ~ {
             vec_values <-
               data_group[[.x]]
@@ -101,6 +104,7 @@ fit_human_overlap_slice_model <- function(
               dplyr::n_distinct(vec_finite) > 1L
           }
         )
+      }
     )
 
   if (

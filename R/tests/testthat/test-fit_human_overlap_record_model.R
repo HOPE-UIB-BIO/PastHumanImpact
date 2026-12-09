@@ -22,9 +22,13 @@ testthat::test_that("fit_human_overlap_record_model() fits a valid record", {
       "overlap_hvarpart", "total_adjusted_r_squared"
     )
   )
+
   testthat::expect_identical(res[["status"]], "estimated")
+
   testthat::expect_equal(res[["n_samples"]], 13L)
+
   testthat::expect_equal(res[["design_rank"]], 6L)
+
   testthat::expect_equal(res[["residual_df"]], 7L)
 
   data_fractions <-
@@ -38,12 +42,14 @@ testthat::test_that("fit_human_overlap_record_model() fits a valid record", {
     )
 
   testthat::expect_equal(base::nrow(data_fractions), 15L)
+
   testthat::expect_setequal(
     data_fractions |>
       dplyr::filter(.data[["n_groups"]] == 1L) |>
       dplyr::pull("groups"),
     c("demography", "land_use", "climate", "time")
   )
+
   testthat::expect_equal(
     base::sum(dplyr::pull(data_fractions, "fraction")),
     res[["total_adjusted_r_squared"]],
@@ -69,7 +75,9 @@ testthat::test_that("fit_human_overlap_record_model() flags collinearity", {
     )
 
   testthat::expect_identical(res[["status"]], "rank_deficient")
+
   testthat::expect_null(res[["overlap_hvarpart"]])
+
   testthat::expect_true(base::is.na(res[["total_adjusted_r_squared"]]))
 })
 
@@ -104,7 +112,9 @@ testthat::test_that("fit_human_overlap_record_model() applies the df minimum", {
     )
 
   testthat::expect_identical(res_five[["status"]], "insufficient_residual_df")
+
   testthat::expect_equal(res_five[["residual_df"]], 4L)
+
   testthat::expect_identical(res_four[["status"]], "estimated")
 })
 
@@ -126,6 +136,7 @@ testthat::test_that("fit_human_overlap_record_model() needs both proxies", {
     )
 
   testthat::expect_identical(res[["status"]], "missing_predictor_group")
+
   testthat::expect_null(res[["overlap_hvarpart"]])
 })
 
@@ -154,6 +165,7 @@ testthat::test_that("fit_human_overlap_record_model() checks ages", {
     )[["status"]],
     "repeated_ages"
   )
+
   testthat::expect_identical(
     fit_human_overlap_record_model(
       data_dataset = data_short,
@@ -178,6 +190,7 @@ testthat::test_that("fit_human_overlap_record_model() validates groups", {
     ),
     regexp = "contract"
   )
+
   testthat::expect_error(
     fit_human_overlap_record_model(
       data_dataset = "not a data frame",

@@ -2,7 +2,7 @@
 #' @description
 #' Compute the Pearson correlation between a demography proxy and a
 #' land-use proxy within each analytical unit (over the ages of a record or
-#' over the records of a region-by-age unit).
+#' over the records of a continental-group-by-age unit).
 #' @param data_units
 #' Data frame with the unit identifier columns and a list column of unit
 #' data.
@@ -84,7 +84,10 @@ compute_human_proxy_within_unit_correlation <- function(
           if (
             isTRUE(flag_estimable)
           ) {
-            stats::cor(vec_demography[flag_pair], vec_land_use[flag_pair])
+            stats::cor(
+              x = vec_demography[flag_pair],
+              y = vec_land_use[flag_pair]
+            )
           } else {
             NA_real_
           }

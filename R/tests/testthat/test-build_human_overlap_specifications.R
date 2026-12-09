@@ -43,23 +43,29 @@ testthat::test_that("build_human_overlap_specifications() resolves pairings", {
       "age_max_bp", "demography_profile_id", "land_use_profile_id"
     )
   )
+
   testthat::expect_equal(base::nrow(res), 2L)
+
   testthat::expect_identical(
     dplyr::pull(res, "demography_column"),
     c("spd__spd_buffer", "hyde_3_5_population__spd_buffer")
   )
+
   testthat::expect_identical(
     dplyr::pull(res, "land_use_column"),
     c("kk10__spd_buffer", "kk10__spd_buffer")
   )
+
   testthat::expect_identical(
     dplyr::pull(res, "demography_profile_id"),
     c("single_spd", "slice_hyde")
   )
+
   testthat::expect_identical(
     dplyr::pull(res, "land_use_profile_id"),
     c("single_kk10", "slice_kk10")
   )
+
   testthat::expect_identical(
     dplyr::pull(res, "window_id"),
     c("cc_2000_8000", "cc_2000_8000")

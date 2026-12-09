@@ -46,31 +46,46 @@ testthat::test_that("classify_human_overlap_fractions() maps four groups", {
       "human_common", "overlap_share"
     )
   )
+
   testthat::expect_equal(base::nrow(res), 1L)
+
   testthat::expect_true(dplyr::pull(res, "has_structure"))
+
   testthat::expect_equal(dplyr::pull(res, "n_fractions"), 15L)
+
   testthat::expect_equal(dplyr::pull(res, "demography_unique"), 0.01)
+
   testthat::expect_equal(dplyr::pull(res, "land_use_unique"), 0.02)
+
   testthat::expect_equal(dplyr::pull(res, "demography_land_use"), 0.20)
+
   testthat::expect_equal(dplyr::pull(res, "demography_climate"), 0.03)
+
   testthat::expect_equal(dplyr::pull(res, "land_use_climate"), -0.02)
+
   testthat::expect_equal(
     dplyr::pull(res, "demography_land_use_climate"),
     0.04
   )
+
   testthat::expect_equal(
     dplyr::pull(res, "human_structure"),
     0.004 + 0.006 + 0.008 + 0.001 + 0.002 + 0.009,
     tolerance = 1e-12
   )
+
   testthat::expect_equal(dplyr::pull(res, "climate_unique"), 0.10)
+
   testthat::expect_equal(dplyr::pull(res, "climate_structure"), 0.07)
+
   testthat::expect_equal(dplyr::pull(res, "structure_unique"), 0.05)
+
   testthat::expect_equal(
     dplyr::pull(res, "demography_marginal"),
     0.01 + 0.20 + 0.03 + 0.004 + 0.04 + 0.008 + 0.001 + 0.009,
     tolerance = 1e-12
   )
+
   testthat::expect_equal(
     dplyr::pull(res, "human_common"),
     0.20 + 0.04 + 0.008 + 0.009,
@@ -85,6 +100,7 @@ testthat::test_that("classify_human_overlap_fractions() maps four groups", {
     value_joint,
     tolerance = 1e-12
   )
+
   testthat::expect_equal(
     dplyr::pull(res, "overlap_share"),
     (0.20 + 0.04 + 0.008 + 0.009) / value_joint,
@@ -127,9 +143,13 @@ testthat::test_that("classify_human_overlap_fractions() fills absent groups", {
     )
 
   testthat::expect_false(dplyr::pull(res, "has_structure"))
+
   testthat::expect_equal(dplyr::pull(res, "human_structure"), 0)
+
   testthat::expect_equal(dplyr::pull(res, "structure_unique"), 0)
+
   testthat::expect_equal(dplyr::pull(res, "climate_structure"), 0)
+
   testthat::expect_equal(dplyr::pull(res, "n_fractions"), 7L)
 })
 
@@ -154,6 +174,7 @@ testthat::test_that("classify_human_overlap_fractions() sets undefined share", {
     )
 
   testthat::expect_true(dplyr::pull(res, "human_joint") < 0)
+
   testthat::expect_true(base::is.na(dplyr::pull(res, "overlap_share")))
 })
 
@@ -174,6 +195,7 @@ testthat::test_that("classify_human_overlap_fractions() rejects bad input", {
     ),
     regexp = "unknown"
   )
+
   testthat::expect_error(
     classify_human_overlap_fractions(
       data_commonality = dplyr::select(data_unknown, -"fraction"),
@@ -201,5 +223,6 @@ testthat::test_that("classify_human_overlap_fractions() keeps zero rows", {
     )
 
   testthat::expect_equal(base::nrow(res), 0L)
+
   testthat::expect_true("overlap_share" %in% base::colnames(res))
 })

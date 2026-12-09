@@ -19,6 +19,7 @@ testthat::test_that("fit_human_overlap_hvarpart() fractions sum to R2", {
     res,
     c("overlap_hvarpart", "total_adjusted_r_squared", "predictor_groups")
   )
+
   testthat::expect_identical(
     res[["predictor_groups"]],
     c("demography", "land_use", "climate")
@@ -35,6 +36,7 @@ testthat::test_that("fit_human_overlap_hvarpart() fractions sum to R2", {
     )
 
   testthat::expect_equal(base::nrow(data_fractions), 7L)
+
   testthat::expect_equal(
     base::sum(dplyr::pull(data_fractions, "fraction")),
     res[["total_adjusted_r_squared"]],
@@ -97,7 +99,9 @@ testthat::test_that("fit_human_overlap_hvarpart() handles exact collinearity", {
     dplyr::pull("fraction")
 
   testthat::expect_length(vec_unique, 2L)
+
   testthat::expect_true(base::all(base::abs(vec_unique) <= 1e-4))
+
   testthat::expect_true(value_common > 0.01)
 })
 
@@ -152,6 +156,7 @@ testthat::test_that("fit_human_overlap_hvarpart() validates inputs", {
     ),
     regexp = "contract"
   )
+
   testthat::expect_error(
     fit_human_overlap_hvarpart(
       data_source = data_fit,
@@ -163,6 +168,7 @@ testthat::test_that("fit_human_overlap_hvarpart() validates inputs", {
     ),
     regexp = "contract"
   )
+
   testthat::expect_error(
     fit_human_overlap_hvarpart(
       data_source = data_fit,
@@ -171,6 +177,7 @@ testthat::test_that("fit_human_overlap_hvarpart() validates inputs", {
     ),
     regexp = "contract"
   )
+
   testthat::expect_error(
     fit_human_overlap_hvarpart(
       data_source = data_fit,

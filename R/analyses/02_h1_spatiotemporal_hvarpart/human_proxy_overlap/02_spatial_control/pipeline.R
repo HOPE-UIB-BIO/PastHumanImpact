@@ -4,8 +4,8 @@
 #                     GlobalHumanImpact
 #
 #      Demography and land-use overlap in temporal H1: one
-#      spatially controlled HVarPart model per region and
-#      age with the two proxies as separate groups
+#      spatially controlled HVarPart model per continental
+#      group and age with the two proxies as separate groups
 #
 #                   O. Mottl, V.A. Felde
 #                         2026
@@ -156,8 +156,9 @@ list(
       )
     }
   ),
-  # Why: Name the region-by-age unit set of this profile: the common cohort
-  #   for the common window, all records for the native window.
+  # Why: Name the continental-group-by-age unit set of this profile: the
+  #   common cohort for the common window, all records for the native
+  #   window.
   targets::tar_target(
     name = "h1_overlap_slice_set",
     command = dplyr::if_else(
@@ -167,7 +168,7 @@ list(
       h1_overlap_config[["native_slice_set"]]
     )
   ),
-  # Why: Import the region-by-age units of this profile's window.
+  # Why: Import the continental-group-by-age units of this profile's window.
   targets::tar_target(
     name = "data_h1_overlap_units",
     command = {
@@ -364,7 +365,10 @@ list(
         file.path(path_tables, stringr::str_c(names(list_tables), ".csv")) |>
         rlang::set_names(names(list_tables))
 
-      save_collinearity_managed_hvarpart_tables(list_tables, vec_paths)
+      save_collinearity_managed_hvarpart_tables(
+        data_tables = list_tables,
+        file_paths = vec_paths
+      )
     },
     format = "file"
   )

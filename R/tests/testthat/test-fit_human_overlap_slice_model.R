@@ -24,11 +24,14 @@ testthat::test_that("fit_human_overlap_slice_model() fits an estimable unit", {
       "total_adjusted_r_squared"
     )
   )
+
   testthat::expect_true(
     res[["status"]] %in%
       c("spatial_model_estimated", "no_spatial_terms_selected")
   )
+
   testthat::expect_equal(res[["n_samples"]], 40L)
+
   testthat::expect_equal(
     res[["n_selected_dbmem"]],
     base::length(res[["selected_dbmem"]])
@@ -51,6 +54,7 @@ testthat::test_that("fit_human_overlap_slice_model() fits an estimable unit", {
     base::nrow(data_fractions),
     2L^n_groups_expected - 1L
   )
+
   testthat::expect_equal(
     base::sum(dplyr::pull(data_fractions, "fraction")),
     res[["total_adjusted_r_squared"]],
@@ -81,7 +85,9 @@ testthat::test_that("fit_human_overlap_slice_model() uses selected dbMEMs", {
     )
 
   testthat::expect_identical(res[["status"]], "spatial_model_estimated")
+
   testthat::expect_true(res[["n_selected_dbmem"]] > 0L)
+
   testthat::expect_true(
     base::all(stringr::str_detect(res[["selected_dbmem"]], "^dbmem_"))
   )
@@ -133,7 +139,9 @@ testthat::test_that("fit_human_overlap_slice_model() reports unfit units", {
     )
 
   testthat::expect_identical(res_linear[["status"]], "rank_deficient")
+
   testthat::expect_null(res_linear[["overlap_hvarpart"]])
+
   testthat::expect_identical(
     fit_human_overlap_slice_model(
       data_group = data_small,
@@ -159,6 +167,7 @@ testthat::test_that("fit_human_overlap_slice_model() validates inputs", {
     ),
     regexp = "contract"
   )
+
   testthat::expect_error(
     fit_human_overlap_slice_model(
       data_group = dplyr::select(data_unit, -"long"),

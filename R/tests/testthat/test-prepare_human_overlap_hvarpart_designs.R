@@ -40,10 +40,12 @@ testthat::test_that("prepare_human_overlap_hvarpart_designs() builds designs", {
       "selection_audit"
     )
   )
+
   testthat::expect_identical(
     dplyr::pull(res, "selection_status"),
     c("eligible_for_design_check", "missing_human_predictor")
   )
+
   testthat::expect_identical(
     dplyr::pull(res, "predictor_vars")[[1]],
     list(
@@ -52,10 +54,12 @@ testthat::test_that("prepare_human_overlap_hvarpart_designs() builds designs", {
       climate = c("clim_a", "clim_b")
     )
   )
+
   testthat::expect_identical(
     dplyr::pull(res, "climate_set"),
     c("clim_a+clim_b", "clim_a")
   )
+
   testthat::expect_identical(
     dplyr::pull(res, "n_rows_without_human"),
     c(0L, 0L)
@@ -118,14 +122,17 @@ testthat::test_that("prepare_human_overlap_hvarpart_designs() drops rows", {
     )
 
   testthat::expect_equal(dplyr::pull(res_dropped, "n_rows_without_human"), 2L)
+
   testthat::expect_equal(
     base::nrow(dplyr::pull(res_dropped, "data_merge")[[1]]),
     10L
   )
+
   testthat::expect_identical(
     dplyr::pull(res_dropped, "selection_status"),
     "eligible_for_design_check"
   )
+
   testthat::expect_identical(
     dplyr::pull(res_kept, "selection_status"),
     "missing_human_predictor"
@@ -167,6 +174,7 @@ testthat::test_that("prepare_human_overlap_hvarpart_designs() flags climate", {
     dplyr::pull(res, "selection_status"),
     c("climate_selection_error", "missing_climate_predictor")
   )
+
   testthat::expect_identical(
     dplyr::pull(res, "selection_error")[1],
     "collinear failed"
@@ -202,6 +210,7 @@ testthat::test_that("prepare_human_overlap_hvarpart_designs() validates", {
     ),
     regexp = "contract"
   )
+
   testthat::expect_error(
     prepare_human_overlap_hvarpart_designs(
       data_units = data_units,
@@ -212,6 +221,7 @@ testthat::test_that("prepare_human_overlap_hvarpart_designs() validates", {
     ),
     regexp = "climate selection"
   )
+
   testthat::expect_error(
     prepare_human_overlap_hvarpart_designs(
       data_units = data_units,

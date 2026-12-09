@@ -87,7 +87,7 @@ fit_human_overlap_models <- function(
         if (
           selection_status != "eligible_for_design_check"
         ) {
-          return(
+          res_skipped <-
             list(
               result = list(
                 status = selection_status,
@@ -95,7 +95,8 @@ fit_human_overlap_models <- function(
               ),
               error_message = NA_character_
             )
-          )
+
+          return(res_skipped)
         }
 
         list_seed <-
@@ -120,7 +121,7 @@ fit_human_overlap_models <- function(
         if (
           !is.null(fitted[["error"]])
         ) {
-          return(
+          res_failed <-
             list(
               result = list(
                 status = "model_error",
@@ -128,7 +129,8 @@ fit_human_overlap_models <- function(
               ),
               error_message = conditionMessage(fitted[["error"]])
             )
-          )
+
+          return(res_failed)
         }
 
         list(

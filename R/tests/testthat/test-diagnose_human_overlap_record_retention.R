@@ -35,6 +35,7 @@ testthat::test_that("diagnose_human_overlap_record_retention() classifies", {
     )
 
   testthat::expect_named(res, c("records", "summary"))
+
   testthat::expect_named(
     res[["records"]],
     c(
@@ -43,6 +44,7 @@ testthat::test_that("diagnose_human_overlap_record_retention() classifies", {
       "is_estimable_both_single", "retention_class"
     )
   )
+
   testthat::expect_identical(
     dplyr::pull(res[["records"]], "retention_class"),
     c(
@@ -51,6 +53,7 @@ testthat::test_that("diagnose_human_overlap_record_retention() classifies", {
       "not_estimable_in_both_single_proxy_runs"
     )
   )
+
   testthat::expect_true(
     base::is.na(dplyr::pull(res[["records"]], "land_use_status")[3])
   )
@@ -60,6 +63,7 @@ testthat::test_that("diagnose_human_overlap_record_retention() classifies", {
     dplyr::filter(.data[["region"]] == "all")
 
   testthat::expect_equal(base::sum(dplyr::pull(data_all, "n_records")), 4L)
+
   testthat::expect_equal(
     res[["summary"]] |>
       dplyr::filter(
@@ -80,6 +84,7 @@ testthat::test_that("diagnose_human_overlap_record_retention() validates", {
     ),
     regexp = "contract"
   )
+
   testthat::expect_error(
     diagnose_human_overlap_record_retention(
       data_overlap_status = tibble::tibble(

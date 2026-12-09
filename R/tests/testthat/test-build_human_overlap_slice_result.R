@@ -13,9 +13,13 @@ testthat::test_that("build_human_overlap_slice_result() builds unfit units", {
       "total_adjusted_r_squared"
     )
   )
+
   testthat::expect_identical(res[["n_samples"]], 40L)
+
   testthat::expect_identical(res[["n_selected_dbmem"]], 0L)
+
   testthat::expect_null(res[["overlap_hvarpart"]])
+
   testthat::expect_identical(res[["total_adjusted_r_squared"]], NA_real_)
 })
 
@@ -37,11 +41,14 @@ testthat::test_that("build_human_overlap_slice_result() keeps a fit", {
     )
 
   testthat::expect_identical(res[["n_selected_dbmem"]], 2L)
+
   testthat::expect_identical(res[["design_rank"]], 5L)
+
   testthat::expect_identical(
     res[["overlap_hvarpart"]],
     list(varhp_output = "fitted")
   )
+
   testthat::expect_equal(res[["total_adjusted_r_squared"]], 0.4)
 })
 
@@ -53,6 +60,7 @@ testthat::test_that("build_human_overlap_slice_result() validates inputs", {
     ),
     regexp = "contract"
   )
+
   testthat::expect_error(
     build_human_overlap_slice_result(
       status = "a",

@@ -33,8 +33,11 @@ testthat::test_that("fit_human_overlap_models() fits eligible designs", {
     )
 
   testthat::expect_equal(base::nrow(res), 2L)
+
   testthat::expect_false("data_merge" %in% base::colnames(res))
+
   testthat::expect_false("selection_audit" %in% base::colnames(res))
+
   testthat::expect_true(
     base::all(
       c(
@@ -45,20 +48,25 @@ testthat::test_that("fit_human_overlap_models() fits eligible designs", {
         base::colnames(res)
     )
   )
+
   testthat::expect_identical(
     dplyr::pull(res, "status"),
     c("estimated", "missing_human_predictor")
   )
+
   testthat::expect_identical(
     dplyr::pull(res, "n_samples"),
     c(13L, 5L)
   )
+
   testthat::expect_true(
     base::is.finite(dplyr::pull(res, "total_adjusted_r_squared")[1])
   )
+
   testthat::expect_true(
     base::is.na(dplyr::pull(res, "n_selected_dbmem")[1])
   )
+
   testthat::expect_true(
     base::all(base::is.na(dplyr::pull(res, "error_message")))
   )
@@ -73,8 +81,12 @@ testthat::test_that("fit_human_overlap_models() catches fitter errors", {
       predictor_vars = base::list(list(demography = "x"))
     )
 
-  fitter_failing <- function(data_unit, response_vars, predictor_vars) {
-    stop("synthetic failure")
+  fitter_failing <- function(
+    data_unit,
+    response_vars,
+    predictor_vars
+  ) {
+    cli::cli_abort("synthetic failure")
   }
 
   res <-
@@ -86,6 +98,7 @@ testthat::test_that("fit_human_overlap_models() catches fitter errors", {
     )
 
   testthat::expect_identical(dplyr::pull(res, "status"), "model_error")
+
   testthat::expect_match(
     dplyr::pull(res, "error_message"),
     "synthetic failure"
@@ -130,8 +143,11 @@ testthat::test_that("fit_human_overlap_models() passes seeds and arguments", {
     )
 
   testthat::expect_identical(dplyr::pull(res, "residual_df"), c(101L, 102L))
+
   testthat::expect_identical(dplyr::pull(res, "design_rank"), c(7L, 7L))
+
   testthat::expect_identical(dplyr::pull(res, "n_samples"), c(3L, 4L))
+
   testthat::expect_true(
     base::all(base::is.na(dplyr::pull(res, "total_adjusted_r_squared")))
   )
@@ -155,6 +171,7 @@ testthat::test_that("fit_human_overlap_models() validates inputs", {
     ),
     regexp = "contract"
   )
+
   testthat::expect_error(
     fit_human_overlap_models(
       data_designs = data_designs,
@@ -184,5 +201,6 @@ testthat::test_that("fit_human_overlap_models() keeps zero-row designs", {
     )
 
   testthat::expect_equal(base::nrow(res), 0L)
+
   testthat::expect_true("status" %in% base::colnames(res))
 })

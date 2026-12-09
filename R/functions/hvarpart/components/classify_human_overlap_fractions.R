@@ -179,7 +179,7 @@ classify_human_overlap_fractions <- function(
     data_summary |>
     dplyr::left_join(
       data_categories_complete,
-      by = id_columns,
+      by = dplyr::join_by(!!!rlang::syms(id_columns)),
       relationship = "one-to-one"
     ) |>
     dplyr::mutate(

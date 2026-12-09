@@ -59,6 +59,7 @@ testthat::test_that(
       base::length(base::unique(dplyr::pull(data_bars, "fill"))),
       4L
     )
+
     testthat::expect_true(
       palette_predictors[["human"]] %in% dplyr::pull(data_bars, "fill")
     )
@@ -77,6 +78,7 @@ testthat::test_that(
     testthat::expect_true(
       base::all(dplyr::pull(data_plot, "record_set") == "main_shared")
     )
+
     testthat::expect_equal(
       data_plot |>
         dplyr::filter(
@@ -101,6 +103,7 @@ testthat::test_that(
       plot_human_proxy_overlap_fractions(data_summary = data_summary),
       "overlap-fraction plot"
     )
+
     testthat::expect_error(
       plot_human_proxy_overlap_fractions(
         data_summary = build_overlap_summary_fixture(),

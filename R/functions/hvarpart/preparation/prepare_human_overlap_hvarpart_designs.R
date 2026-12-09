@@ -22,7 +22,7 @@
 #' @param drop_rows_without_human
 #' Logical. If `TRUE`, rows missing either proxy are removed from a unit
 #' before the proxies are checked (records without a proxy value in a
-#' region-by-age unit). If `FALSE` (default), rows are kept.
+#' continental-group-by-age unit). If `FALSE` (default), rows are kept.
 #' @param max_cor
 #' Maximum absolute within-group correlation passed to
 #' `select_local_hvarpart_predictor_group()`.
@@ -103,7 +103,7 @@ prepare_human_overlap_hvarpart_designs <- function(
           climate_audit = "selection_audit"
         ) |>
         dplyr::mutate(.has_climate = TRUE),
-      by = unit_columns,
+      by = dplyr::join_by(!!!rlang::syms(unit_columns)),
       relationship = "one-to-one"
     )
 

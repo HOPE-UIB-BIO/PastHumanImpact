@@ -18,13 +18,17 @@ testthat::test_that("compute_human_proxy_within_unit_correlation() works", {
     )
 
   testthat::expect_named(res, c("dataset_id", "n_pairs", "correlation"))
+
   testthat::expect_identical(dplyr::pull(res, "n_pairs"), c(4L, 4L, 2L))
+
   testthat::expect_equal(
     dplyr::pull(res, "correlation")[1],
     stats::cor(c(1, 2, 3, 4), c(2, 4, 6, 8.5)),
     tolerance = 1e-12
   )
+
   testthat::expect_true(base::is.na(dplyr::pull(res, "correlation")[2]))
+
   testthat::expect_true(base::is.na(dplyr::pull(res, "correlation")[3]))
 })
 
@@ -44,6 +48,7 @@ testthat::test_that("compute_human_proxy_within_unit_correlation() validates", {
     ),
     regexp = "proxy column"
   )
+
   testthat::expect_error(
     compute_human_proxy_within_unit_correlation(
       data_units = data_units,
@@ -71,5 +76,6 @@ testthat::test_that("compute_human_proxy_within_unit_correlation() empty", {
     )
 
   testthat::expect_equal(base::nrow(res), 0L)
+
   testthat::expect_named(res, c("dataset_id", "n_pairs", "correlation"))
 })

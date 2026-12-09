@@ -1,7 +1,7 @@
 #' @title Build the result of one spatially controlled overlap model
 #' @description
 #' Assemble the list returned by `fit_human_overlap_slice_model()` for one
-#' region-by-age unit, whether or not the model was fitted.
+#' continental-group-by-age unit, whether or not the model was fitted.
 #' @param status
 #' Fit status of the unit.
 #' @param n_samples
