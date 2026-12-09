@@ -1,0 +1,11 @@
+unit_level,design_variant,n_units,n_same_climate
+record,climate_principal_components,4959,0
+record,proxy_rank_within_unit,4959,4959
+record,proxy_log_half_min_positive,4959,4959
+record,proxy_log_hyde_fixed_floor,2435,2435
+record,hyde_layer_ages,3786,2736
+slice,climate_principal_components,180,0
+slice,proxy_rank_within_unit,180,180
+slice,proxy_log_half_min_positive,180,180
+slice,proxy_log_hyde_fixed_floor,180,180
+slice,hyde_layer_ages,100,100
