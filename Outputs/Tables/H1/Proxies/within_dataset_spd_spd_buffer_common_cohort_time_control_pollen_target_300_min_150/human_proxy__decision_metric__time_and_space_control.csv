@@ -1,0 +1,4 @@
+profile_id,analysis,human_proxy,proxy_support,age_window,window_id,profile,adjusted_balance,lwr_95,upr_95,n_records,n_human_dominant,n_bootstrap,n_failed_replicates,fit_status,error_message
+within_dataset_spd_spd_buffer_common_cohort_time_control_pollen_target_300_min_150,spatial_h1,spd,spd_buffer,common_cohort,common_cohort_2000_8000,zero_truncated,-0.3038064360251653,-0.33389103533642095,-0.2736914884740964,977,299,1999,0,estimated,
+within_dataset_spd_spd_buffer_common_cohort_time_control_pollen_target_300_min_150,spatial_h1,spd,spd_buffer,common_cohort,common_cohort_2000_8000,signed,-0.0830516107589321,-0.09165350852865906,-0.0742978384392503,977,299,1999,0,estimated,
+within_dataset_spd_spd_buffer_common_cohort_time_control_pollen_target_300_min_150,spatial_h1,spd,spd_buffer,common_cohort,common_cohort_2000_8000,exclude_negative,-0.26460929811507133,-0.2934031696225697,-0.2375329454065218,759,228,1999,0,estimated,

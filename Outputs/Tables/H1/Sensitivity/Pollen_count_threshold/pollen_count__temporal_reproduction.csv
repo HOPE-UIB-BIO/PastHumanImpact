@@ -1,0 +1,2 @@
+pollen_count_filter_id,n_rows_refit,n_rows_run,n_rows_unmatched,max_abs_difference,n_units_climate_compared,n_units_climate_identical,is_reproduced
+target_300_min_150,195,195,0,0,65,65,TRUE

@@ -1,0 +1,7 @@
+analysis,record_set,target_150_min_25,target_300_min_150,all_cells_same_class
+spatial_h1,all_records,climate,climate,TRUE
+spatial_h1,all_records_without_percentage_only,,climate,TRUE
+spatial_h1,shared_records,climate,climate,TRUE
+temporal_h1,all_records,climate,climate,TRUE
+temporal_h1,all_records_without_percentage_only,,climate,TRUE
+temporal_h1,shared_records,climate,climate,TRUE

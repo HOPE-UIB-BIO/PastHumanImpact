@@ -1,0 +1,37 @@
+record_set,pollen_count_filter_id,region,n_records
+common_cohort,both,Asia,103
+common_cohort,both,Europe,365
+common_cohort,both,Latin America,58
+common_cohort,both,North America,475
+common_cohort,both,Oceania,31
+common_cohort,both,total,1032
+common_cohort,target_150_min_25,Asia,110
+common_cohort,target_150_min_25,Europe,396
+common_cohort,target_150_min_25,Latin America,79
+common_cohort,target_150_min_25,North America,550
+common_cohort,target_150_min_25,Oceania,38
+common_cohort,target_150_min_25,total,1173
+common_cohort,target_300_min_150,Asia,103
+common_cohort,target_300_min_150,Europe,365
+common_cohort,target_300_min_150,Latin America,58
+common_cohort,target_300_min_150,North America,475
+common_cohort,target_300_min_150,Oceania,31
+common_cohort,target_300_min_150,total,1032
+spatial_estimable,both,Asia,91
+spatial_estimable,both,Europe,345
+spatial_estimable,both,Latin America,51
+spatial_estimable,both,North America,462
+spatial_estimable,both,Oceania,27
+spatial_estimable,both,total,976
+spatial_estimable,target_150_min_25,Asia,98
+spatial_estimable,target_150_min_25,Europe,375
+spatial_estimable,target_150_min_25,Latin America,71
+spatial_estimable,target_150_min_25,North America,537
+spatial_estimable,target_150_min_25,Oceania,34
+spatial_estimable,target_150_min_25,total,1115
+spatial_estimable,target_300_min_150,Asia,91
+spatial_estimable,target_300_min_150,Europe,346
+spatial_estimable,target_300_min_150,Latin America,51
+spatial_estimable,target_300_min_150,North America,462
+spatial_estimable,target_300_min_150,Oceania,27
+spatial_estimable,target_300_min_150,total,977

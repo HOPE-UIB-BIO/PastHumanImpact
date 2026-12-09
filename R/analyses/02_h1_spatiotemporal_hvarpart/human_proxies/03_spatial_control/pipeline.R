@@ -14,6 +14,8 @@
 # Defines one single-proxy temporal H1 run.
 # Run with:
 #   R/analyses/02_h1_spatiotemporal_hvarpart/human_proxies/00_run.R
+#   or, for the stricter pollen-count filter,
+#   R/analyses/91_sensitivity_analyses/pollen_count_threshold/00_run.R
 # Sourcing this script only declares targets; it does not execute them.
 # One script serves every time-slice profile with configuration reference
 #   human_proxy_h1. The profile is declared per store in the script_profile
@@ -57,10 +59,26 @@ path_tables_root <-
 path_tables <-
   file.path(path_tables_root, profile_id_h1_proxy)
 
+# The inputs store follows the profile's configuration reference: the
+#   canonical profiles read analyses_h1/human_proxy_inputs, a pollen-count
+#   sensitivity profile reads the inputs built under its pollen-count filter.
 store_inputs <-
   resolve_pipeline_store_path(
     data_storage_path = data_storage_path,
-    store_relative_path = "analyses_h1/human_proxy_inputs"
+    store_relative_path = resolve_human_proxy_h1_inputs_store(
+      profile_id = profile_id_h1_proxy,
+      data_profiles = load_analysis_profiles(
+        here::here("R", "analyses", "00_profiles", "analysis_profiles.csv")
+      ),
+      data_filters = load_pollen_count_filters(
+        here::here("R", "analyses", "00_profiles", "pollen_count_filters.csv")
+      ),
+      data_contracts = data_pipeline_contracts,
+      script_inputs = stringr::str_c(
+        "R/analyses/02_h1_spatiotemporal_hvarpart/human_proxies/01_inputs/",
+        "pipeline.R"
+      )
+    )
   )
 
 runner_inputs <-

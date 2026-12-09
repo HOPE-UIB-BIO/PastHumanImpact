@@ -13,6 +13,8 @@
 # Defines the matched 250 km and 500 km SPD target graph.
 # Run with:
 #   R/analyses/01_data_preparation/00_run.R
+#   or, for the stricter pollen-count filter,
+#   R/analyses/91_sensitivity_analyses/pollen_count_threshold/00_run.R
 # Sourcing this script only declares targets; it does not execute them.
 
 #----------------------------------------------------------#

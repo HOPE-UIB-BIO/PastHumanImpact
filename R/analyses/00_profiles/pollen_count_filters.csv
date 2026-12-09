@@ -1,0 +1,3 @@
+pollen_count_filter_id,min_n_grains,target_n_grains,percentage_samples,maximum_age_extrapolation,min_n_levels,filter_role,h1_configuration_reference,h1_inputs_table_folder,description
+target_150_min_25,25,150,50,3000,5,canonical,human_proxy_h1,Inputs,Samples with more than 25 grains; sequences with more than half of their samples at 150 grains or more
+target_300_min_150,150,300,50,3000,5,sensitivity,human_proxy_h1_pollen_target_300_min_150,Inputs_pollen_target_300_min_150,Samples with more than 150 grains; sequences with more than half of their samples at 300 grains or more

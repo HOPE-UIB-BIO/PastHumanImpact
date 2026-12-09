@@ -1,0 +1,9 @@
+pollen_count_filter_id,status,n_records
+target_150_min_25,estimated,1148
+target_150_min_25,insufficient_residual_df,8
+target_150_min_25,insufficient_unique_ages,15
+target_150_min_25,missing_human_predictor,2
+target_300_min_150,estimated,1010
+target_300_min_150,insufficient_residual_df,7
+target_300_min_150,insufficient_unique_ages,13
+target_300_min_150,missing_human_predictor,2

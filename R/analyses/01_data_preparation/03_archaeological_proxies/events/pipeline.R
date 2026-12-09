@@ -13,6 +13,8 @@
 # Defines the archaeological events preparation target graph.
 # Run with:
 #   R/analyses/01_data_preparation/00_run.R
+#   or, for the stricter pollen-count filter,
+#   R/analyses/91_sensitivity_analyses/pollen_count_threshold/00_run.R
 # Sourcing this script only declares targets; it does not execute them.
 
 #----------------------------------------------------------#
@@ -40,10 +42,36 @@ source(
 # 1. Upstream contract -----
 #----------------------------------------------------------#
 
+data_pipeline_contracts <-
+  readr::read_csv(
+    here::here("R", "analyses", "00_profiles", "pipeline_contracts.csv"),
+    show_col_types = FALSE
+  )
+
+# - Events follow the pollen-count filter of the active store and read the
+#     pollen store filtered with the same setting.
+pollen_count_filter <-
+  resolve_store_pollen_count_filter(
+    data_filters = load_pollen_count_filters(
+      here::here("R", "analyses", "00_profiles", "pollen_count_filters.csv")
+    ),
+    data_contracts = data_pipeline_contracts,
+    script = stringr::str_c(
+      "R/analyses/01_data_preparation/03_archaeological_proxies/events/",
+      "pipeline.R"
+    ),
+    store = targets::tar_path_store(),
+    data_storage_path = data_storage_path
+  )
+
 store_pollen <-
   resolve_pipeline_store_path(
     data_storage_path = data_storage_path,
-    store_relative_path = "data_preparation/pollen"
+    store_relative_path = resolve_pipeline_profile_store(
+      data_contracts = data_pipeline_contracts,
+      script = "R/analyses/01_data_preparation/04_pollen/pipeline.R",
+      script_profile = pollen_count_filter[["pollen_count_filter_id"]]
+    )
   )
 
 runner_data_preparation <-
