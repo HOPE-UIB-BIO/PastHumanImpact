@@ -4,8 +4,8 @@
 #                     GlobalHumanImpact
 #
 #      Summary of the demography and land-use overlap runs:
-#      retained records, regional fractions, and proxy
-#                      correlations
+#      retained records, continental-group fractions, and
+#                   proxy correlations
 #
 #                   O. Mottl, V.A. Felde
 #                         2026
@@ -103,7 +103,8 @@ list(
       )
     }
   ),
-  # Why: Import record regions and climate zones, the bootstrap strata.
+  # Why: Import the continental group and region of every record, the
+  #   bootstrap strata.
   targets::tar_target(
     name = "data_h1_overlap_meta",
     command = {
@@ -247,276 +248,93 @@ list(
   #   statuses to report the records dropped by the extra predictor.
   targets::tar_target(
     name = "output_h1_overlap_retention",
-    command = {
-      data_record_specs <-
-        data_h1_overlap_specifications |>
-        dplyr::filter(.data[["analytical_unit"]] == "within_dataset")
-
-      data_single_status <-
-        data_record_specs |>
-        dplyr::select(
-          dplyr::all_of(c(
-            "model_id", "demography_profile_id", "land_use_profile_id"
-          ))
-        ) |>
-        tidyr::pivot_longer(
-          cols = dplyr::all_of(c(
-            "demography_profile_id", "land_use_profile_id"
-          )),
-          names_to = "proxy_role",
-          values_to = "single_profile_id"
-        ) |>
-        dplyr::mutate(
-          proxy_role = stringr::str_remove(
-            .data[["proxy_role"]],
-            "_profile_id$"
-          ),
-          status_table = purrr::map(
-            .data[["single_profile_id"]],
-            ~ list_h1_overlap_single_status[[.x]] |>
-              dplyr::select(dplyr::all_of(c("dataset_id", "status")))
-          )
-        ) |>
-        tidyr::unnest("status_table") |>
-        dplyr::rename(profile_id = "model_id") |>
-        dplyr::select(
-          dplyr::all_of(c("profile_id", "proxy_role", "dataset_id", "status"))
-        )
-
-      diagnose_human_overlap_record_retention(
-        data_overlap_status = list_h1_overlap_results[
-          dplyr::pull(data_record_specs, "model_id")
-        ] |>
-          purrr::map("table_h1_overlap_status") |>
-          dplyr::bind_rows() |>
-          dplyr::select(dplyr::all_of(c("profile_id", "dataset_id", "status"))),
-        data_single_status = data_single_status,
-        data_meta = data_h1_overlap_meta
-      )
-    }
+    command = diagnose_human_overlap_run_retention(
+      data_specifications = data_h1_overlap_specifications,
+      list_overlap_results = list_h1_overlap_results,
+      list_single_status = list_h1_overlap_single_status,
+      data_meta = data_h1_overlap_meta
+    )
   ),
-  # Why: Publish the count of retained and dropped records by region.
+  # Why: Publish the count of retained and dropped records by continental
+  #   group.
   targets::tar_target(
     name = "table_h1_overlap_retention_summary",
     command = output_h1_overlap_retention[["summary"]]
   ),
-  # Why: Attach regions, climate zones, and the record subset to the record
-  #   categories of spatial H1: all estimable records, and those shared by
-  #   the three main proxies.
+  # Why: Attach continental groups, regions, and the record subset to the
+  #   record categories of spatial H1: all estimable records, and those
+  #   shared by the three main proxies.
   targets::tar_target(
     name = "data_h1_overlap_record_categories",
-    command = {
-      vec_record_profiles <-
-        data_h1_overlap_specifications |>
-        dplyr::filter(.data[["analytical_unit"]] == "within_dataset") |>
-        dplyr::pull("model_id")
-
-      data_categories <-
-        list_h1_overlap_results[vec_record_profiles] |>
-        purrr::map("table_h1_overlap_categories") |>
-        dplyr::bind_rows() |>
-        dplyr::left_join(
-          data_h1_overlap_meta,
-          by = dplyr::join_by("dataset_id"),
-          relationship = "many-to-one"
-        )
-
-      data_shared <-
-        data_h1_overlap_shared_units |>
-        dplyr::filter(.data[["analysis"]] == "spatial_h1") |>
-        dplyr::distinct(.data[["dataset_id"]])
-
-      dplyr::bind_rows(
-        all_estimable = data_categories,
-        main_shared = data_categories |>
-          dplyr::semi_join(
-            data_shared,
-            by = dplyr::join_by("dataset_id")
-          ),
-        .id = "record_set"
-      )
-    }
+    command = prepare_human_overlap_record_categories(
+      data_specifications = data_h1_overlap_specifications,
+      list_overlap_results = list_h1_overlap_results,
+      data_meta = data_h1_overlap_meta,
+      data_shared_units = data_h1_overlap_shared_units
+    )
   ),
-  # Why: Summarise the record fractions per continental region and overall,
-  #   with bootstrap intervals resampling records within climate zones.
+  # Why: Summarise the record fractions per continental group and overall,
+  #   with bootstrap intervals resampling records within regions.
   targets::tar_target(
     name = "table_h1_overlap_record_summary",
-    command = dplyr::bind_rows(
-      summarise_human_overlap_fractions(
-        data_categories = data_h1_overlap_record_categories,
-        group_columns = c("profile_id", "record_set", "region"),
-        strata_columns = "climatezone",
-        n_bootstrap = h1_overlap_config[["n_bootstrap"]],
-        seed = h1_overlap_config[["seed"]]
-      ),
-      summarise_human_overlap_fractions(
-        data_categories = data_h1_overlap_record_categories |>
-          dplyr::mutate(stratum = .data[["region"]], region = "all"),
-        group_columns = c("profile_id", "record_set", "region"),
-        strata_columns = c("stratum", "climatezone"),
-        n_bootstrap = h1_overlap_config[["n_bootstrap"]],
-        seed = h1_overlap_config[["seed"]]
-      )
+    command = summarise_human_overlap_continental_groups(
+      data_categories = data_h1_overlap_record_categories,
+      strata_columns = "climatezone",
+      n_bootstrap = h1_overlap_config[["n_bootstrap"]],
+      seed = h1_overlap_config[["seed"]]
     )
   ),
   # Why: Publish the unit fractions of temporal H1 through time, flagged for
   #   the units shared by the three main proxies.
   targets::tar_target(
     name = "table_h1_overlap_unit_values",
-    command = {
-      vec_slice_profiles <-
-        data_h1_overlap_specifications |>
-        dplyr::filter(.data[["analytical_unit"]] == "time_slice") |>
-        dplyr::pull("model_id")
-
-      data_shared <-
-        data_h1_overlap_shared_units |>
-        dplyr::filter(.data[["analysis"]] == "temporal_h1") |>
-        dplyr::distinct(.data[["region"]], .data[["age"]]) |>
-        dplyr::mutate(is_main_shared_unit = TRUE)
-
-      list_h1_overlap_results[vec_slice_profiles] |>
-        purrr::map("table_h1_overlap_categories") |>
-        dplyr::bind_rows() |>
-        dplyr::left_join(
-          data_shared,
-          by = dplyr::join_by("region", "age"),
-          relationship = "many-to-one"
-        ) |>
-        dplyr::mutate(
-          is_main_shared_unit = dplyr::coalesce(
-            .data[["is_main_shared_unit"]],
-            FALSE
-          )
-        )
-    }
+    command = prepare_human_overlap_unit_values(
+      data_specifications = data_h1_overlap_specifications,
+      list_overlap_results = list_h1_overlap_results,
+      data_shared_units = data_h1_overlap_shared_units
+    )
   ),
-  # Why: Pool the unit fractions over ages per region and overall, with a
-  #   moving-block bootstrap of consecutive ages within regions.
+  # Why: Pool the unit fractions over ages per continental group and
+  #   overall, with a moving-block bootstrap of consecutive ages within
+  #   continental groups.
   targets::tar_target(
     name = "table_h1_overlap_slice_summary",
-    command = {
-      data_units <-
-        dplyr::bind_rows(
-          all_estimable = table_h1_overlap_unit_values,
-          main_shared = table_h1_overlap_unit_values |>
-            dplyr::filter(.data[["is_main_shared_unit"]]),
-          .id = "record_set"
-        )
-
-      dplyr::bind_rows(
-        summarise_human_overlap_fractions(
-          data_categories = data_units,
-          group_columns = c("profile_id", "record_set", "region"),
-          strata_columns = "region",
-          order_column = "age",
-          block_length = h1_overlap_config[["temporal_block_length"]],
-          n_bootstrap = h1_overlap_config[["n_bootstrap"]],
-          seed = h1_overlap_config[["seed"]]
+    command = summarise_human_overlap_continental_groups(
+      data_categories = dplyr::bind_rows(
+        all_estimable = table_h1_overlap_unit_values,
+        main_shared = dplyr::filter(
+          table_h1_overlap_unit_values,
+          .data[["is_main_shared_unit"]]
         ),
-        summarise_human_overlap_fractions(
-          data_categories = data_units |>
-            dplyr::mutate(stratum = .data[["region"]], region = "all"),
-          group_columns = c("profile_id", "record_set", "region"),
-          strata_columns = "stratum",
-          order_column = "age",
-          block_length = h1_overlap_config[["temporal_block_length"]],
-          n_bootstrap = h1_overlap_config[["n_bootstrap"]],
-          seed = h1_overlap_config[["seed"]]
-        )
-      )
-    }
+        .id = "record_set"
+      ),
+      strata_columns = "region",
+      order_column = "age",
+      block_length = h1_overlap_config[["temporal_block_length"]],
+      n_bootstrap = h1_overlap_config[["n_bootstrap"]],
+      seed = h1_overlap_config[["seed"]]
+    )
   ),
-  # Why: Summarise how closely the two proxies follow each other, per region
-  #   and overall, for every run.
+  # Why: Summarise how closely the two proxies follow each other, per
+  #   continental group and overall, for every run.
   targets::tar_target(
     name = "table_h1_overlap_correlation_summary",
-    command = {
-      data_correlation <-
-        list_h1_overlap_results |>
-        purrr::map("table_h1_overlap_correlation") |>
-        purrr::map(
-          ~ dplyr::select(
-            .x,
-            dplyr::any_of(c(
-              "profile_id", "dataset_id", "region", "correlation"
-            ))
-          )
-        ) |>
-        dplyr::bind_rows() |>
-        dplyr::left_join(
-          data_h1_overlap_meta |>
-            dplyr::select(dplyr::all_of(c("dataset_id", "region"))) |>
-            dplyr::rename(region_record = "region"),
-          by = dplyr::join_by("dataset_id"),
-          relationship = "many-to-one"
-        ) |>
-        dplyr::mutate(
-          region = dplyr::coalesce(
-            .data[["region"]],
-            .data[["region_record"]]
-          )
-        )
-
-      dplyr::bind_rows(
-        data_correlation,
-        data_correlation |>
-          dplyr::mutate(region = "all")
-      ) |>
-        dplyr::summarise(
-          n_units = dplyr::n(),
-          n_defined = sum(is.finite(.data[["correlation"]])),
-          median = stats::median(.data[["correlation"]], na.rm = TRUE),
-          lwr_50 = stats::quantile(
-            .data[["correlation"]],
-            probs = 0.25,
-            na.rm = TRUE,
-            names = FALSE
-          ),
-          upr_50 = stats::quantile(
-            .data[["correlation"]],
-            probs = 0.75,
-            na.rm = TRUE,
-            names = FALSE
-          ),
-          .by = dplyr::all_of(c("profile_id", "region"))
-        )
-    }
+    command = summarise_human_overlap_proxy_correlation(
+      list_overlap_results = list_h1_overlap_results,
+      data_meta = data_h1_overlap_meta
+    )
   ),
   # Why: Record the stores, fingerprints, settings, and shared-unit counts
   #   behind the summary.
   targets::tar_target(
     name = "table_h1_overlap_provenance",
-    command = {
-      vec_shared_counts <-
-        data_h1_overlap_shared_units |>
-        dplyr::count(.data[["analysis"]]) |>
-        tibble::deframe()
-
-      tibble::tibble(
-        item = c(
-          names(fingerprint_h1_overlap_runs),
-          names(fingerprint_h1_overlap_single_runs),
-          "inputs", "n_bootstrap", "seed", "temporal_block_length",
-          stringr::str_c("n_shared_units_", names(vec_shared_counts))
-        ),
-        role = c(
-          rep("overlap_run", length(fingerprint_h1_overlap_runs)),
-          rep("single_proxy_run", length(fingerprint_h1_overlap_single_runs)),
-          "single_proxy_inputs", "setting", "setting", "setting",
-          rep("shared_units", length(vec_shared_counts))
-        ),
-        value = c(
-          unname(fingerprint_h1_overlap_runs),
-          unname(fingerprint_h1_overlap_single_runs),
-          fingerprint_h1_overlap_inputs,
-          as.character(h1_overlap_config[["n_bootstrap"]]),
-          as.character(h1_overlap_config[["seed"]]),
-          as.character(h1_overlap_config[["temporal_block_length"]]),
-          as.character(vec_shared_counts)
-        )
-      )
-    }
+    command = build_human_overlap_provenance(
+      fingerprint_runs = fingerprint_h1_overlap_runs,
+      fingerprint_single_runs = fingerprint_h1_overlap_single_runs,
+      fingerprint_inputs = fingerprint_h1_overlap_inputs,
+      config = h1_overlap_config,
+      data_shared_units = data_h1_overlap_shared_units
+    )
   ),
   # Why: Export the summary tables to the overlap summary folder.
   targets::tar_target(
@@ -528,11 +346,11 @@ list(
             output_h1_overlap_retention[["records"]],
           human_proxy_overlap__record_retention_summary__time_control =
             table_h1_overlap_retention_summary,
-          human_proxy_overlap__region_summary__time_control =
+          human_proxy_overlap__continental_group_summary__time_control =
             table_h1_overlap_record_summary,
-          human_proxy_overlap__region_age_values__space_control =
+          human_proxy_overlap__continental_group_age_values__space_control =
             table_h1_overlap_unit_values,
-          human_proxy_overlap__region_summary__space_control =
+          human_proxy_overlap__continental_group_summary__space_control =
             table_h1_overlap_slice_summary,
           human_proxy_overlap__proxy_correlation_summary =
             table_h1_overlap_correlation_summary,
@@ -544,7 +362,10 @@ list(
         file.path(path_tables, stringr::str_c(names(list_tables), ".csv")) |>
         rlang::set_names(names(list_tables))
 
-      save_collinearity_managed_hvarpart_tables(list_tables, vec_paths)
+      save_collinearity_managed_hvarpart_tables(
+        data_tables = list_tables,
+        file_paths = vec_paths
+      )
     },
     format = "file"
   )
