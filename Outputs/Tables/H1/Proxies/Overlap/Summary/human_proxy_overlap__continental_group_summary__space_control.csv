@@ -127,22 +127,22 @@ time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_con
 time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,Latin America,human_joint,13,13,0.10066923076923077,0.08894269230769229,0.11642192307692306,0.1047,0.0813,0.1149,0,1999
 time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,Latin America,human_common,13,13,0.0196,0.014407692307692307,0.024746153846153845,0.0191,0.0141,0.0241,0,1999
 time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,Latin America,overlap_share,13,13,0.19469702758462595,0.15154399426120205,0.23685456120739648,0.19234116623150566,0.14476386036960986,0.2312423124231242,0,1999
-time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,demography_unique,2,2,0.019549999999999998,0.019549999999999998,0.019549999999999998,0.019549999999999998,0.018575,0.020525,0,1999
-time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,land_use_unique,2,2,0.0186,0.0186,0.0186,0.0186,0.018549999999999997,0.01865,0,1999
-time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,demography_land_use,2,2,0.01575,0.01575,0.01575,0.01575,0.015625,0.015875,0,1999
-time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,demography_climate,2,2,0.017849999999999998,0.017849999999999998,0.017849999999999998,0.017849999999999998,0.017325,0.018375,0,1999
-time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,land_use_climate,2,2,5.5e-4,5.5e-4,5.5e-4,5.5e-4,4.2500000000000003e-4,6.75e-4,0,1999
-time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,demography_land_use_climate,2,2,0.022,0.022,0.022,0.022,0.0216,0.0224,0,1999
-time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,human_structure,2,2,-0.0084,-0.0084,-0.0084,-0.0084,-0.0109,-0.0059,2,1999
-time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,climate_unique,2,2,0.01435,0.01435,0.01435,0.01435,0.013725000000000001,0.014974999999999999,0,1999
-time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,climate_structure,2,2,0.032549999999999996,0.032549999999999996,0.032549999999999996,0.032549999999999996,0.032125,0.032975,0,1999
-time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,structure_unique,2,2,0.0853,0.0853,0.0853,0.0853,0.0848,0.0858,0,1999
-time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,total_fraction,2,2,0.218,0.218,0.218,0.218,0.21795,0.21805,0,1999
-time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,demography_marginal,2,2,0.07289999999999999,0.07289999999999999,0.07289999999999999,0.07289999999999999,0.07214999999999999,0.07365,0,1999
-time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,land_use_marginal,2,2,0.04245,0.04245,0.04245,0.04245,0.042175000000000004,0.042725,0,1999
-time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,human_joint,2,2,0.0859,0.0859,0.0859,0.0859,0.08524999999999999,0.08655,0,1999
-time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,human_common,2,2,0.02945,0.02945,0.02945,0.02945,0.029275000000000002,0.029625000000000002,0,1999
-time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,overlap_share,2,2,0.3428405122235157,0.3428405122235157,0.3428405122235157,0.34298072960721804,0.33834816296874665,0.3476132962456894,0,1999
+time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,demography_unique,2,2,0.019549999999999998,,,0.019549999999999998,0.018575,0.020525,0,1999
+time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,land_use_unique,2,2,0.0186,,,0.0186,0.018549999999999997,0.01865,0,1999
+time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,demography_land_use,2,2,0.01575,,,0.01575,0.015625,0.015875,0,1999
+time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,demography_climate,2,2,0.017849999999999998,,,0.017849999999999998,0.017325,0.018375,0,1999
+time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,land_use_climate,2,2,5.5e-4,,,5.5e-4,4.2500000000000003e-4,6.75e-4,0,1999
+time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,demography_land_use_climate,2,2,0.022,,,0.022,0.0216,0.0224,0,1999
+time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,human_structure,2,2,-0.0084,,,-0.0084,-0.0109,-0.0059,2,1999
+time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,climate_unique,2,2,0.01435,,,0.01435,0.013725000000000001,0.014974999999999999,0,1999
+time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,climate_structure,2,2,0.032549999999999996,,,0.032549999999999996,0.032125,0.032975,0,1999
+time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,structure_unique,2,2,0.0853,,,0.0853,0.0848,0.0858,0,1999
+time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,total_fraction,2,2,0.218,,,0.218,0.21795,0.21805,0,1999
+time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,demography_marginal,2,2,0.07289999999999999,,,0.07289999999999999,0.07214999999999999,0.07365,0,1999
+time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,land_use_marginal,2,2,0.04245,,,0.04245,0.042175000000000004,0.042725,0,1999
+time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,human_joint,2,2,0.0859,,,0.0859,0.08524999999999999,0.08655,0,1999
+time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,human_common,2,2,0.02945,,,0.02945,0.029275000000000002,0.029625000000000002,0,1999
+time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,overlap_share,2,2,0.3428405122235157,,,0.34298072960721804,0.33834816296874665,0.3476132962456894,0,1999
 time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,Oceania,demography_unique,10,10,-0.0030100000000000005,-0.01686,0.009284499999999994,-0.014450000000000001,-0.017175,-0.00935,8,1999
 time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,Oceania,land_use_unique,10,10,-0.00584,-0.014523,0.0016400000000000006,-0.01105,-0.016125,-0.003025,8,1999
 time_slice_hyde_3_5_population_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,Oceania,demography_land_use,10,10,0.0083,0.0056,0.01575,0.01155,0.0031999999999999997,0.013875,2,1999
@@ -287,22 +287,22 @@ time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared
 time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,Latin America,human_joint,13,13,0.019084615384615384,0.010261153846153847,0.02963230769230769,0.0197,0.012199999999999999,0.028300000000000006,2,1999
 time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,Latin America,human_common,13,13,0.002930769230769231,-0.001554230769230769,0.005946923076923076,0.001800000000000002,2.9999999999999987e-4,0.0075,3,1999
 time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,Latin America,overlap_share,13,11,0.15356711003627568,-0.09965058799340587,0.35829404596219616,0.12631578947368421,0.013194561729437592,0.4656554339394984,2,1999
-time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,demography_unique,2,2,0.00535,0.00535,0.00535,0.00535,0.0033749999999999995,0.007324999999999999,0,1999
-time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,land_use_unique,2,2,0.038849999999999996,0.038849999999999996,0.038849999999999996,0.038849999999999996,0.036975,0.040725,0,1999
-time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,demography_land_use,2,2,-0.00255,-0.00255,-0.00255,-0.00255,-0.002825,-0.002275,2,1999
-time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,demography_climate,2,2,-0.0026499999999999996,-0.0026499999999999996,-0.0026499999999999996,-0.0026499999999999996,-0.003725,-0.001575,2,1999
-time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,land_use_climate,2,2,0.01975,0.01975,0.01975,0.01975,0.018975,0.020525,0,1999
-time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,demography_land_use_climate,2,2,0.00175,0.00175,0.00175,0.00175,0.001675,0.001825,0,1999
-time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,human_structure,2,2,6.999999999999997e-4,6.999999999999997e-4,6.999999999999997e-4,6.999999999999997e-4,3.9999999999999975e-4,9.999999999999996e-4,0,1999
-time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,climate_unique,2,2,0.030899999999999997,0.030899999999999997,0.030899999999999997,0.030899999999999997,0.02675,0.03505,0,1999
-time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,climate_structure,2,2,0.035250000000000004,0.035250000000000004,0.035250000000000004,0.035250000000000004,0.033025,0.037475,0,1999
-time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,structure_unique,2,2,0.0807,0.0807,0.0807,0.0807,0.07965,0.08175,0,1999
-time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,total_fraction,2,2,0.20795000000000002,0.20795000000000002,0.20795000000000002,0.20795000000000002,0.20587500000000003,0.21002500000000002,0,1999
-time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,demography_marginal,2,2,0.0185,0.0185,0.0185,0.0185,0.0177,0.019299999999999998,0,1999
-time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,land_use_marginal,2,2,0.04245,0.04245,0.04245,0.04245,0.042175000000000004,0.042725,0,1999
-time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,human_joint,2,2,0.0612,0.0612,0.0612,0.0612,0.06035,0.062049999999999994,0,1999
-time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,human_common,2,2,-2.499999999999999e-4,-2.499999999999999e-4,-2.499999999999999e-4,-2.499999999999999e-4,-5.75e-4,7.500000000000014e-5,1,1999
-time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,overlap_share,2,2,-0.004084967320261436,-0.004084967320261436,-0.004084967320261436,-0.0037928684987508505,-0.009050647285941403,0.001464910288439702,1,1999
+time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,demography_unique,2,2,0.00535,,,0.00535,0.0033749999999999995,0.007324999999999999,0,1999
+time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,land_use_unique,2,2,0.038849999999999996,,,0.038849999999999996,0.036975,0.040725,0,1999
+time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,demography_land_use,2,2,-0.00255,,,-0.00255,-0.002825,-0.002275,2,1999
+time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,demography_climate,2,2,-0.0026499999999999996,,,-0.0026499999999999996,-0.003725,-0.001575,2,1999
+time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,land_use_climate,2,2,0.01975,,,0.01975,0.018975,0.020525,0,1999
+time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,demography_land_use_climate,2,2,0.00175,,,0.00175,0.001675,0.001825,0,1999
+time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,human_structure,2,2,6.999999999999997e-4,,,6.999999999999997e-4,3.9999999999999975e-4,9.999999999999996e-4,0,1999
+time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,climate_unique,2,2,0.030899999999999997,,,0.030899999999999997,0.02675,0.03505,0,1999
+time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,climate_structure,2,2,0.035250000000000004,,,0.035250000000000004,0.033025,0.037475,0,1999
+time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,structure_unique,2,2,0.0807,,,0.0807,0.07965,0.08175,0,1999
+time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,total_fraction,2,2,0.20795000000000002,,,0.20795000000000002,0.20587500000000003,0.21002500000000002,0,1999
+time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,demography_marginal,2,2,0.0185,,,0.0185,0.0177,0.019299999999999998,0,1999
+time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,land_use_marginal,2,2,0.04245,,,0.04245,0.042175000000000004,0.042725,0,1999
+time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,human_joint,2,2,0.0612,,,0.0612,0.06035,0.062049999999999994,0,1999
+time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,human_common,2,2,-2.499999999999999e-4,,,-2.499999999999999e-4,-5.75e-4,7.500000000000014e-5,1,1999
+time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,North America,overlap_share,2,2,-0.004084967320261436,,,-0.0037928684987508505,-0.009050647285941403,0.001464910288439702,1,1999
 time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,Oceania,demography_unique,10,10,0.00197,-0.00181,0.0061200000000000004,0.0028,-4e-4,0.008225,3,1999
 time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,Oceania,land_use_unique,10,10,0.00534,-0.0059615,0.01396,9.5e-4,-0.005175,0.017300000000000003,5,1999
 time_slice_spd_kk10_overlap_spd_buffer_common_cohort_spatial_control,main_shared,Oceania,demography_land_use,10,10,-6.6e-4,-0.0025800000000000003,0.0012400000000000002,-5e-4,-0.003075,-2.5e-5,7,1999
