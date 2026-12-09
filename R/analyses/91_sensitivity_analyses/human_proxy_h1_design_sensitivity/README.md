@@ -6,7 +6,7 @@ These pipelines repeat the single-proxy H1 runs (`R/analyses/02_h1_spatiotempora
 
 Each run is one row of `R/analyses/00_profiles/analysis_profiles.csv` with `configuration_reference == "human_proxy_h1_design_sensitivity"`. The variant is the suffix of `human_predictor_specification` after `__`.
 
-The settings below were decided by O. Mottl on 2026-12-08 (issue #354).
+The settings below were decided by O. Mottl on 2026-12-08.
 
 | Variant | Change against the reference run | Setting |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ The settings below were decided by O. Mottl on 2026-12-08 (issue #354).
 
 - Proxy variants keep the reference climate selection unchanged; the inputs pipeline stops if they do not.
 - No 500-year age is itself a HYDE 3.5 source layer (`is_native_layer` is false for every HYDE value), while every 500-year age is a native layer of SPD and KK10. The strict native-layer rule therefore leaves HYDE without ages and leaves SPD and KK10 unchanged, so `hyde_layer_ages` uses the ages nearest to the HYDE layers instead: 500, 1,000, 1,500 BP and the full millennia from 2,000 to 11,000 BP.
-- With 7 layer ages in 2,000–8,000 BP, a record has fewer than the 10 ages that spatial H1 needs, so `hyde_layer_ages` has spatial H1 runs only for the native windows of SPD (10 ages) and HYDE 3.5 land use (13 ages). KK10's native window has 9 layer ages.
+- With 7 layer ages in 2,000–8,000 BP, a record has fewer than the 10 ages that spatial H1 needs, so `hyde_layer_ages` has spatial H1 runs only for the native windows of the three proxies: SPD (10 ages), KK10 (10 ages: 500, 1,000, 1,500 and then every 1,000 years to 8,000 BP) and HYDE 3.5 land use (13 ages). The KK10 native window meets the pipeline's own minimum (`min_unique_ages = 10`, tested with `>=` in `check_h1_proxy_layer_age_counts`), so its run was added (O. Mottl, 2026-12-09).
 
 ## Pipelines and stores
 
@@ -30,10 +30,10 @@ The settings below were decided by O. Mottl on 2026-12-08 (issue #354).
 | `04_outcomes/pipeline.R` | `sensitivity_analyses/human_proxy_h1_design_sensitivity/outcomes` |
 
 - The inputs pipeline copies the reference record histories and region-by-age units under variant-specific window and unit-set identifiers (`<variant>__<reference id>`), changes them as the variant requires, and selects the climate block once per variant unit with the reference settings.
-- The run scripts have the same targets as the reference run scripts, without the all-four-climate eligibility tables, and read the design-sensitivity inputs.
+- The run scripts have the same targets as the reference run scripts, without the all-four-climate eligibility tables, and read the design-sensitivity inputs. They stay near-copies of the reference run scripts (`02_time_control` and `03_spatial_control`) by a written exception (O. Mottl, 2026-12-09): parameterising the reference scripts would change their target commands and force refits of the reference stores, so the exception holds until after resubmission.
 - The outcomes pipeline checks that every run used the shared climate block of its unit and that the common-cohort runs of a variant had identical units, recomputes the decision metrics on the units estimable for all three proxies, builds one outcome table per variant, and pairs every metric with the reference metric of the same scale, proxy, window, record set, and profile. It adds two sensitivities that the reference runs already contain, without refitting: the 50 km support of KK10 and HYDE 3.5 land use (D14) and the native-window extension (D8).
 
-Tables are written to `Outputs/Tables/H1/Sensitivity/Human_proxy_h1_design_sensitivity/` (one folder per run, plus `Inputs/` and `Outcomes/`). `Outcomes/human_proxies__design_sensitivity__acceptance.csv` is the summary: one row per sensitivity, scale, proxy, and decision-record cell, with the change in the balance, in the share and number of units where human exceeds climate, and whether the outcome class changes.
+Tables are written to `Outputs/Tables/H1/Sensitivity/Human_proxy_h1_design_sensitivity/` (one folder per run, plus `Inputs/` and `Outcomes/`). `Outcomes/human_proxies__design_sensitivity__acceptance.csv` is the summary: one row per sensitivity, scale, proxy, and decision-record cell, with the change in the balance, in the share and number of units where human exceeds climate, and whether the outcome class changes. The acceptance, changes, and outcome tables carry `is_reported` and `not_reported_reason` (O. Mottl, 2026-12-09): rows that are computed but not reported as results have `is_reported = FALSE` and a reason. These are the spatial `proxy_rank_within_unit` rows (not identifiable; the rank is collinear with the time control) and the HYDE 3.5 `proxy_log_half_min_positive` rows (superseded by `proxy_log_hyde_fixed_floor`). The rules are `config_h1_design_reporting` in `04_outcomes/pipeline.R`, applied by `classify_human_proxy_reporting_status()`.
 
 ## Run
 
@@ -44,4 +44,4 @@ source(
 )
 ```
 
-The runner builds the inputs, the 48 run stores in turn, and the outcomes; serially this takes about six and a half hours (on 2026-12-08: 3.4 min inputs, 350 min of runs, 31 min outcomes).
+The runner builds the inputs, the 49 run stores in turn, and the outcomes; serially this takes about six and a half hours (on 2026-12-08: 3.4 min inputs, 350 min of runs, 31 min outcomes; the KK10 native spatial layer-age run was added on 2026-12-09).

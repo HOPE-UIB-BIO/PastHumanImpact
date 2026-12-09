@@ -22,7 +22,7 @@ testthat::test_that("design-sensitivity profiles cover every variant", {
     ) |>
     dplyr::count(.data[["design_variant"]])
 
-  testthat::expect_equal(base::nrow(data_selected), 48L)
+  testthat::expect_equal(base::nrow(data_selected), 49L)
   testthat::expect_true(
     base::all(dplyr::pull(data_selected, "profile_role") == "sensitivity")
   )
@@ -35,7 +35,7 @@ testthat::test_that("design-sensitivity profiles cover every variant", {
   )
   testthat::expect_equal(
     dplyr::pull(data_variants, "n"),
-    c(12L, 8L, 12L, 4L, 12L)
+    c(12L, 9L, 12L, 4L, 12L)
   )
   testthat::expect_equal(
     data_selected |>
@@ -75,7 +75,7 @@ testthat::test_that("design-sensitivity pipelines are registered", {
       .data[["pipeline_id"]] %in% dplyr::pull(data_profiles, "profile_id")
     )
 
-  testthat::expect_equal(base::nrow(data_runs), 48L)
+  testthat::expect_equal(base::nrow(data_runs), 49L)
   testthat::expect_equal(
     dplyr::pull(data_runs, "store_relative_path"),
     stringr::str_c(

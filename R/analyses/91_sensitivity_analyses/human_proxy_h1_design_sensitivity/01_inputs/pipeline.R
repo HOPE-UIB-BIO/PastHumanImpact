@@ -13,8 +13,7 @@
 #----------------------------------------------------------#
 # Defines the inputs of the single-proxy H1 design sensitivities.
 # Run with:
-#   R/analyses/91_sensitivity_analyses/human_proxy_h1_design_sensitivity/
-#   00_run.R
+#   R/analyses/91_sensitivity_analyses/human_proxy_h1_design_sensitivity/00_run.R
 # Sourcing this script only declares targets; it does not execute them.
 # Reads the public inputs of the single-proxy H1 runs and the HYDE source
 #   ages of the human-proxy data layer; both stores are read only. Every
@@ -74,7 +73,7 @@ config_h1_design_sensitivity <-
       "hyde_3_5_land_use__spd_buffer"
     ),
     climate_pc_prefix = "climate_pc_",
-    # Settings decided by O. Mottl on 2026-12-08 (issue #354).
+    # Settings decided by O. Mottl on 2026-12-08.
     # Share of climate variance the kept components reach.
     min_climate_variance_explained = 0.9,
     # Half the smallest positive value of each proxy (SPD and KK10).

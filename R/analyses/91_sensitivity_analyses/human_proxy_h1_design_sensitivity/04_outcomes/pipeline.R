@@ -13,8 +13,7 @@
 #----------------------------------------------------------#
 # Defines the outcomes of the single-proxy H1 design sensitivities.
 # Run with:
-#   R/analyses/91_sensitivity_analyses/human_proxy_h1_design_sensitivity/
-#   00_run.R
+#   R/analyses/91_sensitivity_analyses/human_proxy_h1_design_sensitivity/00_run.R
 # Sourcing this script only declares targets; it does not execute them.
 # Reads every design-sensitivity run store and, read only, the public
 #   outcome metrics of the reference single-proxy runs
@@ -94,6 +93,19 @@ config_h1_design_outcomes <-
       ~design_variant, ~source_variant, ~human_proxy,
       "proxy_log_hyde_fixed_floor", "proxy_log_half_min_positive", "spd",
       "proxy_log_hyde_fixed_floor", "proxy_log_half_min_positive", "kk10"
+    )
+  )
+
+# Rows that are computed but not reported as results, decided by
+#   O. Mottl on 2026-12-09. An empty key matches every value.
+config_h1_design_reporting <-
+  list(
+    not_reported_rules = tibble::tribble(
+      ~analysis, ~design_variant, ~human_proxy, ~not_reported_reason,
+      "spatial_h1", "proxy_rank_within_unit", NA_character_,
+      "not identifiable; rank collinear with the time control",
+      NA_character_, "proxy_log_half_min_positive", "hyde_3_5_land_use",
+      "superseded by proxy_log_hyde_fixed_floor"
     )
   )
 
@@ -549,7 +561,10 @@ list(
   #   and record set.
   targets::tar_target(
     name = "table_h1_proxy_sensitivity_outcome_table",
-    command = output_h1_proxy_sensitivity_outcome_table[["table"]]
+    command = classify_human_proxy_reporting_status(
+      data_rows = output_h1_proxy_sensitivity_outcome_table[["table"]],
+      data_rules = config_h1_design_reporting[["not_reported_rules"]]
+    )
   ),
   # Why: Pair every sensitivity metric of the new runs with the reference
   #   metric of the same scale, proxy, window, record set, and profile.
@@ -619,26 +634,31 @@ list(
         .before = 1L
       )
   ),
-  # Why: Publish every paired change, for every profile and record set.
+  # Why: Publish every paired change, for every profile and record set, with
+  #   the rows that are not reported as results flagged.
   targets::tar_target(
     name = "table_h1_proxy_sensitivity_changes",
-    command = dplyr::bind_rows(
-      table_h1_proxy_sensitivity_changes_runs,
-      table_h1_proxy_sensitivity_changes_support,
-      table_h1_proxy_sensitivity_changes_window
-    ) |>
-      dplyr::arrange(
-        .data[["design_variant"]],
-        .data[["analysis"]],
-        .data[["human_proxy"]],
-        .data[["age_window"]],
-        .data[["record_set"]],
-        .data[["profile"]]
-      )
+    command = classify_human_proxy_reporting_status(
+      data_rows = dplyr::bind_rows(
+        table_h1_proxy_sensitivity_changes_runs,
+        table_h1_proxy_sensitivity_changes_support,
+        table_h1_proxy_sensitivity_changes_window
+      ) |>
+        dplyr::arrange(
+          .data[["design_variant"]],
+          .data[["analysis"]],
+          .data[["human_proxy"]],
+          .data[["age_window"]],
+          .data[["record_set"]],
+          .data[["profile"]]
+        ),
+      data_rules = config_h1_design_reporting[["not_reported_rules"]]
+    )
   ),
   # Why: Publish the acceptance table of the issue: headline profile and the
   #   two decision-record cells, one row per sensitivity, scale, proxy, and
-  #   window, with the class flags of the other profiles beside it.
+  #   window, with the class flags of the other profiles beside it and the
+  #   reporting flag of the changes table.
   targets::tar_target(
     name = "table_h1_proxy_sensitivity_acceptance",
     command = table_h1_proxy_sensitivity_changes |>

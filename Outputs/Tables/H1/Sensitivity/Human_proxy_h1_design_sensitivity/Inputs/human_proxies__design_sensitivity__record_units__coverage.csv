@@ -14,4 +14,5 @@ proxy_log_half_min_positive__native_2000_11500,1262,22565
 proxy_log_hyde_fixed_floor__common_cohort_2000_8000,1173,15111
 proxy_log_hyde_fixed_floor__native_500_11500,1262,25972
 hyde_layer_ages__native_500_11500,1262,14921
+hyde_layer_ages__native_500_8000,1262,12128
 hyde_layer_ages__native_2000_11500,1262,11514

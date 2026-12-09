@@ -13,8 +13,7 @@
 #----------------------------------------------------------#
 # Defines one single-proxy spatial H1 design-sensitivity run.
 # Run with:
-#   R/analyses/91_sensitivity_analyses/human_proxy_h1_design_sensitivity/
-#   00_run.R
+#   R/analyses/91_sensitivity_analyses/human_proxy_h1_design_sensitivity/00_run.R
 # Sourcing this script only declares targets; it does not execute them.
 # Same targets as the reference run script
 #   (R/analyses/02_h1_spatiotemporal_hvarpart/human_proxies/02_time_control/
