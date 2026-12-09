@@ -33,16 +33,18 @@ Negative fractions are reported signed, without truncation, and counted.
 `03_summary/pipeline.R` (store `analyses_h1/human_proxy_overlap/summary`, tables in `Outputs/Tables/H1/Proxies/Overlap/Summary/`):
 
 - record retention in spatial H1: records estimable in both single-proxy runs of the pairing but not in the overlap model are reported by continental group and status;
-- means of every category per continental group and overall, with 95 % percentile bootstrap intervals of the mean (1,999 replicates, no refitting), and medians with the interquartile range of the unit values. Records are resampled within continental-group-by-region strata (data columns `region` and `climatezone`); continental-group-by-age units are resampled in moving blocks of three consecutive ages within continental groups. The overall `overlap_share` is a ratio of sums;
+- means of every category per continental group and overall, with 95 % percentile bootstrap intervals of the mean (1,999 replicates, no refitting), and medians with the interquartile range of the unit values. Records are resampled within continental-group-by-region strata (data columns `region` and `climatezone`); continental-group-by-age units are resampled in moving blocks of three consecutive ages within continental groups. The overall `overlap_share` is a ratio of sums. When resampling cannot change a group (a group of one unit, or continental groups with no more ages than the block length), the bootstrap interval is left empty (`NA`);
 - the same summaries for the units shared by the three main proxies in the single-proxy outcome table (`main_shared`: 580 records and 51 continental-group-by-age units, of which those estimable in the overlap model are summarised);
 - the within-unit correlation of the two proxies;
 - the fraction values of every continental-group-by-age unit for figures through time.
+
+Each target calls a tested function (`diagnose_human_overlap_run_retention()`, `prepare_human_overlap_record_categories()`, `summarise_human_overlap_continental_groups()`, `prepare_human_overlap_unit_values()`, `summarise_human_overlap_proxy_correlation()`, `build_human_overlap_provenance()`). Table files: `human_proxy_overlap__record_retention{,_summary}__time_control.csv`, `human_proxy_overlap__continental_group_summary__{time,space}_control.csv`, `human_proxy_overlap__continental_group_age_values__space_control.csv`, `human_proxy_overlap__proxy_correlation_summary.csv`, and `human_proxy_overlap__summary__provenance.csv`.
 
 No outcome classes are assigned. The means are recommended for stacked-bar figures because they are additive across categories; the medians are not.
 
 ## Figure
 
-`R/analyses/05_visualisations/h1/human_proxies/overlap_fractions.R` draws the mean total adjusted R² per continental group, split into demography only, shared by both proxies, land use only, and other explained variation (`plot_human_proxy_overlap_fractions()`), for all estimable units and for the shared units. Output: `Outputs/Figures/H1/Proxies/Overlap/`.
+`R/analyses/05_visualisations/h1/human_proxies/overlap_fractions.R` draws the mean total adjusted R² per continental group, split into demography only, shared by both proxies, land use only, and other explained variation (`plot_human_proxy_overlap_fractions()`), for all estimable units and for the shared units. Output: `Outputs/Figures/H1/Proxies/Overlap/human_proxy_overlap__untruncated_commonality_fractions__{all_records,shared_records}.{png,pdf}`, two columns wide (`image_width_vec`) and `image_height_vec[["2row"]]` high. The figures are saved with the project helper `save_diagnostic_figure_formats()`, as are the other H1 proxy figures, not with `ggview::save_ggplot()`, which the project does not use.
 
 ## Run
 
