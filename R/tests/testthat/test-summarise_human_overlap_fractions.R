@@ -48,6 +48,7 @@ testthat::test_that("summarise_human_overlap_fractions() summarises groups", {
       "upr_95", "median", "lwr_50", "upr_50", "n_negative", "n_bootstrap"
     )
   )
+
   testthat::expect_equal(base::nrow(res), 2L * 16L)
 
   data_a_demography <-
@@ -58,13 +59,17 @@ testthat::test_that("summarise_human_overlap_fractions() summarises groups", {
     )
 
   testthat::expect_equal(dplyr::pull(data_a_demography, "n_units"), 3L)
+
   testthat::expect_equal(
     dplyr::pull(data_a_demography, "mean"),
     0,
     tolerance = 1e-12
   )
+
   testthat::expect_equal(dplyr::pull(data_a_demography, "median"), 0.1)
+
   testthat::expect_equal(dplyr::pull(data_a_demography, "n_negative"), 1L)
+
   testthat::expect_true(
     dplyr::pull(data_a_demography, "lwr_95") <=
       dplyr::pull(data_a_demography, "mean") &&
@@ -84,6 +89,7 @@ testthat::test_that("summarise_human_overlap_fractions() summarises groups", {
     0.6 / (0.6 + 0.03 + 0.0),
     tolerance = 1e-12
   )
+
   testthat::expect_equal(dplyr::pull(data_a_share, "n_defined"), 2L)
 
   vec_mean_additive <-
@@ -163,8 +169,65 @@ testthat::test_that("summarise_human_overlap_fractions() is reproducible", {
     )
 
   testthat::expect_identical(res_first, res_second)
+
   testthat::expect_true(
     base::all(dplyr::pull(res_first, "n_bootstrap") == 100L)
+  )
+})
+
+testthat::test_that("summarise_human_overlap_fractions() flags fixed draws", {
+  data_categories <-
+    build_overlap_category_fixture() |>
+    dplyr::mutate(
+      region = c("a", "a", "b", "b", "b"),
+      age = c(1, 2, 1, 2, 3)
+    )
+
+  res <-
+    summarise_human_overlap_fractions(
+      data_categories = data_categories,
+      group_columns = "region",
+      strata_columns = "region",
+      order_column = "age",
+      block_length = 3L,
+      n_bootstrap = 50L,
+      seed = 900723L
+    )
+
+  data_fixed <-
+    res |>
+    dplyr::filter(.data[["region"]] == "a")
+
+  testthat::expect_true(
+    base::all(base::is.na(dplyr::pull(data_fixed, "lwr_95")))
+  )
+
+  testthat::expect_true(
+    base::all(base::is.na(dplyr::pull(data_fixed, "upr_95")))
+  )
+
+  testthat::expect_true(
+    base::all(base::is.finite(dplyr::pull(data_fixed, "mean")))
+  )
+
+  data_varying <-
+    summarise_human_overlap_fractions(
+      data_categories = data_categories,
+      group_columns = "region",
+      strata_columns = "region",
+      order_column = "age",
+      block_length = 1L,
+      n_bootstrap = 50L,
+      seed = 900723L
+    ) |>
+    dplyr::filter(
+      .data[["region"]] == "a",
+      .data[["quantity"]] == "demography_unique"
+    )
+
+  testthat::expect_lt(
+    dplyr::pull(data_varying, "lwr_95"),
+    dplyr::pull(data_varying, "upr_95")
   )
 })
 
@@ -179,6 +242,7 @@ testthat::test_that("summarise_human_overlap_fractions() validates inputs", {
     ),
     regexp = "contract"
   )
+
   testthat::expect_error(
     summarise_human_overlap_fractions(
       data_categories = data_categories,

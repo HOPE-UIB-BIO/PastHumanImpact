@@ -1,8 +1,9 @@
 #' @title Summarise demography and land-use overlap fractions across units
 #' @description
 #' Summarise the overlap categories of many fitted units (records or
-#' region-by-age units) per group, with descriptive percentile bootstrap
-#' intervals for the mean that resample the fitted units without refitting.
+#' continental-group-by-age units) per group, with descriptive percentile
+#' bootstrap intervals for the mean that resample the fitted units without
+#' refitting.
 #' @param data_categories
 #' Output of `classify_human_overlap_fractions()` with the grouping, strata,
 #' and order columns added.
@@ -40,9 +41,12 @@
 #' positive), its interval comes from the same replicates, and the median,
 #' quartiles, `n_defined`, and `n_negative` describe the unit-level shares
 #' that are defined. Rows are resampled with
-#' `build_bootstrap_row_indices()` within each group. The intervals
-#' describe variation among the fitted units only, not model uncertainty;
-#' no outcome classes are derived from them.
+#' `build_bootstrap_row_indices()` within each group. When every replicate
+#' of a group draws the same units (for example, a group of one unit, or a
+#' moving-block bootstrap whose strata are no longer than the block length),
+#' `lwr_95` and `upr_95` are `NA`. The intervals describe variation among
+#' the fitted units only, not model uncertainty; no outcome classes are
+#' derived from them.
 #' @examples
 #' \dontrun{
 #' summarise_human_overlap_fractions(
@@ -103,6 +107,16 @@ summarise_human_overlap_fractions <- function(
             order_column = order_column,
             block_length = block_length
           )
+
+        # A group whose strata cannot be resampled differently (for
+        #   example, every stratum shorter than the block length) gives the
+        #   same replicate every time; its intervals are reported as NA.
+        is_fixed_resample <-
+          list_indices |>
+          purrr::map_lgl(
+            .f = ~ identical(sort(.x), sort(list_indices[[1]]))
+          ) |>
+          all()
 
         mat_boot_means <-
           list_indices |>
@@ -223,9 +237,22 @@ summarise_human_overlap_fractions <- function(
             n_negative = as.integer(sum(vec_share < 0, na.rm = TRUE))
           )
 
+        data_quantities <-
+          dplyr::bind_rows(data_additive, data_share) |>
+          dplyr::mutate(
+            dplyr::across(
+              .cols = dplyr::all_of(c("lwr_95", "upr_95")),
+              .fns = ~ replace(
+                x = .x,
+                list = is_fixed_resample,
+                values = NA_real_
+              )
+            )
+          )
+
         dplyr::bind_cols(
           data_group[1, group_columns, drop = FALSE],
-          dplyr::bind_rows(data_additive, data_share)
+          data_quantities
         )
       }
     ) |>
