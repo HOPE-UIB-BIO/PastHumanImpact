@@ -96,14 +96,39 @@ For an overview of the preparation pool and analysis coverage, see @suppfig-poll
 
 For descriptive presentation of PAP change through time, we modelled each PAP using hierarchical generalised additive models (HGAMs) with sequence-level smooth structure. Posterior predictions were generated only within the temporal coverage observed for each sequence. Continental-group and regional trajectories are equal-weighted averages of those sequence-level posterior predictions, rather than averages of every sample or prediction row; longer or more densely sampled sequences therefore do not dominate the summaries (@fig-pap-trajectories). The HGAM-derived regional trajectories are descriptive summaries only and do not enter the H1 models, which use PAP values from individual pollen sequences.
 
+```{r}
+#| label: pap-model-acceptance
+#| echo: false
+#| output: false
+pap_acceptance <-
+  read_csv(
+    file.path(
+      repository_root,
+      "Outputs/Tables/Diagnostics/Temporal_models",
+      "temporal_models__acceptance_summary.csv"
+    ),
+    show_col_types = FALSE
+  ) |>
+  filter(.data[["analysis"]] == "pap_temporal")
+
+stopifnot(
+  nrow(pap_acceptance) == 1L,
+  pap_acceptance[["n_accepted"]] == pap_acceptance[["n_eligible"]],
+  pap_acceptance[["n_accepted_max_treedepth"]] == 0L,
+  pap_acceptance[["n_accepted_divergent"]] == 1L,
+  pap_acceptance[["n_accepted_divergent_init_zero"]] == 1L
+)
+```
+
 All HGAMs were fitted with four chains of the No-U-Turn sampler.
 Models fitted to fewer than 100 pollen sequences used 800 iterations per chain (3,200 in total; half of them as warm-up), a target acceptance rate (`adapt_delta` in Stan) of 0.90, and a maximum tree depth of 10; models fitted to 100 or more sequences used 1,600 iterations per chain (6,400 in total), a target acceptance rate of 0.95, and a maximum tree depth of 12.
 These settings were increased for individual models where needed.
-A fit was accepted when the 90th percentile of $\hat{R}$ across all parameters was at most 1.1 and at most five divergent transitions occurred; when any transition was divergent or reached the maximum tree depth, no more than 10% of observations could have a Pareto $k$ of 0.7 or higher in leave-one-out cross-validation.
+A fit was accepted when the 90th percentile of $\hat{R}$ across all parameters was at most 1.1 and at most five divergent transitions occurred.
+When any transition was divergent or reached the maximum tree depth, no more than 10% of observations could have a Pareto $k$ of 0.7 or higher in leave-one-out cross-validation.
 Transitions that reached the maximum tree depth were thus tolerated when the $\hat{R}$ and leave-one-out criteria were met, because they indicate inefficient rather than biased sampling.
 Fits that did not meet these criteria were refitted with a new, recorded random seed.
 PAP models that still failed after repeated reseeding, several of them because one chain did not leave its random initial values, were refitted with all chains initialised at zero on the unconstrained parameter scale and a target acceptance rate of 0.99.
-None of the 310 accepted PAP models reached the maximum tree depth, and only one, a refit initialised at zero, had a divergent transition.
+None of the `r pap_acceptance[["n_accepted"]]` accepted PAP models reached the maximum tree depth, and only one, a refit initialised at zero, had a divergent transition.
 
 ## Spatial units for analysis
 

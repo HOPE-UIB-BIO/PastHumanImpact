@@ -51,8 +51,8 @@ The authors made all analytical decisions and take full responsibility for the c
 ## Notes for the authors
 
 - The sentence on the HYDE zero part rests on diagnostic refits of one pilot model (North America, Cold Dry Summer) that were run outside the model register; keep the claim qualitative or add those fits to the register.
-- Resolved 2026-12-08: the PAP paragraph in `_sections/07-supplementary-methods.qmd` now states the rule the evaluation pipeline applies to every temporal model, and the human-proxy paragraph above refers to it. Checked in `general_model_config_table_2026-12-07.csv`: of the 310 accepted PAP models, none reached the maximum tree depth and one (DCCA axis 1, Asia, Polar; initialised at zero) had a single divergent transition, so no PAP result changes.
-- The 310 and the single divergent PAP model are literal in the `.qmd`; read them from the config table with inline R if the manuscript build allows.
+- The PAP paragraph in `_sections/07-supplementary-methods.qmd` states the rule the evaluation pipeline applies to every temporal model, and the human-proxy paragraph above refers to it. In `general_model_config_table_2026-12-07.csv`, none of the 310 accepted PAP models reached the maximum tree depth and one (DCCA axis 1, Asia, Polar; initialised at zero) had a single divergent transition, so no PAP result changes.
+- The PAP counts in the `.qmd` are read with inline R from `Outputs/Tables/Diagnostics/Temporal_models/temporal_models__acceptance_summary.csv`, written by `R/analyses/03_temporal_models/99_manual_checks/summarise_model_acceptance.R`.
 - The AI statement is deliberately general and covers all AI-assisted coding in the revision. If generative AI was also used for text (for example the reviewer replies or the manuscript), add that in one clause.
 - Add the model versions if the journal asks for them.
 - "Supplementary Table SX" is the accepted-model diagnosis table; it still needs a table number and a caption.
