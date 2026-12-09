@@ -46,7 +46,7 @@ data_profiles <-
 
 data_runs <-
   data_profiles |>
-  dplyr::transmute(
+  dplyr::mutate(
     script_relative_path = dplyr::if_else(
       .data[["analytical_unit"]] == "within_dataset",
       "01_time_control/pipeline.R",
@@ -55,6 +55,9 @@ data_runs <-
     store_relative_path = file.path(
       "analyses_h1", "human_proxy_overlap", .data[["profile_id"]]
     )
+  ) |>
+  dplyr::select(
+    dplyr::all_of(c("script_relative_path", "store_relative_path"))
   )
 
 data_pipelines <-

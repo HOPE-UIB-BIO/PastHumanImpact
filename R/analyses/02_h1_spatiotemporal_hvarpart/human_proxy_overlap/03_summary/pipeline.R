@@ -278,11 +278,9 @@ list(
           )
         ) |>
         tidyr::unnest("status_table") |>
-        dplyr::transmute(
-          profile_id = .data[["model_id"]],
-          proxy_role = .data[["proxy_role"]],
-          dataset_id = .data[["dataset_id"]],
-          status = .data[["status"]]
+        dplyr::rename(profile_id = "model_id") |>
+        dplyr::select(
+          dplyr::all_of(c("profile_id", "proxy_role", "dataset_id", "status"))
         )
 
       diagnose_human_overlap_record_retention(
@@ -319,7 +317,7 @@ list(
         dplyr::bind_rows() |>
         dplyr::left_join(
           data_h1_overlap_meta,
-          by = "dataset_id",
+          by = dplyr::join_by("dataset_id"),
           relationship = "many-to-one"
         )
 
@@ -331,7 +329,10 @@ list(
       dplyr::bind_rows(
         all_estimable = data_categories,
         main_shared = data_categories |>
-          dplyr::semi_join(data_shared, by = "dataset_id"),
+          dplyr::semi_join(
+            data_shared,
+            by = dplyr::join_by("dataset_id")
+          ),
         .id = "record_set"
       )
     }
@@ -379,7 +380,7 @@ list(
         dplyr::bind_rows() |>
         dplyr::left_join(
           data_shared,
-          by = c("region", "age"),
+          by = dplyr::join_by("region", "age"),
           relationship = "many-to-one"
         ) |>
         dplyr::mutate(
@@ -447,7 +448,7 @@ list(
           data_h1_overlap_meta |>
             dplyr::select(dplyr::all_of(c("dataset_id", "region"))) |>
             dplyr::rename(region_record = "region"),
-          by = "dataset_id",
+          by = dplyr::join_by("dataset_id"),
           relationship = "many-to-one"
         ) |>
         dplyr::mutate(

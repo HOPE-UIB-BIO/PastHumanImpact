@@ -97,12 +97,12 @@ diagnose_human_overlap_record_retention <- function(
     dplyr::left_join(
       data_meta |>
         dplyr::select(dplyr::all_of(c("dataset_id", "region"))),
-      by = "dataset_id",
+      by = dplyr::join_by("dataset_id"),
       relationship = "many-to-one"
     ) |>
     dplyr::left_join(
       data_single_complete,
-      by = c("profile_id", "dataset_id"),
+      by = dplyr::join_by("profile_id", "dataset_id"),
       relationship = "one-to-one"
     ) |>
     dplyr::mutate(

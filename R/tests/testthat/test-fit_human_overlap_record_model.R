@@ -1,4 +1,4 @@
-testthat::test_that("fit_human_overlap_record_model() fits an estimable record", {
+testthat::test_that("fit_human_overlap_record_model() fits a valid record", {
   set.seed(900723)
 
   data_record <-
@@ -51,7 +51,7 @@ testthat::test_that("fit_human_overlap_record_model() fits an estimable record",
   )
 })
 
-testthat::test_that("fit_human_overlap_record_model() flags exact collinearity", {
+testthat::test_that("fit_human_overlap_record_model() flags collinearity", {
   set.seed(900723)
 
   data_record <-

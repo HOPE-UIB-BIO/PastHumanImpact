@@ -202,7 +202,7 @@ list(
       ) |>
         dplyr::semi_join(
           data_h1_overlap_units,
-          by = c("slice_set", "region", "age")
+          by = dplyr::join_by("slice_set", "region", "age")
         )
     }
   ),
@@ -296,11 +296,11 @@ list(
       data_commonality = data_h1_overlap_commonality,
       data_components = output_h1_overlap_fits |>
         dplyr::filter(is.finite(.data[["total_adjusted_r_squared"]])) |>
-        dplyr::transmute(
-          region = .data[["region"]],
-          age = .data[["age"]],
-          model_profile = "human_overlap",
-          total_adjusted_r_squared = .data[["total_adjusted_r_squared"]]
+        dplyr::mutate(model_profile = "human_overlap") |>
+        dplyr::select(
+          dplyr::all_of(c(
+            "region", "age", "model_profile", "total_adjusted_r_squared"
+          ))
         ),
       id_columns = c("region", "age"),
       model_profile = "human_overlap"

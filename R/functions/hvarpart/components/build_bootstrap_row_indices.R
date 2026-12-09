@@ -100,9 +100,11 @@ build_bootstrap_row_indices <- function(
         .f = ~ list_strata_rows |>
           purrr::map(
             .f = ~ {
-              vec_rows <- .x
+              vec_rows <-
+                .x
 
-              n_rows <- length(vec_rows)
+              n_rows <-
+                length(vec_rows)
 
               if (
                 is.null(order_column)

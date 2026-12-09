@@ -115,9 +115,6 @@ build_human_overlap_specifications <- function(
       ))
     )
 
-  vec_keys <-
-    c("analytical_unit", "proxy_support", "age_window", "structural_control")
-
   data_windows_proxy <-
     data_windows |>
     dplyr::select(
@@ -130,7 +127,7 @@ build_human_overlap_specifications <- function(
     data_overlap |>
     dplyr::left_join(
       data_pairings,
-      by = "human_proxy",
+      by = dplyr::join_by("human_proxy"),
       relationship = "many-to-one"
     ) |>
     dplyr::left_join(
@@ -139,7 +136,7 @@ build_human_overlap_specifications <- function(
           demography_proxy = "human_proxy",
           demography_window_id = "window_id"
         ),
-      by = c("demography_proxy", "age_window"),
+      by = dplyr::join_by("demography_proxy", "age_window"),
       relationship = "many-to-one"
     ) |>
     dplyr::left_join(
@@ -151,7 +148,7 @@ build_human_overlap_specifications <- function(
           land_use_proxy = "human_proxy",
           land_use_window_id = "window_id"
         ),
-      by = c("land_use_proxy", "age_window"),
+      by = dplyr::join_by("land_use_proxy", "age_window"),
       relationship = "many-to-one"
     )
 
@@ -183,7 +180,10 @@ build_human_overlap_specifications <- function(
           demography_proxy = "human_proxy",
           demography_profile_id = "profile_id"
         ),
-      by = c("demography_proxy", vec_keys),
+      by = dplyr::join_by(
+        "demography_proxy", "analytical_unit", "proxy_support", "age_window",
+        "structural_control"
+      ),
       relationship = "many-to-many"
     ) |>
     dplyr::left_join(
@@ -192,7 +192,10 @@ build_human_overlap_specifications <- function(
           land_use_proxy = "human_proxy",
           land_use_profile_id = "profile_id"
         ),
-      by = c("land_use_proxy", vec_keys),
+      by = dplyr::join_by(
+        "land_use_proxy", "analytical_unit", "proxy_support", "age_window",
+        "structural_control"
+      ),
       relationship = "many-to-many"
     )
 

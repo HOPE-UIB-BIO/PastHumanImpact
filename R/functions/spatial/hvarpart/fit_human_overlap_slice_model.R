@@ -91,8 +91,12 @@ fit_human_overlap_slice_model <- function(
       .f = ~ .x |>
         purrr::keep(
           .p = ~ {
-            vec_values <- data_group[[.x]]
-            vec_finite <- vec_values[is.finite(vec_values)]
+            vec_values <-
+              data_group[[.x]]
+
+            vec_finite <-
+              vec_values[is.finite(vec_values)]
+
             length(vec_finite) > 1L &&
               dplyr::n_distinct(vec_finite) > 1L
           }

@@ -189,7 +189,7 @@ list(
       ) |>
         dplyr::semi_join(
           data_h1_overlap_units,
-          by = c("window_id", "dataset_id")
+          by = dplyr::join_by("window_id", "dataset_id")
         )
     }
   ),
@@ -267,10 +267,11 @@ list(
       data_commonality = data_h1_overlap_commonality,
       data_components = output_h1_overlap_fits |>
         dplyr::filter(is.finite(.data[["total_adjusted_r_squared"]])) |>
-        dplyr::transmute(
-          dataset_id = .data[["dataset_id"]],
-          model_profile = "human_overlap",
-          total_adjusted_r_squared = .data[["total_adjusted_r_squared"]]
+        dplyr::mutate(model_profile = "human_overlap") |>
+        dplyr::select(
+          dplyr::all_of(c(
+            "dataset_id", "model_profile", "total_adjusted_r_squared"
+          ))
         ),
       id_columns = "dataset_id",
       model_profile = "human_overlap"
