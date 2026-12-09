@@ -14,7 +14,7 @@ Each run is one row of `R/analyses/00_profiles/analysis_profiles.csv` with `conf
 - Both pairings use the common cohort (2,000–8,000 cal yr BP) and the SPD buffer for every proxy (KK10 at the SPD buffer, decision D14), with original (not detrended) proxies.
 - Records, ages, response variables, and the climate block of every unit are those of the single-proxy runs, read from `analyses_h1/human_proxy_inputs`. The climate block is reused unchanged. Each proxy is only checked for non-finite or constant values; the proxies are not filtered against climate or against each other, because their shared variation is the quantity of interest.
 - Spatial H1 (`01_time_control/`): one time-controlled HVarPart model per record. A record is fitted only when both proxies vary and the model with both proxies keeps at least five residual degrees of freedom; otherwise it gets an explicit status.
-- Temporal H1 (`02_spatial_control/`): one model per continental group and 500-year age. dbMEMs are selected conditional on all focal groups with the thresholds of the single-proxy runs. Units where no dbMEM is selected (status `no_spatial_terms_selected`) are fitted without space, as three-group models.
+- Temporal H1 (`02_spatial_control/`): one model per continental group and 500-year age. dbMEMs are selected conditional on all focal groups with the thresholds of the single-proxy runs. Units where no dbMEM is selected (status `no_spatial_terms_selected`) are fitted without space, as three-group models. The status table of every unit, with its dbMEM selection status and selected dbMEMs, comes from `prepare_human_overlap_slice_status()`.
 - Every run has its own store, `analyses_h1/human_proxy_overlap/<profile_id>`, and its own output folder, `Outputs/Tables/H1/Proxies/Overlap/<profile_id>/`.
 
 ## Fractions
@@ -38,13 +38,13 @@ Negative fractions are reported signed, without truncation, and counted.
 - the within-unit correlation of the two proxies;
 - the fraction values of every continental-group-by-age unit for figures through time.
 
-Each target calls a tested function (`diagnose_human_overlap_run_retention()`, `prepare_human_overlap_record_categories()`, `summarise_human_overlap_continental_groups()`, `prepare_human_overlap_unit_values()`, `summarise_human_overlap_proxy_correlation()`, `build_human_overlap_provenance()`). Table files: `human_proxy_overlap__record_retention{,_summary}__time_control.csv`, `human_proxy_overlap__continental_group_summary__{time,space}_control.csv`, `human_proxy_overlap__continental_group_age_values__space_control.csv`, `human_proxy_overlap__proxy_correlation_summary.csv`, and `human_proxy_overlap__summary__provenance.csv`.
+Each target that computes a reported table calls a tested function (`diagnose_human_overlap_run_retention()`, `prepare_human_overlap_record_categories()`, `summarise_human_overlap_continental_groups()`, `prepare_human_overlap_unit_values()`, `summarise_human_overlap_proxy_correlation()`, `build_human_overlap_provenance()`); the remaining targets only import store values or fingerprint the input stores. Table files: `human_proxy_overlap__record_retention{,_summary}__time_control.csv`, `human_proxy_overlap__continental_group_summary__{time,space}_control.csv`, `human_proxy_overlap__continental_group_age_values__space_control.csv`, `human_proxy_overlap__proxy_correlation_summary.csv`, and `human_proxy_overlap__summary__provenance.csv`.
 
 No outcome classes are assigned. The means are recommended for stacked-bar figures because they are additive across categories; the medians are not.
 
 ## Figure
 
-`R/analyses/05_visualisations/h1/human_proxies/overlap_fractions.R` draws the mean total adjusted R² per continental group, split into demography only, shared by both proxies, land use only, and other explained variation (`plot_human_proxy_overlap_fractions()`), for all estimable units and for the shared units. Output: `Outputs/Figures/H1/Proxies/Overlap/human_proxy_overlap__untruncated_commonality_fractions__{all_records,shared_records}.{png,pdf}`, two columns wide (`image_width_vec`) and `image_height_vec[["2row"]]` high. The figures are saved with the project helper `save_diagnostic_figure_formats()`, as are the other H1 proxy figures, not with `ggview::save_ggplot()`, which the project does not use.
+`R/analyses/05_visualisations/h1/human_proxies/overlap_fractions.R` draws the mean total adjusted R² per continental group, split into demography only, shared by both proxies, land use only, and other explained variation (`plot_human_proxy_overlap_fractions()`), for all estimable units and for the shared units. Output: `Outputs/Figures/H1/Proxies/Overlap/human_proxy_overlap__untruncated_commonality_fractions__{all_records,shared_records}.{png,pdf}`, two columns wide (`image_width_vec`) and `image_height_vec[["2row"]]` high. The figures are saved with the project helper `save_diagnostic_figure_formats()`, as are the other H1 proxy figures.
 
 ## Run
 

@@ -196,17 +196,25 @@ list(
     command = names(fingerprint_h1_overlap_runs) |>
       rlang::set_names() |>
       purrr::map(
-        .f = ~ purrr::map(
-          rlang::set_names(vec_overlap_public_targets),
-          .f = load_target_store_value,
-          store = resolve_pipeline_store_path(
-            data_storage_path = data_storage_path,
-            store_relative_path = file.path(
-              "analyses_h1", "human_proxy_overlap", .x
+        .f = ~ {
+          store_overlap <-
+            resolve_pipeline_store_path(
+              data_storage_path = data_storage_path,
+              store_relative_path = file.path(
+                "analyses_h1", "human_proxy_overlap", .x
+              )
             )
-          ),
-          runner = runner_overlap
-        )
+
+          vec_overlap_public_targets |>
+            rlang::set_names() |>
+            purrr::map(
+              .f = ~ load_target_store_value(
+                store = store_overlap,
+                target_name = .x,
+                runner = runner_overlap
+              )
+            )
+        }
       )
   ),
   # Why: Import the status table of every single-proxy run of the pairings.

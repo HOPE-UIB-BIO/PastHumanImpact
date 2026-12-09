@@ -256,25 +256,11 @@ list(
   # Why: Publish an explicit status and the selected dbMEMs of every unit.
   targets::tar_target(
     name = "table_h1_overlap_status",
-    command = output_h1_overlap_fits |>
-      dplyr::mutate(
-        slice_set = h1_overlap_slice_set,
-        selection_status_dbmem = purrr::map_chr(
-          .data[["result"]],
-          ~ purrr::pluck(.x, "selection_status", .default = NA_character_)
-        ),
-        selected_dbmem = purrr::map_chr(
-          .data[["result"]],
-          ~ stringr::str_c(
-            purrr::pluck(.x, "selected_dbmem", .default = character()),
-            collapse = ";"
-          )
-        )
-      ) |>
-      dplyr::select(
-        -dplyr::all_of(c("predictor_vars", "result"))
-      ) |>
-      dplyr::mutate(profile_id = profile_id_h1_overlap, .before = 1L)
+    command = prepare_human_overlap_slice_status(
+      data_fits = output_h1_overlap_fits,
+      profile_id = profile_id_h1_overlap,
+      slice_set = h1_overlap_slice_set
+    )
   ),
   # Why: Extract the commonality fractions of every fitted unit.
   targets::tar_target(
