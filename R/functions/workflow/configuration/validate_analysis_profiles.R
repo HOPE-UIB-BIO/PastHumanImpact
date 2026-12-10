@@ -86,6 +86,8 @@ validate_analysis_profiles <- function(data_profiles) {
       "h1::time_slice::hyde_3_5_land_use::space",
       "h1::within_dataset::hyde_3_5_population::time",
       "h1::time_slice::hyde_3_5_population::space",
+      "h1::within_dataset::hyde_3_5_population_kk10::time",
+      "h1::time_slice::hyde_3_5_population_kk10::space",
       "h1::spatial_aggregation::spd::time_and_space",
       "h1::within_dataset::spd_events::time",
       "h1::time_slice::spd_events::space",

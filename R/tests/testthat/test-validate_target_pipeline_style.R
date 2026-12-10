@@ -34,6 +34,44 @@ testthat::test_that(
 )
 
 testthat::test_that(
+  "target pipeline style accepts a plain comment without a label",
+  {
+    path_pipeline <- tempfile(fileext = ".R")
+
+    pipeline_lines <-
+      c(
+        "#                     GlobalHumanImpact",
+        "# Run with:",
+        "#   R/analyses/example/00_run.R",
+        stringr::str_c(
+          "# Sourcing this script only declares targets;",
+          " ",
+          "it does not execute them."
+        ),
+        "# 0. Configure pipeline -----",
+        "# 1. Define targets -----",
+        "list(",
+        "  # Preserve one value, so that downstream work has a stable",
+        "  # input.",
+        "  targets::tar_target(",
+        '    name = "result_example",',
+        "    command = 1L",
+        "  )",
+        ")"
+      )
+
+    writeLines(pipeline_lines, path_pipeline)
+
+    testthat::expect_silent(
+      validate_target_pipeline_style(
+        path_pipeline = path_pipeline,
+        runner = "R/analyses/example/00_run.R"
+      )
+    )
+  }
+)
+
+testthat::test_that(
   "target pipeline style rejects unquoted target names",
   {
     path_pipeline <- tempfile(fileext = ".R")

@@ -398,6 +398,15 @@ image_width_vec <-
   )
 image_units <- "mm"
 
+# define output heights of multi-row figures
+image_height_vec <-
+  setNames(
+    c(
+      150
+    ),
+    c("2row")
+  )
+
 # region labeller
 region_labeller <- c(
   `North America` = "North America",

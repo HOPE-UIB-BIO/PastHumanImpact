@@ -243,6 +243,38 @@ testthat::test_that(
 )
 
 testthat::test_that(
+  "validate_analysis_profiles() accepts overlap pairing profiles",
+  {
+    data_profiles <-
+      tibble::tibble(
+        profile_id = c("spd_kk10_time", "hyde_kk10_space"),
+        analysis_family = "h1",
+        analytical_unit = c("within_dataset", "time_slice"),
+        human_proxy = c("spd_kk10", "hyde_3_5_population_kk10"),
+        human_predictor_specification = c(
+          "sqrt_spd__kk10_land_use_fraction__separate_groups",
+          stringr::str_c(
+            "sqrt_hyde_3_5_population_density__",
+            "kk10_land_use_fraction__separate_groups"
+          )
+        ),
+        spd_radius_specification = "250_km_with_500_km_fallback",
+        structural_control = c("time", "space"),
+        profile_role = "sensitivity",
+        enabled = TRUE,
+        seed = 1234L,
+        configuration_reference = "human_proxy_h1_overlap",
+        age_window = "common_cohort",
+        proxy_support = "spd_buffer"
+      )
+
+    testthat::expect_silent(
+      validate_analysis_profiles(data_profiles = data_profiles)
+    )
+  }
+)
+
+testthat::test_that(
   "validate_analysis_profiles() separates main profiles by window",
   {
     data_profiles <-
