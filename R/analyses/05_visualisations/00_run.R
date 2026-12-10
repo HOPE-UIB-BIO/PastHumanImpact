@@ -14,6 +14,7 @@ vec_visualisation_scripts <-
     "h1/dataset_trends/all_dataset_trends.R",
     "h1/dataset_trends/example_datasets.R",
     "h1/human_proxies/agreement_map.R",
+    "h1/human_proxies/group_forest.R",
     "h1/human_proxies/outcome_table.R",
     "h1/human_proxies/overlap_fractions.R",
     "h1/human_proxies/spatial_balance.R",

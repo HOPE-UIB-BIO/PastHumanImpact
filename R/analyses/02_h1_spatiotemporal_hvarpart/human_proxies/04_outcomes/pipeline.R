@@ -17,6 +17,8 @@
 # Sourcing this script only declares targets; it does not execute them.
 # Reads every single-proxy run store (analyses_h1/<profile_id>) and the
 #   reference collinearity-managed store and tables; all are read only.
+# Also estimates the balance of each continental group with a bootstrap
+#   interval for the cells shown in the group figures.
 
 #----------------------------------------------------------#
 # 0. Configure pipeline -----
@@ -94,6 +96,20 @@ config_h1_proxy_outcomes <-
     reproduction_profile_id =
       "within_dataset_spd_spd_buffer_common_cohort_time_control",
     reproduction_tolerance = 1e-8
+  )
+
+# Settings of the per-continental-group intervals, kept apart from
+#   config_h1_proxy_outcomes so that changing them leaves the outcome targets
+#   valid. Native-window runs are used at the SPD buffer (events have no
+#   support). A spatial interval is reported for at least 10 records, a
+#   temporal interval for at least two blocks of consecutive ages, and the
+#   overall rows must reproduce the decision metrics within the tolerance.
+config_h1_proxy_group_metrics <-
+  list(
+    native_supports = c("spd_buffer", "not_applicable"),
+    min_group_records = 10L,
+    min_group_blocks = 2L,
+    tolerance = 1e-10
   )
 
 #----------------------------------------------------------#
@@ -640,6 +656,158 @@ list(
   targets::tar_target(
     name = "table_h1_proxy_outcome_table",
     command = output_h1_proxy_outcome_table[["table"]]
+  ),
+  # Lists the runs that get per-continental-group intervals: the three main
+  #   proxies on their shared units in the common cohort at the SPD buffer,
+  #   and every proxy on all its units in its native window. These are the
+  #   cells of the main and supplementary group figures.
+  targets::tar_target(
+    name = "data_h1_proxy_group_metric_runs",
+    command = dplyr::bind_rows(
+      data_h1_proxy_comparison_runs |>
+        dplyr::filter(
+          .data[["gridded_support"]] == "spd_buffer",
+          .data[["age_window"]] == "common_cohort"
+        ) |>
+        dplyr::mutate(record_set = "shared_records"),
+      data_h1_proxy_runs |>
+        dplyr::filter(.data[["age_window"]] == "native") |>
+        dplyr::inner_join(
+          config_h1_proxy_outcomes[["support_map"]] |>
+            dplyr::filter(
+              .data[["gridded_support"]] %in%
+                config_h1_proxy_group_metrics[["native_supports"]]
+            ) |>
+            dplyr::distinct(
+              .data[["human_proxy"]],
+              .data[["proxy_support"]],
+              .data[["gridded_support"]]
+            ),
+          by = dplyr::join_by("human_proxy", "proxy_support"),
+          relationship = "many-to-one"
+        ) |>
+        dplyr::mutate(record_set = "all_records") |>
+        dplyr::select(-dplyr::all_of("store"))
+    )
+  ),
+  # Estimates the spatial balance of each continental group with a bootstrap
+  #   interval for every listed spatial run, refitting the aggregation with
+  #   the settings and seed of the decision metric so that the overall row
+  #   can be checked against it.
+  targets::tar_target(
+    name = "data_h1_proxy_group_metrics_spatial",
+    command = data_h1_proxy_group_metric_runs |>
+      dplyr::filter(.data[["analysis"]] == "spatial_h1") |>
+      dplyr::mutate(
+        metric = purrr::pmap(
+          list(
+            .data[["profile_id"]],
+            .data[["record_set"]],
+            .data[["gridded_support"]],
+            .data[["age_window"]]
+          ),
+          .f = ~ fit_human_proxy_spatial_group_metric(
+            data_records = select_human_proxy_record_set_units(
+              data_units = list_h1_proxy_run_results[[..1]][[
+                "data_h1_proxy_estimable_units"
+              ]],
+              data_comparison_units = data_h1_proxy_comparison_units,
+              record_set = ..2,
+              analysis = "spatial_h1",
+              gridded_support = ..3,
+              age_window = ..4
+            ),
+            n_bootstrap = h1_proxy_config[["n_bootstrap"]],
+            seed = h1_proxy_config[["seed"]],
+            permutations = h1_proxy_config[["permutations"]],
+            alpha = h1_proxy_config[["alpha"]],
+            min_unique_locations =
+              h1_proxy_config[["min_unique_locations"]],
+            min_residual_df = h1_proxy_config[["min_spatial_residual_df"]],
+            distance_km = h1_proxy_config[["spatial_distances_km"]]
+          )
+        )
+      )
+  ),
+  # Estimates the temporal balance of each continental group with a
+  #   block-bootstrap interval for every listed temporal run, with the
+  #   settings and seed of the decision metric.
+  targets::tar_target(
+    name = "data_h1_proxy_group_metrics_temporal",
+    command = data_h1_proxy_group_metric_runs |>
+      dplyr::filter(.data[["analysis"]] == "temporal_h1") |>
+      dplyr::mutate(
+        metric = purrr::pmap(
+          list(
+            .data[["profile_id"]],
+            .data[["record_set"]],
+            .data[["gridded_support"]],
+            .data[["age_window"]]
+          ),
+          .f = ~ summarise_human_proxy_temporal_group_metric(
+            data_composition = select_human_proxy_record_set_units(
+              data_units = list_h1_proxy_run_results[[..1]][[
+                "data_h1_proxy_estimable_units"
+              ]],
+              data_comparison_units = data_h1_proxy_comparison_units,
+              record_set = ..2,
+              analysis = "temporal_h1",
+              gridded_support = ..3,
+              age_window = ..4
+            ),
+            block_length = h1_proxy_config[["temporal_block_length"]],
+            n_bootstrap = h1_proxy_config[["n_bootstrap"]],
+            seed = h1_proxy_config[["seed"]]
+          )
+        )
+      )
+  ),
+  # Combines both scales into one table, reports an interval only for groups
+  #   large enough to resample, and classifies the overall rows.
+  targets::tar_target(
+    name = "table_h1_proxy_group_metrics",
+    command = summarise_human_proxy_group_metrics(
+      data_metrics_spatial = data_h1_proxy_group_metrics_spatial,
+      data_metrics_temporal = data_h1_proxy_group_metrics_temporal,
+      min_group_records =
+        config_h1_proxy_group_metrics[["min_group_records"]],
+      min_group_units =
+        config_h1_proxy_group_metrics[["min_group_blocks"]] *
+          h1_proxy_config[["temporal_block_length"]]
+    )
+  ),
+  # Stops when an overall row does not reproduce the decision metric of the
+  #   same run and record set, which would mean the group intervals do not
+  #   come from the reported analysis.
+  targets::tar_target(
+    name = "table_h1_proxy_group_metrics_check",
+    command = validate_human_proxy_group_metrics(
+      data_group_metrics = table_h1_proxy_group_metrics,
+      data_outcome_metrics = table_h1_proxy_outcome_metrics,
+      tolerance = config_h1_proxy_group_metrics[["tolerance"]]
+    )
+  ),
+  # Exports the per-group metrics and their check once the check has passed.
+  targets::tar_target(
+    name = "files_h1_proxy_group_metric_tables",
+    command = {
+      list_tables <-
+        list(
+          human_proxies__group_metrics = table_h1_proxy_group_metrics,
+          human_proxies__group_metrics_check =
+            table_h1_proxy_group_metrics_check
+        )
+
+      vec_paths <-
+        file.path(path_tables, stringr::str_c(names(list_tables), ".csv")) |>
+        rlang::set_names(names(list_tables))
+
+      save_collinearity_managed_hvarpart_tables(
+        data_tables = list_tables,
+        file_paths = vec_paths
+      )
+    },
+    format = "file"
   ),
   # Why: Track the reference record balances of the matched SPD bridge.
   targets::tar_target(
