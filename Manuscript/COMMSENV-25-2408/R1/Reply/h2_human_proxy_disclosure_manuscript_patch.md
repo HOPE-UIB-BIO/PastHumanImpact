@@ -1,7 +1,7 @@
-# Single-proxy H2: methods disclosure and generative-AI statement (manuscript patch)
+# Single-proxy H2: methods disclosure (manuscript patch)
 
 This patch is kept separate from the live manuscript for author review.
-It holds what the Supplementary Information must disclose about the temporal models of the three human proxies (square-root SPD, KK10 land-use fraction and HYDE 3.5 land use) and about the H2 runs fitted once per proxy, and a revised generative-AI statement.
+It holds what the Supplementary Information must disclose about the temporal models of the three human proxies (square-root SPD, KK10 land-use fraction and HYDE 3.5 land use) and about the H2 runs fitted once per proxy.
 The Supplementary Methods do not yet describe the single-proxy H2 runs; the paragraphs below are written to sit in that description when it is added.
 Numbers are literal here; the section "Sources of the numbers" says where each comes from, and the `.qmd` version should read them from those files with inline R.
 
@@ -41,19 +41,11 @@ In the native window, HYDE 3.5 land use shows climate dominance on all 30 estima
 In the main window (2.0–8.0 cal ka BP), square-root SPD shows climate dominance under every profile and group set except one: the exclude-negative profile on the shared groups without the accepted models (16 groups; −0.19, −0.36 to 0.02).
 The KK10 classes and the remaining HYDE 3.5 land use and SPD classes do not change.
 
-## Use of generative AI
-
-Proposed replacement for the current section "Use of generative AI" in the Supplementary Methods.
-
-Agentic engineering with generative AI (Claude Code, Anthropic) was used during the revision to write and run analysis code.
-The authors made all analytical decisions and take full responsibility for the code, its quality and the results.
-
 ## Notes for the authors
 
 - The sentence on the HYDE zero part rests on diagnostic refits of one pilot model (North America, Cold Dry Summer) that were run outside the model register; keep the claim qualitative or add those fits to the register.
 - The PAP paragraph in `_sections/07-supplementary-methods.qmd` states the rule the evaluation pipeline applies to every temporal model, and the human-proxy paragraph above refers to it. In `general_model_config_table_2026-12-07.csv`, none of the 310 accepted PAP models reached the maximum tree depth and one (DCCA axis 1, Asia, Polar; initialised at zero) had a single divergent transition, so no PAP result changes.
 - The PAP counts in the `.qmd` are read with inline R from `Outputs/Tables/Diagnostics/Temporal_models/temporal_models__acceptance_summary.csv`, written by `R/analyses/03_temporal_models/99_manual_checks/summarise_model_acceptance.R`.
-- The AI statement is deliberately general and covers all AI-assisted coding in the revision. If generative AI was also used for text (for example the reviewer replies or the manuscript), add that in one clause.
 - Add the model versions if the journal asks for them.
 - "Supplementary Table SX" is the accepted-model diagnosis table; it still needs a table number and a caption.
 
