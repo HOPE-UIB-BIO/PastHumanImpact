@@ -8,9 +8,10 @@
 #                         2026
 #
 #----------------------------------------------------------#
-# Plots the mean adjusted R2 of the overlap models per continental group,
-#   split into demography only, shared, land use only, and other explained
-#   variation, for both scales and both proxy pairings. Draws one figure for
+# Plots the mean adjusted R2 of the overlap models per continental group
+#   as horizontal bars, split into demography but not land use, shared,
+#   land use but not demography, and other explained variation, for both
+#   scales and both proxy pairings. Draws one figure for
 #   all estimable units and one for the units shared by the three main
 #   proxies. Reads the store analyses_h1/human_proxy_overlap/summary.
 

@@ -46,7 +46,7 @@ No outcome classes are assigned. The means are recommended for stacked-bar figur
 
 ## Figure
 
-`R/analyses/05_visualisations/h1/human_proxies/overlap_fractions.R` draws the mean total adjusted R² per continental group, split into demography only, shared by both proxies, land use only, and other explained variation (`plot_human_proxy_overlap_fractions()`), for all estimable units and for the shared units. Output: `Outputs/Figures/H1/Proxies/Overlap/human_proxy_overlap__untruncated_commonality_fractions__{all_records,shared_records}.{png,pdf}`, two columns wide (`image_width_vec`) and `image_height_vec[["2row"]]` high. The figures are saved with the project helper `save_diagnostic_figure_formats()`, as are the other H1 proxy figures.
+`R/analyses/05_visualisations/h1/human_proxies/overlap_fractions.R` draws the mean total adjusted R² per continental group as horizontal bars, split into demography but not land use, shared by both proxies, land use but not demography, and other explained variation (`plot_human_proxy_overlap_fractions()`), for all estimable units and for the shared units. Continental groups are rows (all groups together on top, then the configured order), the columns are spatial and temporal H1, and the panel rows are the pairings. Output: `Outputs/Figures/H1/Proxies/Overlap/human_proxy_overlap__untruncated_commonality_fractions__{all_records,shared_records}.{png,pdf}`, two columns wide (`image_width_vec`) and `image_height_vec[["2row"]]` high. The figures are saved with the project helper `save_diagnostic_figure_formats()`, as are the other H1 proxy figures.
 
 ## Run
 

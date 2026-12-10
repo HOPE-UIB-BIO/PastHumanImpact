@@ -65,6 +65,33 @@ testthat::test_that(
       palette_predictors[["human"]] %in% dplyr::pull(data_bars, "fill")
     )
 
+    # Continental groups are horizontal rows, with the overall bar on top.
+    list_scales <-
+      ggplot2::layer_scales(res)
+
+    testthat::expect_true(list_scales[["y"]][["is_discrete"]]())
+
+    testthat::expect_false(list_scales[["x"]][["is_discrete"]]())
+
+    testthat::expect_equal(
+      utils::tail(list_scales[["y"]][["get_limits"]](), 1L),
+      "All continental groups"
+    )
+
+    # Pairings are panel rows and scales are panel columns.
+    data_layout <-
+      data_built[["layout"]][["layout"]]
+
+    testthat::expect_equal(
+      base::as.character(
+        dplyr::pull(
+          dplyr::filter(data_layout, .data[["ROW"]] == 1L),
+          "pairing_label"
+        )
+      ),
+      base::rep("SPD + KK10", 2L)
+    )
+
     testthat::expect_equal(
       base::levels(dplyr::pull(data_plot, "analysis_label")),
       c("Spatial H1 (among sequences)", "Temporal H1 (through time)")

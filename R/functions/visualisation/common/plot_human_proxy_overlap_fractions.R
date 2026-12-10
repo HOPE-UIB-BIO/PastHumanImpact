@@ -5,7 +5,9 @@
 #' demography but not land use, variation shared by both proxies, variation
 #' explained by land use but not demography, and the remaining explained
 #' variation (climate and the structural control without either proxy).
-#' One panel per scale and proxy pairing.
+#' Continental groups are horizontal rows, the overall summary on top and
+#' the others in the configured order; panel columns are the scales, each
+#' with its own axis, and panel rows are the proxy pairings.
 #' @param data_summary
 #' Long summary of the overlap fractions (from
 #' `summarise_human_overlap_fractions()`) with an added `analysis` column
@@ -17,29 +19,30 @@
 #' Character scalar; the record set to show (`all_estimable` or
 #' `main_shared`).
 #' @param pairing_labels
-#' Named character vector of displayed pairing names (panel columns); its
+#' Named character vector of displayed pairing names (panel rows); its
 #' names select and order the pairings.
 #' @param analysis_labels
-#' Named character vector of displayed scale names (panel rows).
+#' Named character vector of displayed scale names (panel columns).
 #' @param continental_group_labels
 #' Named character vector of displayed continental-group names; its names
-#' are the `region` values of the data and its order is the drawing order.
+#' are the `region` values of the data and its order is the top-to-bottom
+#' order.
 #' Defaults to `region_labeller` from the project configuration.
 #' @param continental_group_overall
-#' Character scalar; the `region` value of the overall summary, drawn first
+#' Character scalar; the `region` value of the overall summary, drawn on top
 #' and labelled "All continental groups".
 #' @return
 #' A ggplot object. Its data hold one row per scale, pairing, continental
 #' group, and part, with the part value in `value`; the four parts of a bar
-#' sum to the mean total adjusted R2. Negative parts are drawn below zero.
-#' The label above each bar gives the overlap share (pooled common over
+#' sum to the mean total adjusted R2. Negative parts are drawn left of zero.
+#' The label at the end of each bar gives the overlap share (pooled common over
 #' joint human fraction) and the number of units.
 #' @details
 #' Demography, not land use, is `demography_marginal - human_common`; land
 #' use, not demography, is `land_use_marginal - human_common`; shared is
 #' `human_common`; and the remaining explained variation is
-#' `total_fraction - human_joint`. Because
-#' all four are differences of means, they add up exactly. Every part
+#' `total_fraction - human_joint`. Because all four are differences of
+#' means, they add up exactly. Every part
 #' includes the variation it shares with climate and the structural control.
 #' The three human parts are shades of the human colour
 #' (`palette_predictors[["human"]]`); the remaining part is neutral grey.
@@ -202,7 +205,7 @@ plot_human_proxy_overlap_fractions <- function(
   data_labels <-
     data_plot |>
     dplyr::summarise(
-      y_label = sum(pmax(.data[["value"]], 0)),
+      value_label = sum(pmax(.data[["value"]], 0)),
       .by = dplyr::all_of(c(
         "analysis", "pairing", "region", "n_units", "analysis_label",
         "pairing_label", "region_label"
@@ -227,8 +230,9 @@ plot_human_proxy_overlap_fractions <- function(
           ),
           "NA"
         ),
-        "\nn = ",
-        .data[["n_units"]]
+        " (n = ",
+        .data[["n_units"]],
+        ")"
       )
     )
 
@@ -236,19 +240,21 @@ plot_human_proxy_overlap_fractions <- function(
     data_plot |>
     ggplot2::ggplot(
       mapping = ggplot2::aes(
-        x = .data[["region_label"]],
-        y = .data[["value"]],
+        x = .data[["value"]],
+        y = .data[["region_label"]],
         fill = .data[["part"]]
       )
     ) +
     ggplot2::facet_grid(
-      rows = ggplot2::vars(.data[["analysis_label"]]),
-      cols = ggplot2::vars(.data[["pairing_label"]]),
-      scales = "free_y"
+      rows = ggplot2::vars(.data[["pairing_label"]]),
+      cols = ggplot2::vars(.data[["analysis_label"]]),
+      scales = "free_x"
     ) +
-    ggplot2::scale_y_continuous(
-      expand = ggplot2::expansion(mult = c(0.05, 0.25))
+    ggplot2::scale_x_continuous(
+      expand = ggplot2::expansion(mult = c(0.03, 0.4))
     ) +
+    # Reversed limits draw the first continental group on top.
+    ggplot2::scale_y_discrete(limits = rev) +
     ggplot2::scale_fill_manual(
       values = palette_human_overlap,
       breaks = names(vec_part_labels),
@@ -256,8 +262,8 @@ plot_human_proxy_overlap_fractions <- function(
       drop = FALSE
     ) +
     ggplot2::labs(
-      x = NULL,
-      y = "Mean adjusted R\u00b2 (signed)",
+      x = "Mean adjusted R\u00b2 (signed)",
+      y = NULL,
       fill = NULL,
       caption = stringr::str_c(
         "Each part includes variation shared with climate and the ",
@@ -272,19 +278,14 @@ plot_human_proxy_overlap_fractions <- function(
       legend.text = ggplot2::element_text(size = text_size * 0.75),
       strip.background = ggplot2::element_blank(),
       strip.text = ggplot2::element_text(size = text_size * 0.85),
-      axis.text.x = ggplot2::element_text(
-        size = text_size * 0.75,
-        angle = 30,
-        hjust = 1
-      ),
-      axis.title.y = ggplot2::element_text(size = text_size * 0.8),
+      axis.text.y = ggplot2::element_text(size = text_size * 0.75),
+      axis.text.x = ggplot2::element_text(size = text_size * 0.7),
+      axis.title.x = ggplot2::element_text(size = text_size * 0.8),
       plot.caption = ggplot2::element_text(
         size = text_size * 0.7,
         colour = common_gray
       ),
-      panel.spacing = grid::unit(4, "mm"),
-      # Room for the rotated label of the first bar.
-      plot.margin = ggplot2::margin(t = 2, r = 2, b = 2, l = 14, unit = "mm")
+      panel.spacing = grid::unit(4, "mm")
     ) +
     ggplot2::guides(
       fill = ggplot2::guide_legend(nrow = 2, byrow = TRUE)
@@ -295,21 +296,20 @@ plot_human_proxy_overlap_fractions <- function(
       colour = "white",
       linewidth = line_size * 2
     ) +
-    ggplot2::geom_hline(
-      yintercept = 0,
+    ggplot2::geom_vline(
+      xintercept = 0,
       colour = common_gray,
       linewidth = line_size * 3
     ) +
     ggplot2::geom_text(
       data = data_labels,
       mapping = ggplot2::aes(
-        x = .data[["region_label"]],
-        y = .data[["y_label"]],
+        x = .data[["value_label"]],
+        y = .data[["region_label"]],
         label = .data[["label"]]
       ),
       inherit.aes = FALSE,
-      vjust = -0.2,
-      lineheight = 0.85,
+      hjust = -0.08,
       size = text_size * 0.22,
       colour = common_gray
     )
