@@ -38,12 +38,12 @@ testthat::test_that("prepare_human_overlap_slice_status() builds the table", {
 
   testthat::expect_identical(
     dplyr::pull(res, "profile_id"),
-    rep("slice_ov", 3L)
+    base::rep("slice_ov", 3L)
   )
 
   testthat::expect_identical(
     dplyr::pull(res, "slice_set"),
-    rep("common_cohort", 3L)
+    base::rep("common_cohort", 3L)
   )
 
   testthat::expect_identical(

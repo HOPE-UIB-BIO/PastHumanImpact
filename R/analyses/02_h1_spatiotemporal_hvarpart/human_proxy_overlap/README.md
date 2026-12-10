@@ -26,6 +26,8 @@ With four groups, each model has 15 commonality fractions; temporal units fitted
 - `human_common`: all fractions containing both proxies.
 - `overlap_share = human_common / human_joint`: missing when `human_joint <= 0`.
 
+By the definition of commonality fractions, `human_joint` equals the adjusted R² of a model with the two proxies alone, and `human_common` equals the variation the two proxies explain in common in such models (adjusted R² of demography alone plus that of land use alone, minus that of both). The overlap share therefore depends only on the two proxies; climate and the structural control change only how the human-explained variation splits into the categories above.
+
 Negative fractions are reported signed, without truncation, and counted.
 
 ## Summary
@@ -38,7 +40,7 @@ Negative fractions are reported signed, without truncation, and counted.
 - the within-unit correlation of the two proxies;
 - the fraction values of every continental-group-by-age unit for figures through time.
 
-Each target that computes a reported table calls a tested function (`diagnose_human_overlap_run_retention()`, `prepare_human_overlap_record_categories()`, `summarise_human_overlap_continental_groups()`, `prepare_human_overlap_unit_values()`, `summarise_human_overlap_proxy_correlation()`, `build_human_overlap_provenance()`); the remaining targets only import store values or fingerprint the input stores. Table files: `human_proxy_overlap__record_retention{,_summary}__time_control.csv`, `human_proxy_overlap__continental_group_summary__{time,space}_control.csv`, `human_proxy_overlap__continental_group_age_values__space_control.csv`, `human_proxy_overlap__proxy_correlation_summary.csv`, and `human_proxy_overlap__summary__provenance.csv`.
+Each target that computes a reported table calls a tested function (`diagnose_human_overlap_run_retention()`, `prepare_human_overlap_record_categories()`, `summarise_human_overlap_continental_groups()`, `prepare_human_overlap_unit_values()`, `prepare_human_overlap_unit_record_sets()`, `summarise_human_overlap_proxy_correlation()`, `build_human_overlap_provenance()`); the remaining targets only import store values, fingerprint the input stores, or write the output files. Table files: `human_proxy_overlap__record_retention{,_summary}__time_control.csv`, `human_proxy_overlap__continental_group_summary__{time,space}_control.csv`, `human_proxy_overlap__continental_group_age_values__space_control.csv`, `human_proxy_overlap__proxy_correlation_summary.csv`, and `human_proxy_overlap__summary__provenance.csv`.
 
 No outcome classes are assigned. The means are recommended for stacked-bar figures because they are additive across categories; the medians are not.
 

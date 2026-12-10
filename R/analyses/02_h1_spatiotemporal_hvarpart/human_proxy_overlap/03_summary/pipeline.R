@@ -308,13 +308,8 @@ list(
   targets::tar_target(
     name = "table_h1_overlap_slice_summary",
     command = summarise_human_overlap_continental_groups(
-      data_categories = dplyr::bind_rows(
-        all_estimable = table_h1_overlap_unit_values,
-        main_shared = dplyr::filter(
-          table_h1_overlap_unit_values,
-          .data[["is_main_shared_unit"]]
-        ),
-        .id = "record_set"
+      data_categories = prepare_human_overlap_unit_record_sets(
+        data_unit_values = table_h1_overlap_unit_values
       ),
       strata_columns = "region",
       order_column = "age",
