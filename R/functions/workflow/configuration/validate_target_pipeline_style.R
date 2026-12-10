@@ -52,28 +52,33 @@ validate_target_pipeline_style <- function(
       )
     )
 
+  is_comment_line <-
+    stringr::str_detect(
+      string = pipeline_lines,
+      pattern = "^[[:space:]]*#"
+    )
+
+  # Section headers, rules, and empty comments explain no target.
+  is_section_line <-
+    stringr::str_detect(
+      string = pipeline_lines,
+      pattern = stringr::str_c(
+        "-----[[:space:]]*$",
+        "^[[:space:]]*#-+#?[[:space:]]*$",
+        "^[[:space:]]*#[[:space:]]*$",
+        sep = "|"
+      )
+    )
+
+  is_explanation_line <-
+    is_comment_line & !is_section_line
+
+  # Every target needs a comment of plain text immediately above it; a
+  #   leading 'Why:' label is accepted but not required.
   has_why_comment <-
     target_lines |>
     purrr::map_lgl(
-      .f = ~ {
-        preceding_indices <-
-          seq.int(
-            from = max(1L, .x - 4L),
-            to = .x - 1L
-          )
-
-        preceding_lines <-
-          pipeline_lines[preceding_indices]
-
-        immediate_comment <-
-          stringr::str_detect(
-            pipeline_lines[[.x - 1L]],
-            "^[[:space:]]*#"
-          )
-
-        isTRUE(immediate_comment) &&
-          any(stringr::str_detect(preceding_lines, "^[[:space:]]*# Why:"))
-      }
+      .f = ~ .x > 1L && is_explanation_line[[.x - 1L]]
     )
 
   expected_runner_comment <-
@@ -129,7 +134,7 @@ validate_target_pipeline_style <- function(
         "i" = stringr::str_c(
           "Use the common header, document the runner, quote target names,",
           " ",
-          "and place a '# Why:' comment immediately above every target."
+          "and explain each target in a comment immediately above it."
         )
       )
     )
