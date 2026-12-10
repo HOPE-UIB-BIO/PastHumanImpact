@@ -20,13 +20,14 @@ testthat::test_that(
     testthat::expect_true(
       base::all(dplyr::pull(data_plot, "record_set") == "all_estimable")
     )
+
     # 2 scales x 2 pairings x 3 regions x 4 parts
     testthat::expect_equal(base::nrow(data_plot), 48L)
 
     data_sums <-
       data_plot |>
       dplyr::summarise(
-        total = sum(.data[["value"]]),
+        total = base::sum(.data[["value"]]),
         .by = dplyr::all_of(c("analysis", "pairing", "region"))
       )
 
@@ -62,6 +63,21 @@ testthat::test_that(
 
     testthat::expect_true(
       palette_predictors[["human"]] %in% dplyr::pull(data_bars, "fill")
+    )
+
+    testthat::expect_equal(
+      base::levels(dplyr::pull(data_plot, "analysis_label")),
+      c("Spatial H1 (among sequences)", "Temporal H1 (through time)")
+    )
+
+    testthat::expect_equal(
+      res[["scales"]][["get_scales"]]("fill")[["labels"]],
+      c(
+        "Demography, not land use",
+        "Shared by demography and land use",
+        "Land use, not demography",
+        "Other explained variation"
+      )
     )
   }
 )

@@ -35,9 +35,10 @@
 #' The label above each bar gives the overlap share (pooled common over
 #' joint human fraction) and the number of units.
 #' @details
-#' Demography only is `demography_marginal - human_common`, land use only is
-#' `land_use_marginal - human_common`, shared is `human_common`, and the
-#' remaining explained variation is `total_fraction - human_joint`. Because
+#' Demography, not land use, is `demography_marginal - human_common`; land
+#' use, not demography, is `land_use_marginal - human_common`; shared is
+#' `human_common`; and the remaining explained variation is
+#' `total_fraction - human_joint`. Because
 #' all four are differences of means, they add up exactly. Every part
 #' includes the variation it shares with climate and the structural control.
 #' The three human parts are shades of the human colour
@@ -54,7 +55,7 @@ plot_human_proxy_overlap_fractions <- function(
     hyde_3_5_population_kk10 = "HYDE 3.5 population + KK10"
   ),
   analysis_labels = c(
-    spatial_h1 = "Spatial H1 (among records)",
+    spatial_h1 = "Spatial H1 (among sequences)",
     temporal_h1 = "Temporal H1 (through time)"
   ),
   continental_group_labels = region_labeller,
@@ -106,9 +107,9 @@ plot_human_proxy_overlap_fractions <- function(
 
   vec_part_labels <-
     c(
-      demography_only = "Demography only",
+      demography_only = "Demography, not land use",
       shared = "Shared by demography and land use",
-      land_use_only = "Land use only",
+      land_use_only = "Land use, not demography",
       other_explained = "Other explained variation"
     )
 
