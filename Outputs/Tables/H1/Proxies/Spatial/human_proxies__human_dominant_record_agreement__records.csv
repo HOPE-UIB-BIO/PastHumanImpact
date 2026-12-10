@@ -1,4 +1,4 @@
-dataset_id,region,climatezone,long,lat,n_proxies,n_human_dominant,human_dominant_proxies
+dataset_id,continental_group,region,long,lat,n_proxies,n_human_dominant,human_dominant_proxies
 1013,North America,Cold_Without_dry_season_Warm_Summer,-109.425,34,3,3,"spd, kk10, hyde_3_5_land_use"
 1030,North America,Cold_Without_dry_season_Cold_Summer,-110.6,43.75,3,2,"kk10, hyde_3_5_land_use"
 1152,North America,Cold_Without_dry_season_Cold_Summer,-107.03333,38.865,3,0,
@@ -11,7 +11,7 @@ dataset_id,region,climatezone,long,lat,n_proxies,n_human_dominant,human_dominant
 1435,Europe,Cold_Without_dry_season_Warm_Summer,15.96947,49.72562,3,0,
 1438,Europe,Cold_Without_dry_season_Cold_Summer,14.53458,57.64055,3,3,"spd, kk10, hyde_3_5_land_use"
 1440,Europe,Arid,32.61667,46.51667,3,1,hyde_3_5_land_use
-1443,Latin America,Polar,-69.18333,-14.8,3,0,
+1443,Central & South America,Polar,-69.18333,-14.8,3,0,
 14512,Europe,Temperate_Without_dry_season,-7.41421,53.36487,3,3,"spd, kk10, hyde_3_5_land_use"
 14523,Europe,Temperate_Without_dry_season,-9.72556,53.9498,3,3,"spd, kk10, hyde_3_5_land_use"
 14525,Europe,Temperate_Without_dry_season,-9.43662,54.03918,3,1,kk10
@@ -21,18 +21,18 @@ dataset_id,region,climatezone,long,lat,n_proxies,n_human_dominant,human_dominant
 14619,Asia,Cold_Dry_Winter,102.633333333333,33.45,3,2,"kk10, hyde_3_5_land_use"
 14944,North America,Cold_Dry_Summer,-112.23885,36.63046,3,3,"spd, kk10, hyde_3_5_land_use"
 14951,North America,Cold_Dry_Summer,-112.14744,36.3709,3,0,
-15,Latin America,Arid,-65.75,-23.83333,3,2,"kk10, hyde_3_5_land_use"
-15061,Latin America,Temperate_Dry_Summer,-71.29522,-42.35994,3,0,
-15101,Latin America,Temperate_Dry_Summer,-71.4207,-42.50389,3,2,"kk10, hyde_3_5_land_use"
-15103,Latin America,Temperate_Dry_Summer,-71.51314,-41.5129,3,1,kk10
-15130,Latin America,Temperate_Without_dry_season,-71.56608,-43.44371,3,1,kk10
-15132,Latin America,Temperate_Without_dry_season,-71.49835,-41.07352,3,2,"kk10, hyde_3_5_land_use"
+15,Central & South America,Arid,-65.75,-23.83333,3,2,"kk10, hyde_3_5_land_use"
+15061,Central & South America,Temperate_Dry_Summer,-71.29522,-42.35994,3,0,
+15101,Central & South America,Temperate_Dry_Summer,-71.4207,-42.50389,3,2,"kk10, hyde_3_5_land_use"
+15103,Central & South America,Temperate_Dry_Summer,-71.51314,-41.5129,3,1,kk10
+15130,Central & South America,Temperate_Without_dry_season,-71.56608,-43.44371,3,1,kk10
+15132,Central & South America,Temperate_Without_dry_season,-71.49835,-41.07352,3,2,"kk10, hyde_3_5_land_use"
 15201,North America,Cold_Without_dry_season_Cold_Summer,-105.5577,39.2855,3,2,"kk10, hyde_3_5_land_use"
-15247,Latin America,Temperate_Dry_Winter,-73.33754,-13.62495,3,1,kk10
-15259,Latin America,Polar,-67.29727,-54.87129,3,2,"kk10, hyde_3_5_land_use"
-15306,Latin America,Polar,-71.88616,-52.03906,3,0,
+15247,Central & South America,Temperate_Dry_Winter,-73.33754,-13.62495,3,1,kk10
+15259,Central & South America,Polar,-67.29727,-54.87129,3,2,"kk10, hyde_3_5_land_use"
+15306,Central & South America,Polar,-71.88616,-52.03906,3,0,
 15356,North America,Cold_Without_dry_season_Cold_Summer,-105.722,35.832,3,3,"spd, kk10, hyde_3_5_land_use"
-15366,Latin America,Polar,-77.47606,-7.63643,3,1,kk10
+15366,Central & South America,Polar,-77.47606,-7.63643,3,1,kk10
 15368,North America,Arid,-114.04118,40.49611,3,1,kk10
 15594,North America,Cold_Dry_Summer,-116.66502,33.76797,3,3,"spd, kk10, hyde_3_5_land_use"
 15624,Asia,Temperate_Without_dry_season,134.133333333333,35.35,3,0,
@@ -41,36 +41,36 @@ dataset_id,region,climatezone,long,lat,n_proxies,n_human_dominant,human_dominant
 15678,Asia,Cold_Without_dry_season_Hot_Summer,134.566666666667,35.4083333333333,3,0,
 15709,Asia,Cold_Without_dry_season_Warm_Summer,140.9,40.6166666666667,3,0,
 1577,Europe,Temperate_Without_dry_season,-6.14159,43.03849,3,3,"spd, kk10, hyde_3_5_land_use"
-15955,Latin America,Polar,-79.1631,-2.77175,3,2,"spd, kk10"
+15955,Central & South America,Polar,-79.1631,-2.77175,3,2,"spd, kk10"
 15967,North America,Cold_Dry_Summer,-111.52408,34.77379,3,3,"spd, kk10, hyde_3_5_land_use"
-1610,Latin America,Arid,-67.83333,-53.5,3,3,"spd, kk10, hyde_3_5_land_use"
+1610,Central & South America,Arid,-67.83333,-53.5,3,3,"spd, kk10, hyde_3_5_land_use"
 16131,North America,Cold_Dry_Summer,-115.4879,41.7816,3,3,"spd, kk10, hyde_3_5_land_use"
-1621,Latin America,Tropical,-42.21667,-17.95,3,0,
+1621,Central & South America,Tropical,-42.21667,-17.95,3,0,
 16212,Europe,Cold_Without_dry_season_Warm_Summer,-2.84844,41.99772,3,3,"spd, kk10, hyde_3_5_land_use"
 16217,Europe,Temperate_Without_dry_season,-6.77814,53.81603,3,3,"spd, kk10, hyde_3_5_land_use"
 16219,Europe,Temperate_Without_dry_season,-7.68021,53.40001,3,3,"spd, kk10, hyde_3_5_land_use"
-1631,Latin America,Polar,-76.61667,-10.76667,3,0,
-1646,Latin America,Polar,-75.21667,-11.78333,3,0,
-1654,Latin America,Polar,-76.35,-11.56667,3,2,"kk10, hyde_3_5_land_use"
-1674,Latin America,Polar,-75.25,-11.75,3,0,
-1679,Latin America,Polar,-75,-11.66667,3,0,
-1694,Latin America,Temperate_Without_dry_season,-71.58333,-41.33333,3,3,"spd, kk10, hyde_3_5_land_use"
-1711,Latin America,Temperate_Dry_Summer,-71.46667,-41.25,3,0,
+1631,Central & South America,Polar,-76.61667,-10.76667,3,0,
+1646,Central & South America,Polar,-75.21667,-11.78333,3,0,
+1654,Central & South America,Polar,-76.35,-11.56667,3,2,"kk10, hyde_3_5_land_use"
+1674,Central & South America,Polar,-75.25,-11.75,3,0,
+1679,Central & South America,Polar,-75,-11.66667,3,0,
+1694,Central & South America,Temperate_Without_dry_season,-71.58333,-41.33333,3,3,"spd, kk10, hyde_3_5_land_use"
+1711,Central & South America,Temperate_Dry_Summer,-71.46667,-41.25,3,0,
 17296,North America,Cold_Without_dry_season_Cold_Summer,-113.6522,42.3189,3,2,"kk10, hyde_3_5_land_use"
 17334,Europe,Temperate_Without_dry_season,-6.38992,52.99702,3,3,"spd, kk10, hyde_3_5_land_use"
 17336,Europe,Temperate_Without_dry_season,-8.15353,52.37189,3,2,"spd, kk10"
-17368,Latin America,Polar,-67.75,-54.33333,3,2,"kk10, hyde_3_5_land_use"
-17371,Latin America,Polar,-67.83333,-54.71667,3,1,kk10
+17368,Central & South America,Polar,-67.75,-54.33333,3,2,"kk10, hyde_3_5_land_use"
+17371,Central & South America,Polar,-67.83333,-54.71667,3,1,kk10
 1761,North America,Cold_Without_dry_season_Cold_Summer,-107.68516,37.74574,3,1,spd
 1762,North America,Cold_Without_dry_season_Cold_Summer,-107.6975,37.73778,3,1,kk10
-1771,Latin America,Polar,-73,-50.46667,3,3,"spd, kk10, hyde_3_5_land_use"
-18100,Latin America,Tropical,-67.88831,10.09484,3,2,"kk10, hyde_3_5_land_use"
-18104,Latin America,Temperate_Dry_Summer,-71.05064,-36.86011,3,1,kk10
-18123,Latin America,Arid,-71.38341,-49.03244,3,0,
+1771,Central & South America,Polar,-73,-50.46667,3,3,"spd, kk10, hyde_3_5_land_use"
+18100,Central & South America,Tropical,-67.88831,10.09484,3,2,"kk10, hyde_3_5_land_use"
+18104,Central & South America,Temperate_Dry_Summer,-71.05064,-36.86011,3,1,kk10
+18123,Central & South America,Arid,-71.38341,-49.03244,3,0,
 1843,Asia,Cold_Without_dry_season_Warm_Summer,134.56667,43.25,3,3,"spd, kk10, hyde_3_5_land_use"
 1844,Asia,Cold_Without_dry_season_Warm_Summer,134.566667,43.25,3,0,
 1854,North America,Cold_Without_dry_season_Cold_Summer,-109.94083,43.45,3,3,"spd, kk10, hyde_3_5_land_use"
-1880,Latin America,Temperate_Without_dry_season,-74.41667,-49.13333,3,0,
+1880,Central & South America,Temperate_Without_dry_season,-74.41667,-49.13333,3,0,
 1970,North America,Arid,-111.69798,37.93564,3,1,kk10
 19901,Europe,Cold_Without_dry_season_Warm_Summer,14.44777,52.13391,3,3,"spd, kk10, hyde_3_5_land_use"
 19909,Europe,Cold_Without_dry_season_Cold_Summer,16.40472,61.82125,3,2,"kk10, hyde_3_5_land_use"
@@ -95,29 +95,29 @@ dataset_id,region,climatezone,long,lat,n_proxies,n_human_dominant,human_dominant
 20838,North America,Cold_Without_dry_season_Cold_Summer,-111.57316,38.07195,3,3,"spd, kk10, hyde_3_5_land_use"
 20922,North America,Cold_Without_dry_season_Cold_Summer,-106.25685,41.37674,3,2,"spd, kk10"
 215,Europe,Temperate_Without_dry_season,-6.43333,52.95,3,3,"spd, kk10, hyde_3_5_land_use"
-21537,Latin America,Tropical,-67.92396,-14.43169,3,1,spd
-21539,Latin America,Tropical,-76.43842,-0.68774,3,1,hyde_3_5_land_use
-21580,Latin America,Tropical,-67.88893,-14.50063,3,3,"spd, kk10, hyde_3_5_land_use"
-21603,Latin America,Arid,-71.70905,-13.09272,3,3,"spd, kk10, hyde_3_5_land_use"
-21606,Latin America,Arid,-71.70555,-13.09533,3,0,
-21675,Latin America,Tropical,-76.5333,3.0833,3,3,"spd, kk10, hyde_3_5_land_use"
-21700,Latin America,Temperate_Without_dry_season,-76.70941,2.36575,3,1,kk10
-21708,Latin America,Temperate_Dry_Summer,-73.77985,5.42453,3,1,kk10
-21762,Latin America,Polar,-72.80159,6.16936,3,0,
+21537,Central & South America,Tropical,-67.92396,-14.43169,3,1,spd
+21539,Central & South America,Tropical,-76.43842,-0.68774,3,1,hyde_3_5_land_use
+21580,Central & South America,Tropical,-67.88893,-14.50063,3,3,"spd, kk10, hyde_3_5_land_use"
+21603,Central & South America,Arid,-71.70905,-13.09272,3,3,"spd, kk10, hyde_3_5_land_use"
+21606,Central & South America,Arid,-71.70555,-13.09533,3,0,
+21675,Central & South America,Tropical,-76.5333,3.0833,3,3,"spd, kk10, hyde_3_5_land_use"
+21700,Central & South America,Temperate_Without_dry_season,-76.70941,2.36575,3,1,kk10
+21708,Central & South America,Temperate_Dry_Summer,-73.77985,5.42453,3,1,kk10
+21762,Central & South America,Polar,-72.80159,6.16936,3,0,
 21790,Europe,Cold_Without_dry_season_Cold_Summer,14.92555,60.65141,3,3,"spd, kk10, hyde_3_5_land_use"
-21807,Latin America,Tropical,-89.99202,16.91211,3,0,
-21818,Latin America,Polar,-74.3011,3.95173,3,3,"spd, kk10, hyde_3_5_land_use"
-21838,Latin America,Polar,-72.34629,6.38712,3,3,"spd, kk10, hyde_3_5_land_use"
-21895,Latin America,Tropical,-77.1432,2.0024,3,1,kk10
-21903,Latin America,Tropical,-77.1432,2.0024,3,0,
-21913,Latin America,Tropical,-76.78055,2.43268,3,1,hyde_3_5_land_use
-21915,Latin America,Tropical,-76.52225,3.10116,3,0,
-21917,Latin America,Polar,-74.16112,3.97973,3,1,kk10
-21926,Latin America,Polar,-74.10008,5.07352,3,1,hyde_3_5_land_use
-21978,Latin America,Temperate_Without_dry_season,-74.15686,4.99445,3,1,kk10
-22047,Latin America,Temperate_Without_dry_season,-74.15686,4.99445,3,2,"kk10, hyde_3_5_land_use"
-22049,Latin America,Temperate_Without_dry_season,-74.15686,4.99445,3,1,hyde_3_5_land_use
-22101,Latin America,Polar,-76.09258,6.47451,3,1,kk10
+21807,Central & South America,Tropical,-89.99202,16.91211,3,0,
+21818,Central & South America,Polar,-74.3011,3.95173,3,3,"spd, kk10, hyde_3_5_land_use"
+21838,Central & South America,Polar,-72.34629,6.38712,3,3,"spd, kk10, hyde_3_5_land_use"
+21895,Central & South America,Tropical,-77.1432,2.0024,3,1,kk10
+21903,Central & South America,Tropical,-77.1432,2.0024,3,0,
+21913,Central & South America,Tropical,-76.78055,2.43268,3,1,hyde_3_5_land_use
+21915,Central & South America,Tropical,-76.52225,3.10116,3,0,
+21917,Central & South America,Polar,-74.16112,3.97973,3,1,kk10
+21926,Central & South America,Polar,-74.10008,5.07352,3,1,hyde_3_5_land_use
+21978,Central & South America,Temperate_Without_dry_season,-74.15686,4.99445,3,1,kk10
+22047,Central & South America,Temperate_Without_dry_season,-74.15686,4.99445,3,2,"kk10, hyde_3_5_land_use"
+22049,Central & South America,Temperate_Without_dry_season,-74.15686,4.99445,3,1,hyde_3_5_land_use
+22101,Central & South America,Polar,-76.09258,6.47451,3,1,kk10
 22316,Europe,Cold_Without_dry_season_Warm_Summer,16.1175,50.58861,3,3,"spd, kk10, hyde_3_5_land_use"
 22330,Asia,Cold_Without_dry_season_Warm_Summer,42.4969444444444,41.6838888888889,3,2,"kk10, hyde_3_5_land_use"
 22346,Europe,Cold_Without_dry_season_Warm_Summer,13.7405,48.89756,3,0,
@@ -172,7 +172,7 @@ dataset_id,region,climatezone,long,lat,n_proxies,n_human_dominant,human_dominant
 23006,Europe,Cold_Without_dry_season_Warm_Summer,28,51.16061,3,2,"kk10, hyde_3_5_land_use"
 23008,Europe,Cold_Without_dry_season_Warm_Summer,24.63324,50.3413,3,2,"kk10, hyde_3_5_land_use"
 2335,Europe,Temperate_Dry_Summer,-6.73333,42.1,3,3,"spd, kk10, hyde_3_5_land_use"
-2395,Latin America,Tropical,-90.13333,20.86667,3,3,"spd, kk10, hyde_3_5_land_use"
+2395,Central & South America,Tropical,-90.13333,20.86667,3,3,"spd, kk10, hyde_3_5_land_use"
 24032,Europe,Cold_Without_dry_season_Warm_Summer,24.33333,41.98333,3,2,"kk10, hyde_3_5_land_use"
 24042,Europe,Cold_Without_dry_season_Warm_Summer,12.54137,49.60793,3,3,"spd, kk10, hyde_3_5_land_use"
 24048,Europe,Polar,8.25556,46.54722,3,2,"spd, hyde_3_5_land_use"
@@ -222,7 +222,7 @@ dataset_id,region,climatezone,long,lat,n_proxies,n_human_dominant,human_dominant
 25763,Europe,Polar,11.80211,47.02316,3,3,"spd, kk10, hyde_3_5_land_use"
 25767,Europe,Polar,11.16667,47.08333,3,2,"spd, hyde_3_5_land_use"
 25773,Europe,Cold_Without_dry_season_Warm_Summer,12.35416,47.47138,3,1,spd
-25786,Latin America,Tropical,-88.3681,17.93554,3,2,"kk10, hyde_3_5_land_use"
+25786,Central & South America,Tropical,-88.3681,17.93554,3,2,"kk10, hyde_3_5_land_use"
 25837,Europe,Cold_Without_dry_season_Cold_Summer,12.13889,47.24306,3,2,"spd, hyde_3_5_land_use"
 2588,North America,Cold_Without_dry_season_Cold_Summer,-107.08325,38.82933,3,2,"kk10, hyde_3_5_land_use"
 2620,North America,Arid,-102.51851,41.71443,3,2,"spd, kk10"
@@ -236,16 +236,16 @@ dataset_id,region,climatezone,long,lat,n_proxies,n_human_dominant,human_dominant
 26520,Europe,Polar,7.09361,46.17667,3,3,"spd, kk10, hyde_3_5_land_use"
 26608,Europe,Temperate_Dry_Summer,15.60075,40.92751,3,1,kk10
 2880,North America,Cold_Without_dry_season_Cold_Summer,-108.10256,37.46906,3,2,"spd, kk10"
-2899,Latin America,Temperate_Dry_Summer,-71.05064,-36.86011,3,0,
-2908,Latin America,Cold_Dry_Summer,-70.38333,-36.88333,3,0,
+2899,Central & South America,Temperate_Dry_Summer,-71.05064,-36.86011,3,0,
+2908,Central & South America,Cold_Dry_Summer,-70.38333,-36.88333,3,0,
 29236,Europe,Cold_Without_dry_season_Warm_Summer,6.17361,46.56667,3,0,
 3054,North America,Arid,-105.74761,37.70644,3,2,"spd, kk10"
 3056,North America,Polar,-105.51561,37.56888,3,3,"spd, kk10, hyde_3_5_land_use"
 317,Europe,Cold_Without_dry_season_Cold_Summer,28.39012,70.17739,3,2,"spd, kk10"
-32,Latin America,Polar,-68.98333,-15.23333,3,0,
+32,Central & South America,Polar,-68.98333,-15.23333,3,0,
 342,Europe,Cold_Without_dry_season_Cold_Summer,7.69444,44.15,3,2,"kk10, hyde_3_5_land_use"
-355,Latin America,Polar,-68.15,-16.36667,3,0,
-356,Latin America,Polar,-68.15,-16.36667,3,0,
+355,Central & South America,Polar,-68.15,-16.36667,3,0,
+356,Central & South America,Polar,-68.15,-16.36667,3,0,
 363,Europe,Cold_Without_dry_season_Warm_Summer,26.43333,53.41667,3,2,"kk10, hyde_3_5_land_use"
 374,Europe,Temperate_Without_dry_season,3.81667,49.61667,3,3,"spd, kk10, hyde_3_5_land_use"
 3861,Asia,Arid,90.49975,49.48079,3,2,"kk10, hyde_3_5_land_use"
@@ -354,7 +354,7 @@ dataset_id,region,climatezone,long,lat,n_proxies,n_human_dominant,human_dominant
 4311,Europe,Temperate_Without_dry_season,2.62278,45.45194,3,0,
 4314,Europe,Cold_Without_dry_season_Warm_Summer,25.99919,53.26346,3,1,spd
 4320,Europe,Cold_Without_dry_season_Warm_Summer,23.95667,51.69667,3,0,
-43295,Latin America,Cold_Dry_Summer,-71.56444,-44.90858,3,3,"spd, kk10, hyde_3_5_land_use"
+43295,Central & South America,Cold_Dry_Summer,-71.56444,-44.90858,3,3,"spd, kk10, hyde_3_5_land_use"
 4330,Europe,Cold_Without_dry_season_Warm_Summer,10.21472,44.29861,3,0,
 43513,Europe,Cold_Without_dry_season_Cold_Summer,9.80624,46.46994,3,1,kk10
 43525,Europe,Temperate_Without_dry_season,-7.27146,57.35101,3,2,"kk10, hyde_3_5_land_use"
@@ -464,22 +464,22 @@ dataset_id,region,climatezone,long,lat,n_proxies,n_human_dominant,human_dominant
 46516,Europe,Cold_Without_dry_season_Warm_Summer,28.61129,59.61457,3,0,
 46544,Europe,Cold_Without_dry_season_Warm_Summer,25.77353,58.48888,3,0,
 46611,North America,Cold_Without_dry_season_Cold_Summer,-106.33846,41.43222,3,1,kk10
-46998,Latin America,Temperate_Without_dry_season,-79.11214,-4.25547,3,0,
+46998,Central & South America,Temperate_Without_dry_season,-79.11214,-4.25547,3,0,
 47005,Europe,Temperate_Without_dry_season,-6.38992,52.99702,3,3,"spd, kk10, hyde_3_5_land_use"
-47011,Latin America,Temperate_Without_dry_season,-79.15958,-4.04586,3,2,"kk10, hyde_3_5_land_use"
-47502,Latin America,Temperate_Without_dry_season,-79.14519,-3.98978,3,3,"spd, kk10, hyde_3_5_land_use"
+47011,Central & South America,Temperate_Without_dry_season,-79.15958,-4.04586,3,2,"kk10, hyde_3_5_land_use"
+47502,Central & South America,Temperate_Without_dry_season,-79.14519,-3.98978,3,3,"spd, kk10, hyde_3_5_land_use"
 47520,Europe,Cold_Without_dry_season_Cold_Summer,13.39869,49.07402,3,0,
 47537,Europe,Temperate_Dry_Summer,9.78752,40.45547,3,0,
-47564,Latin America,Tropical,-65.98614,-12.99739,3,2,"kk10, hyde_3_5_land_use"
+47564,Central & South America,Tropical,-65.98614,-12.99739,3,2,"kk10, hyde_3_5_land_use"
 47590,Europe,Temperate_Dry_Summer,14.39575,37.90121,3,0,
 47604,Europe,Polar,7.35751,46.15006,3,1,kk10
 47687,North America,Arid,-111.99647,42.29063,3,3,"spd, kk10, hyde_3_5_land_use"
 47817,Asia,Arid,81.03134,44.97373,3,3,"spd, kk10, hyde_3_5_land_use"
 48072,Europe,Cold_Without_dry_season_Warm_Summer,15.86933,49.63707,3,0,
 48358,Europe,Polar,20.078,49.15199,3,1,hyde_3_5_land_use
-48614,Latin America,Temperate_Without_dry_season,-79.11153,-4.37461,3,0,
-48621,Latin America,Temperate_Without_dry_season,-72.97522,-47.64356,3,0,
-48624,Latin America,Temperate_Dry_Summer,-71.5233,-44.2797,3,2,"kk10, hyde_3_5_land_use"
+48614,Central & South America,Temperate_Without_dry_season,-79.11153,-4.37461,3,0,
+48621,Central & South America,Temperate_Without_dry_season,-72.97522,-47.64356,3,0,
+48624,Central & South America,Temperate_Dry_Summer,-71.5233,-44.2797,3,2,"kk10, hyde_3_5_land_use"
 48735,Europe,Cold_Without_dry_season_Cold_Summer,13.40649,49.01398,3,0,
 48738,Europe,Cold_Without_dry_season_Warm_Summer,22.09672,58.32503,3,0,
 48769,Europe,Temperate_Without_dry_season,8.76777,53.65389,3,2,"spd, hyde_3_5_land_use"
@@ -501,7 +501,7 @@ dataset_id,region,climatezone,long,lat,n_proxies,n_human_dominant,human_dominant
 514,North America,Polar,-106.41121,38.82854,3,1,kk10
 517,North America,Cold_Dry_Summer,-112.14974,36.52923,3,0,
 534,North America,Cold_Without_dry_season_Warm_Summer,-111.18333,44.125,3,1,spd
-537,Latin America,Polar,-68.04167,-16.35,3,1,hyde_3_5_land_use
+537,Central & South America,Polar,-68.04167,-16.35,3,1,hyde_3_5_land_use
 701,North America,Cold_Without_dry_season_Cold_Summer,-110.23333,43.93333,3,2,"spd, hyde_3_5_land_use"
 720,Europe,Polar,31.01975,70.32333,3,0,
 723,Europe,Cold_Without_dry_season_Warm_Summer,28.25,48.75,3,3,"spd, kk10, hyde_3_5_land_use"
