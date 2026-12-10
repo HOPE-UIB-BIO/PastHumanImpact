@@ -1,0 +1,581 @@
+dataset_id,continental_group,region,long,lat,n_proxies,n_human_dominant,human_dominant_proxies
+1013,North America,Cold_Without_dry_season_Warm_Summer,-109.425,34,3,3,"spd, kk10, hyde_3_5_land_use"
+1030,North America,Cold_Without_dry_season_Cold_Summer,-110.6,43.75,3,2,"kk10, hyde_3_5_land_use"
+1152,North America,Cold_Without_dry_season_Cold_Summer,-107.03333,38.865,3,0,
+12,Europe,Cold_Without_dry_season_Warm_Summer,13.41701,55.92856,3,2,"spd, kk10"
+14110,Europe,Temperate_Without_dry_season,-6.42829,52.95764,3,2,"kk10, hyde_3_5_land_use"
+14134,Asia,Temperate_Without_dry_season,135.88674,35.51763,3,0,
+14274,Europe,Temperate_Without_dry_season,-9.56165,53.76021,3,2,"kk10, hyde_3_5_land_use"
+14289,Europe,Temperate_Without_dry_season,-10.16866,52.19109,3,3,"spd, kk10, hyde_3_5_land_use"
+1434,Europe,Cold_Without_dry_season_Warm_Summer,27.41146,58.19142,3,0,
+1435,Europe,Cold_Without_dry_season_Warm_Summer,15.96947,49.72562,3,0,
+1438,Europe,Cold_Without_dry_season_Cold_Summer,14.53458,57.64055,3,3,"spd, kk10, hyde_3_5_land_use"
+1440,Europe,Arid,32.61667,46.51667,3,1,hyde_3_5_land_use
+1443,Central & South America,Polar,-69.18333,-14.8,3,0,
+14512,Europe,Temperate_Without_dry_season,-7.41421,53.36487,3,3,"spd, kk10, hyde_3_5_land_use"
+14523,Europe,Temperate_Without_dry_season,-9.72556,53.9498,3,3,"spd, kk10, hyde_3_5_land_use"
+14525,Europe,Temperate_Without_dry_season,-9.43662,54.03918,3,1,kk10
+14549,North America,Cold_Dry_Summer,-112.79315,37.6709,3,3,"spd, kk10, hyde_3_5_land_use"
+14556,Europe,Temperate_Without_dry_season,-9.48283,52.03879,3,3,"spd, kk10, hyde_3_5_land_use"
+14612,Asia,Arid,96.90074,37.27446,3,0,
+14619,Asia,Cold_Dry_Winter,102.633333333333,33.45,3,2,"kk10, hyde_3_5_land_use"
+14944,North America,Cold_Dry_Summer,-112.23885,36.63046,3,3,"spd, kk10, hyde_3_5_land_use"
+14951,North America,Cold_Dry_Summer,-112.14744,36.3709,3,0,
+15,Central & South America,Arid,-65.75,-23.83333,3,2,"kk10, hyde_3_5_land_use"
+15061,Central & South America,Temperate_Dry_Summer,-71.29522,-42.35994,3,0,
+15101,Central & South America,Temperate_Dry_Summer,-71.4207,-42.50389,3,2,"kk10, hyde_3_5_land_use"
+15103,Central & South America,Temperate_Dry_Summer,-71.51314,-41.5129,3,1,kk10
+15130,Central & South America,Temperate_Without_dry_season,-71.56608,-43.44371,3,1,kk10
+15132,Central & South America,Temperate_Without_dry_season,-71.49835,-41.07352,3,2,"kk10, hyde_3_5_land_use"
+15201,North America,Cold_Without_dry_season_Cold_Summer,-105.5577,39.2855,3,2,"kk10, hyde_3_5_land_use"
+15247,Central & South America,Temperate_Dry_Winter,-73.33754,-13.62495,3,1,kk10
+15259,Central & South America,Polar,-67.29727,-54.87129,3,2,"kk10, hyde_3_5_land_use"
+15306,Central & South America,Polar,-71.88616,-52.03906,3,0,
+15356,North America,Cold_Without_dry_season_Cold_Summer,-105.722,35.832,3,3,"spd, kk10, hyde_3_5_land_use"
+15366,Central & South America,Polar,-77.47606,-7.63643,3,1,kk10
+15368,North America,Arid,-114.04118,40.49611,3,1,kk10
+15594,North America,Cold_Dry_Summer,-116.66502,33.76797,3,3,"spd, kk10, hyde_3_5_land_use"
+15624,Asia,Temperate_Without_dry_season,134.133333333333,35.35,3,0,
+15649,Asia,Temperate_Without_dry_season,136.13079,35.653925,3,1,hyde_3_5_land_use
+15656,Asia,Temperate_Without_dry_season,136.11934,35.54912,3,0,
+15678,Asia,Cold_Without_dry_season_Hot_Summer,134.566666666667,35.4083333333333,3,0,
+15709,Asia,Cold_Without_dry_season_Warm_Summer,140.9,40.6166666666667,3,0,
+1577,Europe,Temperate_Without_dry_season,-6.14159,43.03849,3,3,"spd, kk10, hyde_3_5_land_use"
+15955,Central & South America,Polar,-79.1631,-2.77175,3,2,"spd, kk10"
+15967,North America,Cold_Dry_Summer,-111.52408,34.77379,3,3,"spd, kk10, hyde_3_5_land_use"
+1610,Central & South America,Arid,-67.83333,-53.5,3,3,"spd, kk10, hyde_3_5_land_use"
+16131,North America,Cold_Dry_Summer,-115.4879,41.7816,3,3,"spd, kk10, hyde_3_5_land_use"
+1621,Central & South America,Tropical,-42.21667,-17.95,3,0,
+16212,Europe,Cold_Without_dry_season_Warm_Summer,-2.84844,41.99772,3,3,"spd, kk10, hyde_3_5_land_use"
+16217,Europe,Temperate_Without_dry_season,-6.77814,53.81603,3,3,"spd, kk10, hyde_3_5_land_use"
+16219,Europe,Temperate_Without_dry_season,-7.68021,53.40001,3,3,"spd, kk10, hyde_3_5_land_use"
+1631,Central & South America,Polar,-76.61667,-10.76667,3,0,
+1646,Central & South America,Polar,-75.21667,-11.78333,3,0,
+1654,Central & South America,Polar,-76.35,-11.56667,3,2,"kk10, hyde_3_5_land_use"
+1674,Central & South America,Polar,-75.25,-11.75,3,0,
+1679,Central & South America,Polar,-75,-11.66667,3,0,
+1694,Central & South America,Temperate_Without_dry_season,-71.58333,-41.33333,3,3,"spd, kk10, hyde_3_5_land_use"
+1711,Central & South America,Temperate_Dry_Summer,-71.46667,-41.25,3,0,
+17296,North America,Cold_Without_dry_season_Cold_Summer,-113.6522,42.3189,3,2,"kk10, hyde_3_5_land_use"
+17334,Europe,Temperate_Without_dry_season,-6.38992,52.99702,3,3,"spd, kk10, hyde_3_5_land_use"
+17336,Europe,Temperate_Without_dry_season,-8.15353,52.37189,3,2,"spd, kk10"
+17368,Central & South America,Polar,-67.75,-54.33333,3,2,"kk10, hyde_3_5_land_use"
+17371,Central & South America,Polar,-67.83333,-54.71667,3,1,kk10
+1761,North America,Cold_Without_dry_season_Cold_Summer,-107.68516,37.74574,3,1,spd
+1762,North America,Cold_Without_dry_season_Cold_Summer,-107.6975,37.73778,3,1,kk10
+1771,Central & South America,Polar,-73,-50.46667,3,3,"spd, kk10, hyde_3_5_land_use"
+18100,Central & South America,Tropical,-67.88831,10.09484,3,2,"kk10, hyde_3_5_land_use"
+18104,Central & South America,Temperate_Dry_Summer,-71.05064,-36.86011,3,1,kk10
+18123,Central & South America,Arid,-71.38341,-49.03244,3,0,
+1843,Asia,Cold_Without_dry_season_Warm_Summer,134.56667,43.25,3,3,"spd, kk10, hyde_3_5_land_use"
+1844,Asia,Cold_Without_dry_season_Warm_Summer,134.566667,43.25,3,0,
+1854,North America,Cold_Without_dry_season_Cold_Summer,-109.94083,43.45,3,3,"spd, kk10, hyde_3_5_land_use"
+1880,Central & South America,Temperate_Without_dry_season,-74.41667,-49.13333,3,0,
+1970,North America,Arid,-111.69798,37.93564,3,1,kk10
+19901,Europe,Cold_Without_dry_season_Warm_Summer,14.44777,52.13391,3,3,"spd, kk10, hyde_3_5_land_use"
+19909,Europe,Cold_Without_dry_season_Cold_Summer,16.40472,61.82125,3,2,"kk10, hyde_3_5_land_use"
+19913,Europe,Cold_Without_dry_season_Cold_Summer,14.45,63.88333,3,2,"spd, hyde_3_5_land_use"
+20,Europe,Cold_Without_dry_season_Cold_Summer,27.67406,69.12326,3,0,
+20012,Europe,Temperate_Without_dry_season,13.58333,68.13333,3,3,"spd, kk10, hyde_3_5_land_use"
+20018,Europe,Polar,10.39435,62.33017,3,1,kk10
+20029,Europe,Polar,27.71667,70.83333,3,0,
+20034,Europe,Cold_Without_dry_season_Cold_Summer,20.71667,69.16667,3,1,kk10
+20046,Europe,Polar,8.66667,61.41667,3,3,"spd, kk10, hyde_3_5_land_use"
+20050,Europe,Cold_Without_dry_season_Cold_Summer,6,59.81667,3,3,"spd, kk10, hyde_3_5_land_use"
+20131,Europe,Temperate_Without_dry_season,6.62428,52.76867,3,0,
+20223,Europe,Cold_Without_dry_season_Warm_Summer,13.92972,50.12944,3,0,
+20279,Europe,Polar,25.36415,71.07382,3,0,
+20285,Europe,Polar,28.16545,71.03753,3,0,
+20293,Europe,Cold_Without_dry_season_Cold_Summer,29.29295,70.6989,3,1,kk10
+20304,North America,Cold_Without_dry_season_Cold_Summer,-106.84506,37.6097,3,0,
+2049,North America,Cold_Without_dry_season_Cold_Summer,-105.54167,40.08333,3,0,
+20613,North America,Cold_Without_dry_season_Warm_Summer,-112.08801,42.13082,3,1,kk10
+20616,North America,Cold_Without_dry_season_Cold_Summer,-107.34939,39.7626,3,0,
+20833,North America,Cold_Without_dry_season_Warm_Summer,-106.51142,36.04623,3,1,kk10
+20838,North America,Cold_Without_dry_season_Cold_Summer,-111.57316,38.07195,3,3,"spd, kk10, hyde_3_5_land_use"
+20922,North America,Cold_Without_dry_season_Cold_Summer,-106.25685,41.37674,3,2,"spd, kk10"
+215,Europe,Temperate_Without_dry_season,-6.43333,52.95,3,3,"spd, kk10, hyde_3_5_land_use"
+21537,Central & South America,Tropical,-67.92396,-14.43169,3,1,spd
+21539,Central & South America,Tropical,-76.43842,-0.68774,3,1,hyde_3_5_land_use
+21580,Central & South America,Tropical,-67.88893,-14.50063,3,3,"spd, kk10, hyde_3_5_land_use"
+21603,Central & South America,Arid,-71.70905,-13.09272,3,3,"spd, kk10, hyde_3_5_land_use"
+21606,Central & South America,Arid,-71.70555,-13.09533,3,0,
+21675,Central & South America,Tropical,-76.5333,3.0833,3,3,"spd, kk10, hyde_3_5_land_use"
+21700,Central & South America,Temperate_Without_dry_season,-76.70941,2.36575,3,1,kk10
+21708,Central & South America,Temperate_Dry_Summer,-73.77985,5.42453,3,1,kk10
+21762,Central & South America,Polar,-72.80159,6.16936,3,0,
+21790,Europe,Cold_Without_dry_season_Cold_Summer,14.92555,60.65141,3,3,"spd, kk10, hyde_3_5_land_use"
+21807,Central & South America,Tropical,-89.99202,16.91211,3,0,
+21818,Central & South America,Polar,-74.3011,3.95173,3,3,"spd, kk10, hyde_3_5_land_use"
+21838,Central & South America,Polar,-72.34629,6.38712,3,3,"spd, kk10, hyde_3_5_land_use"
+21895,Central & South America,Tropical,-77.1432,2.0024,3,1,kk10
+21903,Central & South America,Tropical,-77.1432,2.0024,3,0,
+21913,Central & South America,Tropical,-76.78055,2.43268,3,1,hyde_3_5_land_use
+21915,Central & South America,Tropical,-76.52225,3.10116,3,0,
+21917,Central & South America,Polar,-74.16112,3.97973,3,1,kk10
+21926,Central & South America,Polar,-74.10008,5.07352,3,1,hyde_3_5_land_use
+21978,Central & South America,Temperate_Without_dry_season,-74.15686,4.99445,3,1,kk10
+22047,Central & South America,Temperate_Without_dry_season,-74.15686,4.99445,3,2,"kk10, hyde_3_5_land_use"
+22049,Central & South America,Temperate_Without_dry_season,-74.15686,4.99445,3,1,hyde_3_5_land_use
+22101,Central & South America,Polar,-76.09258,6.47451,3,1,kk10
+22316,Europe,Cold_Without_dry_season_Warm_Summer,16.1175,50.58861,3,3,"spd, kk10, hyde_3_5_land_use"
+22330,Asia,Cold_Without_dry_season_Warm_Summer,42.4969444444444,41.6838888888889,3,2,"kk10, hyde_3_5_land_use"
+22346,Europe,Cold_Without_dry_season_Warm_Summer,13.7405,48.89756,3,0,
+22352,Europe,Cold_Without_dry_season_Warm_Summer,13.83582,48.89954,3,0,
+22367,Europe,Polar,20.078,49.15199,3,1,hyde_3_5_land_use
+22650,Europe,Cold_Without_dry_season_Cold_Summer,19.28333,49.51667,3,3,"spd, kk10, hyde_3_5_land_use"
+22652,Europe,Cold_Without_dry_season_Cold_Summer,13.62009,50.68077,3,1,hyde_3_5_land_use
+22656,Europe,Cold_Without_dry_season_Warm_Summer,19.55637,49.44642,3,0,
+22660,Europe,Cold_Without_dry_season_Cold_Summer,10.27778,46.77611,3,3,"spd, kk10, hyde_3_5_land_use"
+22662,Europe,Cold_Without_dry_season_Cold_Summer,7.72972,44.18822,3,0,
+22669,Europe,Temperate_Without_dry_season,8.86542,53.43465,3,2,"kk10, hyde_3_5_land_use"
+22683,Europe,Cold_Without_dry_season_Cold_Summer,7.13333,44.23333,3,3,"spd, kk10, hyde_3_5_land_use"
+22687,Europe,Cold_Without_dry_season_Warm_Summer,12.91361,52.31361,3,3,"spd, kk10, hyde_3_5_land_use"
+22689,Europe,Cold_Without_dry_season_Warm_Summer,13.05639,52.52444,3,3,"spd, kk10, hyde_3_5_land_use"
+22709,Europe,Temperate_Without_dry_season,-6.27778,57.6225,3,3,"spd, kk10, hyde_3_5_land_use"
+22711,Europe,Temperate_Without_dry_season,-5.34361,57.55889,3,2,"spd, kk10"
+22723,Europe,Temperate_Without_dry_season,-5.83333,57.25,3,3,"spd, kk10, hyde_3_5_land_use"
+22732,Europe,Cold_Without_dry_season_Warm_Summer,7.69021,45.68554,3,2,"kk10, hyde_3_5_land_use"
+22745,Europe,Cold_Without_dry_season_Cold_Summer,-3.8,57.08333,3,2,"kk10, hyde_3_5_land_use"
+22757,Europe,Cold_Without_dry_season_Cold_Summer,13.86258,48.77426,3,1,hyde_3_5_land_use
+22759,Europe,Cold_Without_dry_season_Warm_Summer,19.34039,52.58302,3,0,
+22773,Europe,Cold_Without_dry_season_Cold_Summer,9.38111,47.17139,3,2,"kk10, hyde_3_5_land_use"
+22786,Europe,Cold_Without_dry_season_Cold_Summer,8.51833,46.445,3,0,
+22791,Europe,Cold_Without_dry_season_Warm_Summer,8.06643,47.92904,3,0,
+22793,Europe,Cold_Without_dry_season_Cold_Summer,10.47806,46.86278,3,1,kk10
+22797,Europe,Cold_Without_dry_season_Cold_Summer,8.01139,46.23111,3,0,
+22805,Europe,Temperate_Without_dry_season,2.43806,42.16222,3,0,
+22812,Europe,Cold_Without_dry_season_Warm_Summer,25.89735,46.12662,3,2,"kk10, hyde_3_5_land_use"
+22814,Europe,Cold_Without_dry_season_Warm_Summer,25.89735,46.12662,3,3,"spd, kk10, hyde_3_5_land_use"
+22817,Europe,Cold_Without_dry_season_Warm_Summer,13.25694,52.58583,3,2,"kk10, hyde_3_5_land_use"
+22820,Europe,Cold_Without_dry_season_Warm_Summer,11.85,53.43333,3,3,"spd, kk10, hyde_3_5_land_use"
+22842,Europe,Cold_Without_dry_season_Cold_Summer,7.19861,46.35972,3,1,kk10
+22847,Europe,Cold_Without_dry_season_Warm_Summer,18.16208,54.70555,3,1,hyde_3_5_land_use
+22849,Europe,Cold_Without_dry_season_Warm_Summer,14.60637,53.96802,3,3,"spd, kk10, hyde_3_5_land_use"
+22851,Europe,Cold_Without_dry_season_Warm_Summer,14.61586,53.85885,3,0,
+22890,Europe,Cold_Without_dry_season_Warm_Summer,7.68611,46.85083,3,2,"kk10, hyde_3_5_land_use"
+22894,Europe,Cold_Without_dry_season_Cold_Summer,23.53957,47.80747,3,1,kk10
+22908,Europe,Temperate_Without_dry_season,7.38985,45.05242,3,3,"spd, kk10, hyde_3_5_land_use"
+22910,Europe,Cold_Without_dry_season_Warm_Summer,17.255,47.21583,3,3,"spd, kk10, hyde_3_5_land_use"
+22936,Europe,Cold_Without_dry_season_Warm_Summer,17.17028,46.77444,3,2,"kk10, hyde_3_5_land_use"
+22942,Europe,Cold_Without_dry_season_Warm_Summer,20.20581,53.75192,3,2,"kk10, hyde_3_5_land_use"
+22944,Europe,Cold_Without_dry_season_Warm_Summer,20.20581,53.75192,3,3,"spd, kk10, hyde_3_5_land_use"
+22950,Europe,Cold_Without_dry_season_Warm_Summer,19.46271,54.10053,3,3,"spd, kk10, hyde_3_5_land_use"
+22960,Europe,Polar,7.97638,46.6798,3,0,
+22966,Europe,Cold_Without_dry_season_Warm_Summer,7.735,46.82194,3,0,
+22971,Europe,Cold_Without_dry_season_Warm_Summer,12.09944,50.27611,3,3,"spd, kk10, hyde_3_5_land_use"
+22976,Europe,Temperate_Dry_Summer,10.89211,42.98735,3,3,"spd, kk10, hyde_3_5_land_use"
+22980,Europe,Arid,28.53192,43.66346,3,2,"kk10, hyde_3_5_land_use"
+22988,Europe,Polar,8.01819,46.66807,3,3,"spd, kk10, hyde_3_5_land_use"
+22992,Europe,Cold_Without_dry_season_Cold_Summer,8.06769,46.71801,3,3,"spd, kk10, hyde_3_5_land_use"
+23004,Europe,Cold_Without_dry_season_Warm_Summer,28.01373,51.19139,3,0,
+23006,Europe,Cold_Without_dry_season_Warm_Summer,28,51.16061,3,2,"kk10, hyde_3_5_land_use"
+23008,Europe,Cold_Without_dry_season_Warm_Summer,24.63324,50.3413,3,2,"kk10, hyde_3_5_land_use"
+2335,Europe,Temperate_Dry_Summer,-6.73333,42.1,3,3,"spd, kk10, hyde_3_5_land_use"
+2395,Central & South America,Tropical,-90.13333,20.86667,3,3,"spd, kk10, hyde_3_5_land_use"
+24032,Europe,Cold_Without_dry_season_Warm_Summer,24.33333,41.98333,3,2,"kk10, hyde_3_5_land_use"
+24042,Europe,Cold_Without_dry_season_Warm_Summer,12.54137,49.60793,3,3,"spd, kk10, hyde_3_5_land_use"
+24048,Europe,Polar,8.25556,46.54722,3,2,"spd, hyde_3_5_land_use"
+24053,Europe,Cold_Without_dry_season_Cold_Summer,11.48973,46.64372,3,2,"kk10, hyde_3_5_land_use"
+24055,Europe,Cold_Without_dry_season_Cold_Summer,11.45624,46.63707,3,0,
+24057,Europe,Polar,11.43005,46.66528,3,3,"spd, kk10, hyde_3_5_land_use"
+24061,Europe,Cold_Without_dry_season_Cold_Summer,11.45833,46.66611,3,2,"kk10, hyde_3_5_land_use"
+24080,Europe,Cold_Without_dry_season_Cold_Summer,10.33554,46.46957,3,2,"kk10, hyde_3_5_land_use"
+24089,Europe,Cold_Without_dry_season_Warm_Summer,13.48881,50.52085,3,0,
+24091,Europe,Cold_Without_dry_season_Warm_Summer,11.67907,46.75939,3,3,"spd, kk10, hyde_3_5_land_use"
+24110,Europe,Cold_Without_dry_season_Warm_Summer,16.05602,58.02114,3,3,"spd, kk10, hyde_3_5_land_use"
+24118,Europe,Cold_Without_dry_season_Warm_Summer,12.85504,48.95123,3,2,"kk10, hyde_3_5_land_use"
+24155,Europe,Cold_Without_dry_season_Cold_Summer,22.05346,68.68811,3,0,
+24161,Asia,Cold_Dry_Summer,31.283333,40.6,3,2,"kk10, hyde_3_5_land_use"
+24166,Asia,Temperate_Dry_Summer,30.05,37.466667,3,1,hyde_3_5_land_use
+24175,Asia,Arid,33.733333,37.5,3,2,"kk10, hyde_3_5_land_use"
+24190,Europe,Cold_Without_dry_season_Cold_Summer,8.02306,46.2525,3,2,"kk10, hyde_3_5_land_use"
+24195,Europe,Cold_Without_dry_season_Cold_Summer,7.84417,46.28306,3,2,"kk10, hyde_3_5_land_use"
+24250,Europe,Cold_Without_dry_season_Warm_Summer,14.02583,49.37639,3,0,
+24256,Europe,Cold_Without_dry_season_Warm_Summer,14.60392,49.22231,3,0,
+24303,Europe,Polar,8.02556,46.38972,3,3,"spd, kk10, hyde_3_5_land_use"
+24317,Europe,Cold_Without_dry_season_Cold_Summer,7.845,46.19556,3,2,"kk10, hyde_3_5_land_use"
+24319,Europe,Cold_Without_dry_season_Cold_Summer,7.845,46.19556,3,0,
+24321,Europe,Cold_Without_dry_season_Warm_Summer,7.99167,46.34111,3,0,
+24348,Europe,Cold_Without_dry_season_Cold_Summer,2.00833,42.55417,3,3,"spd, kk10, hyde_3_5_land_use"
+24356,Europe,Temperate_Without_dry_season,21.32222,40.55194,3,2,"kk10, hyde_3_5_land_use"
+24390,Europe,Temperate_Dry_Summer,20.83333,38.86667,3,0,
+24414,Europe,Cold_Without_dry_season_Warm_Summer,3.08111,44.74444,3,2,"kk10, hyde_3_5_land_use"
+24441,Europe,Cold_Without_dry_season_Warm_Summer,3.65,44.46667,3,0,
+24461,Europe,Cold_Without_dry_season_Warm_Summer,3.6,44.43333,3,0,
+24467,Europe,Temperate_Without_dry_season,3.13333,49.18333,3,2,"kk10, hyde_3_5_land_use"
+24593,Europe,Temperate_Without_dry_season,-0.41639,47.96944,3,2,"spd, hyde_3_5_land_use"
+24840,Europe,Temperate_Without_dry_season,-1.59583,47.27222,3,2,"spd, hyde_3_5_land_use"
+24861,Europe,Temperate_Without_dry_season,-0.86056,47.41361,3,0,
+24863,Europe,Temperate_Without_dry_season,-0.09583,47.22167,3,0,
+24867,Europe,Temperate_Without_dry_season,-1.50278,47.40278,3,0,
+24952,Europe,Temperate_Without_dry_season,5.32667,46.53944,3,1,hyde_3_5_land_use
+24956,Europe,Cold_Without_dry_season_Warm_Summer,6.76833,45.89306,3,1,kk10
+24996,Europe,Cold_Without_dry_season_Cold_Summer,5.88528,45.05611,3,0,
+25221,Europe,Temperate_Without_dry_season,2.33722,45.69639,3,3,"spd, kk10, hyde_3_5_land_use"
+25232,Europe,Temperate_Without_dry_season,2.5175,45.07611,3,2,"spd, hyde_3_5_land_use"
+25285,Europe,Temperate_Without_dry_season,5.28333,45.79083,3,0,
+25318,Europe,Temperate_Without_dry_season,4.03528,47.2275,3,0,
+25344,Europe,Temperate_Without_dry_season,4.04861,47.20333,3,0,
+25370,Europe,Temperate_Without_dry_season,4.12278,47.31778,3,1,spd
+25372,Europe,Temperate_Without_dry_season,4.07917,47.26194,3,2,"kk10, hyde_3_5_land_use"
+25763,Europe,Polar,11.80211,47.02316,3,3,"spd, kk10, hyde_3_5_land_use"
+25767,Europe,Polar,11.16667,47.08333,3,2,"spd, hyde_3_5_land_use"
+25773,Europe,Cold_Without_dry_season_Warm_Summer,12.35416,47.47138,3,1,spd
+25786,Central & South America,Tropical,-88.3681,17.93554,3,2,"kk10, hyde_3_5_land_use"
+25837,Europe,Cold_Without_dry_season_Cold_Summer,12.13889,47.24306,3,2,"spd, hyde_3_5_land_use"
+2588,North America,Cold_Without_dry_season_Cold_Summer,-107.08325,38.82933,3,2,"kk10, hyde_3_5_land_use"
+2620,North America,Arid,-102.51851,41.71443,3,2,"spd, kk10"
+26319,Europe,Cold_Without_dry_season_Cold_Summer,11.00155,47.21091,3,0,
+2643,Asia,Cold_Without_dry_season_Warm_Summer,132.783333,42.833333,3,3,"spd, kk10, hyde_3_5_land_use"
+26431,Europe,Cold_Without_dry_season_Warm_Summer,13.27474,47.8042,3,1,kk10
+26448,Europe,Cold_Without_dry_season_Cold_Summer,10.47833,46.87,3,0,
+26499,Europe,Polar,11.01283,46.84566,3,0,
+26514,Europe,Cold_Without_dry_season_Warm_Summer,12.29357,47.65663,3,0,
+26518,Europe,Cold_Without_dry_season_Warm_Summer,12.29357,47.65663,3,3,"spd, kk10, hyde_3_5_land_use"
+26520,Europe,Polar,7.09361,46.17667,3,3,"spd, kk10, hyde_3_5_land_use"
+26608,Europe,Temperate_Dry_Summer,15.60075,40.92751,3,1,kk10
+2880,North America,Cold_Without_dry_season_Cold_Summer,-108.10256,37.46906,3,2,"spd, kk10"
+2899,Central & South America,Temperate_Dry_Summer,-71.05064,-36.86011,3,0,
+2908,Central & South America,Cold_Dry_Summer,-70.38333,-36.88333,3,0,
+29236,Europe,Cold_Without_dry_season_Warm_Summer,6.17361,46.56667,3,0,
+3054,North America,Arid,-105.74761,37.70644,3,2,"spd, kk10"
+3056,North America,Polar,-105.51561,37.56888,3,3,"spd, kk10, hyde_3_5_land_use"
+317,Europe,Cold_Without_dry_season_Cold_Summer,28.39012,70.17739,3,2,"spd, kk10"
+32,Central & South America,Polar,-68.98333,-15.23333,3,0,
+342,Europe,Cold_Without_dry_season_Cold_Summer,7.69444,44.15,3,2,"kk10, hyde_3_5_land_use"
+355,Central & South America,Polar,-68.15,-16.36667,3,0,
+356,Central & South America,Polar,-68.15,-16.36667,3,0,
+363,Europe,Cold_Without_dry_season_Warm_Summer,26.43333,53.41667,3,2,"kk10, hyde_3_5_land_use"
+374,Europe,Temperate_Without_dry_season,3.81667,49.61667,3,3,"spd, kk10, hyde_3_5_land_use"
+3861,Asia,Arid,90.49975,49.48079,3,2,"kk10, hyde_3_5_land_use"
+3871,Europe,Temperate_Without_dry_season,5.28333,45.79083,3,3,"spd, kk10, hyde_3_5_land_use"
+3879,Europe,Temperate_Without_dry_season,-3.90841,57.31333,3,1,kk10
+3884,Europe,Temperate_Without_dry_season,27.72198,42.32802,3,1,hyde_3_5_land_use
+3896,Asia,Cold_Without_dry_season_Cold_Summer,37.516667,66.375,3,0,
+3900,Europe,Temperate_Without_dry_season,-1.85806,47.18611,3,2,"kk10, hyde_3_5_land_use"
+3910,Europe,Temperate_Without_dry_season,-2.05,43.03333,3,0,
+3926,Europe,Polar,23.52349,41.73224,3,2,"kk10, hyde_3_5_land_use"
+3927,Asia,Temperate_Dry_Summer,31.5,37.541667,3,0,
+3928,Europe,Cold_Without_dry_season_Cold_Summer,32.76667,62.03333,3,1,hyde_3_5_land_use
+3935,Europe,Cold_Without_dry_season_Warm_Summer,15.19097,49.04174,3,0,
+3938,Europe,Cold_Without_dry_season_Warm_Summer,20.67577,52.54316,3,2,"kk10, hyde_3_5_land_use"
+3972,Europe,Temperate_Without_dry_season,-1.80028,47.25444,3,3,"spd, kk10, hyde_3_5_land_use"
+3977,Europe,Cold_Without_dry_season_Warm_Summer,2.87528,45.44444,3,2,"kk10, hyde_3_5_land_use"
+4011,Europe,Cold_Without_dry_season_Warm_Summer,14.70652,58.32288,3,0,
+4012,Europe,Temperate_Without_dry_season,-1.09648,60.38736,3,3,"spd, kk10, hyde_3_5_land_use"
+4017,Europe,Cold_Without_dry_season_Cold_Summer,33.85,62.31667,3,2,"kk10, hyde_3_5_land_use"
+4024,Europe,Cold_Without_dry_season_Cold_Summer,13.86667,47.16667,3,0,
+4041,Europe,Cold_Without_dry_season_Cold_Summer,6.16444,59.69702,3,3,"spd, kk10, hyde_3_5_land_use"
+4042,Europe,Cold_Without_dry_season_Warm_Summer,13.67319,58.55679,3,3,"spd, kk10, hyde_3_5_land_use"
+40448,Europe,Polar,10.26429,46.81088,3,2,"kk10, hyde_3_5_land_use"
+40450,Europe,Cold_Without_dry_season_Warm_Summer,6.99669,47.01867,3,2,"kk10, hyde_3_5_land_use"
+40454,Europe,Temperate_Without_dry_season,7.12361,46.935,3,0,
+40564,Europe,Cold_Without_dry_season_Warm_Summer,8.83094,47.61335,3,0,
+40566,Europe,Cold_Without_dry_season_Warm_Summer,8.83094,47.61335,3,3,"spd, kk10, hyde_3_5_land_use"
+40567,Europe,Cold_Without_dry_season_Warm_Summer,8.83094,47.61335,3,3,"spd, kk10, hyde_3_5_land_use"
+40579,Europe,Cold_Without_dry_season_Cold_Summer,8.51833,46.445,3,0,
+40582,Europe,Polar,8.02556,46.38972,3,2,"kk10, hyde_3_5_land_use"
+40627,Europe,Cold_Without_dry_season_Warm_Summer,7.54333,46.64583,3,0,
+40634,Europe,Cold_Without_dry_season_Cold_Summer,7.40306,46.42833,3,0,
+4081,Asia,Cold_Dry_Winter,106.6188,50.2618,3,0,
+4092,Europe,Cold_Without_dry_season_Cold_Summer,24.25122,60.62404,3,3,"spd, kk10, hyde_3_5_land_use"
+40958,Europe,Cold_Without_dry_season_Warm_Summer,8.9773,47.77416,3,3,"spd, kk10, hyde_3_5_land_use"
+40990,Asia,Cold_Dry_Winter,108.133333,52.783333,3,0,
+40997,Asia,Cold_Dry_Winter,108.91361,53.95472,3,0,
+4118,Europe,Cold_Without_dry_season_Warm_Summer,19.67778,49.04167,3,0,
+41189,Europe,Temperate_Without_dry_season,-5.50139,56.38444,3,2,"spd, kk10"
+4120,Europe,Cold_Without_dry_season_Warm_Summer,21.8875,49.3705,3,2,"kk10, hyde_3_5_land_use"
+41222,Europe,Temperate_Without_dry_season,-1.72583,50.82778,3,0,
+41228,Europe,Temperate_Without_dry_season,-3.80472,51.12028,3,1,hyde_3_5_land_use
+41241,Europe,Temperate_Without_dry_season,-4.43026,55.09344,3,3,"spd, kk10, hyde_3_5_land_use"
+41245,Asia,Cold_Dry_Winter,115.225425,41.632845,3,1,kk10
+41247,Asia,Temperate_Dry_Winter,99.27974,25.87085,3,3,"spd, kk10, hyde_3_5_land_use"
+41305,Europe,Temperate_Without_dry_season,-3.94271,50.62278,3,2,"kk10, hyde_3_5_land_use"
+4133,Europe,Cold_Without_dry_season_Cold_Summer,25.86881,61.41513,3,0,
+4136,Europe,Cold_Without_dry_season_Cold_Summer,28.99524,66.12667,3,0,
+4137,Asia,Arid,30.8,38.425,3,3,"spd, kk10, hyde_3_5_land_use"
+41399,Europe,Cold_Without_dry_season_Warm_Summer,10.30419,51.67243,3,1,kk10
+41448,Europe,Cold_Without_dry_season_Cold_Summer,7.33143,46.39684,3,3,"spd, kk10, hyde_3_5_land_use"
+4145,Europe,Cold_Without_dry_season_Cold_Summer,32.16667,65.08333,3,2,"kk10, hyde_3_5_land_use"
+41467,Europe,Temperate_Without_dry_season,8.94329,46.05152,3,0,
+41469,Europe,Cold_Without_dry_season_Warm_Summer,7.66823,47.16969,3,2,"kk10, hyde_3_5_land_use"
+4147,Europe,Temperate_Without_dry_season,21.56513,40.59702,3,3,"spd, kk10, hyde_3_5_land_use"
+4148,Europe,Temperate_Without_dry_season,21.58611,40.6125,3,2,"kk10, hyde_3_5_land_use"
+41485,Europe,Temperate_Without_dry_season,-8.46915,54.77481,3,1,kk10
+41491,Europe,Cold_Without_dry_season_Warm_Summer,24.13852,41.73356,3,2,"kk10, hyde_3_5_land_use"
+4150,Europe,Temperate_Without_dry_season,-2.10953,52.80744,3,1,hyde_3_5_land_use
+41502,Europe,Temperate_Without_dry_season,-8.3499,55.0224,3,2,"kk10, hyde_3_5_land_use"
+41527,Europe,Temperate_Without_dry_season,-5.76889,43.52889,3,1,hyde_3_5_land_use
+4154,Europe,Cold_Without_dry_season_Warm_Summer,17.28472,54.70694,3,0,
+41543,Europe,Temperate_Dry_Summer,12.65,37.6,3,1,hyde_3_5_land_use
+41589,Europe,Polar,7.40589,46.38679,3,0,
+41614,North America,Cold_Without_dry_season_Cold_Summer,-106.40741,39.15095,3,0,
+41631,Europe,Cold_Without_dry_season_Warm_Summer,10.67378,44.1199,3,0,
+41634,Europe,Temperate_Without_dry_season,10.83865,44.32009,3,0,
+4168,Europe,Cold_Without_dry_season_Cold_Summer,23.85616,60.78455,3,3,"spd, kk10, hyde_3_5_land_use"
+4170,Europe,Cold_Without_dry_season_Warm_Summer,24.33333,41.98333,3,2,"kk10, hyde_3_5_land_use"
+41748,Europe,Polar,7.36285,46.15726,3,2,"kk10, hyde_3_5_land_use"
+41756,Europe,Cold_Without_dry_season_Cold_Summer,13.9,47.17222,3,1,kk10
+41770,Europe,Temperate_Without_dry_season,8.92794,45.99663,3,3,"spd, kk10, hyde_3_5_land_use"
+4183,Europe,Cold_Without_dry_season_Cold_Summer,30.53333,64.56667,3,0,
+41835,Europe,Cold_Without_dry_season_Cold_Summer,9.84504,46.49394,3,2,"kk10, hyde_3_5_land_use"
+4184,Europe,Cold_Dry_Summer,-6.79465,42.13448,3,2,"kk10, hyde_3_5_land_use"
+41842,Europe,Polar,7.97395,46.39429,3,1,kk10
+41909,Europe,Temperate_Dry_Summer,-7.57639,40.34167,3,3,"spd, kk10, hyde_3_5_land_use"
+41911,Europe,Temperate_Dry_Summer,-7.63611,40.36278,3,3,"spd, kk10, hyde_3_5_land_use"
+4192,Europe,Cold_Without_dry_season_Warm_Summer,17.38084,52.54901,3,3,"spd, kk10, hyde_3_5_land_use"
+4197,Europe,Temperate_Without_dry_season,5.41667,45.47333,3,3,"spd, kk10, hyde_3_5_land_use"
+4198,Europe,Temperate_Without_dry_season,5.41667,45.47333,3,2,"kk10, hyde_3_5_land_use"
+4200,Europe,Cold_Without_dry_season_Cold_Summer,14.62333,59.80167,3,3,"spd, kk10, hyde_3_5_land_use"
+4203,Europe,Cold_Without_dry_season_Warm_Summer,27.57509,59.30546,3,1,hyde_3_5_land_use
+4209,Europe,Temperate_Without_dry_season,-4.74263,56.00316,3,3,"spd, kk10, hyde_3_5_land_use"
+4213,Europe,Cold_Without_dry_season_Warm_Summer,7.29917,47.03194,3,3,"spd, kk10, hyde_3_5_land_use"
+4239,Europe,Cold_Without_dry_season_Cold_Summer,29.61124,65.61709,3,1,hyde_3_5_land_use
+4251,Europe,Temperate_Without_dry_season,-5.58229,57.62279,3,2,"spd, kk10"
+42542,Europe,Cold_Without_dry_season_Cold_Summer,10.47453,51.7704,3,2,"kk10, hyde_3_5_land_use"
+4256,Europe,Temperate_Dry_Summer,12.31566,42.11227,3,0,
+42563,Europe,Temperate_Without_dry_season,-8.39009,55.01806,3,1,kk10
+42566,Europe,Cold_Without_dry_season_Warm_Summer,8.63721,48.72783,3,3,"spd, kk10, hyde_3_5_land_use"
+42570,Europe,Cold_Without_dry_season_Warm_Summer,8.63721,48.72783,3,0,
+4259,Europe,Cold_Without_dry_season_Cold_Summer,26.23393,62.34206,3,0,
+42649,Europe,Temperate_Without_dry_season,9.00032,47.68985,3,0,
+42668,Europe,Cold_Without_dry_season_Warm_Summer,8.26188,48.42584,3,2,"kk10, hyde_3_5_land_use"
+42671,Europe,Cold_Without_dry_season_Warm_Summer,8.2395,48.56961,3,1,kk10
+42681,Europe,Cold_Without_dry_season_Warm_Summer,8.34727,48.57351,3,1,kk10
+42683,Europe,Cold_Without_dry_season_Warm_Summer,8.45764,48.71718,3,0,
+4269,Europe,Cold_Without_dry_season_Warm_Summer,14.77529,48.99944,3,0,
+42692,Europe,Cold_Without_dry_season_Warm_Summer,8.29455,48.66747,3,2,"kk10, hyde_3_5_land_use"
+42720,Europe,Cold_Without_dry_season_Warm_Summer,6.75027,50.0978,3,2,"kk10, hyde_3_5_land_use"
+4279,Europe,Temperate_Without_dry_season,-3.4325,56.9975,3,1,kk10
+4286,Europe,Cold_Without_dry_season_Cold_Summer,21,68.91667,3,2,"kk10, hyde_3_5_land_use"
+4288,Europe,Cold_Without_dry_season_Cold_Summer,33.5,61.80556,3,0,
+4308,Europe,Cold_Without_dry_season_Warm_Summer,24.68735,58.00009,3,2,"kk10, hyde_3_5_land_use"
+4311,Europe,Temperate_Without_dry_season,2.62278,45.45194,3,0,
+4314,Europe,Cold_Without_dry_season_Warm_Summer,25.99919,53.26346,3,1,spd
+4320,Europe,Cold_Without_dry_season_Warm_Summer,23.95667,51.69667,3,0,
+43295,Central & South America,Cold_Dry_Summer,-71.56444,-44.90858,3,3,"spd, kk10, hyde_3_5_land_use"
+4330,Europe,Cold_Without_dry_season_Warm_Summer,10.21472,44.29861,3,0,
+43513,Europe,Cold_Without_dry_season_Cold_Summer,9.80624,46.46994,3,1,kk10
+43525,Europe,Temperate_Without_dry_season,-7.27146,57.35101,3,2,"kk10, hyde_3_5_land_use"
+43533,Europe,Temperate_Without_dry_season,-6.77117,58.26443,3,1,kk10
+4359,Europe,Temperate_Without_dry_season,1.64583,45.84972,3,3,"spd, kk10, hyde_3_5_land_use"
+4360,Europe,Cold_Without_dry_season_Cold_Summer,30.56667,66.35,3,2,"kk10, hyde_3_5_land_use"
+4362,Europe,Cold_Without_dry_season_Warm_Summer,27.25948,57.68477,3,0,
+4364,Europe,Cold_Without_dry_season_Warm_Summer,19.80199,49.46655,3,3,"spd, kk10, hyde_3_5_land_use"
+4367,Europe,Cold_Without_dry_season_Warm_Summer,-3.01667,42.03333,3,1,hyde_3_5_land_use
+4369,Europe,Cold_Without_dry_season_Warm_Summer,26.64967,58.59222,3,2,"kk10, hyde_3_5_land_use"
+4372,Europe,Cold_Without_dry_season_Cold_Summer,20.31667,69.35,3,1,kk10
+4373,Europe,Temperate_Without_dry_season,5.65528,45.34833,3,3,"spd, kk10, hyde_3_5_land_use"
+4375,Europe,Temperate_Without_dry_season,5.60833,45.425,3,0,
+4377,Europe,Cold_Without_dry_season_Warm_Summer,21.27687,49.42344,3,2,"kk10, hyde_3_5_land_use"
+4378,Europe,Cold_Without_dry_season_Warm_Summer,14.08165,49.24798,3,2,"kk10, hyde_3_5_land_use"
+4382,Europe,Cold_Without_dry_season_Warm_Summer,8.32556,47.07556,3,3,"spd, kk10, hyde_3_5_land_use"
+4383,Europe,Cold_Without_dry_season_Warm_Summer,8.32556,47.07556,3,2,"kk10, hyde_3_5_land_use"
+4385,Europe,Temperate_Without_dry_season,-6.88333,58.13333,3,2,"spd, kk10"
+4391,Europe,Cold_Without_dry_season_Cold_Summer,32.63333,64.08333,3,1,kk10
+4393,Europe,Cold_Without_dry_season_Cold_Summer,24.17439,60.43763,3,3,"spd, kk10, hyde_3_5_land_use"
+4397,Europe,Cold_Without_dry_season_Warm_Summer,17.35631,52.54984,3,2,"kk10, hyde_3_5_land_use"
+4398,Europe,Cold_Without_dry_season_Warm_Summer,17.35631,52.54984,3,3,"spd, kk10, hyde_3_5_land_use"
+4403,Europe,Cold_Without_dry_season_Warm_Summer,12.41426,57.16313,3,2,"kk10, hyde_3_5_land_use"
+4410,Europe,Temperate_Without_dry_season,-2.46806,47.80944,3,3,"spd, kk10, hyde_3_5_land_use"
+4415,Europe,Cold_Without_dry_season_Cold_Summer,32.96292,65.09296,3,2,"kk10, hyde_3_5_land_use"
+4421,Europe,Temperate_Without_dry_season,-5.228,58.055,3,3,"spd, kk10, hyde_3_5_land_use"
+4425,Europe,Cold_Without_dry_season_Warm_Summer,6.33639,44.42,3,2,"spd, hyde_3_5_land_use"
+4436,Europe,Temperate_Without_dry_season,-6.25833,54.77694,3,2,"kk10, hyde_3_5_land_use"
+4442,Asia,Cold_Dry_Summer,29.898333,36.9975,3,2,"kk10, hyde_3_5_land_use"
+4445,Europe,Temperate_Without_dry_season,8.61199,56.12781,3,2,"kk10, hyde_3_5_land_use"
+4466,Europe,Cold_Without_dry_season_Warm_Summer,28.1,54.03333,3,0,
+4467,Europe,Cold_Without_dry_season_Cold_Summer,23.56001,42.06517,3,1,hyde_3_5_land_use
+4472,Europe,Cold_Without_dry_season_Cold_Summer,28.11667,61.21667,3,0,
+44723,Europe,Cold_Without_dry_season_Warm_Summer,8.08088,47.09076,3,0,
+4473,Europe,Cold_Without_dry_season_Warm_Summer,21.1,49.63333,3,0,
+4479,Europe,Cold_Without_dry_season_Warm_Summer,21.56259,49.73807,3,2,"kk10, hyde_3_5_land_use"
+4485,Europe,Cold_Without_dry_season_Warm_Summer,22.83333,42.36667,3,3,"spd, kk10, hyde_3_5_land_use"
+44896,Europe,Temperate_Without_dry_season,-4.10186,53.19743,3,0,
+4492,Europe,Temperate_Without_dry_season,-3.43333,43.15,3,2,"kk10, hyde_3_5_land_use"
+44941,Europe,Cold_Without_dry_season_Cold_Summer,16.37673,68.6586,3,1,kk10
+44951,Europe,Cold_Without_dry_season_Warm_Summer,20.42349,48.33691,3,2,"kk10, hyde_3_5_land_use"
+4497,Europe,Cold_Without_dry_season_Warm_Summer,22.38803,58.4848,3,1,hyde_3_5_land_use
+4501,Europe,Cold_Without_dry_season_Cold_Summer,13.9,47.17222,3,2,"kk10, hyde_3_5_land_use"
+4509,Asia,Cold_Dry_Summer,43,38.5,3,1,hyde_3_5_land_use
+45101,Europe,Arid,21.91667,40.81667,3,0,
+45105,Europe,Cold_Dry_Summer,20.77556,39.98778,3,2,"kk10, hyde_3_5_land_use"
+45117,Europe,Cold_Without_dry_season_Cold_Summer,22.80349,45.33407,3,0,
+4517,Europe,Cold_Without_dry_season_Warm_Summer,16.21208,50.60387,3,0,
+45188,Europe,Temperate_Dry_Summer,-6.20972,40.54667,3,2,"kk10, hyde_3_5_land_use"
+45192,Europe,Temperate_Dry_Summer,-6.07028,42.12611,3,2,"kk10, hyde_3_5_land_use"
+4524,Europe,Temperate_Without_dry_season,1.75,48.41667,3,0,
+45281,Europe,Cold_Without_dry_season_Cold_Summer,25.27361,47.1125,3,2,"kk10, hyde_3_5_land_use"
+4531,Europe,Cold_Without_dry_season_Warm_Summer,22.38333,58.46667,3,0,
+45312,Europe,Polar,18.16667,68.16667,3,3,"spd, kk10, hyde_3_5_land_use"
+45319,Europe,Arid,32.61667,46.51667,3,1,hyde_3_5_land_use
+45320,Europe,Arid,32.61667,46.51667,3,1,hyde_3_5_land_use
+45322,Europe,Temperate_Dry_Summer,12.63333,37.61667,3,0,
+45324,Europe,Temperate_Dry_Summer,12.65,37.6,3,3,"spd, kk10, hyde_3_5_land_use"
+45329,Europe,Cold_Without_dry_season_Warm_Summer,11.61778,59.05972,3,3,"spd, kk10, hyde_3_5_land_use"
+45343,Europe,Cold_Without_dry_season_Cold_Summer,8.87778,63.35139,3,2,"spd, kk10"
+45345,Europe,Cold_Without_dry_season_Cold_Summer,9.41694,63.05972,3,2,"spd, kk10"
+45347,Europe,Polar,9.83333,62.26667,3,1,kk10
+45349,Europe,Cold_Without_dry_season_Cold_Summer,9.87667,61.64917,3,3,"spd, kk10, hyde_3_5_land_use"
+45351,Europe,Cold_Without_dry_season_Cold_Summer,10.26778,61.5625,3,1,kk10
+45377,Europe,Cold_Without_dry_season_Warm_Summer,24.1,59.075,3,2,"kk10, hyde_3_5_land_use"
+45379,Europe,Cold_Without_dry_season_Warm_Summer,24.43111,59.175,3,3,"spd, kk10, hyde_3_5_land_use"
+45381,Europe,Cold_Without_dry_season_Warm_Summer,25,59.43333,3,3,"spd, kk10, hyde_3_5_land_use"
+45383,Europe,Cold_Without_dry_season_Warm_Summer,25.53861,59.48944,3,0,
+45385,Europe,Cold_Without_dry_season_Warm_Summer,26.01389,59.45139,3,3,"spd, kk10, hyde_3_5_land_use"
+45387,Europe,Cold_Without_dry_season_Warm_Summer,26.01389,59.45139,3,2,"spd, hyde_3_5_land_use"
+45389,Europe,Cold_Without_dry_season_Warm_Summer,26.51722,58.05917,3,1,hyde_3_5_land_use
+4539,Europe,Cold_Without_dry_season_Cold_Summer,22.86667,62.13333,3,2,"kk10, hyde_3_5_land_use"
+45391,Europe,Cold_Without_dry_season_Warm_Summer,27.05833,57.80833,3,1,hyde_3_5_land_use
+45393,Europe,Cold_Without_dry_season_Warm_Summer,27.06917,57.73722,3,0,
+45395,Europe,Cold_Without_dry_season_Warm_Summer,27.06917,57.73722,3,1,hyde_3_5_land_use
+45400,Europe,Cold_Without_dry_season_Warm_Summer,27.46167,59.17528,3,2,"kk10, hyde_3_5_land_use"
+4542,Europe,Cold_Without_dry_season_Cold_Summer,32.63333,65.11667,3,1,hyde_3_5_land_use
+4543,Asia,Cold_Without_dry_season_Cold_Summer,36.25,63.9,3,2,"kk10, hyde_3_5_land_use"
+4545,Europe,Cold_Without_dry_season_Warm_Summer,14.34266,49.07111,3,0,
+4549,Europe,Polar,11.025,46.85833,3,1,spd
+4555,Europe,Cold_Without_dry_season_Cold_Summer,6.74944,45.88472,3,2,"kk10, hyde_3_5_land_use"
+45636,Europe,Cold_Without_dry_season_Cold_Summer,14.92872,68.52608,3,2,"kk10, hyde_3_5_land_use"
+45639,Europe,Cold_Without_dry_season_Cold_Summer,17.75935,68.48221,3,1,kk10
+45642,Europe,Cold_Without_dry_season_Cold_Summer,18.07167,68.44417,3,0,
+45698,Europe,Cold_Without_dry_season_Cold_Summer,10.87192,60.83329,3,3,"spd, kk10, hyde_3_5_land_use"
+45701,Europe,Cold_Without_dry_season_Cold_Summer,10.35774,61.1078,3,3,"spd, kk10, hyde_3_5_land_use"
+45704,Europe,Cold_Without_dry_season_Cold_Summer,7.985,59.62523,3,3,"spd, kk10, hyde_3_5_land_use"
+45707,Europe,Cold_Dry_Summer,7.30337,59.34237,3,0,
+45710,Europe,Cold_Without_dry_season_Cold_Summer,7.53886,59.66874,3,3,"spd, kk10, hyde_3_5_land_use"
+45713,Europe,Cold_Without_dry_season_Cold_Summer,7.2514,59.79573,3,3,"spd, kk10, hyde_3_5_land_use"
+45716,Europe,Polar,6.99194,59.84139,3,3,"spd, kk10, hyde_3_5_land_use"
+45719,Europe,Cold_Without_dry_season_Warm_Summer,7.73221,58.53704,3,3,"spd, kk10, hyde_3_5_land_use"
+45722,Europe,Cold_Without_dry_season_Warm_Summer,7.78231,58.32563,3,1,kk10
+45725,Europe,Cold_Without_dry_season_Warm_Summer,8.00356,58.24364,3,2,"spd, kk10"
+45728,Europe,Cold_Without_dry_season_Warm_Summer,7.91361,58.14445,3,1,kk10
+45731,Europe,Cold_Dry_Summer,7.43237,59.76425,3,3,"spd, kk10, hyde_3_5_land_use"
+46280,Europe,Cold_Without_dry_season_Warm_Summer,7.48381,47.02139,3,3,"spd, kk10, hyde_3_5_land_use"
+46447,Asia,Cold_Without_dry_season_Cold_Summer,35.32822,68.82667,3,0,
+46457,Europe,Cold_Without_dry_season_Cold_Summer,29.14831,60.68702,3,2,"kk10, hyde_3_5_land_use"
+46462,Asia,Cold_Without_dry_season_Warm_Summer,41.039722,55.118056,3,0,
+46477,Europe,Cold_Without_dry_season_Warm_Summer,30.73749,58.02083,3,2,"kk10, hyde_3_5_land_use"
+46479,Asia,Cold_Without_dry_season_Warm_Summer,36.2525,53.834722,3,0,
+46481,Europe,Cold_Without_dry_season_Warm_Summer,32.0275,56.28528,3,1,hyde_3_5_land_use
+46483,Asia,Cold_Without_dry_season_Warm_Summer,36.416667,55.166667,3,2,"kk10, hyde_3_5_land_use"
+46485,Asia,Cold_Without_dry_season_Warm_Summer,37.333333,56.066667,3,0,
+46490,Europe,Cold_Without_dry_season_Warm_Summer,29.97722,59.01111,3,0,
+46516,Europe,Cold_Without_dry_season_Warm_Summer,28.61129,59.61457,3,0,
+46544,Europe,Cold_Without_dry_season_Warm_Summer,25.77353,58.48888,3,0,
+46611,North America,Cold_Without_dry_season_Cold_Summer,-106.33846,41.43222,3,1,kk10
+46998,Central & South America,Temperate_Without_dry_season,-79.11214,-4.25547,3,0,
+47005,Europe,Temperate_Without_dry_season,-6.38992,52.99702,3,3,"spd, kk10, hyde_3_5_land_use"
+47011,Central & South America,Temperate_Without_dry_season,-79.15958,-4.04586,3,2,"kk10, hyde_3_5_land_use"
+47502,Central & South America,Temperate_Without_dry_season,-79.14519,-3.98978,3,3,"spd, kk10, hyde_3_5_land_use"
+47520,Europe,Cold_Without_dry_season_Cold_Summer,13.39869,49.07402,3,0,
+47537,Europe,Temperate_Dry_Summer,9.78752,40.45547,3,0,
+47564,Central & South America,Tropical,-65.98614,-12.99739,3,2,"kk10, hyde_3_5_land_use"
+47590,Europe,Temperate_Dry_Summer,14.39575,37.90121,3,0,
+47604,Europe,Polar,7.35751,46.15006,3,1,kk10
+47687,North America,Arid,-111.99647,42.29063,3,3,"spd, kk10, hyde_3_5_land_use"
+47817,Asia,Arid,81.03134,44.97373,3,3,"spd, kk10, hyde_3_5_land_use"
+48072,Europe,Cold_Without_dry_season_Warm_Summer,15.86933,49.63707,3,0,
+48358,Europe,Polar,20.078,49.15199,3,1,hyde_3_5_land_use
+48614,Central & South America,Temperate_Without_dry_season,-79.11153,-4.37461,3,0,
+48621,Central & South America,Temperate_Without_dry_season,-72.97522,-47.64356,3,0,
+48624,Central & South America,Temperate_Dry_Summer,-71.5233,-44.2797,3,2,"kk10, hyde_3_5_land_use"
+48735,Europe,Cold_Without_dry_season_Cold_Summer,13.40649,49.01398,3,0,
+48738,Europe,Cold_Without_dry_season_Warm_Summer,22.09672,58.32503,3,0,
+48769,Europe,Temperate_Without_dry_season,8.76777,53.65389,3,2,"spd, hyde_3_5_land_use"
+48777,Europe,Temperate_Without_dry_season,8.77929,53.65498,3,3,"spd, kk10, hyde_3_5_land_use"
+48782,Europe,Temperate_Without_dry_season,8.71572,53.67106,3,3,"spd, kk10, hyde_3_5_land_use"
+48798,Europe,Temperate_Without_dry_season,8.72184,53.67137,3,2,"kk10, hyde_3_5_land_use"
+48917,Europe,Cold_Without_dry_season_Warm_Summer,22.42306,58.52611,3,3,"spd, kk10, hyde_3_5_land_use"
+48931,Europe,Arid,-4.14498,41.31848,3,2,"kk10, hyde_3_5_land_use"
+48935,Europe,Arid,-3.93936,41.95209,3,2,"kk10, hyde_3_5_land_use"
+48948,Europe,Polar,6.59028,44.99361,3,0,
+48950,Europe,Cold_Without_dry_season_Warm_Summer,5.99556,44.555,3,1,hyde_3_5_land_use
+48960,Europe,Temperate_Without_dry_season,2.64556,45.33944,3,2,"kk10, hyde_3_5_land_use"
+48966,Europe,Temperate_Without_dry_season,5.75969,52.24479,3,0,
+48976,Europe,Temperate_Without_dry_season,2.62278,45.45194,3,1,hyde_3_5_land_use
+48982,Europe,Cold_Without_dry_season_Cold_Summer,6.74944,45.88472,3,2,"kk10, hyde_3_5_land_use"
+48984,Europe,Cold_Without_dry_season_Warm_Summer,6.59417,44.91889,3,0,
+48986,Europe,Temperate_Without_dry_season,-2.46806,47.80944,3,3,"spd, kk10, hyde_3_5_land_use"
+506,North America,Cold_Without_dry_season_Cold_Summer,-107.08549,38.87102,3,3,"spd, kk10, hyde_3_5_land_use"
+514,North America,Polar,-106.41121,38.82854,3,1,kk10
+517,North America,Cold_Dry_Summer,-112.14974,36.52923,3,0,
+534,North America,Cold_Without_dry_season_Warm_Summer,-111.18333,44.125,3,1,spd
+537,Central & South America,Polar,-68.04167,-16.35,3,1,hyde_3_5_land_use
+701,North America,Cold_Without_dry_season_Cold_Summer,-110.23333,43.93333,3,2,"spd, hyde_3_5_land_use"
+720,Europe,Polar,31.01975,70.32333,3,0,
+723,Europe,Cold_Without_dry_season_Warm_Summer,28.25,48.75,3,3,"spd, kk10, hyde_3_5_land_use"
+784,Europe,Temperate_Without_dry_season,21.9525,40.81806,3,2,"kk10, hyde_3_5_land_use"
+790,North America,Cold_Without_dry_season_Cold_Summer,-105.58,39.93667,3,1,kk10
+796,North America,Cold_Without_dry_season_Cold_Summer,-110.3,44.06667,3,1,spd
+841,North America,Cold_Without_dry_season_Cold_Summer,-109.93889,43.47167,3,1,kk10
+843,North America,Cold_Without_dry_season_Cold_Summer,-109.95,43.43889,3,1,kk10
+853,North America,Cold_Without_dry_season_Cold_Summer,-111.66667,38.61667,3,2,"spd, kk10"
+876,Asia,Cold_Without_dry_season_Warm_Summer,83.333333,55,3,2,"kk10, hyde_3_5_land_use"
+Lake_Moon,Asia,Cold_Dry_Winter,120.8665,47.506,3,0,
+PANGAEA.884462,Asia,Arid,84.38194,43.04583,3,1,kk10
+PANGAEA.896256,Asia,Arid,86.804,41.931,3,3,"spd, kk10, hyde_3_5_land_use"
+PVT_Akkol_Lake,Asia,Polar,89.63,50.25,3,2,"kk10, hyde_3_5_land_use"
+PVT_Ayongwama_Co,Asia,Polar,98.2,34.83,3,3,"spd, kk10, hyde_3_5_land_use"
+PVT_Barkol_Lake,Asia,Arid,92.8,43.62,3,3,"spd, kk10, hyde_3_5_land_use"
+PVT_Chaiwopu_Lake,Asia,Arid,87.78,43.55,3,2,"spd, kk10"
+PVT_Dabsan_Lake,Asia,Arid,95.5,37.1,3,2,"kk10, hyde_3_5_land_use"
+PVT_Dahaizi_Lake,Asia,Temperate_Dry_Winter,102.67,27.83,3,3,"spd, kk10, hyde_3_5_land_use"
+PVT_Daihai_Lake_2004,Asia,Arid,112.67,40.58,3,2,"kk10, hyde_3_5_land_use"
+PVT_Dajiuhu_2013,Asia,Cold_Dry_Winter,110,31.49,3,3,"spd, kk10, hyde_3_5_land_use"
+PVT_Dali_Nur_Jiangjunpaozi_Lake,Asia,Cold_Dry_Winter,117.47,42.374,3,0,
+PVT_Dali_Nur_Liuzhouwan_Lake,Asia,Cold_Dry_Winter,116.683,42.70733,3,1,kk10
+PVT_Dalianhai_Lake,Asia,Arid,100.41,36.25,3,3,"spd, kk10, hyde_3_5_land_use"
+PVT_Dongganchi,Asia,Cold_Dry_Winter,115.78,39.53,3,3,"spd, kk10, hyde_3_5_land_use"
+PVT_Erhai_Lake,Asia,Temperate_Dry_Winter,100.2,25.77,3,3,"spd, kk10, hyde_3_5_land_use"
+PVT_Erhailongwan_Lake,Asia,Cold_Dry_Winter,126.37,42.3,3,0,
+PVT_Ganhai_Lake,Asia,Cold_Dry_Winter,112.19,38.89,3,3,"spd, kk10, hyde_3_5_land_use"
+PVT_Gantang,Asia,Temperate_Without_dry_season,119.03,26.77,3,1,spd
+PVT_Gonghai_Lake,Asia,Cold_Dry_Winter,112.23,38.9,3,2,"spd, hyde_3_5_land_use"
+PVT_Guangfulin,Asia,Temperate_Without_dry_season,121.19,31.06,3,0,
+PVT_Huguangyan_Maer_LakeB,Asia,Temperate_Dry_Winter,110.28,21.15,3,0,
+PVT_Kendegelukol_Lake,Asia,Polar,87.64,50.51,3,0,
+PVT_Koucha_Lake,Asia,Polar,97.24,34.01,3,1,kk10
+PVT_Kuhai_Lake,Asia,Polar,99.31,35.52,3,0,
+PVT_Longquan_Lake_LC2,Asia,Temperate_Without_dry_season,112.24,31.08,3,2,"kk10, hyde_3_5_land_use"
+PVT_Lop_Nur_Luo4,Asia,Arid,90.25,40.33,3,2,"kk10, hyde_3_5_land_use"
+PVT_Luanhaizi_LH2,Asia,Cold_Dry_Winter,101.35,37.59,3,0,
+PVT_Manas_Lake_LM1,Asia,Arid,85.92,45.83,3,0,
+PVT_Mengcun,Asia,Cold_Dry_Winter,117.12,38.05,3,0,
+PVT_Naleng_Co,Asia,Polar,99.76,31.11,3,0,
+PVT_Nantun,Asia,Temperate_Dry_Winter,104.23,26.7,3,0,
+PVT_Qidong,Asia,Temperate_Without_dry_season,121.7,31.9,3,0,
+PVT_Qigai_Nuur,Asia,Arid,109.5,39.5,3,0,
+PVT_Qinghai_Lake_QH2000,Asia,Cold_Dry_Winter,100.52,36.67,3,1,kk10
+PVT_Qongjiamong_Co,Asia,Polar,92.37,29.81,3,3,"spd, kk10, hyde_3_5_land_use"
+PVT_Ren_Co_R1,Asia,Polar,96.68,30.73,3,2,"kk10, hyde_3_5_land_use"
+PVT_Sanjiaocheng_Section,Asia,Arid,103.34,39.01,3,0,
+PVT_Sayram_Lake,Asia,Cold_Without_dry_season_Warm_Summer,81.09,44.34,3,3,"spd, kk10, hyde_3_5_land_use"
+PVT_Shaamar,Asia,Cold_Dry_Winter,105.2,50.2,3,1,hyde_3_5_land_use
+PVT_Shayema_Lake,Asia,Temperate_Dry_Winter,102.22,28.58,3,0,
+PVT_Sihailongwan_Lake,Asia,Cold_Dry_Winter,126.6,42.28,3,0,
+PVT_Sujiawan,Asia,Cold_Dry_Winter,104.52,35.54,3,1,kk10
+PVT_Tiancai_Lake,Asia,Cold_Dry_Winter,99.72,26.63,3,0,
+PVT_Uzunkol_Lake,Asia,Cold_Without_dry_season_Cold_Summer,87.11,50.48,3,1,kk10
+PVT_Wulungu_Lake,Asia,Arid,87.29,47.22,3,1,kk10
+PVT_Xiehu_Lake_SO4,Asia,Cold_Dry_Winter,122.52,37.38,3,0,
+PVT_Ximen_Co,Asia,Polar,101.47,33.38,3,0,
+PVT_Xingyun_Lake,Asia,Temperate_Dry_Winter,102.78,24.34,3,3,"spd, kk10, hyde_3_5_land_use"
+PVT_Yamant_Nur_Lake,Asia,Arid,102.6,49.9,3,0,
+PVT_Yidun_Lake,Asia,Polar,99.55,30.3,3,1,kk10
+cao_101,Asia,Cold_Without_dry_season_Warm_Summer,51.84166667,53.025,3,0,
+cao_124,Asia,Cold_Without_dry_season_Cold_Summer,84,56.166667,3,0,
+cao_134,Asia,Cold_Without_dry_season_Cold_Summer,84.83333333,56.33333333,3,0,
+cao_158,Asia,Cold_Without_dry_season_Warm_Summer,57.883333,56.316667,3,0,
+cao_57,Asia,Cold_Without_dry_season_Cold_Summer,84.21666667,56.1,3,0,
+cao_8,Asia,Cold_Dry_Winter,108.9136111,53.95472222,3,0,
+cao_80,Asia,Cold_Without_dry_season_Cold_Summer,88.166667,58.333333,3,0,
+ippd_1070,Oceania,Tropical,142.95,-5.85,3,3,"spd, kk10, hyde_3_5_land_use"
+ippd_1443,Oceania,Tropical,142.3,-10.2,3,1,hyde_3_5_land_use
+ippd_1444,Oceania,Tropical,142.15,-10.0667,3,2,"kk10, hyde_3_5_land_use"
+pg_711911,Asia,Arid,36.016667,40.916667,3,0,
+pg_711930,Asia,Temperate_Dry_Summer,47.716667,33.083333,3,1,hyde_3_5_land_use
+pg_738918,Asia,Cold_Dry_Summer,46.116667,35.533333,3,0,
+pg_858056,Asia,Temperate_Dry_Summer,29.53333,40.43333,3,2,"kk10, hyde_3_5_land_use"
+pg_874340,Asia,Arid,35.39417,31.46528,3,2,"kk10, hyde_3_5_land_use"
+pg_884740,Asia,Arid,35.58881,32.82328,3,1,hyde_3_5_land_use

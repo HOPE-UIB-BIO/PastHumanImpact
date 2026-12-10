@@ -47,11 +47,14 @@ Each run is one row of `R/analyses/00_profiles/analysis_profiles.csv` with `conf
 
 ## Figures
 
-Three scripts in `R/analyses/05_visualisations/h1/human_proxies/` read the stores and write to `Outputs/Figures/H1/Proxies/`:
+Six scripts in `R/analyses/05_visualisations/h1/human_proxies/` read the stores and write to `Outputs/Figures/H1/Proxies/`:
 
 - `outcome_table.R` (`Outcomes/`): the zero-truncated balance and 95 % interval of every main-proxy cell of the outcome table, coloured by outcome class (`plot_human_proxy_outcome_table()`).
 - `spatial_balance.R` (`Spatial/`): the reference spatial-balance layout (`plot_h1_spatial_controlled_balance()`) for each main proxy in the two decision-record cells: common cohort with shared records, and native window with all records. A few records in a Koppen class outside the project's eleven regions cannot be mapped; the title counts them.
 - `temporal_composition.R` (`Temporal/`): the human, climate, and space composition of every region-by-age unit (`plot_h1_temporal_joint_human_proxy_composition()`) for the same cells.
+- `agreement_map.R` (`Spatial/`): for every record shared by SPD, KK10, and HYDE 3.5 land use in the common cohort, the number of these proxies whose zero-truncated balance is above zero, that is, whose human share is larger than the climate share (`aggregate_human_proxy_record_agreement()`, `plot_human_proxy_agreement_map()`). The script also writes two tables to `Outputs/Tables/H1/Proxies/Spatial/`: the records table (`dataset_id`, `continental_group`, `region`, coordinates, and the proxies with a positive balance) and the counts by continental group. It stops unless the mapped positions and counts match these tables.
+- `temporal_composition_by_proxy.R` (`Temporal/`): the zero-truncated composition of each continental group and age, with one column per proxy (`plot_h1_temporal_composition_by_proxy()`). The main figure shows SPD, KK10 land use, and HYDE 3.5 land use on the units of the common cohort shared by all three; the supplementary figure shows every proxy in its native window, with expert events and HYDE 3.5 population marked as supplementary.
+- `overlap_fractions.R` (`Overlap/`): the mean adjusted R² of the demography and land-use overlap models per continental group, split into demography only, shared, land use only, and other explained variation, for both scales and both proxy pairings (`plot_human_proxy_overlap_fractions()`).
 
 ## Pollen-count threshold sensitivity
 
