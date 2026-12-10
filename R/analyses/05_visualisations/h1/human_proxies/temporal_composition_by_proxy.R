@@ -151,7 +151,10 @@ data_units_runs <-
 data_stack_common <-
   data_units_runs |>
   dplyr::filter(.data[["age_window"]] == "common_cohort") |>
-  dplyr::semi_join(data_shared_units, by = c("region", "age"))
+  dplyr::semi_join(
+    data_shared_units,
+    by = dplyr::join_by("region", "age")
+  )
 
 data_stack_native <-
   data_units_runs |>
@@ -193,14 +196,18 @@ plot_native <-
     )
   )
 
-dir.create(path_figures, recursive = TRUE, showWarnings = FALSE)
+dir.create(
+  path = path_figures,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
 
 save_diagnostic_figure_formats(
   fig_object = plot_common,
   fig_name = vec_fig_names[["common_cohort"]],
   path_figures = path_figures,
   width = image_width_vec[["2col"]],
-  height = 150,
+  height = image_height_vec[["2row"]],
   units = image_units
 )
 
@@ -209,7 +216,7 @@ save_diagnostic_figure_formats(
   fig_name = vec_fig_names[["native"]],
   path_figures = path_figures,
   width = image_width_vec[["3col"]],
-  height = 150,
+  height = image_height_vec[["2row"]],
   units = image_units
 )
 
@@ -267,7 +274,10 @@ data_exported_plotted <-
   dplyr::bind_rows(
     data_exported_units |>
       dplyr::filter(.data[["age_window"]] == "common_cohort") |>
-      dplyr::semi_join(data_exported_shared, by = c("region", "age")),
+      dplyr::semi_join(
+        data_exported_shared,
+        by = dplyr::join_by("region", "age")
+      ),
     data_exported_units |>
       dplyr::filter(.data[["age_window"]] == "native")
   ) |>
@@ -300,7 +310,9 @@ data_check <-
   ) |>
   dplyr::full_join(
     data_exported_plotted,
-    by = c("age_window", "human_proxy", "region", "age", "predictor")
+    by = dplyr::join_by(
+      "age_window", "human_proxy", "region", "age", "predictor"
+    )
   )
 
 n_shared_reconstructed <-

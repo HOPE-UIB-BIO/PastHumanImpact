@@ -67,7 +67,10 @@ aggregate_human_proxy_record_agreement <- function(
   )
 
   vec_absent_proxies <-
-    base::setdiff(proxies, data_record_balances[["human_proxy"]])
+    base::setdiff(
+      x = proxies,
+      y = data_record_balances[["human_proxy"]]
+    )
 
   assertthat::assert_that(
     length(vec_absent_proxies) == 0L,
@@ -160,7 +163,10 @@ aggregate_human_proxy_record_agreement <- function(
   data_counts <-
     data_selected |>
     dplyr::mutate(
-      proxy_order = match(.data[["human_proxy"]], proxies),
+      proxy_order = match(
+        x = .data[["human_proxy"]],
+        table = proxies
+      ),
       is_human_dominant = .data[["zero_balance"]] > 0
     ) |>
     dplyr::arrange(.data[["dataset_id"]], .data[["proxy_order"]]) |>

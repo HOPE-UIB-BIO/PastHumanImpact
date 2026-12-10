@@ -239,7 +239,11 @@ plot_h1_temporal_composition_by_proxy <- function(
       )
     ) +
     ggplot2::scale_x_reverse(
-      breaks = base::seq(0, 20000, by = 2000),
+      breaks = base::seq(
+        from = 0,
+        to = 20000,
+        by = 2000
+      ),
       labels = ~ scales::number(.x / 1000, accuracy = 1),
       expand = ggplot2::expansion(add = 150)
     ) +
@@ -263,7 +267,7 @@ plot_h1_temporal_composition_by_proxy <- function(
       y = "Share of positive hierarchical contribution",
       fill = NULL
     ) +
-    ggplot2::theme_bw(base_size = text_size) +
+    ggplot2::theme_classic(base_size = text_size) +
     ggplot2::theme(
       legend.position = "bottom",
       plot.title = ggplot2::element_text(size = text_size),
@@ -275,12 +279,10 @@ plot_h1_temporal_composition_by_proxy <- function(
         angle = 0,
         hjust = 1
       ),
-      panel.grid = ggplot2::element_blank(),
       panel.grid.major.y = ggplot2::element_line(
         colour = colorspace::lighten(common_gray, amount = 0.65),
         linewidth = line_size
       ),
-      panel.border = ggplot2::element_blank(),
       axis.line.x.bottom = ggplot2::element_line(
         colour = common_gray,
         linewidth = line_size
@@ -293,8 +295,14 @@ plot_h1_temporal_composition_by_proxy <- function(
         size = text_size * 0.7,
         colour = common_gray
       ),
-      panel.spacing.x = grid::unit(3, "mm"),
-      panel.spacing.y = grid::unit(1.5, "mm")
+      panel.spacing.x = grid::unit(
+        x = 3,
+        units = "mm"
+      ),
+      panel.spacing.y = grid::unit(
+        x = 1.5,
+        units = "mm"
+      )
     ) +
     ggplot2::geom_col(
       width = 360,

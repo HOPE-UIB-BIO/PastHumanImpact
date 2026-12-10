@@ -111,13 +111,24 @@ plot_human_proxy_agreement_map <- function(
     base::as.integer(vec_n_proxies[[1]])
 
   vec_class_levels <-
-    stringr::str_c(base::seq.int(0L, n_proxies), " of ", n_proxies)
+    stringr::str_c(
+      base::seq.int(
+        from = 0L,
+        to = n_proxies
+      ),
+      " of ",
+      n_proxies
+    )
 
   # The end classes take the canonical climate and human colours exactly;
   #    the classes between them are interpolated in CIE Lab space, so
   #    lightness rises steadily from the dark teal to the light gold.
   vec_interior_steps <-
-    base::seq(0, 1, length.out = n_proxies + 1L)[
+    base::seq(
+      from = 0,
+      to = 1,
+      length.out = n_proxies + 1L
+    )[
       -c(1L, n_proxies + 1L)
     ]
 
@@ -187,7 +198,10 @@ plot_human_proxy_agreement_map <- function(
     ggplot2::labs(
       x = NULL,
       y = NULL,
-      fill = "Human proxies with a larger human than climate share"
+      fill = stringr::str_c(
+        "Human proxies with a larger zero-truncated human than climate ",
+        "share"
+      )
     ) +
     ggplot2::theme_void(base_size = text_size) +
     ggplot2::theme(
@@ -205,7 +219,13 @@ plot_human_proxy_agreement_map <- function(
         colour = common_gray,
         linewidth = line_size
       ),
-      plot.margin = ggplot2::margin(2, 2, 2, 2, unit = "mm")
+      plot.margin = ggplot2::margin(
+        t = 2,
+        r = 2,
+        b = 2,
+        l = 2,
+        unit = "mm"
+      )
     ) +
     ggplot2::geom_polygon(
       data = world_map,

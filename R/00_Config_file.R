@@ -398,13 +398,15 @@ image_width_vec <-
   )
 image_units <- "mm"
 
-# define output heights of multi-row figures
+# define output heights of multi-row figures and of the two-column world
+#   map (the height that fits the map's aspect ratio, title, and legend)
 image_height_vec <-
   setNames(
     c(
-      150
+      150,
+      92
     ),
-    c("2row")
+    c("2row", "world_map_2col")
   )
 
 # region labeller

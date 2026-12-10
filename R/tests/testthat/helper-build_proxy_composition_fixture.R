@@ -20,22 +20,38 @@ build_proxy_composition_fixture <- function() {
       tidyr::expand_grid(
         human_proxy = "spd",
         region = c("Europe", "Asia"),
-        age = base::seq(2000, 3000, by = 500)
+        age = base::seq(
+          from = 2000,
+          to = 3000,
+          by = 500
+        )
       ),
       tidyr::expand_grid(
         human_proxy = "kk10",
         region = c("Europe", "Asia"),
-        age = base::seq(1000, 3000, by = 500)
+        age = base::seq(
+          from = 1000,
+          to = 3000,
+          by = 500
+        )
       ),
       tidyr::expand_grid(
         human_proxy = "events",
         region = c("Europe", "Asia"),
-        age = base::seq(500, 3000, by = 500)
+        age = base::seq(
+          from = 500,
+          to = 3000,
+          by = 500
+        )
       ),
       tidyr::expand_grid(
         human_proxy = "hyde_3_5_population",
         region = "Oceania",
-        age = base::seq(2000, 3000, by = 500)
+        age = base::seq(
+          from = 2000,
+          to = 3000,
+          by = 500
+        )
       )
     )
 

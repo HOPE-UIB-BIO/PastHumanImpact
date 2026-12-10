@@ -144,6 +144,57 @@ testthat::test_that(
 )
 
 testthat::test_that(
+  "plot_h1_temporal_composition_by_proxy() stacks human at the bottom",
+  {
+    data_stack <-
+      build_proxy_composition_fixture()
+
+    res <-
+      plot_h1_temporal_composition_by_proxy(
+        data_stack = data_stack,
+        proxy_labels = c(spd = "SPD")
+      )
+
+    data_layer <-
+      ggplot2::layer_data(res, i = 1L) |>
+      dplyr::mutate(
+        fill = base::toupper(.data[["fill"]])
+      )
+
+    # Human shares (0.5) sit on the axis, and space (0.2) closes each stack.
+    data_human <-
+      data_layer |>
+      dplyr::filter(
+        .data[["fill"]] == base::toupper(palette_predictors[["human"]])
+      )
+
+    data_space <-
+      data_layer |>
+      dplyr::filter(.data[["fill"]] == "#A79BB8")
+
+    testthat::expect_equal(base::nrow(data_human), 6L)
+
+    testthat::expect_equal(
+      dplyr::pull(data_human, "ymin"),
+      base::rep(0, 6L),
+      tolerance = 1e-10
+    )
+
+    testthat::expect_equal(
+      dplyr::pull(data_human, "ymax"),
+      base::rep(0.5, 6L),
+      tolerance = 1e-10
+    )
+
+    testthat::expect_equal(
+      dplyr::pull(data_space, "ymax"),
+      base::rep(1, 6L),
+      tolerance = 1e-10
+    )
+  }
+)
+
+testthat::test_that(
   "plot_h1_temporal_composition_by_proxy() aborts on stacks not one",
   {
     data_stack <-
@@ -181,6 +232,23 @@ testthat::test_that(
         proxy_labels = c(spd = "SPD")
       ),
       regexp = "columns"
+    )
+
+    testthat::expect_error(
+      plot_h1_temporal_composition_by_proxy(
+        data_stack = base::as.list(data_stack),
+        proxy_labels = c(spd = "SPD")
+      ),
+      regexp = "data frame"
+    )
+
+    testthat::expect_error(
+      plot_h1_temporal_composition_by_proxy(
+        data_stack = data_stack,
+        proxy_labels = c(spd = "SPD"),
+        continental_group_labels = c(Europe = "Europe")
+      ),
+      regexp = "Asia"
     )
 
     testthat::expect_error(

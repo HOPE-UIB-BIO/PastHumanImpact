@@ -37,7 +37,7 @@ path_figures <-
   here::here("Outputs", "Figures", "H1", "Proxies", "Spatial")
 
 path_tables <-
-  here::here("Outputs", "Tables", "H1", "Proxies", "Agreement")
+  here::here("Outputs", "Tables", "H1", "Proxies", "Spatial")
 
 vec_proxy_labels <-
   c(
@@ -102,7 +102,10 @@ data_record_balances <-
       dplyr::mutate(human_proxy = ..1, .before = 1L)
   ) |>
   dplyr::bind_rows() |>
-  dplyr::semi_join(data_shared_records, by = "dataset_id")
+  dplyr::semi_join(
+    data_shared_records,
+    by = dplyr::join_by("dataset_id")
+  )
 
 data_world <-
   ggplot2::map_data("world")
@@ -139,7 +142,10 @@ table_agreement_summary <-
     ),
     n_human_dominant = factor(
       .data[["n_human_dominant"]],
-      levels = base::seq.int(0L, length(vec_proxy_labels))
+      levels = base::seq.int(
+        from = 0L,
+        to = length(vec_proxy_labels)
+      )
     )
   ) |>
   dplyr::count(
@@ -194,21 +200,44 @@ plot_agreement <-
     )
   )
 
-dir.create(path_figures, recursive = TRUE, showWarnings = FALSE)
+dir.create(
+  path = path_figures,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
 
-dir.create(path_tables, recursive = TRUE, showWarnings = FALSE)
+dir.create(
+  path = path_tables,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
 
 save_diagnostic_figure_formats(
   fig_object = plot_agreement,
   fig_name = fig_name,
   path_figures = path_figures,
   width = image_width_vec[["2col"]],
-  height = 92,
+  height = image_height_vec[["world_map_2col"]],
   units = image_units
 )
 
+# The exported table names the geographical levels as in the figures: the
+#    legacy `region` column holds the continental group and `climatezone`
+#    the region.
+data_agreement_export <-
+  data_agreement |>
+  dplyr::rename(
+    continental_group = "region",
+    region = "climatezone"
+  ) |>
+  dplyr::mutate(
+    continental_group = base::unname(
+      region_labeller[.data[["continental_group"]]]
+    )
+  )
+
 readr::write_csv(
-  x = data_agreement,
+  x = data_agreement_export,
   file = file.path(
     path_tables,
     "human_proxies__human_dominant_record_agreement__records.csv"
@@ -239,7 +268,13 @@ data_exported_balances <-
       "Outputs", "Tables", "H1", "Proxies", ..2,
       "human_proxy__record_balances__time_control.csv"
     ) |>
-      readr::read_csv(show_col_types = FALSE, progress = FALSE) |>
+      readr::read_csv(
+        col_types = readr::cols(
+          dataset_id = readr::col_character(),
+          .default = readr::col_guess()
+        ),
+        progress = FALSE
+      ) |>
       filter_estimable_balance_records() |>
       dplyr::mutate(human_proxy = ..1, .before = 1L)
   ) |>
@@ -265,20 +300,36 @@ n_shared_exported <-
   ) |>
   dplyr::pull("n_units")
 
+# The coordinates must agree between the proxies of a record, so the first
+#    value of each record is compared with the mapped position.
 data_exported_counts <-
   data_exported_balances |>
-  dplyr::semi_join(data_exported_shared, by = "dataset_id") |>
+  dplyr::semi_join(
+    data_exported_shared,
+    by = dplyr::join_by("dataset_id")
+  ) |>
   dplyr::summarise(
     n_human_dominant_exported = base::as.integer(
       sum(.data[["zero_balance"]] > 0)
     ),
+    n_positions_exported = dplyr::n_distinct(
+      .data[["long"]],
+      .data[["lat"]]
+    ),
+    long_exported = dplyr::first(.data[["long"]]),
+    lat_exported = dplyr::first(.data[["lat"]]),
     .by = "dataset_id"
   )
 
 data_check <-
   plot_agreement[["data"]] |>
-  dplyr::select(dplyr::all_of(c("dataset_id", "n_human_dominant"))) |>
-  dplyr::full_join(data_exported_counts, by = "dataset_id")
+  dplyr::select(
+    dplyr::all_of(c("dataset_id", "long", "lat", "n_human_dominant"))
+  ) |>
+  dplyr::full_join(
+    data_exported_counts,
+    by = dplyr::join_by("dataset_id")
+  )
 
 n_mapped <-
   nrow(data_agreement)
@@ -293,7 +344,10 @@ if (
     any(
       data_check[["n_human_dominant"]] !=
         data_check[["n_human_dominant_exported"]]
-    )
+    ) ||
+    any(data_check[["n_positions_exported"]] != 1L) ||
+    any(abs(data_check[["long"]] - data_check[["long_exported"]]) > 1e-9) ||
+    any(abs(data_check[["lat"]] - data_check[["lat_exported"]]) > 1e-9)
 ) {
   cli::cli_abort(
     c(
@@ -307,6 +361,6 @@ if (
 
 cli::cli_inform(
   c(
-    "v" = "The counts of all {n_mapped} mapped records match the tables."
+    "v" = "Positions and counts of all {n_mapped} records match the tables."
   )
 )

@@ -104,12 +104,19 @@ testthat::test_that(
 
     # Lightness rises with the count, so the classes stay ordered in
     #    greyscale.
-    vec_lightness <-
+    mat_rgb <-
       grDevices::col2rgb(vec_legend_fill) |>
-      base::t() |>
-      farver::convert_colour(from = "rgb", to = "lab") |>
-      base::as.data.frame() |>
-      dplyr::pull("l")
+      base::t()
+
+    mat_lab <-
+      grDevices::convertColor(
+        color = mat_rgb / 255,
+        from = "sRGB",
+        to = "Lab"
+      )
+
+    vec_lightness <-
+      mat_lab[, "L"]
 
     testthat::expect_true(base::all(base::diff(vec_lightness) > 0))
   }
@@ -219,6 +226,39 @@ testthat::test_that(
         xlim = 10
       ),
       regexp = "xlim"
+    )
+
+    testthat::expect_error(
+      plot_human_proxy_agreement_map(
+        data_agreement = data_agreement,
+        world_map = data_world,
+        ylim = c(80, -60)
+      ),
+      regexp = "ylim"
+    )
+
+    testthat::expect_error(
+      plot_human_proxy_agreement_map(
+        data_agreement = base::as.list(data_agreement),
+        world_map = data_world
+      ),
+      regexp = "data frame"
+    )
+
+    testthat::expect_error(
+      plot_human_proxy_agreement_map(
+        data_agreement = dplyr::slice(data_agreement, 0L),
+        world_map = data_world
+      ),
+      regexp = "rows"
+    )
+
+    testthat::expect_error(
+      plot_human_proxy_agreement_map(
+        data_agreement = data_agreement,
+        world_map = base::as.list(data_world)
+      ),
+      regexp = "world_map"
     )
   }
 )
