@@ -63,10 +63,11 @@ In these sequences each proxy suppresses part of the variation explained by the 
 **Supplementary Fig. SX | Overlap between demography and land-use proxies in H1.**
 Mean adjusted R² of the H1 models with a demography proxy and a land-use proxy as separate predictor groups, per continental group and overall, on the common cohort (2.0–8.0 cal ka BP).
 Bars are split into variation explained by demography but not land use (dark), by both proxies (medium), by land use but not demography (light), and by climate and the structural control without either proxy (grey); each human part includes variation shared with climate and the structural control.
-Columns: square-root SPD with KK10 land use, and square-root HYDE 3.5 population density with KK10 land use.
-Rows: spatial H1 (one model per sequence, controlled for time) and temporal H1 (one model per continental group and age, controlled for space).
+Each row is a continental group, with all continental groups together at the top.
+Columns: spatial H1 (one model per sequence, controlled for time) and temporal H1 (one model per continental group and age, controlled for space), each with its own axis.
+Panel rows: square-root SPD with KK10 land use, and square-root HYDE 3.5 population density with KK10 land use.
 Labels give the overlap share (common over joint human fraction) and the number of sequences or continental-group–age units.
-Negative parts are drawn below zero.
+Negative parts are drawn left of zero.
 
 ## Notes for the authors
 
