@@ -70,8 +70,9 @@ runner_inputs <-
 #----------------------------------------------------------#
 
 list(
-  # Why: Fingerprint the shared inputs so changes to records, windows,
-  #   climate selections, or settings invalidate this run.
+  # Fingerprint the shared input store (records, age windows, climate
+  # selections, settings), so that this run is refitted whenever any of them
+  # changes.
   targets::tar_target(
     name = "fingerprint_h1_overlap_inputs",
     command = compute_target_store_fingerprint(
@@ -88,7 +89,8 @@ list(
     ),
     cue = targets::tar_cue(mode = "always")
   ),
-  # Why: Track the profile registry so a changed overlap profile reruns.
+  # Track the analysis-profile registry as a file, so that editing an overlap
+  # profile reruns the targets that depend on it.
   targets::tar_target(
     name = "file_h1_overlap_profiles",
     command = here::here(
@@ -96,7 +98,9 @@ list(
     ),
     format = "file"
   ),
-  # Why: Import the age windows of every proxy from the shared inputs.
+  # Import the age window of every proxy from the shared inputs, because the
+  # overlap run must use the windows of the single-proxy runs it is compared
+  # with.
   targets::tar_target(
     name = "data_h1_overlap_windows",
     command = {
@@ -109,8 +113,9 @@ list(
       )
     }
   ),
-  # Why: Resolve this store's profile to its proxy columns, window, and
-  #   single-proxy profiles.
+  # Resolve this store's profile to its two proxy columns, age window and
+  # single-proxy profiles, which the later targets need to select data and match
+  # results.
   targets::tar_target(
     name = "data_h1_overlap_specification",
     command = build_human_overlap_specifications(
@@ -119,7 +124,8 @@ list(
     ) |>
       dplyr::filter(.data[["model_id"]] == profile_id_h1_overlap)
   ),
-  # Why: Stop early unless the store resolves to one within-dataset profile.
+  # Stop the build unless the store resolves to exactly one within-dataset
+  # profile, so that a misconfigured store cannot fit the wrong models.
   targets::tar_target(
     name = "check_h1_overlap_specification",
     command = assertthat::assert_that(
@@ -131,7 +137,8 @@ list(
       msg = "The store does not resolve to one within-dataset overlap profile."
     )
   ),
-  # Why: Import the shared seed and thresholds of the single-proxy runs.
+  # Import the seed and thresholds of the single-proxy runs, so that the overlap
+  # models are fitted with the same settings.
   targets::tar_target(
     name = "h1_overlap_config",
     command = {
@@ -144,7 +151,8 @@ list(
       )
     }
   ),
-  # Why: Import the shared response columns.
+  # Import the response columns of the single-proxy runs, so that both designs
+  # explain the same pollen-assemblage properties.
   targets::tar_target(
     name = "h1_overlap_response_variables",
     command = {
@@ -157,7 +165,8 @@ list(
       )
     }
   ),
-  # Why: Import the record histories of this profile's window.
+  # Import the record histories within this profile's age window; they are the
+  # data the overlap models are fitted to.
   targets::tar_target(
     name = "data_h1_overlap_units",
     command = {
@@ -175,8 +184,8 @@ list(
         )
     }
   ),
-  # Why: Import the climate block selected once for each of these records,
-  #   the same block every single-proxy run used.
+  # Import the climate block selected once for each record, the block every
+  # single-proxy run used, so that climate is the same in both designs.
   targets::tar_target(
     name = "data_h1_overlap_climate",
     command = {
@@ -193,8 +202,9 @@ list(
         )
     }
   ),
-  # Why: Attach the demography and land-use proxies as separate groups to
-  #   the shared climate block of every record.
+  # Attach the demography and land-use proxies as separate predictor groups to
+  # each record's climate block, because two groups are needed to partition
+  # their shared variation.
   targets::tar_target(
     name = "data_h1_overlap_designs",
     command = prepare_human_overlap_hvarpart_designs(
@@ -212,8 +222,9 @@ list(
       max_vif = h1_overlap_config[["max_vif"]]
     )
   ),
-  # Why: Fit one overlap model per record where both proxies vary and the
-  #   extra predictor keeps the residual-df minimum.
+  # Fit one overlap model per record where both proxies vary and the residual-df
+  # minimum still holds with the extra predictor; this is the core analysis of
+  # the run.
   targets::tar_target(
     name = "output_h1_overlap_fits",
     command = fit_human_overlap_models(
@@ -226,7 +237,8 @@ list(
       min_residual_df = h1_overlap_config[["min_temporal_residual_df"]]
     )
   ),
-  # Why: Stop on any caught fit error instead of reporting partial results.
+  # Stop on any caught fit error, so that the run never reports results from a
+  # partial set of models.
   targets::tar_target(
     name = "check_h1_overlap_model_errors",
     command = output_h1_overlap_fits |>
@@ -237,7 +249,8 @@ list(
         msg = "Overlap model errors occurred; see output_h1_overlap_fits."
       )
   ),
-  # Why: Publish an explicit status for every record of the run.
+  # Publish a status for every record of the run, so that each record left out
+  # of the results can be traced to its reason.
   targets::tar_target(
     name = "table_h1_overlap_status",
     command = output_h1_overlap_fits |>
@@ -246,7 +259,8 @@ list(
       ) |>
       dplyr::mutate(profile_id = profile_id_h1_overlap, .before = 1L)
   ),
-  # Why: Extract the commonality fractions of every fitted record.
+  # Extract the commonality fractions of every fitted record; all reported
+  # quantities are built from them.
   targets::tar_target(
     name = "data_h1_overlap_commonality",
     command = {
@@ -259,8 +273,9 @@ list(
       )
     }
   ),
-  # Why: Prove that the fractions of every record sum to its total
-  #   adjusted R2, computed independently of the partitioning.
+  # Check that the fractions of every record sum to its total adjusted R2,
+  # computed independently of the partitioning, to catch partitioning errors
+  # before anything is reported.
   targets::tar_target(
     name = "table_h1_overlap_commonality_check",
     command = validate_hvarpart_commonality_totals(
@@ -278,14 +293,16 @@ list(
     ) |>
       dplyr::mutate(profile_id = profile_id_h1_overlap, .before = 1L)
   ),
-  # Why: Publish the commonality fractions with the run identifier.
+  # Publish the commonality fractions with the run identifier, so that every
+  # reported category can be recomputed from them.
   targets::tar_target(
     name = "table_h1_overlap_commonality",
     command = data_h1_overlap_commonality |>
       dplyr::mutate(profile_id = profile_id_h1_overlap, .before = 1L)
   ),
-  # Why: Reduce the fractions to the reported overlap categories, after the
-  #   sum check has passed.
+  # Reduce the fractions to the reported categories (unique, common and joint
+  # human fractions) once the sum check has passed; the summary pipeline reads
+  # these.
   targets::tar_target(
     name = "table_h1_overlap_categories",
     command = {
@@ -299,8 +316,8 @@ list(
         dplyr::mutate(profile_id = profile_id_h1_overlap, .before = 1L)
     }
   ),
-  # Why: Describe how closely the two proxies follow each other within each
-  #   record.
+  # Compute the correlation of the two proxies within each record, which is
+  # needed to interpret their common fraction.
   targets::tar_target(
     name = "table_h1_overlap_correlation",
     command = compute_human_proxy_within_unit_correlation(
@@ -313,7 +330,8 @@ list(
     ) |>
       dplyr::mutate(profile_id = profile_id_h1_overlap, .before = 1L)
   ),
-  # Why: Export every run table to the run's own output folder.
+  # Write every run table to the run's own output folder, so that the results
+  # can be read without the targets store.
   targets::tar_target(
     name = "files_h1_overlap_tables",
     command = {

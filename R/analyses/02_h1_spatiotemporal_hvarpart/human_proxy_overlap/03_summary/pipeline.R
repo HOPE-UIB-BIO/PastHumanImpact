@@ -67,8 +67,8 @@ shared_units_window <- "common_cohort"
 #----------------------------------------------------------#
 
 list(
-  # Why: Fingerprint the shared inputs used for windows, settings, and
-  #   record metadata.
+  # Fingerprint the shared inputs that give windows, settings and record
+  # metadata, so that the summary is rebuilt when any of them changes.
   targets::tar_target(
     name = "fingerprint_h1_overlap_inputs",
     command = compute_target_store_fingerprint(
@@ -82,7 +82,8 @@ list(
     ),
     cue = targets::tar_cue(mode = "always")
   ),
-  # Why: Track the profile registry so new or changed profiles rerun.
+  # Track the analysis-profile registry as a file, so that adding or changing an
+  # overlap profile rebuilds the summary.
   targets::tar_target(
     name = "file_h1_overlap_profiles",
     command = here::here(
@@ -90,7 +91,8 @@ list(
     ),
     format = "file"
   ),
-  # Why: Import the bootstrap settings of the single-proxy runs.
+  # Import the bootstrap settings of the single-proxy runs, so that the overlap
+  # intervals are computed the same way as theirs.
   targets::tar_target(
     name = "h1_overlap_config",
     command = {
@@ -103,8 +105,8 @@ list(
       )
     }
   ),
-  # Why: Import the continental group and region of every record, the
-  #   bootstrap strata.
+  # Import the continental group and region of every record, which group the
+  # summaries and define the bootstrap strata.
   targets::tar_target(
     name = "data_h1_overlap_meta",
     command = {
@@ -118,7 +120,8 @@ list(
         dplyr::select(dplyr::all_of(c("dataset_id", "region", "climatezone")))
     }
   ),
-  # Why: Resolve every overlap profile to its proxies and single-proxy runs.
+  # Resolve every overlap profile to its proxies and single-proxy runs, so that
+  # each run store can be found and matched to its single-proxy runs.
   targets::tar_target(
     name = "data_h1_overlap_specifications",
     command = {
@@ -134,8 +137,8 @@ list(
       )
     }
   ),
-  # Why: Fingerprint every overlap run store so a refitted run invalidates
-  #   the summary.
+  # Fingerprint every overlap run store, so that a refitted run rebuilds the
+  # summary.
   targets::tar_target(
     name = "fingerprint_h1_overlap_runs",
     command = data_h1_overlap_specifications |>
@@ -155,8 +158,9 @@ list(
       ),
     cue = targets::tar_cue(mode = "always")
   ),
-  # Why: Fingerprint the single-proxy runs of each pairing and the shared
-  #   units of the single-proxy outcome table.
+  # Fingerprint the single-proxy runs of each pairing and the shared units of
+  # the single-proxy outcome table, so that the retention counts and shared sets
+  # stay current.
   targets::tar_target(
     name = "fingerprint_h1_overlap_single_runs",
     command = {
@@ -190,7 +194,8 @@ list(
     },
     cue = targets::tar_cue(mode = "always")
   ),
-  # Why: Import the public tables of every overlap run once.
+  # Import the public tables of every overlap run once; all summaries below read
+  # them from here.
   targets::tar_target(
     name = "list_h1_overlap_results",
     command = names(fingerprint_h1_overlap_runs) |>
@@ -217,7 +222,8 @@ list(
         }
       )
   ),
-  # Why: Import the status table of every single-proxy run of the pairings.
+  # Import the status table of every single-proxy run of the pairings, which is
+  # needed to find the records lost by adding the second proxy.
   targets::tar_target(
     name = "list_h1_overlap_single_status",
     command = names(fingerprint_h1_overlap_single_runs) |>
@@ -234,8 +240,9 @@ list(
         )
       )
   ),
-  # Why: Import the units estimable for all three main proxies at the SPD
-  #   buffer (the shared comparison of the single-proxy outcome table).
+  # Import the units estimable for all three main proxies at the SPD buffer (the
+  # shared comparison of the single-proxy outcome table), so that the overlap
+  # can also be reported on those units.
   targets::tar_target(
     name = "data_h1_overlap_shared_units",
     command = {
@@ -252,8 +259,8 @@ list(
         )
     }
   ),
-  # Why: Compare every record's overlap status with its single-proxy
-  #   statuses to report the records dropped by the extra predictor.
+  # Compare every record's overlap status with its single-proxy statuses, to
+  # report how many records the extra predictor costs.
   targets::tar_target(
     name = "output_h1_overlap_retention",
     command = diagnose_human_overlap_run_retention(
@@ -263,15 +270,15 @@ list(
       data_meta = data_h1_overlap_meta
     )
   ),
-  # Why: Publish the count of retained and dropped records by continental
-  #   group.
+  # Count the retained and dropped records by continental group, as reported in
+  # the Supplementary Results.
   targets::tar_target(
     name = "table_h1_overlap_retention_summary",
     command = output_h1_overlap_retention[["summary"]]
   ),
-  # Why: Attach continental groups, regions, and the record subset to the
-  #   record categories of spatial H1: all estimable records, and those
-  #   shared by the three main proxies.
+  # Attach continental groups, regions and the record set (all estimable
+  # records, or those shared by the three main proxies) to the record categories
+  # of spatial H1, because the summaries are grouped by them.
   targets::tar_target(
     name = "data_h1_overlap_record_categories",
     command = prepare_human_overlap_record_categories(
@@ -281,8 +288,9 @@ list(
       data_shared_units = data_h1_overlap_shared_units
     )
   ),
-  # Why: Summarise the record fractions per continental group and overall,
-  #   with bootstrap intervals resampling records within regions.
+  # Summarise the record fractions per continental group and overall, with
+  # bootstrap intervals that resample records within regions; this is the
+  # reported spatial H1 result.
   targets::tar_target(
     name = "table_h1_overlap_record_summary",
     command = summarise_human_overlap_continental_groups(
@@ -292,8 +300,9 @@ list(
       seed = h1_overlap_config[["seed"]]
     )
   ),
-  # Why: Publish the unit fractions of temporal H1 through time, flagged for
-  #   the units shared by the three main proxies.
+  # Publish the unit fractions of temporal H1 through time, flagged for the
+  # units shared by the three main proxies; the temporal summary is built from
+  # them.
   targets::tar_target(
     name = "table_h1_overlap_unit_values",
     command = prepare_human_overlap_unit_values(
@@ -302,9 +311,9 @@ list(
       data_shared_units = data_h1_overlap_shared_units
     )
   ),
-  # Why: Pool the unit fractions over ages per continental group and
-  #   overall, with a moving-block bootstrap of consecutive ages within
-  #   continental groups.
+  # Pool the unit fractions over ages per continental group and overall, for all
+  # units and for the shared units, with a moving-block bootstrap of consecutive
+  # ages; this is the reported temporal H1 result.
   targets::tar_target(
     name = "table_h1_overlap_slice_summary",
     command = summarise_human_overlap_continental_groups(
@@ -318,8 +327,9 @@ list(
       seed = h1_overlap_config[["seed"]]
     )
   ),
-  # Why: Summarise how closely the two proxies follow each other, per
-  #   continental group and overall, for every run.
+  # Summarise how closely the two proxies follow each other, per continental
+  # group and overall, for every run, which is needed to interpret the overlap
+  # shares.
   targets::tar_target(
     name = "table_h1_overlap_correlation_summary",
     command = summarise_human_overlap_proxy_correlation(
@@ -327,8 +337,8 @@ list(
       data_meta = data_h1_overlap_meta
     )
   ),
-  # Why: Record the stores, fingerprints, settings, and shared-unit counts
-  #   behind the summary.
+  # Record the stores, fingerprints, settings and shared-unit counts behind the
+  # summary, so that every reported number can be traced to its inputs.
   targets::tar_target(
     name = "table_h1_overlap_provenance",
     command = build_human_overlap_provenance(
@@ -339,7 +349,8 @@ list(
       data_shared_units = data_h1_overlap_shared_units
     )
   ),
-  # Why: Export the summary tables to the overlap summary folder.
+  # Write the summary tables to the overlap summary folder, where the manuscript
+  # text and the figure script read them.
   targets::tar_target(
     name = "files_h1_overlap_summary_tables",
     command = {
