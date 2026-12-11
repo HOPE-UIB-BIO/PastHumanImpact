@@ -426,7 +426,213 @@ data_figure_specs |>
 
 
 #----------------------------------------------------------#
-# 3. Check the plotted values against the exported tables -----
+# 3. Build and save the figures per scale -----
+#----------------------------------------------------------#
+
+# Each scale also gets its own continental figure with the two windows side
+#    by side, so the main window and the extension of every main proxy are
+#    read together. The supplementary proxies stay in the native-window
+#    figure above.
+data_panel_specs <-
+  data_window_specs |>
+  dplyr::select(dplyr::all_of(c("age_window", "record_set"))) |>
+  dplyr::mutate(
+    panel_title = c(
+      "Common cohort, 2.0\u20138.0 ka (main)",
+      "Native window of each proxy (extension)"
+    )
+  )
+
+data_scale_specs <-
+  tibble::tibble(
+    analysis = c("spatial_h1", "temporal_h1"),
+    scale_title = c(
+      "Spatial H1 (among records), continental groups",
+      "Temporal H1 (through time), continental groups"
+    ),
+    x_label = c(
+      stringr::str_c(
+        "Adjusted mean record balance,\n",
+        "human minus climate, zero-truncated"
+      ),
+      stringr::str_c(
+        "Pooled difference across units,\n",
+        "human minus climate, zero-truncated"
+      )
+    ),
+    caption = c(
+      stringr::str_c(
+        "Points and lines: estimate and 95 % bootstrap interval ",
+        "(records resampled within continental group and region).\n",
+        "Colour: side of zero of the interval, descriptive and not ",
+        "adjusted for multiple groups.\n",
+        "Hollow points: fewer than ", n_min_records,
+        " records, too few for an interval.\n",
+        "Grey ridgelines: unweighted balances of the records of each ",
+        "group, drawn for at least ", n_min_records, " records.\n",
+        "Common cohort: records shared by the three main proxies; native ",
+        "window: all estimable records of each proxy."
+      ),
+      stringr::str_c(
+        "Points and lines: estimate and 95 % bootstrap interval ",
+        "(moving blocks of ", n_block_length, " ages).\n",
+        "Colour: side of zero of the interval, descriptive and not ",
+        "adjusted for multiple groups.\n",
+        "Hollow points: fewer than ", n_min_temporal_units,
+        " units, too few for an interval.\n",
+        "Common cohort: units shared by the three main proxies; native ",
+        "window: all estimable units of each proxy."
+      )
+    )
+  ) |>
+  dplyr::mutate(
+    fig_name = stringr::str_c(
+      "human_proxies",
+      "human_climate_balance",
+      "zero_truncated",
+      "continental_groups",
+      .data[["analysis"]],
+      "by_window",
+      sep = "__"
+    )
+  )
+
+list_scale_figures <-
+  data_scale_specs |>
+  dplyr::select(
+    dplyr::all_of(c("analysis", "scale_title", "x_label", "caption"))
+  ) |>
+  purrr::pmap(
+    .f = ~ {
+      analysis_i <- ..1
+
+      scale_title <- ..2
+
+      x_label_i <- ..3
+
+      caption <- ..4
+
+      # Ridgelines show record balances, which only the spatial scale has.
+      data_balances_scale <-
+        if (
+          identical(analysis_i, "spatial_h1")
+        ) {
+          data_record_balances
+        } else {
+          NULL
+        }
+
+      list_panels <-
+        data_panel_specs |>
+        purrr::pmap(
+          .f = ~ {
+            age_window_j <- ..1
+
+            record_set_j <- ..2
+
+            panel_title <- ..3
+
+            data_balances_panel <-
+              if (
+                is.null(data_balances_scale)
+              ) {
+                NULL
+              } else {
+                data_balances_scale |>
+                  dplyr::filter(
+                    .data[["age_window"]] == age_window_j,
+                    .data[["record_set"]] == record_set_j
+                  )
+              }
+
+            plot_human_proxy_group_forest(
+              data_group_metrics = data_group_metrics |>
+                dplyr::filter(
+                  .data[["analysis"]] == analysis_i,
+                  .data[["age_window"]] == age_window_j,
+                  .data[["record_set"]] == record_set_j
+                ),
+              data_record_balances = data_balances_panel,
+              proxy_labels = vec_main_proxy_labels,
+              group_labels = vec_continent_labels,
+              min_ridge_records = n_min_records,
+              x_label = x_label_i
+            ) +
+              ggplot2::labs(title = panel_title) +
+              ggplot2::theme(
+                plot.title = ggplot2::element_text(size = text_size * 0.9)
+              )
+          }
+        ) |>
+        rlang::set_names(dplyr::pull(data_panel_specs, "age_window"))
+
+      plot_common <-
+        purrr::chuck(list_panels, "common_cohort") +
+        ggplot2::theme(
+          strip.text.y = ggplot2::element_blank(),
+          plot.margin = ggplot2::margin(t = 5.5, r = 14, b = 5.5, l = 5.5)
+        )
+
+      plot_native <-
+        purrr::chuck(list_panels, "native") +
+        ggplot2::theme(
+          axis.text.y = ggplot2::element_blank(),
+          axis.ticks.y = ggplot2::element_blank()
+        ) +
+        # Both panels carry the same legend; one copy is enough.
+        ggplot2::guides(colour = "none")
+
+      res <-
+        patchwork::wrap_plots(plot_common, plot_native, ncol = 2) +
+        patchwork::plot_layout(guides = "collect") +
+        patchwork::plot_annotation(
+          title = scale_title,
+          caption = caption,
+          theme = ggplot2::theme(
+            plot.title = ggplot2::element_text(size = text_size),
+            plot.caption = ggplot2::element_text(
+              size = text_size * 0.7,
+              colour = common_gray,
+              hjust = 0
+            )
+          )
+        ) &
+        ggplot2::theme(legend.position = "bottom")
+
+      list(
+        figure = res,
+        panels = list_panels
+      )
+    }
+  ) |>
+  rlang::set_names(dplyr::pull(data_scale_specs, "fig_name"))
+
+dplyr::pull(data_scale_specs, "fig_name") |>
+  purrr::walk(
+    .f = ~ save_diagnostic_figure_formats(
+      fig_object = purrr::chuck(list_scale_figures, .x, "figure"),
+      fig_name = .x,
+      path_figures = path_figures,
+      width = image_width_vec[["2col"]],
+      height = image_height_vec[["group_forest_continents_3proxies"]],
+      units = image_units
+    )
+  )
+
+# The panels keep the metric columns, so their values enter the check below
+#    together with those of the window figures.
+data_plotted_by_scale <-
+  list_scale_figures |>
+  purrr::map(
+    .f = ~ purrr::chuck(.x, "panels") |>
+      purrr::map(.f = ~ purrr::chuck(.x, "data")) |>
+      dplyr::bind_rows()
+  ) |>
+  dplyr::bind_rows()
+
+
+#----------------------------------------------------------#
+# 4. Check the plotted values against the exported tables -----
 #----------------------------------------------------------#
 
 # Every drawn estimate and interval must equal the exported group-metric
@@ -450,6 +656,7 @@ data_plotted <-
       dplyr::mutate(age_window = purrr::chuck(.x, "age_window"))
   ) |>
   dplyr::bind_rows() |>
+  dplyr::bind_rows(data_plotted_by_scale) |>
   dplyr::select(
     dplyr::all_of(c(
       vec_check_keys, vec_check_values, "n_units", "interval_status"

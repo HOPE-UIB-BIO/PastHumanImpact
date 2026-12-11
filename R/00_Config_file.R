@@ -410,7 +410,9 @@ image_height_vec <-
       145,
       240,
       80,
-      95
+      95,
+      70,
+      250
     ),
     c(
       "2row",
@@ -418,7 +420,9 @@ image_height_vec <-
       "group_forest_continents_3proxies",
       "group_forest_continents_5proxies",
       "group_forest_overall_3proxies",
-      "group_forest_overall_5proxies"
+      "group_forest_overall_5proxies",
+      "agreement_bars_2col",
+      "h2_proxy_balance"
     )
   )
 

@@ -11,7 +11,9 @@
 # Maps every record of the main window (common cohort, records shared by
 #   the three main proxies, SPD buffer), coloured by how many of SPD, KK10
 #   land use, and HYDE 3.5 land use give the record a larger zero-truncated
-#   human than climate share. Reads the store
+#   human than climate share, and draws the same counts as one stacked bar
+#   per continental group, because the map overlaps too much in Europe to
+#   be read. Reads the store
 #   analyses_h1/human_proxy_outcomes and the spatial run stores
 #   analyses_h1/<profile_id>; checks every plotted value against the
 #   exported record-balance tables of the runs.
@@ -67,6 +69,17 @@ fig_name <-
     "human_proxies",
     "human_dominant_record_agreement",
     "zero_truncated",
+    "common_cohort",
+    "shared_records",
+    sep = "__"
+  )
+
+fig_name_bars <-
+  stringr::str_c(
+    "human_proxies",
+    "human_dominant_record_agreement",
+    "zero_truncated",
+    "continental_groups",
     "common_cohort",
     "shared_records",
     sep = "__"
@@ -254,7 +267,50 @@ readr::write_csv(
 
 
 #----------------------------------------------------------#
-# 4. Check the plotted values against the exported tables -----
+# 4. Build and save the bars per continental group -----
+#----------------------------------------------------------#
+
+# The bars read the exported summary, so the figure shows the counts of the
+#    table; the all-groups row is left out because the figure shows
+#    continental groups only.
+plot_agreement_bars <-
+  plot_human_proxy_agreement_bars(
+    data_agreement_summary = table_agreement_summary
+  ) +
+  ggplot2::labs(
+    title = stringr::str_c(
+      "Common cohort, 2.0\u20138.0 ka: ", nrow(data_agreement),
+      " records shared by the three main proxies"
+    ),
+    caption = stringr::str_c(
+      "Numbers in the bars: records per class; segments below 6 % are ",
+      "not labelled."
+    )
+  ) +
+  ggplot2::theme(
+    plot.title = ggplot2::element_text(
+      size = text_size,
+      colour = common_gray
+    ),
+    plot.caption = ggplot2::element_text(
+      size = text_size * 0.7,
+      colour = common_gray,
+      hjust = 0
+    )
+  )
+
+save_diagnostic_figure_formats(
+  fig_object = plot_agreement_bars,
+  fig_name = fig_name_bars,
+  path_figures = path_figures,
+  width = image_width_vec[["2col"]],
+  height = image_height_vec[["agreement_bars_2col"]],
+  units = image_units
+)
+
+
+#----------------------------------------------------------#
+# 5. Check the plotted values against the exported tables -----
 #----------------------------------------------------------#
 
 # The record balances exported by each run are filtered with the rule the
@@ -359,8 +415,50 @@ if (
   )
 }
 
+# Every bar must hold the records of its continental group on the map,
+#    class by class.
+data_bar_check <-
+  data_agreement |>
+  dplyr::mutate(
+    continental_group = base::unname(region_labeller[.data[["region"]]])
+  ) |>
+  dplyr::count(
+    .data[["continental_group"]],
+    .data[["n_human_dominant"]],
+    name = "n_records_mapped"
+  ) |>
+  dplyr::full_join(
+    plot_agreement_bars[["data"]] |>
+      dplyr::filter(.data[["n_records"]] > 0L) |>
+      dplyr::select(
+        dplyr::all_of(c(
+          "continental_group", "n_human_dominant", "n_records"
+        ))
+      ),
+    by = dplyr::join_by("continental_group", "n_human_dominant")
+  )
+
+n_bar_records <-
+  sum(dplyr::pull(plot_agreement_bars[["data"]], "n_records"))
+
+if (
+  anyNA(data_bar_check) ||
+    any(
+      data_bar_check[["n_records_mapped"]] != data_bar_check[["n_records"]]
+    ) ||
+    n_bar_records != n_mapped
+) {
+  cli::cli_abort(
+    c(
+      "The agreement bars do not match the mapped records.",
+      "i" = "Records in the bars: {n_bar_records}; mapped: {n_mapped}."
+    )
+  )
+}
+
 cli::cli_inform(
   c(
-    "v" = "Positions and counts of all {n_mapped} records match the tables."
+    "v" = "Positions and counts of all {n_mapped} records match the tables.",
+    "v" = "The bars hold the same {n_bar_records} records as the map."
   )
 )
