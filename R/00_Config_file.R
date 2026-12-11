@@ -398,15 +398,28 @@ image_width_vec <-
   )
 image_units <- "mm"
 
-# define output heights of multi-row figures and of the two-column world
-#   map (the height that fits the map's aspect ratio, title, and legend)
+# define output heights of multi-row figures, of the two-column world
+#   map (the height that fits the map's aspect ratio, title, and legend),
+#   and of the human-proxy group forest figures (five continental-group
+#   rows or one overall row, of three or five proxies)
 image_height_vec <-
   setNames(
     c(
       150,
-      92
+      92,
+      145,
+      240,
+      80,
+      95
     ),
-    c("2row", "world_map_2col")
+    c(
+      "2row",
+      "world_map_2col",
+      "group_forest_continents_3proxies",
+      "group_forest_continents_5proxies",
+      "group_forest_overall_3proxies",
+      "group_forest_overall_5proxies"
+    )
   )
 
 # region labeller
