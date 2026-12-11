@@ -141,5 +141,21 @@ testthat::test_that(
       ),
       regexp = "data_records"
     )
+
+    testthat::expect_error(
+      fit_human_proxy_spatial_group_metric(
+        data_records = data_records,
+        n_bootstrap = 0L
+      ),
+      regexp = "'n_bootstrap' must be one number of at least 1"
+    )
+
+    testthat::expect_error(
+      fit_human_proxy_spatial_group_metric(
+        data_records = data_records,
+        seed = "a"
+      ),
+      regexp = "'seed' must be one number"
+    )
   }
 )

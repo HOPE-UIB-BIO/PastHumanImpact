@@ -14,6 +14,7 @@ testthat::test_that(
       )
 
     testthat::expect_s3_class(res, "tbl_df")
+
     testthat::expect_named(
       res,
       c(
@@ -21,10 +22,12 @@ testthat::test_that(
         "proxy_support", "age_window", "record_set"
       )
     )
+
     testthat::expect_equal(
       dplyr::pull(res, "profile_id"),
       c("spd_cc", "kk10_cc", "spd_nat", "kk10_nat", "events_nat")
     )
+
     testthat::expect_equal(
       dplyr::pull(res, "record_set"),
       base::rep(
@@ -32,6 +35,7 @@ testthat::test_that(
         times = c(2L, 3L)
       )
     )
+
     testthat::expect_equal(
       dplyr::pull(res, "gridded_support"),
       c(
@@ -138,7 +142,7 @@ testthat::test_that(
         data_runs = list_inputs[["data_runs"]],
         data_support_map = list_inputs[["data_support_map"]],
         comparison_support = "spd_buffer",
-        native_supports = character()
+        native_supports = base::character()
       ),
       regexp = "native_supports"
     )

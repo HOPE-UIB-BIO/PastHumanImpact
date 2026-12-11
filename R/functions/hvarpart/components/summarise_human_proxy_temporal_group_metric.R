@@ -61,6 +61,19 @@ summarise_human_proxy_temporal_group_metric <- function(
     msg = "'block_length' must be one number of at least 1."
   )
 
+  assertthat::assert_that(
+    is.numeric(n_bootstrap),
+    length(n_bootstrap) == 1L,
+    n_bootstrap >= 1,
+    msg = "'n_bootstrap' must be one number of at least 1."
+  )
+
+  assertthat::assert_that(
+    is.numeric(seed),
+    length(seed) == 1L,
+    msg = "'seed' must be one number."
+  )
+
   data_unit_checks <-
     data_composition |>
     dplyr::count(.data[["region"]], .data[["age"]], .data[["predictor"]]) |>

@@ -93,9 +93,9 @@ testthat::test_that(
       select_human_proxy_record_set_units(
         data_units = data_records,
         data_comparison_units = tibble::tibble(
-          gridded_support = character(),
-          age_window = character(),
-          analysis = character(),
+          gridded_support = base::character(),
+          age_window = base::character(),
+          analysis = base::character(),
           units = list()
         ),
         record_set = "all_records",

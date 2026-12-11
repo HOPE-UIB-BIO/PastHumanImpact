@@ -523,6 +523,30 @@ data_check <-
       )
   )
 
+# A proxy missing from both the figures and the table would pass the
+#    comparison above, so every labelled proxy must appear on both scales
+#    with the overall estimate and every continental group.
+data_expected <-
+  data_figure_proxies |>
+  tidyr::expand_grid(
+    analysis = c("spatial_h1", "temporal_h1"),
+    continental_group = c(
+      names(vec_continent_labels),
+      names(vec_overall_labels)
+    ),
+    value_name = vec_check_values
+  )
+
+data_missing <-
+  dplyr::anti_join(
+    data_expected,
+    data_check,
+    by = dplyr::join_by(
+      "analysis", "age_window", "human_proxy", "continental_group",
+      "value_name"
+    )
+  )
+
 data_ridge_check <-
   dplyr::bind_rows(
     data_record_balances |>
@@ -629,6 +653,12 @@ n_rows_checked <-
 n_rows_differing <-
   sum(!dplyr::pull(data_check, "is_same"))
 
+n_rows_expected <-
+  nrow(data_expected)
+
+n_rows_missing <-
+  nrow(data_missing)
+
 n_ridges_checked <-
   nrow(data_ridge_check)
 
@@ -643,6 +673,7 @@ n_balances_differing <-
 
 if (
   n_rows_differing > 0L ||
+    n_rows_missing > 0L ||
     n_ridges_differing > 0L ||
     n_balances_differing > 0L
 ) {
@@ -650,6 +681,10 @@ if (
     c(
       "The group figures do not match the exported tables.",
       "i" = "Plotted values differing from the table: {n_rows_differing}.",
+      "i" = stringr::str_c(
+        "Expected values missing from both the figures and the table: ",
+        "{n_rows_missing}."
+      ),
       "i" = "Record counts differing from the estimates: {n_ridges_differing}.",
       "i" = stringr::str_c(
         "Record balances differing from the exported run tables: ",
@@ -662,6 +697,10 @@ if (
 cli::cli_inform(
   c(
     "v" = "All {n_rows_checked} plotted values match the exported table.",
+    "v" = stringr::str_c(
+      "All {n_rows_expected} expected values (labelled proxies, both ",
+      "scales, overall and every group) are present."
+    ),
     "v" = "All {n_ridges_checked} record counts match their estimates.",
     "v" = stringr::str_c(
       "All {n_balances_checked} record balances match the exported run ",

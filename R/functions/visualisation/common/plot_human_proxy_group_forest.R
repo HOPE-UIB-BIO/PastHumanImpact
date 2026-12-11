@@ -32,7 +32,9 @@
 #' Logical. If `TRUE`, each estimate with an interval is printed above its
 #' interval as `estimate (lower, upper)`, for intervals too narrow to see.
 #' The label starts at the end of the interval nearer the panel edge and
-#' runs towards the middle of the panel, so it stays inside the panel.
+#' runs towards the middle of the panel, so it stays inside the panel. It
+#' has a white background, which hides the zero line and the ridgelines
+#' behind it.
 #' @param x_label
 #' Character scalar title of the x axis, which names the measure.
 #' @return
@@ -431,7 +433,9 @@ plot_human_proxy_group_forest <- function(
     if (
       isTRUE(label_intervals)
     ) {
-      ggplot2::geom_text(
+      # A white background without a border hides the zero line and the
+      #    ridgelines behind the numbers.
+      ggplot2::geom_label(
         data = data_interval_labels,
         mapping = ggplot2::aes(
           x = .data[["label_x"]],
@@ -441,6 +445,9 @@ plot_human_proxy_group_forest <- function(
         nudge_y = 0.32,
         size = text_size * 0.22,
         colour = common_gray,
+        fill = "white",
+        border.colour = NA,
+        label.padding = grid::unit(0.1, "lines"),
         show.legend = FALSE
       )
     } else {

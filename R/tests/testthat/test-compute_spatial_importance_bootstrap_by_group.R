@@ -304,5 +304,25 @@ testthat::test_that(
       ),
       regexp = "n_bootstrap"
     )
+
+    testthat::expect_error(
+      compute_spatial_importance_bootstrap_by_group(
+        data_records = data_records,
+        result_spatial_importance = list(),
+        profile = "zero_truncated",
+        seed = c(1L, 2L)
+      ),
+      regexp = "'seed' must be one number"
+    )
+
+    testthat::expect_error(
+      compute_spatial_importance_bootstrap_by_group(
+        data_records = data_records,
+        result_spatial_importance = list(),
+        profile = "zero_truncated",
+        tolerance = -1
+      ),
+      regexp = "'tolerance' must be one non-negative number"
+    )
   }
 )

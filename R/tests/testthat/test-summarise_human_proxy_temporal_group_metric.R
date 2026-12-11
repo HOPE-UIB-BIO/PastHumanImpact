@@ -204,5 +204,21 @@ testthat::test_that(
       ),
       regexp = "block_length"
     )
+
+    testthat::expect_error(
+      summarise_human_proxy_temporal_group_metric(
+        data_composition = data_composition,
+        n_bootstrap = 0L
+      ),
+      regexp = "'n_bootstrap' must be one number of at least 1"
+    )
+
+    testthat::expect_error(
+      summarise_human_proxy_temporal_group_metric(
+        data_composition = data_composition,
+        seed = "a"
+      ),
+      regexp = "'seed' must be one number"
+    )
   }
 )

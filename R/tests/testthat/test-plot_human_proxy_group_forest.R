@@ -14,6 +14,7 @@ testthat::test_that(
       purrr::pluck("rows")
 
     testthat::expect_s3_class(res, "ggplot")
+
     testthat::expect_equal(
       base::as.character(dplyr::pull(data_strips, 1)),
       c(
@@ -21,10 +22,13 @@ testthat::test_that(
         "Oceania"
       )
     )
+
     testthat::expect_equal(base::nrow(res[["data"]]), 4L)
+
     testthat::expect_false(
       "All" %in% dplyr::pull(res[["data"]], "continental_group")
     )
+
     testthat::expect_false(
       "hyde_3_5_population" %in% dplyr::pull(res[["data"]], "human_proxy")
     )
@@ -61,22 +65,27 @@ testthat::test_that(
       dplyr::pull(ggplot2::get_guide_data(res_groups, "colour"), ".label"),
       vec_side_labels
     )
+
     testthat::expect_equal(
       purrr::chuck(ggplot2::get_labs(res_groups), "colour"),
       "95 % interval"
     )
+
     testthat::expect_equal(
       dplyr::pull(ggplot2::get_guide_data(res_overall, "colour"), ".label"),
       c("Human", "No clear dominance", "Climate")
     )
+
     testthat::expect_equal(
       purrr::chuck(ggplot2::get_labs(res_overall), "colour"),
       "Outcome class"
     )
+
     testthat::expect_equal(
       dplyr::pull(ggplot2::get_guide_data(res_mixed, "colour"), ".label"),
       vec_side_labels
     )
+
     testthat::expect_null(ggplot2::get_guide_data(res_mixed, "shape"))
   }
 )
@@ -117,7 +126,7 @@ testthat::test_that(
     int_points <-
       purrr::detect_index(
         res[["layers"]],
-        ~ inherits(.x[["geom"]], "GeomPoint")
+        ~ base::inherits(.x[["geom"]], "GeomPoint")
       )
 
     data_points <-
@@ -125,7 +134,9 @@ testthat::test_that(
       dplyr::arrange(.data[["PANEL"]], .data[["y"]])
 
     testthat::expect_equal(base::nrow(data_points), 9L)
+
     testthat::expect_true(res[["layers"]][[int_points]][["show.legend"]])
+
     testthat::expect_equal(
       dplyr::pull(data_points, "colour"),
       c(
@@ -158,19 +169,19 @@ testthat::test_that(
     int_points <-
       purrr::detect_index(
         res[["layers"]],
-        ~ inherits(.x[["geom"]], "GeomPoint")
+        ~ base::inherits(.x[["geom"]], "GeomPoint")
       )
 
     int_intervals <-
       purrr::detect_index(
         res[["layers"]],
-        ~ inherits(.x[["geom"]], "GeomLinerange")
+        ~ base::inherits(.x[["geom"]], "GeomLinerange")
       )
 
     int_labels <-
       purrr::detect_index(
         res[["layers"]],
-        ~ inherits(.x[["geom"]], "GeomText")
+        ~ base::inherits(.x[["geom"]], "GeomText")
       )
 
     data_points <-
@@ -184,18 +195,22 @@ testthat::test_that(
       ggplot2::layer_data(res, i = int_labels)
 
     testthat::expect_equal(dplyr::pull(data_hollow, "shape"), c(1, 1))
+
     testthat::expect_equal(
       base::sum(dplyr::pull(data_points, "shape") == 16),
       4L
     )
+
     testthat::expect_equal(
       base::nrow(ggplot2::layer_data(res, i = int_intervals)),
       4L
     )
+
     testthat::expect_equal(
       dplyr::pull(data_labels, "label"),
       c("n = 3, too few", "n = 3, too few")
     )
+
     testthat::expect_equal(dplyr::pull(data_labels, "hjust"), c(-0.2, 1.2))
   }
 )
@@ -229,10 +244,11 @@ testthat::test_that(
     int_labels <-
       purrr::detect_index(
         res[["layers"]],
-        ~ inherits(.x[["geom"]], "GeomText")
+        ~ base::inherits(.x[["geom"]], "GeomText")
       )
 
     testthat::expect_no_warning(ggplot2::ggplot_build(res))
+
     testthat::expect_setequal(
       dplyr::pull(ggplot2::layer_data(res, i = int_labels), "label"),
       c("n = 3, too few", "not estimated")
@@ -264,7 +280,7 @@ testthat::test_that(
     int_ridges <-
       purrr::detect_index(
         res[["layers"]],
-        ~ inherits(.x[["geom"]], "GeomDensityRidges")
+        ~ base::inherits(.x[["geom"]], "GeomDensityRidges")
       )
 
     data_ridges <-
@@ -276,11 +292,14 @@ testthat::test_that(
       dplyr::distinct(.data[["PANEL"]], .data[["group"]])
 
     testthat::expect_gt(int_ridges, 0L)
+
     testthat::expect_equal(base::nrow(data_ridges), 4L)
+
     testthat::expect_setequal(
       base::as.integer(dplyr::pull(data_ridges, "PANEL")),
       c(1L, 2L)
     )
+
     testthat::expect_equal(base::nrow(data_ridges_all), 6L)
   }
 )
@@ -311,7 +330,7 @@ testthat::test_that(
     int_ridges <-
       purrr::detect_index(
         res[["layers"]],
-        ~ inherits(.x[["geom"]], "GeomDensityRidges")
+        ~ base::inherits(.x[["geom"]], "GeomDensityRidges")
       )
 
     data_ridges <-
@@ -325,6 +344,7 @@ testthat::test_that(
       ),
       0.1
     )
+
     testthat::expect_lt(
       base::max(
         dplyr::filter(data_ridges, .data[["PANEL"]] == 2L) |>
@@ -347,11 +367,12 @@ testthat::test_that(
       )
 
     testthat::expect_s3_class(res, "ggplot")
+
     testthat::expect_false(
       base::any(
         purrr::map_lgl(
           res[["layers"]],
-          ~ inherits(.x[["geom"]], "GeomDensityRidges")
+          ~ base::inherits(.x[["geom"]], "GeomDensityRidges")
         )
       )
     )
@@ -406,6 +427,7 @@ testthat::test_that(
       base::as.character(dplyr::pull(data_strips, 1)),
       c("Europe", "Overall")
     )
+
     testthat::expect_equal(base::nrow(res[["data"]]), 4L)
   }
 )
@@ -443,6 +465,22 @@ testthat::test_that(
       plot_human_proxy_group_forest(
         data_group_metrics = list_fixture[["data_group_metrics"]],
         x_label = c("a", "b")
+      ),
+      regexp = "Group forest plot inputs"
+    )
+
+    testthat::expect_error(
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]],
+        label_intervals = NA
+      ),
+      regexp = "Group forest plot inputs"
+    )
+
+    testthat::expect_error(
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]],
+        group_labels = c("North America", "Europe")
       ),
       regexp = "Group forest plot inputs"
     )
@@ -499,13 +537,14 @@ testthat::test_that(
     int_labels <-
       purrr::detect_index(
         res[["layers"]],
-        ~ inherits(.x[["geom"]], "GeomText")
+        ~ base::inherits(.x[["geom"]], "GeomText")
       )
 
     data_labels <-
       ggplot2::layer_data(res, i = int_labels)
 
     testthat::expect_equal(dplyr::pull(data_labels, "x"), c(-0.4, 0.2))
+
     testthat::expect_equal(dplyr::pull(data_labels, "hjust"), c(1.2, -0.2))
   }
 )
@@ -536,7 +575,7 @@ testthat::test_that(
     int_ridges <-
       purrr::detect_index(
         res[["layers"]],
-        ~ inherits(.x[["geom"]], "GeomDensityRidges")
+        ~ base::inherits(.x[["geom"]], "GeomDensityRidges")
       )
 
     data_ridges <-
@@ -565,6 +604,7 @@ testthat::test_that(
       dplyr::pull("x")
 
     testthat::expect_equal(value_x_peak, 1)
+
     testthat::expect_error(
       plot_human_proxy_group_forest(
         data_group_metrics = list_fixture[["data_group_metrics"]],
@@ -576,6 +616,7 @@ testthat::test_that(
       ),
       regexp = "balance_limits"
     )
+
     testthat::expect_error(
       plot_human_proxy_group_forest(
         data_group_metrics = list_fixture[["data_group_metrics"]],
@@ -605,32 +646,71 @@ testthat::test_that(
         label_intervals = TRUE
       )
 
-    vec_text_layers <-
+    vec_label_layers <-
       purrr::map_lgl(
         res_labelled[["layers"]],
-        ~ inherits(.x[["geom"]], "GeomText")
+        ~ base::inherits(.x[["geom"]], "GeomLabel")
       ) |>
       base::which()
 
     data_interval_labels <-
-      ggplot2::layer_data(
-        res_labelled,
-        i = utils::tail(vec_text_layers, n = 1L)
-      )
+      ggplot2::layer_data(res_labelled, i = vec_label_layers)
 
-    testthat::expect_equal(
-      base::sum(
+    testthat::expect_false(
+      base::any(
         purrr::map_lgl(
           res_plain[["layers"]],
-          ~ inherits(.x[["geom"]], "GeomText")
+          ~ base::inherits(.x[["geom"]], "GeomLabel")
         )
-      ),
-      1L
+      )
     )
-    testthat::expect_length(vec_text_layers, 2L)
+
+    testthat::expect_length(vec_label_layers, 1L)
+
     testthat::expect_setequal(
       dplyr::pull(data_interval_labels, "label"),
       c("-0.30 (-0.35, -0.25)", "0.05 (-0.02, 0.12)")
+    )
+  }
+)
+
+testthat::test_that(
+  "plot_human_proxy_group_forest() prints intervals on a white background",
+  {
+    list_fixture <-
+      build_group_forest_fixture()
+
+    res <-
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]],
+        group_labels = c(All = "Overall"),
+        label_intervals = TRUE
+      )
+
+    int_interval_labels <-
+      purrr::detect_index(
+        res[["layers"]],
+        ~ base::inherits(.x[["geom"]], "GeomLabel")
+      )
+
+    # The background hides the zero line and the ridgelines behind the
+    #    numbers; the label has no border.
+    testthat::expect_equal(
+      base::unique(
+        dplyr::pull(
+          ggplot2::layer_data(res, i = int_interval_labels),
+          "fill"
+        )
+      ),
+      "white"
+    )
+
+    testthat::expect_true(
+      base::is.na(
+        res[["layers"]][[int_interval_labels]][["geom_params"]][[
+          "border.colour"
+        ]]
+      )
     )
   }
 )
@@ -649,12 +729,10 @@ testthat::test_that(
       )
 
     int_interval_labels <-
-      purrr::map_lgl(
+      purrr::detect_index(
         res[["layers"]],
-        ~ inherits(.x[["geom"]], "GeomText")
-      ) |>
-      base::which() |>
-      utils::tail(n = 1L)
+        ~ base::inherits(.x[["geom"]], "GeomLabel")
+      )
 
     data_label_positions <-
       ggplot2::layer_data(res, i = int_interval_labels) |>
@@ -666,6 +744,7 @@ testthat::test_that(
       dplyr::pull(data_label_positions, "x"),
       c(-0.35, 0.12)
     )
+
     testthat::expect_equal(
       dplyr::pull(data_label_positions, "hjust"),
       c(0, 1)
