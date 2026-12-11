@@ -145,5 +145,45 @@ testthat::test_that(
       ),
       "not valid"
     )
+
+    testthat::expect_error(
+      plot_human_proxy_agreement_bars(
+        data_agreement_summary = data_agreement_summary_fixture,
+        group_labels = 1
+      ),
+      "not valid"
+    )
+  }
+)
+
+testthat::test_that(
+  "plot_human_proxy_agreement_bars() keeps a group without records",
+  {
+    data_empty_group <-
+      dplyr::bind_rows(
+        data_agreement_summary_fixture,
+        tibble::tibble(
+          continental_group = "North America",
+          n_human_dominant = 0:3,
+          n_proxies = 3L,
+          n_records = 0L
+        )
+      )
+
+    data_plot <-
+      plot_human_proxy_agreement_bars(
+        data_agreement_summary = data_empty_group
+      )[["data"]]
+
+    testthat::expect_true(
+      "North America" %in% base::levels(dplyr::pull(data_plot, "group_label"))
+    )
+
+    testthat::expect_equal(
+      data_plot |>
+        dplyr::filter(.data[["continental_group"]] == "North America") |>
+        dplyr::pull("share_records"),
+      base::rep(0, 4L)
+    )
   }
 )

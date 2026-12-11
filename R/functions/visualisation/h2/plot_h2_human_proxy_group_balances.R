@@ -1,9 +1,9 @@
 #' @title Plot the H2 human-minus-climate balance of every group
 #' @description
-#' Draw the zero-truncated human-minus-climate balance of every
-#' region-by-climate-zone group of the H2 human-proxy runs, per continental
-#' group, window, and human proxy, as a descriptive companion to the pooled
-#' H2 estimate.
+#' Draw the zero-truncated human-minus-climate balance of every H2 group
+#' (one region within one continental group) of the H2 human-proxy runs,
+#' per continental group, window, and human proxy, as a descriptive
+#' companion to the pooled H2 estimate.
 #' @param data_group_balances
 #' Data frame with one row per group and run and the columns `human_proxy`,
 #' `age_window`, `continental_group`, `balance` (within -1 and 1), and

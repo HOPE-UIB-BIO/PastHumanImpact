@@ -62,5 +62,10 @@ testthat::test_that(
       build_human_proxy_agreement_colours(n_proxies = c(2L, 3L)),
       "positive whole number"
     )
+
+    testthat::expect_error(
+      build_human_proxy_agreement_colours(n_proxies = "3"),
+      "positive whole number"
+    )
   }
 )

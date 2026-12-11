@@ -117,5 +117,37 @@ testthat::test_that(
       ),
       "not valid"
     )
+
+    testthat::expect_error(
+      plot_h2_human_proxy_group_balances(
+        data_group_balances = data_h2_group_balances_fixture,
+        proxy_labels = 1
+      ),
+      "not valid"
+    )
+
+    testthat::expect_error(
+      plot_h2_human_proxy_group_balances(
+        data_group_balances = data_h2_group_balances_fixture,
+        window_labels = c("Common cohort", "Native window")
+      ),
+      "not valid"
+    )
+
+    testthat::expect_error(
+      plot_h2_human_proxy_group_balances(
+        data_group_balances = data_h2_group_balances_fixture,
+        group_labels = list(Europe = "Europe")
+      ),
+      "not valid"
+    )
+
+    testthat::expect_error(
+      plot_h2_human_proxy_group_balances(
+        data_group_balances = data_h2_group_balances_fixture,
+        x_label = 1
+      ),
+      "not valid"
+    )
   }
 )

@@ -127,4 +127,12 @@ testthat::test_that("diagnose_qmd_literal_numbers() validates input", {
     ),
     "without NA"
   )
+
+  testthat::expect_error(
+    diagnose_qmd_literal_numbers(
+      path_qmd = path_fixture,
+      allowed_patterns = 1
+    ),
+    "without NA"
+  )
 })

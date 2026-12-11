@@ -13,8 +13,8 @@
 #   shows the pooled zero-truncated balance with its 95 % bootstrap interval
 #   for the common cohort and the native window, each on all groups of the
 #   outcome cell and on the groups whose temporal models converged without
-#   tolerance. Panel B shows the zero-truncated balance of every
-#   region-by-climate-zone group of the outcome cells per continental group,
+#   tolerance. Panel B shows the zero-truncated balance of every H2 group
+#   (one region within one continental group) of the outcome cells,
 #   with the area of each point proportional to the weight of the group in
 #   the pooled estimate; continental groups hold too few groups for an
 #   interval. Reads the public targets table_h2_proxy_metrics,
@@ -230,7 +230,7 @@ plot_pooled <-
     group_labels = vec_cell_labels,
     label_intervals = TRUE,
     x_label = stringr::str_c(
-      "Pooled balance across region-by-climate-zone groups,\n",
+      "Pooled balance across H2 groups,\n",
       "human minus climate, zero-truncated"
     )
   ) +
@@ -250,8 +250,8 @@ plot_groups <-
   ) +
   ggplot2::labs(
     title = stringr::str_c(
-      "Region-by-climate-zone groups of the outcome cells, per ",
-      "continental group"
+      "H2 groups (one region within one continental group) of the ",
+      "outcome cells"
     )
   ) +
   ggplot2::theme(

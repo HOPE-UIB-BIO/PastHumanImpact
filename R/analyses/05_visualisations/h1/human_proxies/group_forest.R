@@ -623,11 +623,9 @@ dplyr::pull(data_scale_specs, "fig_name") |>
 #    together with those of the window figures.
 data_plotted_by_scale <-
   list_scale_figures |>
-  purrr::map(
-    .f = ~ purrr::chuck(.x, "panels") |>
-      purrr::map(.f = ~ purrr::chuck(.x, "data")) |>
-      dplyr::bind_rows()
-  ) |>
+  purrr::map(.f = ~ purrr::chuck(.x, "panels")) |>
+  purrr::list_flatten() |>
+  purrr::map(.f = ~ purrr::chuck(.x, "data")) |>
   dplyr::bind_rows()
 
 
