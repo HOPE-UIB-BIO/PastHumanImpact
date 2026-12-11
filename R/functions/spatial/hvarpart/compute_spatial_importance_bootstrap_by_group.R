@@ -51,12 +51,16 @@
 compute_spatial_importance_bootstrap_by_group <- function(
   data_records,
   result_spatial_importance,
-  profile = c("zero_truncated", "signed"),
+  profile = "zero_truncated",
   n_bootstrap = 1999L,
   seed = 1234L,
   tolerance = 1e-8
 ) {
-  profile <- match.arg(profile)
+  assertthat::assert_that(
+    assertthat::is.string(profile),
+    profile %in% c("zero_truncated", "signed"),
+    msg = "'profile' must be \"zero_truncated\" or \"signed\"."
+  )
 
   vec_profile_columns <-
     switch(

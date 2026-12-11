@@ -296,7 +296,7 @@ testthat::test_that(
       dplyr::mutate(
         balance = dplyr::if_else(
           .data[["continental_group"]] == "Oceania",
-          5,
+          1,
           .data[["balance"]]
         )
       )
@@ -316,7 +316,7 @@ testthat::test_that(
 
     data_ridges <-
       ggplot2::layer_data(res, i = int_ridges) |>
-      dplyr::filter(.data[["x"]] > 4)
+      dplyr::filter(.data[["x"]] > 0.9)
 
     testthat::expect_gt(
       base::max(
@@ -463,6 +463,212 @@ testthat::test_that(
         data_record_balances = tibble::tibble(human_proxy = "spd")
       ),
       regexp = "Record balances need"
+    )
+  }
+)
+
+testthat::test_that(
+  "plot_human_proxy_group_forest() places labels away from zero",
+  {
+    list_fixture <-
+      build_group_forest_fixture()
+
+    data_group_metrics <-
+      list_fixture[["data_group_metrics"]] |>
+      dplyr::mutate(
+        lwr_95 = dplyr::if_else(
+          .data[["human_proxy"]] == "spd" &
+            .data[["continental_group"]] == "All",
+          -1,
+          .data[["lwr_95"]]
+        ),
+        upr_95 = dplyr::if_else(
+          .data[["human_proxy"]] == "spd" &
+            .data[["continental_group"]] == "All",
+          1,
+          .data[["upr_95"]]
+        )
+      )
+
+    res <-
+      plot_human_proxy_group_forest(
+        data_group_metrics = data_group_metrics,
+        group_labels = list_fixture[["group_labels"]]
+      )
+
+    int_labels <-
+      purrr::detect_index(
+        res[["layers"]],
+        ~ inherits(.x[["geom"]], "GeomText")
+      )
+
+    data_labels <-
+      ggplot2::layer_data(res, i = int_labels)
+
+    testthat::expect_equal(dplyr::pull(data_labels, "x"), c(-0.4, 0.2))
+    testthat::expect_equal(dplyr::pull(data_labels, "hjust"), c(1.2, -0.2))
+  }
+)
+
+testthat::test_that(
+  "plot_human_proxy_group_forest() keeps ridgelines within the limits",
+  {
+    list_fixture <-
+      build_group_forest_fixture()
+
+    data_record_balances <-
+      list_fixture[["data_record_balances"]] |>
+      dplyr::mutate(
+        balance = dplyr::if_else(
+          base::seq_along(.data[["balance"]]) <= 10L,
+          1,
+          .data[["balance"]]
+        )
+      )
+
+    res <-
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]],
+        data_record_balances = data_record_balances,
+        group_labels = list_fixture[["group_labels"]]
+      )
+
+    int_ridges <-
+      purrr::detect_index(
+        res[["layers"]],
+        ~ inherits(.x[["geom"]], "GeomDensityRidges")
+      )
+
+    data_ridges <-
+      ggplot2::layer_data(res, i = int_ridges)
+
+    data_europe_spd <-
+      data_ridges |>
+      dplyr::filter(
+        .data[["PANEL"]] == 2L,
+        .data[["y"]] == 2L
+      )
+
+    testthat::expect_equal(
+      base::range(dplyr::pull(data_ridges, "x")),
+      c(-1, 1)
+    )
+    # Reflection keeps the mass of the records at the bound inside the
+    #    limits, so the density at the bound is the largest of the ridge.
+    value_x_peak <-
+      data_europe_spd |>
+      dplyr::slice_max(
+        order_by = .data[["density"]],
+        n = 1L,
+        with_ties = FALSE
+      ) |>
+      dplyr::pull("x")
+
+    testthat::expect_equal(value_x_peak, 1)
+    testthat::expect_error(
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]],
+        data_record_balances = dplyr::mutate(
+          list_fixture[["data_record_balances"]],
+          balance = .data[["balance"]] + 2
+        ),
+        group_labels = list_fixture[["group_labels"]]
+      ),
+      regexp = "balance_limits"
+    )
+    testthat::expect_error(
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]],
+        balance_limits = c(1, -1)
+      ),
+      regexp = "Group forest plot inputs"
+    )
+  }
+)
+
+testthat::test_that(
+  "plot_human_proxy_group_forest() prints intervals on request",
+  {
+    list_fixture <-
+      build_group_forest_fixture()
+
+    res_plain <-
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]],
+        group_labels = c(All = "Overall")
+      )
+
+    res_labelled <-
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]],
+        group_labels = c(All = "Overall"),
+        label_intervals = TRUE
+      )
+
+    vec_text_layers <-
+      purrr::map_lgl(
+        res_labelled[["layers"]],
+        ~ inherits(.x[["geom"]], "GeomText")
+      ) |>
+      base::which()
+
+    data_interval_labels <-
+      ggplot2::layer_data(
+        res_labelled,
+        i = utils::tail(vec_text_layers, n = 1L)
+      )
+
+    testthat::expect_equal(
+      base::sum(
+        purrr::map_lgl(
+          res_plain[["layers"]],
+          ~ inherits(.x[["geom"]], "GeomText")
+        )
+      ),
+      1L
+    )
+    testthat::expect_length(vec_text_layers, 2L)
+    testthat::expect_setequal(
+      dplyr::pull(data_interval_labels, "label"),
+      c("-0.30 (-0.35, -0.25)", "0.05 (-0.02, 0.12)")
+    )
+  }
+)
+
+testthat::test_that(
+  "plot_human_proxy_group_forest() runs interval labels inwards",
+  {
+    list_fixture <-
+      build_group_forest_fixture()
+
+    res <-
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]],
+        group_labels = c(All = "Overall"),
+        label_intervals = TRUE
+      )
+
+    int_interval_labels <-
+      purrr::map_lgl(
+        res[["layers"]],
+        ~ inherits(.x[["geom"]], "GeomText")
+      ) |>
+      base::which() |>
+      utils::tail(n = 1L)
+
+    data_label_positions <-
+      ggplot2::layer_data(res, i = int_interval_labels) |>
+      dplyr::arrange(.data[["x"]])
+
+    # The panel spans -0.35 to 0.12: the SPD label starts at the lower end of
+    #    its interval, the KK10 label ends at the upper end of its interval.
+    testthat::expect_equal(
+      dplyr::pull(data_label_positions, "x"),
+      c(-0.35, 0.12)
+    )
+    testthat::expect_equal(
+      dplyr::pull(data_label_positions, "hjust"),
+      c(0, 1)
     )
   }
 )

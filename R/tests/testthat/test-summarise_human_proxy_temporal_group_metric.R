@@ -57,7 +57,7 @@ testthat::test_that(
         data_composition = data_composition,
         block_length = 3L,
         n_bootstrap = 99L,
-        seed = 42L
+        seed = 900723L
       )
 
     res_decision <-
@@ -65,7 +65,7 @@ testthat::test_that(
         data_composition = data_composition,
         block_length = 3L,
         n_bootstrap = 99L,
-        seed = 42L
+        seed = 900723L
       )
 
     vec_columns <-
@@ -99,7 +99,7 @@ testthat::test_that(
         data_composition = data_composition,
         block_length = 3L,
         n_bootstrap = 99L,
-        seed = 42L
+        seed = 900723L
       )
 
     data_units_a <-
@@ -116,7 +116,7 @@ testthat::test_that(
         profile = "zero_truncated",
         block_length = 3L,
         n_bootstrap = 99L,
-        seed = 42L
+        seed = 900723L
       )
 
     data_group_a <-

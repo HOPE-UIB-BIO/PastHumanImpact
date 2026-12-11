@@ -100,12 +100,14 @@ config_h1_proxy_outcomes <-
 
 # Settings of the per-continental-group intervals, kept apart from
 #   config_h1_proxy_outcomes so that changing them leaves the outcome targets
-#   valid. Native-window runs are used at the SPD buffer (events have no
-#   support). A spatial interval is reported for at least 10 records, a
+#   valid. Common-cohort runs come from the SPD-buffer comparison set and
+#   native-window runs are used at the SPD buffer (events have no support).
+#   A spatial interval is reported for at least 10 records, a
 #   temporal interval for at least two blocks of consecutive ages, and the
 #   overall rows must reproduce the decision metrics within the tolerance.
 config_h1_proxy_group_metrics <-
   list(
+    comparison_support = "spd_buffer",
     native_supports = c("spd_buffer", "not_applicable"),
     min_group_records = 10L,
     min_group_blocks = 2L,
@@ -663,31 +665,13 @@ list(
   #   cells of the main and supplementary group figures.
   targets::tar_target(
     name = "data_h1_proxy_group_metric_runs",
-    command = dplyr::bind_rows(
-      data_h1_proxy_comparison_runs |>
-        dplyr::filter(
-          .data[["gridded_support"]] == "spd_buffer",
-          .data[["age_window"]] == "common_cohort"
-        ) |>
-        dplyr::mutate(record_set = "shared_records"),
-      data_h1_proxy_runs |>
-        dplyr::filter(.data[["age_window"]] == "native") |>
-        dplyr::inner_join(
-          config_h1_proxy_outcomes[["support_map"]] |>
-            dplyr::filter(
-              .data[["gridded_support"]] %in%
-                config_h1_proxy_group_metrics[["native_supports"]]
-            ) |>
-            dplyr::distinct(
-              .data[["human_proxy"]],
-              .data[["proxy_support"]],
-              .data[["gridded_support"]]
-            ),
-          by = dplyr::join_by("human_proxy", "proxy_support"),
-          relationship = "many-to-one"
-        ) |>
-        dplyr::mutate(record_set = "all_records") |>
-        dplyr::select(-dplyr::all_of("store"))
+    command = select_human_proxy_group_metric_runs(
+      data_comparison_runs = data_h1_proxy_comparison_runs,
+      data_runs = data_h1_proxy_runs,
+      data_support_map = config_h1_proxy_outcomes[["support_map"]],
+      comparison_support =
+        config_h1_proxy_group_metrics[["comparison_support"]],
+      native_supports = config_h1_proxy_group_metrics[["native_supports"]]
     )
   ),
   # Estimates the spatial balance of each continental group with a bootstrap
@@ -763,7 +747,9 @@ list(
       )
   ),
   # Combines both scales into one table, reports an interval only for groups
-  #   large enough to resample, and classifies the overall rows.
+  #   large enough to resample, and classifies the overall rows. The figure
+  #   scripts and the check below read this one table instead of the two
+  #   per-scale targets.
   targets::tar_target(
     name = "table_h1_proxy_group_metrics",
     command = summarise_human_proxy_group_metrics(
@@ -787,7 +773,8 @@ list(
       tolerance = config_h1_proxy_group_metrics[["tolerance"]]
     )
   ),
-  # Exports the per-group metrics and their check once the check has passed.
+  # Exports the per-group metrics and their check once the check has passed,
+  #   so that the exported tables never hold intervals that failed it.
   targets::tar_target(
     name = "files_h1_proxy_group_metric_tables",
     command = {

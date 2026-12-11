@@ -21,11 +21,12 @@
 #' A tibble with one row per run and level (overall, then each continental
 #' group) and columns `analysis`, `record_set`, `gridded_support`,
 #' `age_window`, `profile_id`, `human_proxy`, `proxy_support`, `profile`,
-#' `aggregation_level`, `continental_group` (the data value, `"All"` for the
-#' overall row), `estimate`, `lwr_95`, `upr_95`, `n_units` (records or
-#' units), `n_human_greater`, `n_strata` (`NA` for temporal rows),
-#' `n_bootstrap`, `n_failed_replicates`, `interval_status`, and
-#' `outcome_class`.
+#' `aggregation_level` (`"overall"` or `"continental_group"`),
+#' `continental_group` (the data value, `"All"` for the overall row),
+#' `estimate`, `lwr_95`, `upr_95`, `n_units` (records or units),
+#' `min_units` (the minimum for an interval at that scale),
+#' `n_human_greater`, `n_strata` (`NA` for temporal rows), `n_bootstrap`,
+#' `n_failed_replicates`, `interval_status`, and `outcome_class`.
 #' @details
 #' `estimate` is the dbMEM-adjusted balance (spatial) or the pooled
 #' difference (temporal). `interval_status` is `"too_few_units"` when
@@ -34,7 +35,9 @@
 #' `NA` unless the status is `"estimated"`. `outcome_class` comes from
 #' `classify_human_climate_outcome()` for overall rows and is `NA` for
 #' group rows, because the outcome classes are defined for the overall
-#' metric only.
+#' metric only. For the temporal scale, `n_units` counts the units with a
+#' positive zero-truncated total, which are the units that enter the pooled
+#' estimate; the block bootstrap resamples all units of the group.
 #' @examples
 #' \dontrun{
 #' summarise_human_proxy_group_metrics(
@@ -135,6 +138,11 @@ summarise_human_proxy_group_metrics <- function(
           upr = .data[["upr_95"]]
         ),
         false = NA_character_
+      ),
+      aggregation_level = dplyr::if_else(
+        condition = .data[["aggregation_level"]] == "overall",
+        true = "overall",
+        false = "continental_group"
       )
     ) |>
     dplyr::rename(continental_group = "region") |>
@@ -142,8 +150,8 @@ summarise_human_proxy_group_metrics <- function(
       dplyr::all_of(c(
         vec_run_columns, "profile", "aggregation_level",
         "continental_group", "estimate", "lwr_95", "upr_95", "n_units",
-        "n_human_greater", "n_strata", "n_bootstrap", "n_failed_replicates",
-        "interval_status", "outcome_class"
+        "min_units", "n_human_greater", "n_strata", "n_bootstrap",
+        "n_failed_replicates", "interval_status", "outcome_class"
       ))
     )
 

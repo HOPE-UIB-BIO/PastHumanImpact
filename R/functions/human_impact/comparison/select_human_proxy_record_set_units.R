@@ -42,14 +42,22 @@
 select_human_proxy_record_set_units <- function(
   data_units,
   data_comparison_units,
-  record_set = c("shared_records", "all_records"),
-  analysis = c("spatial_h1", "temporal_h1"),
+  record_set,
+  analysis,
   gridded_support,
   age_window
 ) {
-  record_set <- match.arg(record_set)
+  assertthat::assert_that(
+    assertthat::is.string(record_set),
+    record_set %in% c("shared_records", "all_records"),
+    msg = "'record_set' must be \"shared_records\" or \"all_records\"."
+  )
 
-  analysis <- match.arg(analysis)
+  assertthat::assert_that(
+    assertthat::is.string(analysis),
+    analysis %in% c("spatial_h1", "temporal_h1"),
+    msg = "'analysis' must be \"spatial_h1\" or \"temporal_h1\"."
+  )
 
   vec_unit_columns <-
     if (

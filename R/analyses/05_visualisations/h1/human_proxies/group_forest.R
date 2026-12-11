@@ -13,12 +13,16 @@
 #   temporal scale side by side. Each comes in two figures: the main window
 #   (common cohort, units shared by SPD, KK10 land use, and HYDE 3.5 land use,
 #   SPD buffer) and the native windows (all units of each run, with expert
-#   events and HYDE 3.5 population added). Spatial rows show ridgelines of
-#   the record balances behind each estimate. Reads the store
-#   analyses_h1/human_proxy_outcomes and the spatial run stores
-#   analyses_h1/<profile_id>; checks every plotted estimate and interval
-#   against the exported group-metric table and every ridgeline's record
-#   count against the records behind its estimate.
+#   events and HYDE 3.5 population added as supplementary proxies). Spatial
+#   rows show ridgelines of the record balances behind each estimate. Reads
+#   the public targets table_h1_proxy_group_metrics and
+#   table_h1_proxy_comparison_units of the store
+#   analyses_h1/human_proxy_outcomes, h1_proxy_config of the store
+#   analyses_h1/human_proxy_inputs, and data_h1_proxy_estimable_units of the
+#   spatial run stores analyses_h1/<profile_id>. Checks every plotted
+#   estimate and interval against the exported group-metric table, every
+#   ridgeline's record count against its estimate, and every record balance
+#   of a ridgeline against the record balances exported by its run.
 
 #----------------------------------------------------------#
 # 0. Setup -----
@@ -31,6 +35,12 @@ source(here::here("R/00_Config_file.R"))
 runner_h1_proxies <-
   "R/analyses/02_h1_spatiotemporal_hvarpart/human_proxies/00_run.R"
 
+store_inputs <-
+  resolve_pipeline_store_path(
+    data_storage_path = data_storage_path,
+    store_relative_path = "analyses_h1/human_proxy_inputs"
+  )
+
 store_outcomes <-
   resolve_pipeline_store_path(
     data_storage_path = data_storage_path,
@@ -40,10 +50,12 @@ store_outcomes <-
 path_figures <-
   here::here("Outputs", "Figures", "H1", "Proxies", "Outcomes")
 
+path_tables_proxies <-
+  here::here("Outputs", "Tables", "H1", "Proxies")
+
 path_table_group_metrics <-
-  here::here(
-    "Outputs", "Tables", "H1", "Proxies", "Outcomes",
-    "human_proxies__group_metrics.csv"
+  file.path(
+    path_tables_proxies, "Outcomes", "human_proxies__group_metrics.csv"
   )
 
 vec_main_proxy_labels <-
@@ -55,8 +67,8 @@ vec_main_proxy_labels <-
 
 vec_supplementary_proxy_labels <-
   c(
-    events = "Expert events",
-    hyde_3_5_population = "HYDE 3.5 population"
+    events = "Expert events\n(supplementary)",
+    hyde_3_5_population = "HYDE 3.5 population\n(supplementary)"
   )
 
 # The longest continental-group name is split so the row labels stay narrow.
@@ -70,92 +82,6 @@ vec_continent_labels <-
 vec_overall_labels <-
   c(All = "Overall")
 
-# A ridgeline needs as many records as a spatial interval (the minimum of
-#    config_h1_proxy_group_metrics in the outcome pipeline).
-n_min_ridge_records <- 10L
-
-text_caption_intervals <-
-  stringr::str_c(
-    "Points and lines: estimate and 95 % bootstrap interval ",
-    "(spatial: records resampled within continental group and\n",
-    "climate zone; temporal: moving blocks of three ages)."
-  )
-
-# The continental groups are the paper's unit of report; the overall
-#    estimates get figures of their own.
-data_scope_specs <-
-  tibble::tibble(
-    scope = c("continental_groups", "overall"),
-    scope_title = c("Continental groups", "Overall"),
-    group_labels = list(vec_continent_labels, vec_overall_labels),
-    caption = c(
-      stringr::str_c(
-        text_caption_intervals, "\n",
-        "Colour: side of zero of the interval, descriptive and not ",
-        "adjusted for multiple groups; the registered outcome class\n",
-        "applies to the overall estimates only.\n",
-        "Hollow points: too few records (spatial, fewer than ",
-        n_min_ridge_records, ") or units (temporal, fewer than six) ",
-        "for an interval.\n",
-        "Grey ridgelines: unweighted balances of the records of each ",
-        "group, drawn for at least ", n_min_ridge_records, " records."
-      ),
-      stringr::str_c(
-        text_caption_intervals, "\n",
-        "Grey ridgelines: unweighted balances of all records of each proxy."
-      )
-    )
-  )
-
-data_window_specs <-
-  tibble::tibble(
-    age_window = c("common_cohort", "native"),
-    record_set = c("shared_records", "all_records"),
-    proxy_labels = list(
-      vec_main_proxy_labels,
-      c(vec_main_proxy_labels, vec_supplementary_proxy_labels)
-    ),
-    window_title = c(
-      stringr::str_c(
-        "Common cohort, 2.0\u20138.0 ka: units shared by the three main ",
-        "proxies"
-      ),
-      "Native window of each proxy: all estimable units of each run"
-    )
-  )
-
-# Heights (mm) fit five facet rows (continental groups) or one (overall) of
-#    three (common cohort) or five (native) proxies.
-data_figure_heights <-
-  tibble::tribble(
-    ~scope, ~age_window, ~height,
-    "continental_groups", "common_cohort", 145,
-    "continental_groups", "native", 195,
-    "overall", "common_cohort", 80,
-    "overall", "native", 95
-  )
-
-data_figure_specs <-
-  tidyr::expand_grid(data_scope_specs, data_window_specs) |>
-  dplyr::left_join(
-    data_figure_heights,
-    by = dplyr::join_by("scope", "age_window")
-  ) |>
-  dplyr::mutate(
-    title = stringr::str_c(
-      .data[["scope_title"]], ". ", .data[["window_title"]]
-    ),
-    fig_name = stringr::str_c(
-      "human_proxies",
-      "human_climate_balance",
-      "zero_truncated",
-      .data[["scope"]],
-      .data[["age_window"]],
-      .data[["record_set"]],
-      sep = "__"
-    )
-  )
-
 
 #----------------------------------------------------------#
 # 1. Load inputs -----
@@ -168,32 +94,47 @@ data_group_metrics <-
     runner = runner_h1_proxies
   )
 
-data_group_metric_runs <-
+list_proxy_config <-
   load_target_store_value(
-    store = store_outcomes,
-    target_name = "data_h1_proxy_group_metric_runs",
+    store = store_inputs,
+    target_name = "h1_proxy_config",
     runner = runner_h1_proxies
   )
 
+# The published shared records are nested back into one row per comparison
+#    set, the form the record-set rule of the outcome pipeline reads.
 data_comparison_units <-
   load_target_store_value(
     store = store_outcomes,
-    target_name = "data_h1_proxy_comparison_units",
+    target_name = "table_h1_proxy_comparison_units",
     runner = runner_h1_proxies
+  ) |>
+  dplyr::filter(.data[["analysis"]] == "spatial_h1") |>
+  dplyr::select(
+    dplyr::all_of(c(
+      "gridded_support", "age_window", "analysis", "dataset_id"
+    ))
+  ) |>
+  tidyr::nest(units = dplyr::all_of("dataset_id"))
+
+# The spatial runs behind the plotted estimates, one per proxy, window, and
+#    record set.
+data_spatial_runs <-
+  data_group_metrics |>
+  dplyr::filter(.data[["analysis"]] == "spatial_h1") |>
+  dplyr::distinct(
+    .data[["profile_id"]],
+    .data[["human_proxy"]],
+    .data[["gridded_support"]],
+    .data[["age_window"]],
+    .data[["record_set"]]
   )
 
 # The records of each spatial cell are chosen with the rule the outcome
 #    pipeline used for the group metrics, so each ridgeline shows the records
 #    behind its estimate.
 data_record_balances <-
-  data_group_metric_runs |>
-  dplyr::filter(.data[["analysis"]] == "spatial_h1") |>
-  dplyr::select(
-    dplyr::all_of(c(
-      "profile_id", "human_proxy", "gridded_support", "age_window",
-      "record_set"
-    ))
-  ) |>
+  data_spatial_runs |>
   purrr::pmap(
     .f = ~ load_target_store_value(
       store = resolve_pipeline_store_path(
@@ -233,23 +174,142 @@ data_record_balances <-
 # 2. Build and save the figures -----
 #----------------------------------------------------------#
 
+# The minimum units for an interval come from the exported table; the
+#    spatial minimum also sets the minimum records for a ridgeline.
+data_min_units <-
+  data_group_metrics |>
+  dplyr::distinct(.data[["analysis"]], .data[["min_units"]])
+
+assertthat::assert_that(
+  !anyDuplicated(dplyr::pull(data_min_units, "analysis")),
+  all(
+    c("spatial_h1", "temporal_h1") %in% dplyr::pull(data_min_units, "analysis")
+  ),
+  msg = "Each scale must have one minimum number of units for an interval."
+)
+
+n_min_records <-
+  data_min_units |>
+  dplyr::filter(.data[["analysis"]] == "spatial_h1") |>
+  dplyr::pull("min_units")
+
+n_min_temporal_units <-
+  data_min_units |>
+  dplyr::filter(.data[["analysis"]] == "temporal_h1") |>
+  dplyr::pull("min_units")
+
+n_block_length <-
+  purrr::chuck(list_proxy_config, "temporal_block_length")
+
+text_caption_intervals <-
+  stringr::str_c(
+    "Points and lines: estimate and 95 % bootstrap interval ",
+    "(spatial: records resampled within continental group and region;\n",
+    "temporal: moving blocks of ", n_block_length, " ages)."
+  )
+
+# The continental groups are the paper's unit of report; the overall
+#    estimates get figures of their own, with their intervals printed
+#    because they are too narrow to read.
+data_scope_specs <-
+  tibble::tibble(
+    scope = c("continental_groups", "overall"),
+    scope_title = c("Continental groups", "Overall"),
+    group_labels = list(vec_continent_labels, vec_overall_labels),
+    label_intervals = c(FALSE, TRUE),
+    height_scope = c("group_forest_continents", "group_forest_overall"),
+    caption = c(
+      stringr::str_c(
+        text_caption_intervals, "\n",
+        "Colour: side of zero of the interval, descriptive and not ",
+        "adjusted for multiple groups; the registered outcome class\n",
+        "applies to the overall estimates only.\n",
+        "Hollow points: too few records (spatial, fewer than ",
+        n_min_records, ") or units (temporal, fewer than ",
+        n_min_temporal_units, ") for an interval.\n",
+        "Grey ridgelines: unweighted balances of the records of each ",
+        "group, drawn for at least ", n_min_records, " records."
+      ),
+      stringr::str_c(
+        text_caption_intervals, "\n",
+        "Numbers above the intervals: estimate (95 % interval).\n",
+        "Grey ridgelines: unweighted balances of all records of each proxy."
+      )
+    )
+  )
+
+data_window_specs <-
+  tibble::tibble(
+    age_window = c("common_cohort", "native"),
+    record_set = c("shared_records", "all_records"),
+    proxy_labels = list(
+      vec_main_proxy_labels,
+      c(vec_main_proxy_labels, vec_supplementary_proxy_labels)
+    ),
+    height_proxies = c("3proxies", "5proxies"),
+    window_title = c(
+      stringr::str_c(
+        "Common cohort, 2.0\u20138.0 ka: units shared by the three main ",
+        "proxies"
+      ),
+      "Native window of each proxy: all estimable units of each run"
+    )
+  )
+
+data_figure_specs <-
+  tidyr::expand_grid(data_scope_specs, data_window_specs) |>
+  dplyr::mutate(
+    height = unname(
+      image_height_vec[
+        stringr::str_c(
+          .data[["height_scope"]], "_", .data[["height_proxies"]]
+        )
+      ]
+    ),
+    title = stringr::str_c(
+      .data[["scope_title"]], ". ", .data[["window_title"]]
+    ),
+    fig_name = stringr::str_c(
+      "human_proxies",
+      "human_climate_balance",
+      "zero_truncated",
+      .data[["scope"]],
+      .data[["age_window"]],
+      .data[["record_set"]],
+      sep = "__"
+    )
+  )
+
+assertthat::assert_that(
+  !anyNA(dplyr::pull(data_figure_specs, "height")),
+  msg = "Every group forest figure needs its height in 'image_height_vec'."
+)
+
 list_figures <-
   data_figure_specs |>
   dplyr::select(
     dplyr::all_of(c(
       "scope", "age_window", "record_set", "proxy_labels", "group_labels",
-      "title", "caption"
+      "label_intervals", "title", "caption"
     ))
   ) |>
   purrr::pmap(
     .f = ~ {
       scope <- ..1
+
       age_window_i <- ..2
+
       record_set_i <- ..3
+
       proxy_labels <- ..4
+
       group_labels <- ..5
-      title <- ..6
-      caption <- ..7
+
+      is_labelled <- ..6
+
+      title <- ..7
+
+      caption <- ..8
 
       data_cell_metrics <-
         data_group_metrics |>
@@ -257,6 +317,16 @@ list_figures <-
           .data[["age_window"]] == age_window_i,
           .data[["record_set"]] == record_set_i
         )
+
+      # A single facet row needs no row label; the title names it.
+      theme_temporal_strip <-
+        if (
+          identical(scope, "overall")
+        ) {
+          ggplot2::theme(strip.text.y = ggplot2::element_blank())
+        } else {
+          NULL
+        }
 
       plot_spatial <-
         plot_human_proxy_group_forest(
@@ -269,7 +339,8 @@ list_figures <-
             ),
           proxy_labels = proxy_labels,
           group_labels = group_labels,
-          min_ridge_records = n_min_ridge_records,
+          min_ridge_records = n_min_records,
+          label_intervals = is_labelled,
           x_label = stringr::str_c(
             "Adjusted mean record balance,\n",
             "human minus climate, zero-truncated"
@@ -279,6 +350,8 @@ list_figures <-
         ggplot2::theme(
           plot.title = ggplot2::element_text(size = text_size * 0.9),
           strip.text.y = ggplot2::element_blank(),
+          # Tight lines keep the two-line proxy labels within their rows.
+          axis.text.y = ggplot2::element_text(lineheight = 0.85),
           # Keeps the last x label clear of the first one of the next panel.
           plot.margin = ggplot2::margin(t = 5.5, r = 14, b = 5.5, l = 5.5)
         )
@@ -289,6 +362,7 @@ list_figures <-
             dplyr::filter(.data[["analysis"]] == "temporal_h1"),
           proxy_labels = proxy_labels,
           group_labels = group_labels,
+          label_intervals = is_labelled,
           x_label = stringr::str_c(
             "Pooled difference across units,\n",
             "human minus climate, zero-truncated"
@@ -300,17 +374,9 @@ list_figures <-
           axis.text.y = ggplot2::element_blank(),
           axis.ticks.y = ggplot2::element_blank()
         ) +
+        theme_temporal_strip +
         # Both panels carry the same legend; one copy is enough.
         ggplot2::guides(colour = "none")
-
-      # A single facet row needs no row label; the title names it.
-      if (
-        identical(scope, "overall")
-      ) {
-        plot_temporal <-
-          plot_temporal +
-          ggplot2::theme(strip.text.y = ggplot2::element_blank())
-      }
 
       res <-
         patchwork::wrap_plots(plot_spatial, plot_temporal, ncol = 2) +
@@ -360,7 +426,7 @@ data_figure_specs |>
 
 
 #----------------------------------------------------------#
-# 3. Check the plotted values against the exported table -----
+# 3. Check the plotted values against the exported tables -----
 #----------------------------------------------------------#
 
 # Every drawn estimate and interval must equal the exported group-metric
@@ -487,6 +553,76 @@ data_ridge_check <-
     )
   )
 
+# The record balances exported by each spatial run are filtered with the
+#    rule the runs use for estimable records. A shared record is estimable
+#    in every run of its comparison set; the ridgelines must hold exactly
+#    these records, with their exported balances and continental groups.
+data_exported_balances <-
+  data_spatial_runs |>
+  purrr::pmap(
+    .f = ~ file.path(
+      path_tables_proxies, ..1,
+      "human_proxy__record_balances__time_control.csv"
+    ) |>
+      readr::read_csv(
+        col_types = readr::cols(
+          dataset_id = readr::col_character(),
+          .default = readr::col_guess()
+        ),
+        progress = FALSE
+      ) |>
+      filter_estimable_balance_records() |>
+      dplyr::mutate(
+        human_proxy = ..2,
+        gridded_support = ..3,
+        age_window = ..4,
+        record_set = ..5
+      )
+  ) |>
+  dplyr::bind_rows() |>
+  dplyr::mutate(
+    n_runs = dplyr::n_distinct(.data[["human_proxy"]]),
+    .by = dplyr::all_of(c("gridded_support", "age_window", "record_set"))
+  ) |>
+  dplyr::mutate(
+    n_runs_estimable = dplyr::n(),
+    .by = dplyr::all_of(c(
+      "gridded_support", "age_window", "record_set", "dataset_id"
+    ))
+  ) |>
+  dplyr::filter(
+    .data[["record_set"]] == "all_records" |
+      .data[["n_runs_estimable"]] == .data[["n_runs"]]
+  ) |>
+  dplyr::select(
+    dplyr::all_of(c(
+      "human_proxy", "age_window", "record_set", "dataset_id", "region",
+      "zero_balance"
+    ))
+  ) |>
+  dplyr::rename(
+    continental_group_exported = "region",
+    balance_exported = "zero_balance"
+  )
+
+data_balance_check <-
+  data_record_balances |>
+  dplyr::mutate(dataset_id = as.character(.data[["dataset_id"]])) |>
+  dplyr::full_join(
+    data_exported_balances,
+    by = dplyr::join_by(
+      "human_proxy", "age_window", "record_set", "dataset_id"
+    )
+  ) |>
+  dplyr::mutate(
+    is_same = dplyr::coalesce(
+      abs(.data[["balance"]] - .data[["balance_exported"]]) <= 1e-9 &
+        .data[["continental_group"]] ==
+          .data[["continental_group_exported"]],
+      FALSE
+    )
+  )
+
 n_rows_checked <-
   nrow(data_check)
 
@@ -499,15 +635,26 @@ n_ridges_checked <-
 n_ridges_differing <-
   sum(!dplyr::pull(data_ridge_check, "is_same"))
 
+n_balances_checked <-
+  nrow(data_balance_check)
+
+n_balances_differing <-
+  sum(!dplyr::pull(data_balance_check, "is_same"))
+
 if (
   n_rows_differing > 0L ||
-    n_ridges_differing > 0L
+    n_ridges_differing > 0L ||
+    n_balances_differing > 0L
 ) {
   cli::cli_abort(
     c(
-      "The group figures do not match the exported group metrics.",
+      "The group figures do not match the exported tables.",
       "i" = "Plotted values differing from the table: {n_rows_differing}.",
-      "i" = "Record counts differing from the estimates: {n_ridges_differing}."
+      "i" = "Record counts differing from the estimates: {n_ridges_differing}.",
+      "i" = stringr::str_c(
+        "Record balances differing from the exported run tables: ",
+        "{n_balances_differing}."
+      )
     )
   )
 }
@@ -515,6 +662,10 @@ if (
 cli::cli_inform(
   c(
     "v" = "All {n_rows_checked} plotted values match the exported table.",
-    "v" = "All {n_ridges_checked} record counts match their estimates."
+    "v" = "All {n_ridges_checked} record counts match their estimates.",
+    "v" = stringr::str_c(
+      "All {n_balances_checked} record balances match the exported run ",
+      "tables."
+    )
   )
 )

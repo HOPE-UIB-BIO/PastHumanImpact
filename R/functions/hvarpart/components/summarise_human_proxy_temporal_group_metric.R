@@ -33,7 +33,9 @@
 #' three predictors or has one twice.
 #' @examples
 #' \dontrun{
-#' summarise_human_proxy_temporal_group_metric(compositions)
+#' summarise_human_proxy_temporal_group_metric(
+#'   data_composition = compositions
+#' )
 #' }
 summarise_human_proxy_temporal_group_metric <- function(
   data_composition,

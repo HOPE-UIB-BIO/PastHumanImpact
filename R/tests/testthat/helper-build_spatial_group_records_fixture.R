@@ -16,60 +16,59 @@
 build_spatial_group_records_fixture <- function() {
   n_records <- 40L
 
+  set.seed(900723)
+
   res <-
-    withr::with_seed(
-      seed = 900723,
-      code = tibble::tibble(
-        model_id = stringr::str_c("model_", base::seq_len(n_records)),
-        long = base::seq(
-          from = 0,
-          to = 3.9,
-          by = 0.1
-        ),
-        lat = 45,
-        region = base::rep(
-          x = c("A", "B"),
-          times = c(24L, 16L)
-        ),
-        climatezone = base::rep(
-          x = c("cold", "warm", "cold", "warm"),
-          times = c(12L, 12L, 8L, 8L)
-        ),
-        signed_difference = stats::rnorm(
-          n = n_records,
-          mean = -0.05,
-          sd = 0.1
-        ),
-        signed_weight = stats::runif(
-          n = n_records,
-          min = 0.2,
-          max = 0.8
-        ),
-        zero_balance = stats::runif(
-          n = n_records,
-          min = -1,
-          max = 0.6
-        ),
-        zero_weight = stats::runif(
-          n = n_records,
-          min = 0.1,
-          max = 0.5
-        ),
-        human = stats::runif(
-          n = n_records,
-          min = 0,
-          max = 0.3
-        ),
-        climate = stats::runif(
-          n = n_records,
-          min = 0,
-          max = 0.3
-        ),
-        time = stats::runif(
-          n = n_records,
-          min = 0,
-          max = 0.2
-        )
+    tibble::tibble(
+      model_id = stringr::str_c("model_", base::seq_len(n_records)),
+      long = base::seq(
+        from = 0,
+        to = 3.9,
+        by = 0.1
+      ),
+      lat = 45,
+      region = base::rep(
+        x = c("A", "B"),
+        times = c(24L, 16L)
+      ),
+      climatezone = base::rep(
+        x = c("cold", "warm", "cold", "warm"),
+        times = c(12L, 12L, 8L, 8L)
+      ),
+      signed_difference = stats::rnorm(
+        n = n_records,
+        mean = -0.05,
+        sd = 0.1
+      ),
+      signed_weight = stats::runif(
+        n = n_records,
+        min = 0.2,
+        max = 0.8
+      ),
+      zero_balance = stats::runif(
+        n = n_records,
+        min = -1,
+        max = 0.6
+      ),
+      zero_weight = stats::runif(
+        n = n_records,
+        min = 0.1,
+        max = 0.5
+      ),
+      human = stats::runif(
+        n = n_records,
+        min = 0,
+        max = 0.3
+      ),
+      climate = stats::runif(
+        n = n_records,
+        min = 0,
+        max = 0.3
+      ),
+      time = stats::runif(
+        n = n_records,
+        min = 0,
+        max = 0.2
       )
     )
 

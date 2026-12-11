@@ -5,10 +5,10 @@
 #' over ridgelines of the record balances behind each estimate.
 #' @param data_group_metrics
 #' Rows of `table_h1_proxy_group_metrics` for one scale and one cell, with
-#' columns `human_proxy`, `aggregation_level` (`"overall"` or `"region"`),
-#' `continental_group` (`"All"` for the overall rows), `estimate`, `lwr_95`,
-#' `upr_95`, `n_units`, `interval_status`, and `outcome_class`. Each proxy
-#' and group may appear at most once.
+#' columns `human_proxy`, `aggregation_level` (`"overall"` or
+#' `"continental_group"`), `continental_group` (`"All"` for the overall
+#' rows), `estimate`, `lwr_95`, `upr_95`, `n_units`, `interval_status`, and
+#' `outcome_class`. Each proxy and group may appear at most once.
 #' @param data_record_balances
 #' Optional data frame of record balances with columns `human_proxy`,
 #' `continental_group`, and `balance`, one row per record of the cell. When
@@ -18,12 +18,21 @@
 #' order the proxies (first on top).
 #' @param group_labels
 #' Named character vector of displayed group names; its names select and
-#' order the facet rows (first on top). The default draws the five
-#' continental groups; the overall rows are drawn only when `"All"` is
-#' named.
+#' order the facet rows (first on top). The default, `region_labeller`,
+#' draws the five continental groups; the overall rows are drawn only when
+#' `"All"` is named.
 #' @param min_ridge_records
 #' Integer, at least 2. A ridgeline is drawn only for a proxy and group with
 #' at least this many record balances.
+#' @param balance_limits
+#' Numeric vector of length 2, the smallest and largest possible balance.
+#' Every record balance must lie within it; ridgelines are drawn only
+#' within it.
+#' @param label_intervals
+#' Logical. If `TRUE`, each estimate with an interval is printed above its
+#' interval as `estimate (lower, upper)`, for intervals too narrow to see.
+#' The label starts at the end of the interval nearer the panel edge and
+#' runs towards the middle of the panel, so it stays inside the panel.
 #' @param x_label
 #' Character scalar title of the x axis, which names the measure.
 #' @return
@@ -38,21 +47,23 @@
 #' colour legend keeps all three colours and is drawn only when a coloured
 #' point is drawn; it is titled "Outcome class" when every point is an
 #' overall estimate and "95 % interval" (above zero, includes zero, below
-#' zero) otherwise. Rows without
-#' an interval (`interval_status` other than `"estimated"`) are drawn as
-#' hollow points with a text label, `"n = <n_units>, too few"` for groups too
-#' small to resample and `"not estimated"` otherwise; the label sits on the
-#' side of its point that faces the middle of the panel. The point shapes
-#' have no legend.
+#' zero) otherwise. Rows without an interval (`interval_status` other than
+#' `"estimated"`) are drawn as hollow points with a text label,
+#' `"n = <n_units>, too few"` for groups too small to resample and
+#' `"not estimated"` otherwise. The point shapes have no legend.
 #' @details
 #' Rows of proxies or groups not named in the labels are dropped, and rows
 #' with a non-finite estimate are not drawn. The overall ridgeline of a proxy
 #' pools its record balances from every group. Ridgelines share one
 #' bandwidth, the mean of the `stats::bw.nrd0()` bandwidths of the drawn
 #' proxy and group combinations, and one height scale across facet rows, so
-#' their heights are comparable between groups. Facet rows and the room
-#' above the top proxy do not depend on the data, so a spatial and a temporal
-#' panel with the same labels line up when combined side by side.
+#' their heights are comparable between groups. Their densities are
+#' estimated with reflection at `balance_limits`, so records at a limit keep
+#' their mass inside the possible range. A label of a point without an
+#' interval sits on the side of the point away from zero, unless less than a
+#' quarter of the panel width is left on that side. Facet rows and the room
+#' above the top proxy do not depend on the data, so a spatial and a
+#' temporal panel with the same labels line up when combined side by side.
 #' @examples
 #' \dontrun{
 #' plot_human_proxy_group_forest(
@@ -68,14 +79,10 @@ plot_human_proxy_group_forest <- function(
     kk10 = "KK10",
     hyde_3_5_land_use = "HYDE 3.5 land use"
   ),
-  group_labels = c(
-    `North America` = "North America",
-    `Latin America` = "Central & South America",
-    Europe = "Europe",
-    Asia = "Asia",
-    Oceania = "Oceania"
-  ),
+  group_labels = region_labeller,
   min_ridge_records = 10L,
+  balance_limits = c(-1, 1),
+  label_intervals = FALSE,
   x_label = "Human-minus-climate balance, zero-truncated, with 95 % interval"
 ) {
   vec_required <-
@@ -87,7 +94,9 @@ plot_human_proxy_group_forest <- function(
   assertthat::assert_that(
     is.data.frame(data_group_metrics),
     all(vec_required %in% names(data_group_metrics)),
-    any(data_group_metrics[["human_proxy"]] %in% names(proxy_labels)),
+    any(
+      dplyr::pull(data_group_metrics, "human_proxy") %in% names(proxy_labels)
+    ),
     is.character(proxy_labels),
     !is.null(names(proxy_labels)),
     is.character(group_labels),
@@ -95,9 +104,15 @@ plot_human_proxy_group_forest <- function(
     is.numeric(min_ridge_records),
     length(min_ridge_records) == 1L,
     isTRUE(min_ridge_records >= 2),
+    is.numeric(balance_limits),
+    length(balance_limits) == 2L,
+    all(is.finite(balance_limits)),
+    isTRUE(balance_limits[1] < balance_limits[2]),
+    assertthat::is.flag(label_intervals),
+    !is.na(label_intervals),
     is.character(x_label),
     length(x_label) == 1L,
-    msg = "Group forest plot inputs do not satisfy the contract."
+    msg = "Group forest plot inputs are not valid."
   )
 
   if (
@@ -113,6 +128,16 @@ plot_human_proxy_group_forest <- function(
         "Record balances need columns human_proxy, continental_group and ",
         "balance."
       )
+    )
+
+    vec_finite_balances <-
+      dplyr::pull(data_record_balances, "balance") |>
+      purrr::keep(is.finite)
+
+    assertthat::assert_that(
+      all(vec_finite_balances >= balance_limits[1]),
+      all(vec_finite_balances <= balance_limits[2]),
+      msg = "Record balances must lie within 'balance_limits'."
     )
   }
 
@@ -143,7 +168,7 @@ plot_human_proxy_group_forest <- function(
 
   vec_proxy_levels <-
     proxy_labels[
-      names(proxy_labels) %in% data_selected[["human_proxy"]]
+      names(proxy_labels) %in% dplyr::pull(data_selected, "human_proxy")
     ] |>
     unname()
 
@@ -221,6 +246,15 @@ plot_human_proxy_group_forest <- function(
       "95 % interval"
     }
 
+  text_colour_guide <-
+    if (
+      isTRUE(is_classified)
+    ) {
+      "legend"
+    } else {
+      "none"
+    }
+
   data_intervals <-
     data_points |>
     dplyr::filter(
@@ -229,95 +263,189 @@ plot_human_proxy_group_forest <- function(
       is.finite(.data[["upr_95"]])
     )
 
+  # The overall ridge of a proxy pools its records from every group.
   data_ridges <-
-    tibble::tibble(
-      human_proxy = character(),
-      continental_group = character(),
-      balance = numeric()
-    )
-
-  if (
-    !is.null(data_record_balances)
-  ) {
-    # The overall ridge of a proxy pools its records from every group.
-    data_ridges <-
+    if (
+      is.null(data_record_balances)
+    ) {
+      tibble::tibble(
+        human_proxy = character(),
+        continental_group = character(),
+        balance = numeric()
+      )
+    } else {
       dplyr::bind_rows(
         data_record_balances |>
           dplyr::mutate(continental_group = "All"),
         data_record_balances
       ) |>
-      dplyr::filter(
-        .data[["human_proxy"]] %in% names(proxy_labels),
-        .data[["continental_group"]] %in% names(group_labels),
-        is.finite(.data[["balance"]])
-      ) |>
-      dplyr::add_count(
-        .data[["human_proxy"]],
-        .data[["continental_group"]],
-        name = "n_records"
-      ) |>
-      dplyr::filter(.data[["n_records"]] >= min_ridge_records) |>
-      dplyr::mutate(
-        proxy_label = factor(
-          unname(proxy_labels[.data[["human_proxy"]]]),
-          levels = rev(vec_proxy_levels)
-        ),
-        group_label = factor(
-          unname(group_labels[.data[["continental_group"]]]),
-          levels = unname(group_labels)
-        )
-      ) |>
-      dplyr::filter(!is.na(.data[["proxy_label"]]))
-  }
+        dplyr::filter(
+          .data[["human_proxy"]] %in% names(proxy_labels),
+          .data[["continental_group"]] %in% names(group_labels),
+          is.finite(.data[["balance"]])
+        ) |>
+        dplyr::add_count(
+          .data[["human_proxy"]],
+          .data[["continental_group"]],
+          name = "n_records"
+        ) |>
+        dplyr::filter(.data[["n_records"]] >= min_ridge_records) |>
+        dplyr::mutate(
+          proxy_label = factor(
+            unname(proxy_labels[.data[["human_proxy"]]]),
+            levels = rev(vec_proxy_levels)
+          ),
+          group_label = factor(
+            unname(group_labels[.data[["continental_group"]]]),
+            levels = unname(group_labels)
+          )
+        ) |>
+        dplyr::filter(!is.na(.data[["proxy_label"]]))
+    }
 
   is_ridged <-
     nrow(data_ridges) > 0L
 
-  vec_density_range <- NULL
-
-  if (
-    isTRUE(is_ridged)
-  ) {
-    # One bandwidth for all ridges keeps their smoothness comparable.
-    value_bandwidth <-
+  # One bandwidth for all ridges keeps their smoothness comparable.
+  value_bandwidth <-
+    if (
+      isTRUE(is_ridged)
+    ) {
       data_ridges |>
-      dplyr::summarise(
-        bandwidth = stats::bw.nrd0(.data[["balance"]]),
-        .by = dplyr::all_of(c("human_proxy", "continental_group"))
-      ) |>
-      dplyr::pull("bandwidth") |>
-      mean()
+        dplyr::summarise(
+          bandwidth = stats::bw.nrd0(.data[["balance"]]),
+          .by = dplyr::all_of(c("human_proxy", "continental_group"))
+        ) |>
+        dplyr::pull("bandwidth") |>
+        mean()
+    } else {
+      NA_real_
+    }
 
-    # A fixed density range and one height scale for all facet rows keep
-    #    ridges comparable across groups and spare ggridges from computing
-    #    either for facet rows without ridges, which would warn.
-    vec_density_range <-
-      range(data_ridges[["balance"]]) +
-      c(-3, 3) * value_bandwidth
-  }
+  # Reflecting every record at both limits keeps the density of records at
+  #    a limit inside the possible range; the copies triple every ridge alike,
+  #    so the heights stay comparable.
+  data_ridges_reflected <-
+    dplyr::bind_rows(
+      data_ridges,
+      data_ridges |>
+        dplyr::mutate(balance = 2 * balance_limits[1] - .data[["balance"]]),
+      data_ridges |>
+        dplyr::mutate(balance = 2 * balance_limits[2] - .data[["balance"]])
+    )
 
-  # A label goes on the side of its point facing the middle of the panel,
-  #    so it is not cut at the panel edge.
-  value_x_middle <-
+  # Ridges span the whole possible range, which also fixes the panel width.
+  vec_density_range <-
+    if (
+      isTRUE(is_ridged)
+    ) {
+      balance_limits
+    } else {
+      numeric()
+    }
+
+  # The zero line is always drawn, so the panel always spans zero.
+  vec_panel_range <-
     c(
-      data_points[["estimate"]],
-      data_intervals[["lwr_95"]],
-      data_intervals[["upr_95"]],
+      0,
+      dplyr::pull(data_points, "estimate"),
+      dplyr::pull(data_intervals, "lwr_95"),
+      dplyr::pull(data_intervals, "upr_95"),
       vec_density_range
     ) |>
-    range() |>
-    mean()
+    range()
 
+  value_panel_width <-
+    max(diff(vec_panel_range), .Machine[["double.eps"]])
+
+  # A label goes on the side of its point away from zero, so it does not
+  #    cross the zero line, unless that side leaves too little room.
   data_point_labels <-
     data_points |>
     dplyr::filter(!is.na(.data[["point_label"]])) |>
     dplyr::mutate(
-      label_hjust = dplyr::if_else(
-        .data[["estimate"]] > value_x_middle,
-        1.2,
-        -0.2
-      )
+      space_right = (vec_panel_range[2] - .data[["estimate"]]) /
+        value_panel_width,
+      space_left = (.data[["estimate"]] - vec_panel_range[1]) /
+        value_panel_width,
+      is_right = dplyr::case_when(
+        .data[["estimate"]] > 0 & .data[["space_right"]] < 0.25 ~ FALSE,
+        .data[["estimate"]] <= 0 & .data[["space_left"]] < 0.25 ~ TRUE,
+        .default = .data[["estimate"]] > 0
+      ),
+      label_hjust = dplyr::if_else(.data[["is_right"]], -0.2, 1.2)
     )
+
+  # An interval label starts at the end of its interval nearer the panel
+  #    edge and runs towards the middle, so it stays inside the panel.
+  data_interval_labels <-
+    data_intervals |>
+    dplyr::mutate(
+      interval_label = stringr::str_c(
+        formatC(.data[["estimate"]], format = "f", digits = 2),
+        " (",
+        formatC(.data[["lwr_95"]], format = "f", digits = 2),
+        ", ",
+        formatC(.data[["upr_95"]], format = "f", digits = 2),
+        ")"
+      ),
+      is_left = .data[["estimate"]] < mean(vec_panel_range),
+      label_x = dplyr::if_else(
+        .data[["is_left"]],
+        .data[["lwr_95"]],
+        .data[["upr_95"]]
+      ),
+      label_hjust = dplyr::if_else(.data[["is_left"]], 0, 1)
+    )
+
+  layer_ridges <-
+    if (
+      isTRUE(is_ridged)
+    ) {
+      ggridges::geom_density_ridges(
+        data = data_ridges_reflected,
+        mapping = ggplot2::aes(
+          x = .data[["balance"]],
+          y = .data[["proxy_label"]],
+          group = .data[["proxy_label"]]
+        ),
+        inherit.aes = FALSE,
+        bandwidth = value_bandwidth,
+        from = balance_limits[1],
+        to = balance_limits[2],
+        scale = 0.85,
+        # One height scale for all facet rows keeps ridges comparable across
+        #    groups and spares ggridges from scaling facet rows without
+        #    ridges, which would warn.
+        panel_scaling = FALSE,
+        rel_min_height = 0.005,
+        fill = colorspace::lighten(common_gray, amount = 0.85),
+        colour = colorspace::lighten(common_gray, amount = 0.5),
+        linewidth = line_size
+      )
+    } else {
+      NULL
+    }
+
+  layer_interval_labels <-
+    if (
+      isTRUE(label_intervals)
+    ) {
+      ggplot2::geom_text(
+        data = data_interval_labels,
+        mapping = ggplot2::aes(
+          x = .data[["label_x"]],
+          label = .data[["interval_label"]],
+          hjust = .data[["label_hjust"]]
+        ),
+        nudge_y = 0.32,
+        size = text_size * 0.22,
+        colour = common_gray,
+        show.legend = FALSE
+      )
+    } else {
+      NULL
+    }
 
   res <-
     data_plot |>
@@ -342,7 +470,7 @@ plot_human_proxy_group_forest <- function(
       breaks = vec_colour_breaks,
       labels = vec_colour_labels,
       drop = FALSE,
-      guide = if (isTRUE(is_classified)) "legend" else "none"
+      guide = text_colour_guide
     ) +
     # Points without an interval are labelled in the panel instead.
     ggplot2::scale_shape_manual(
@@ -373,35 +501,8 @@ plot_human_proxy_group_forest <- function(
         linewidth = line_size
       ),
       panel.spacing = grid::unit(2, "mm")
-    )
-
-  if (
-    isTRUE(is_ridged)
-  ) {
-    res <-
-      res +
-      ggridges::geom_density_ridges(
-        data = data_ridges,
-        mapping = ggplot2::aes(
-          x = .data[["balance"]],
-          y = .data[["proxy_label"]],
-          group = .data[["proxy_label"]]
-        ),
-        inherit.aes = FALSE,
-        bandwidth = value_bandwidth,
-        from = vec_density_range[1],
-        to = vec_density_range[2],
-        scale = 0.85,
-        panel_scaling = FALSE,
-        rel_min_height = 0.005,
-        fill = colorspace::lighten(common_gray, amount = 0.85),
-        colour = colorspace::lighten(common_gray, amount = 0.5),
-        linewidth = line_size
-      )
-  }
-
-  res <-
-    res +
+    ) +
+    layer_ridges +
     ggplot2::geom_vline(
       xintercept = 0,
       colour = common_gray,
@@ -439,7 +540,8 @@ plot_human_proxy_group_forest <- function(
       size = text_size * 0.22,
       colour = common_gray,
       show.legend = FALSE
-    )
+    ) +
+    layer_interval_labels
 
   return(res)
 }

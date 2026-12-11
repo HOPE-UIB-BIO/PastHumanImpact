@@ -25,7 +25,10 @@
 #' truncated decision metric of the same records.
 #' @examples
 #' \dontrun{
-#' fit_human_proxy_spatial_group_metric(records, permutations = 999L)
+#' fit_human_proxy_spatial_group_metric(
+#'   data_records = records,
+#'   permutations = 999L
+#' )
 #' }
 fit_human_proxy_spatial_group_metric <- function(
   data_records,

@@ -96,7 +96,7 @@ testthat::test_that(
         result_spatial_importance = res_fit,
         profile = "signed",
         n_bootstrap = 99L,
-        seed = 42L
+        seed = 900723L
       )
 
     res_overall <-
@@ -105,7 +105,7 @@ testthat::test_that(
         result_spatial_importance = res_fit,
         profile = "signed",
         n_bootstrap = 99L,
-        seed = 42L
+        seed = 900723L
       )
 
     data_overall <-
@@ -180,12 +180,12 @@ testthat::test_that(
         seed = 900723L
       )
 
-    set.seed(1)
+    set.seed(900723)
 
     value_before <-
       stats::runif(1)
 
-    set.seed(1)
+    set.seed(900723)
 
     res_first <-
       compute_spatial_importance_bootstrap_by_group(
@@ -193,7 +193,7 @@ testthat::test_that(
         result_spatial_importance = res_fit,
         profile = "zero_truncated",
         n_bootstrap = 49L,
-        seed = 7L
+        seed = 900723L
       )
 
     value_after <-
@@ -205,7 +205,7 @@ testthat::test_that(
         result_spatial_importance = res_fit,
         profile = "zero_truncated",
         n_bootstrap = 49L,
-        seed = 7L
+        seed = 900723L
       )
 
     testthat::expect_equal(base::nrow(res_first), 3L)
@@ -291,7 +291,8 @@ testthat::test_that(
         data_records = data_records,
         result_spatial_importance = list(),
         profile = "pure"
-      )
+      ),
+      regexp = "'profile' must be"
     )
 
     testthat::expect_error(

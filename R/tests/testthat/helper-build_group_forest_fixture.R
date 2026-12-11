@@ -1,3 +1,14 @@
+#' @title Build group metrics and record balances for the forest plot
+#' @description
+#' Rows of a per-continental-group metric table for three proxies (SPD,
+#' KK10, HYDE 3.5 population) overall and in two groups, and record
+#' balances of SPD and KK10 for those groups. Europe holds 30 records with
+#' an interval; Oceania holds 3 records and is too small for one. The
+#' overall classes are climate (SPD), no clear dominance (KK10), and human
+#' (HYDE 3.5 population).
+#' @return
+#' A list with `data_group_metrics`, `data_record_balances`, and
+#' `group_labels` (overall, Europe, Oceania).
 build_group_forest_fixture <- function() {
   data_group_metrics <-
     tibble::tibble(
@@ -6,7 +17,7 @@ build_group_forest_fixture <- function() {
         each = 3L
       ),
       aggregation_level = base::rep(
-        c("overall", "region", "region"),
+        c("overall", "continental_group", "continental_group"),
         times = 3L
       ),
       continental_group = base::rep(
@@ -28,19 +39,18 @@ build_group_forest_fixture <- function() {
       )
     )
 
+  set.seed(900723)
+
   data_record_balances <-
-    withr::with_seed(
-      seed = 900723,
-      code = tidyr::expand_grid(
-        human_proxy = c("spd", "kk10"),
-        continental_group = c(
-          base::rep("Europe", 30L),
-          base::rep("Oceania", 3L)
-        )
-      ) |>
-        dplyr::mutate(
-          balance = stats::rnorm(n = 66L, mean = -0.2, sd = 0.1)
-        )
+    tidyr::expand_grid(
+      human_proxy = c("spd", "kk10"),
+      continental_group = c(
+        base::rep("Europe", 30L),
+        base::rep("Oceania", 3L)
+      )
+    ) |>
+    dplyr::mutate(
+      balance = stats::rnorm(n = 66L, mean = -0.2, sd = 0.1)
     )
 
   res <-

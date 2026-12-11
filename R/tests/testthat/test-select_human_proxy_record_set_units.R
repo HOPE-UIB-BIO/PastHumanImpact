@@ -212,7 +212,20 @@ testthat::test_that(
         analysis = "spatial_h1",
         gridded_support = "spd_buffer",
         age_window = "common_cohort"
-      )
+      ),
+      regexp = "'record_set' must be"
+    )
+
+    testthat::expect_error(
+      select_human_proxy_record_set_units(
+        data_units = data_records,
+        data_comparison_units = data_comparison_units,
+        record_set = "shared_records",
+        analysis = "regional_h1",
+        gridded_support = "spd_buffer",
+        age_window = "common_cohort"
+      ),
+      regexp = "'analysis' must be"
     )
   }
 )

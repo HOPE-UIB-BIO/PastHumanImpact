@@ -20,8 +20,25 @@ testthat::test_that(
         "analysis", "record_set", "gridded_support", "age_window",
         "profile_id", "human_proxy", "proxy_support", "profile",
         "aggregation_level", "continental_group", "estimate", "lwr_95",
-        "upr_95", "n_units", "n_human_greater", "n_strata", "n_bootstrap",
-        "n_failed_replicates", "interval_status", "outcome_class"
+        "upr_95", "n_units", "min_units", "n_human_greater", "n_strata",
+        "n_bootstrap", "n_failed_replicates", "interval_status",
+        "outcome_class"
+      )
+    )
+
+    testthat::expect_equal(
+      dplyr::pull(res, "aggregation_level"),
+      base::rep(
+        x = c("overall", "continental_group", "continental_group"),
+        times = 2L
+      )
+    )
+
+    testthat::expect_equal(
+      dplyr::pull(res, "min_units"),
+      base::rep(
+        x = c(10L, 6L),
+        each = 3L
       )
     )
 
