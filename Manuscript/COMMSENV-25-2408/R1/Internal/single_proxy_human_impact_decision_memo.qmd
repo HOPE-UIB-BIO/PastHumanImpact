@@ -298,8 +298,8 @@ vec_h2_window_text <-
   dplyr::select("human_proxy", "window_text") |>
   tibble::deframe()
 
-# The text says the H2 native windows lie within the H1 ones and that the
-#   SPD and HYDE 3.5 land-use windows of H2 are shorter.
+# The text says that the SPD and HYDE 3.5 land-use windows of H2 are
+#   shorter than in H1 and that the KK10 window is the same.
 data_window_comparison <-
   data_windows |>
   dplyr::filter(.data[["age_window"]] == "native") |>
@@ -331,6 +331,14 @@ assertthat::assert_that(
       ) |>
         dplyr::pull("age_max_bp_h1")
   ),
+  dplyr::filter(data_window_comparison, .data[["human_proxy"]] == "kk10") |>
+    dplyr::summarise(
+      is_same = all(
+        .data[["age_min_bp_h1"]] == .data[["age_min_bp_h2"]] &
+          .data[["age_max_bp_h1"]] == .data[["age_max_bp_h2"]]
+      )
+    ) |>
+    dplyr::pull("is_same"),
   msg = "The H2 native windows no longer match the memo text."
 )
 
@@ -656,7 +664,7 @@ The short version is on this page; the rest of the memo gives the evidence.
 - **Among records (spatial H1), the answer depends on how human impact is represented.**
   With demography (SPD), climate leads.
   With land use, the human class appears in the common cohort for both KK10 and HYDE 3.5, but the estimates sit close to zero and the class depends on the response profile.
-  For HYDE 3.5 it also depends on Europe and on how climate is represented, whereas KK10 keeps it in every informative robustness check and design sensitivity.
+  For HYDE 3.5 it also depends on leaving out Europe or one region and on how climate is represented, whereas KK10 keeps it in every informative robustness check and design sensitivity.
   Over the native windows, KK10 is human but sensitive to several choices, and HYDE 3.5 is climate.
 - **For PAP interrelationships (H2), climate leads with demography; land use shows no clear dominance** in the common cohort.
   Over its native window HYDE 3.5 is classed as climate, with an interval that only just excludes zero.
@@ -703,7 +711,7 @@ All ages are calibrated ages in cal ka BP (BP = AD 1950): the pollen chronologie
 The main results use the common cohort: the records (spatial H1) or continental-group-by-age units (temporal H1) that are estimable for all three proxies over `r vec_common_window_text`.
 This is the only comparison in which the proxy alone changes.
 The extension uses each proxy's full data over its native window: `r vec_window_text[["spd__native"]]` for SPD, `r vec_window_text[["kk10__native"]]` for KK10, and `r vec_window_text[["hyde_3_5_land_use__native"]]` for HYDE 3.5 land use.
-H2 covers only the ages of its response window, so its native windows are shorter: `r vec_h2_window_text[["spd"]]` for SPD, `r vec_h2_window_text[["kk10"]]` for KK10, and `r vec_h2_window_text[["hyde_3_5_land_use"]]` for HYDE 3.5 land use.
+H2 covers only the ages of its response window, so the native windows of SPD and HYDE 3.5 land use are shorter there (`r vec_h2_window_text[["spd"]]` and `r vec_h2_window_text[["hyde_3_5_land_use"]]`), whereas that of KK10 stays at `r vec_h2_window_text[["kk10"]]`.
 HYDE 3.5 over its native window counts as a main result, because HYDE models land use over the whole period and its zero values before farming are estimates of absence, not missing data.
 
 **Who enters each comparison.**
@@ -902,7 +910,7 @@ Reading @fig-overview with the headline rule:
 - **Spatial H1** does not.
   Demography gives climate in both windows (common cohort `r vec_cell_interval[["spatial_h1__spd__common_cohort"]]`).
   Land use gives human in the common cohort for KK10 (`r vec_cell_interval[["spatial_h1__kk10__common_cohort"]]`) and HYDE 3.5 (`r vec_cell_interval[["spatial_h1__hyde_3_5_land_use__common_cohort"]]`), but both are flagged.
-  Over the native windows KK10 and HYDE 3.5 disagree, so land use depends on the early land-use scenario there.
+  Over the native windows KK10 and HYDE 3.5 disagree, but the two cells differ in more than the land-use scenario: KK10 covers `r vec_window_text[["kk10__native"]]` with `r vec_cell_n[["spatial_h1__kk10__native"]]` records and HYDE 3.5 covers `r vec_window_text[["hyde_3_5_land_use__native"]]` with `r vec_cell_n[["spatial_h1__hyde_3_5_land_use__native"]]` records, so the disagreement may come from the early land-use scenario, the window or the records.
 - **H2** does not either (@fig-h2-balance).
   Demography gives climate (common cohort `r vec_cell_interval[["h2__spd__common_cohort"]]`); land use gives no clear dominance in the common cohort.
   HYDE 3.5 over its native window is classed as climate (`r vec_cell_interval[["h2__hyde_3_5_land_use__native"]]`), but its interval only just excludes zero, the class changes between profiles, and it becomes no clear dominance on the converged groups.
@@ -1292,7 +1300,7 @@ H2 per proxy: pooled zero-truncated balance with 95 % interval on all and on con
 
 H2 was refitted once per proxy, with the human predictor smoothed by the same temporal models as climate.
 The intervals come from `r label_count(n_h2_bootstrap)` bootstrap replicates that resample groups within continental groups.
-For the common cohort, only groups estimable for all three proxies enter; for the native windows, which in H2 end at `r label_ka(max(dplyr::pull(data_h2_windows, "age_max_bp")))` cal ka BP, all estimable groups.
+For the common cohort, only groups estimable for all three proxies enter; for the native windows, which in H2 reach back no further than `r label_ka(max(dplyr::pull(data_h2_windows, "age_max_bp")))` cal ka BP, all estimable groups.
 Some temporal models of the human predictors needed tolerance for a few sampler warnings; the converged rows in @fig-h2-balance (and the converged columns of @tbl-h2) repeat the estimate without the groups that rely on those models.
 
 Demography gives climate in both windows and on converged groups.
@@ -1403,7 +1411,7 @@ Climate principal components remain the only climate sensitivity (see the design
 
 **Variation shared by the human proxy and time.**
 Within a record, KK10 and HYDE rise smoothly through time, so part of their share may be variation they share with the time trend.
-Refitting with age-detrended proxies moves the spatial balance of SPD from `r label_balance(vec_detrending[["spd__filtered_climate"]])` to `r label_balance(vec_detrending[["spd_age_detrended__filtered_climate"]])` and that of KK10 from `r label_balance(vec_detrending[["kk10__filtered_climate"]])` to `r label_balance(vec_detrending[["kk10_age_detrended__filtered_climate"]])`.
+Refitting with age-detrended proxies moves the spatial balance of SPD from `r label_balance(vec_detrending[["spd__filtered_climate"]])` to `r label_balance(vec_detrending[["spd_age_detrended__filtered_climate"]])` and that of KK10 from `r label_balance(vec_detrending[["kk10__filtered_climate"]])` to `r label_balance(vec_detrending[["kk10_age_detrended__filtered_climate"]])` (on the record set of the design tests).
 Detrending leaves the fitted model unchanged; it only moves the variation that the proxy shares with time from the human to the time component.
 It therefore shows how much of the human share overlaps with the time trend, not that this part is non-human, and the main analysis keeps the original proxies.
 
@@ -1597,8 +1605,11 @@ list_robust_variants <-
   tibble::deframe()
 
 vec_cell_spd_cc <- "spatial_h1__spd__common_cohort"
+
 vec_cell_kk10_cc <- "spatial_h1__kk10__common_cohort"
+
 vec_cell_hyde_cc <- "spatial_h1__hyde_3_5_land_use__common_cohort"
+
 vec_cell_kk10_native <- "spatial_h1__kk10__native"
 
 vec_leave_out_checks <-
@@ -1644,6 +1655,18 @@ assertthat::assert_that(
       "leave_climatezone_out_fixed_dbmem"
   ),
   all(list_robust_checks[[vec_cell_hyde_cc]] %in% vec_leave_out_checks),
+  any(
+    stringr::str_starts(
+      list_robust_checks[[vec_cell_hyde_cc]],
+      "leave_climatezone_out"
+    )
+  ),
+  any(
+    stringr::str_starts(
+      list_robust_checks[[vec_cell_hyde_cc]],
+      "leave_region_out"
+    )
+  ),
   setequal(
     list_robust_checks[[vec_cell_kk10_native]],
     c(vec_leave_out_checks, "neighbourhood_size", "thinning")
@@ -1862,7 +1885,7 @@ Of the computed variants, `r label_count(length(vec_design_unreported))` are not
 
 Together, these checks support one reading: the climate classes of temporal H1 and of SPD are robust, whereas the human class of land use among records is weak.
 For both land-use proxies it depends on the response profile.
-For HYDE 3.5 in the common cohort it also depends on Europe and on how climate is represented, and for KK10 over its native window on Europe, the size of the proxy neighbourhood, and thinning.
+For HYDE 3.5 in the common cohort it also depends on leaving out Europe or one region and on how climate is represented, and for KK10 over its native window on leaving out Europe or one region, the size of the proxy neighbourhood, and thinning.
 KK10 in the common cohort keeps its class in every informative robustness check and design sensitivity.
 I propose to keep the class given by the main specification in the outcome tables and to describe it in the text in exactly these terms, with the flags shown in @fig-overview.
 
