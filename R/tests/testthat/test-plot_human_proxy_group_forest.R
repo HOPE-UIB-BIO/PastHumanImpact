@@ -808,6 +808,48 @@ testthat::test_that(
 )
 
 testthat::test_that(
+  "plot_human_proxy_group_forest() keeps the sign of bounds near zero",
+  {
+    list_fixture <-
+      build_group_forest_fixture()
+
+    data_group_metrics <-
+      list_fixture[["data_group_metrics"]] |>
+      dplyr::mutate(
+        upr_95 = dplyr::if_else(
+          .data[["human_proxy"]] == "spd" &
+            .data[["continental_group"]] == "All",
+          -0.000277,
+          .data[["upr_95"]]
+        )
+      )
+
+    res <-
+      plot_human_proxy_group_forest(
+        data_group_metrics = data_group_metrics,
+        group_labels = c(All = "Overall"),
+        label_intervals = TRUE
+      )
+
+    vec_label_layers <-
+      purrr::map_lgl(
+        res[["layers"]],
+        ~ base::inherits(.x[["geom"]], "GeomLabel")
+      ) |>
+      base::which()
+
+    data_interval_labels <-
+      ggplot2::layer_data(res, i = vec_label_layers)
+
+    # A bound that would round to zero gets one more decimal place.
+    testthat::expect_true(
+      "-0.30 (-0.35, -0.0003)" %in%
+        dplyr::pull(data_interval_labels, "label")
+    )
+  }
+)
+
+testthat::test_that(
   "plot_human_proxy_group_forest() prints intervals on a white background",
   {
     list_fixture <-

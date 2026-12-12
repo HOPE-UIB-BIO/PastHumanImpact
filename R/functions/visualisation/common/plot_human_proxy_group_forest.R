@@ -35,6 +35,8 @@
 #' @param label_intervals
 #' Logical. If `TRUE`, each estimate with an interval is printed above its
 #' interval as `estimate (lower, upper)`, for intervals too narrow to see.
+#' Values have two decimal places; a bound that would round to zero has
+#' four, so that its sign stays visible.
 #' The label starts at the end of the interval nearer the panel edge and
 #' runs towards the middle of the panel, so it stays inside the panel. It
 #' has a white background, which hides the zero line and the ridgelines
@@ -394,15 +396,27 @@ plot_human_proxy_group_forest <- function(
 
   # An interval label starts at the end of its interval nearer the panel
   #    edge and runs towards the middle, so it stays inside the panel.
+  #    A bound that would round to zero gets four decimal places, so that
+  #    a borderline interval does not look as if it touched zero.
   data_interval_labels <-
     data_intervals |>
     dplyr::mutate(
+      lwr_text = dplyr::if_else(
+        abs(.data[["lwr_95"]]) < 0.005,
+        formatC(.data[["lwr_95"]], format = "f", digits = 4),
+        formatC(.data[["lwr_95"]], format = "f", digits = 2)
+      ),
+      upr_text = dplyr::if_else(
+        abs(.data[["upr_95"]]) < 0.005,
+        formatC(.data[["upr_95"]], format = "f", digits = 4),
+        formatC(.data[["upr_95"]], format = "f", digits = 2)
+      ),
       interval_label = stringr::str_c(
         formatC(.data[["estimate"]], format = "f", digits = 2),
         " (",
-        formatC(.data[["lwr_95"]], format = "f", digits = 2),
+        .data[["lwr_text"]],
         ", ",
-        formatC(.data[["upr_95"]], format = "f", digits = 2),
+        .data[["upr_text"]],
         ")"
       ),
       is_left = .data[["estimate"]] < mean(vec_panel_range),

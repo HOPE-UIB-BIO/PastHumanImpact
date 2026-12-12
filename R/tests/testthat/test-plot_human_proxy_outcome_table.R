@@ -204,6 +204,48 @@ testthat::test_that(
 )
 
 testthat::test_that(
+  "plot_human_proxy_outcome_table() takes the window from its caller",
+  {
+    data_summary <-
+      tibble::tibble(
+        analysis = "spatial_h1",
+        human_proxy = "spd",
+        gridded_support = "spd_buffer",
+        age_window = c("common_cohort", "native"),
+        record_set = c("shared_records", "all_records"),
+        estimate = -0.3,
+        lwr_95 = -0.35,
+        upr_95 = -0.25,
+        outcome_class = "climate",
+        class_changes_between_profiles = FALSE
+      )
+
+    res_default <-
+      plot_human_proxy_outcome_table(data_summary = data_summary)
+
+    res_window <-
+      plot_human_proxy_outcome_table(
+        data_summary = data_summary,
+        window_labels = c(
+          common_cohort = "Common cohort, 1.0-9.0 ka",
+          native = "Native window of each proxy"
+        )
+      )
+
+    # The default names no ages, so that no typed window can go stale.
+    testthat::expect_identical(
+      base::levels(dplyr::pull(res_default[["data"]], "window_label")),
+      c("Common cohort", "Native window of each proxy")
+    )
+
+    testthat::expect_identical(
+      base::levels(dplyr::pull(res_window[["data"]], "window_label")),
+      c("Common cohort, 1.0-9.0 ka", "Native window of each proxy")
+    )
+  }
+)
+
+testthat::test_that(
   "plot_human_proxy_outcome_table() validates its inputs",
   {
     testthat::expect_error(

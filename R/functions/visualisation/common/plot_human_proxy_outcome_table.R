@@ -19,7 +19,9 @@
 #' @param analysis_labels
 #' Named character vector of displayed scale names (panel rows).
 #' @param window_labels
-#' Named character vector of displayed window names (panel columns).
+#' Named character vector of displayed window names (panel columns). The
+#' default names no ages; callers add the common-cohort window from the
+#' proxy configuration.
 #' @return
 #' A ggplot object. Points and interval lines are coloured by outcome class
 #' (human: `palette_predictors[["human"]]`, climate:
@@ -50,7 +52,7 @@ plot_human_proxy_outcome_table <- function(
     temporal_h1 = "Temporal H1 (through time)"
   ),
   window_labels = c(
-    common_cohort = "Common cohort, 2.0\u20138.0 ka",
+    common_cohort = "Common cohort",
     native = "Native window of each proxy"
   )
 ) {
