@@ -114,6 +114,11 @@ Outputs/Figures/
 ├── Dataset_summaries/
 ├── Dataset_trends/
 ├── H1/
+│   ├── Proxies/
+│   │   ├── Outcomes/
+│   │   ├── Overlap/
+│   │   ├── Spatial/
+│   │   └── Temporal/
 │   ├── Spatial/
 │   │   ├── Events/
 │   │   ├── Predictor_collinearity/
@@ -127,7 +132,8 @@ Outputs/Figures/
 │       ├── PAP_trends/
 │       └── Predictor_trends/
 ├── H2/
-│   └── Interrelationships/
+│   ├── Interrelationships/
+│   └── Proxies/
 ├── Diagnostics/
     ├── HVarPart/
     └── Temporal_models/
