@@ -78,6 +78,17 @@ testthat::test_that(
       ),
       "recognised region classes"
     )
+
+    # The proxy shape is passed to the pooled points.
+    testthat::expect_error(
+      plot_h1_spatial_controlled_balance(
+        data_records = records,
+        data_estimates = estimates,
+        data_geo_koppen = koppen,
+        point_shape = "square"
+      ),
+      "must be a single proxy point shape"
+    )
   }
 )
 

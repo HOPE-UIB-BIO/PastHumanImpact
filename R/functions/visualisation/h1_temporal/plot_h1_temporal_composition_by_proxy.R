@@ -1,9 +1,9 @@
 #' @title Plot temporal H1 compositions side by side for several proxies
 #' @description
 #' Draw the zero-truncated human, climate, and space composition of every
-#' continental-group-by-age unit, with one panel column per human proxy and
-#' one panel row per continental group, so the single-proxy temporal H1 runs
-#' can be compared at the same group and age.
+#' continental-group-by-age unit, with one panel row per continental group
+#' and, within it, one band of stacked bars per human proxy, so the
+#' single-proxy temporal H1 runs can be compared at the same group and age.
 #' @param data_stack
 #' Long data frame with columns `human_proxy`, `region` (continental group,
 #' data values as in `region_labeller`), `age` (years BP), `predictor`
@@ -13,12 +13,13 @@
 #' continental group, and age must sum to one.
 #' @param proxy_labels
 #' Named character vector of displayed proxy names; its names are the
-#' `human_proxy` values to show and its order is the left-to-right column
-#' order. Rows of other proxies are left out, and every named proxy must be
+#' `human_proxy` values to show and its order is the top-to-bottom band
+#' order within each continental group. Rows of other proxies are left
+#' out, and every named proxy must be
 #' present in `data_stack`.
 #' @param supplementary_proxies
 #' Character vector of proxies (names of `proxy_labels`) to flag as
-#' supplementary; their column label gets a second line
+#' supplementary; their band label gets a second line
 #' `"(supplementary)"`.
 #' @param event_proxies
 #' Character vector of proxies whose human contribution is drawn in
@@ -34,18 +35,20 @@
 #' Colour of the human segment of event proxies.
 #' @return
 #' A ggplot object. Its data hold one row per proxy, continental group, age,
-#' and predictor, with the factors `proxy_label` (column), `region` (row),
+#' and predictor, with the factors `proxy_label` (band), `region` (row),
 #' `predictor` (`space`, `climate`, `human`), and `fill_group` (`space`,
-#' `climate`, `human`, `human_events`).
+#' `climate`, `human`, `human_events`), and the bar edges `ymin` and `ymax`
+#' on the band scale.
 #' @details
-#' Age runs from old (left) to young (right) in cal ka BP. Each column has
-#' its own age range, and its width is proportional to that range, so
-#' proxies with longer series get wider columns. Bars are 360 years wide on
-#' the 500-year steps of the time-slice runs. Continental groups without
-#' data are dropped; a missing bar means the unit was not estimable for that
-#' proxy. The human segment is at the bottom of each bar and space at the
-#' top. The y axis is on the right, labelled at 25, 50, and 75 %, and the
-#' continental-group labels are on the left.
+#' Age runs from old (left) to young (right) in cal ka BP, on one axis
+#' shared by all proxies, so proxies with longer series reach further left.
+#' Bars are 360 years wide on the 500-year steps of the time-slice runs.
+#' Each band is one unit high, so a full bar is 100 % of the positive
+#' contribution; bands are separated by a gap of `0.2`. Continental groups
+#' without data are dropped; a missing bar means the unit was not estimable
+#' for that proxy. The human segment is at the bottom of each bar and space
+#' at the top. The continental-group labels are on the left and the proxy
+#' labels on the right, as in the other human-proxy figures.
 #' @examples
 #' \dontrun{
 #' plot_h1_temporal_composition_by_proxy(
@@ -127,6 +130,16 @@ plot_h1_temporal_composition_by_proxy <- function(
     ) |>
     rlang::set_names(names(proxy_labels))
 
+  # The first proxy gets the top band; each band is one unit high.
+  band_gap <- 0.2
+
+  vec_band_offset <-
+    rlang::set_names(
+      (length(proxy_labels) - base::seq_along(proxy_labels)) *
+        (1 + band_gap),
+      names(proxy_labels)
+    )
+
   vec_fill_levels <-
     c("space", "climate", "human", "human_events")
 
@@ -157,7 +170,20 @@ plot_h1_temporal_composition_by_proxy <- function(
       predictor = factor(
         .data[["predictor"]],
         levels = c("space", "climate", "human")
-      )
+      ),
+      band_offset = base::unname(vec_band_offset[.data[["human_proxy"]]])
+    ) |>
+    # Human is stacked first, at the bottom of the band, and space last.
+    dplyr::arrange(
+      .data[["human_proxy"]],
+      .data[["region"]],
+      .data[["age"]],
+      dplyr::desc(.data[["predictor"]])
+    ) |>
+    dplyr::mutate(
+      ymax = .data[["band_offset"]] + base::cumsum(.data[["allocation"]]),
+      ymin = .data[["ymax"]] - .data[["allocation"]],
+      .by = dplyr::all_of(c("human_proxy", "region", "age"))
     )
 
   vec_unlabelled_groups <-
@@ -213,26 +239,30 @@ plot_h1_temporal_composition_by_proxy <- function(
 
   vec_fill_labels <-
     c(
-      human = "Human (proxy named above the column)",
+      human = "Human (proxy named on the right)",
       human_events = "Human (expert events)",
       climate = "Climate",
       space = "Space (spatial control)"
     )
 
+  vec_band_breaks <-
+    base::rev(vec_band_offset + 0.5)
+
   res <-
     ggplot2::ggplot(
       data = data_plot,
       mapping = ggplot2::aes(
-        x = .data[["age"]],
-        y = .data[["allocation"]],
+        xmin = .data[["age"]] - 180,
+        xmax = .data[["age"]] + 180,
+        ymin = .data[["ymin"]],
+        ymax = .data[["ymax"]],
         fill = .data[["fill_group"]]
       )
     ) +
+    # Group labels sit on the left and proxy labels on the right, as in
+    #    every human-proxy figure.
     ggplot2::facet_grid(
       rows = ggplot2::vars(.data[["region"]]),
-      cols = ggplot2::vars(.data[["proxy_label"]]),
-      scales = "free_x",
-      space = "free_x",
       switch = "y",
       labeller = ggplot2::labeller(
         region = ggplot2::as_labeller(continental_group_labels)
@@ -248,64 +278,59 @@ plot_h1_temporal_composition_by_proxy <- function(
       expand = ggplot2::expansion(add = 150)
     ) +
     ggplot2::scale_y_continuous(
-      position = "right",
-      # Without labels at 0 and 1, the labels of adjacent rows do not touch.
-      breaks = c(0.25, 0.5, 0.75),
-      labels = scales::label_percent(),
-      expand = ggplot2::expansion(add = 0)
+      breaks = base::unname(vec_band_breaks),
+      labels = base::unname(vec_column_labels[names(vec_band_breaks)]),
+      expand = ggplot2::expansion(add = band_gap / 2),
+      # Proxy labels on the right leave the left to the group labels.
+      position = "right"
     ) +
     ggplot2::scale_fill_manual(
       values = vec_fill_values,
       breaks = c("human", "human_events", "climate", "space"),
       labels = vec_fill_labels
     ) +
-    # The y range is set in the coordinates, not the scale, so a stack that
-    #    sums to one up to rounding error is not removed as out of range.
-    ggplot2::coord_cartesian(ylim = c(0, 1)) +
     ggplot2::labs(
       x = "Age (cal ka BP)",
-      y = "Share of positive hierarchical contribution",
+      y = NULL,
       fill = NULL
     ) +
     ggplot2::theme_classic(base_size = text_size) +
     ggplot2::theme(
       legend.position = "bottom",
       plot.title = ggplot2::element_text(size = text_size),
+      plot.title.position = "plot",
       strip.placement = "outside",
       strip.background = ggplot2::element_blank(),
-      strip.text.x = ggplot2::element_text(size = text_size * 0.9),
       strip.text.y.left = ggplot2::element_text(
-        size = text_size * 0.8,
+        size = text_size * 0.85,
         angle = 0,
-        hjust = 1
-      ),
-      panel.grid.major.y = ggplot2::element_line(
-        colour = colorspace::lighten(common_gray, amount = 0.65),
-        linewidth = line_size
+        hjust = 1,
+        face = "bold"
       ),
       axis.line.x.bottom = ggplot2::element_line(
         colour = common_gray,
         linewidth = line_size
       ),
-      axis.line.y.right = ggplot2::element_line(
-        colour = common_gray,
-        linewidth = line_size
-      ),
-      axis.text = ggplot2::element_text(
+      axis.line.y = ggplot2::element_blank(),
+      axis.ticks.y = ggplot2::element_blank(),
+      axis.text.x = ggplot2::element_text(
         size = text_size * 0.7,
         colour = common_gray
       ),
-      panel.spacing.x = grid::unit(
-        x = 3,
-        units = "mm"
+      axis.text.y = ggplot2::element_text(
+        size = text_size * 0.75,
+        lineheight = 0.85
       ),
       panel.spacing.y = grid::unit(
-        x = 1.5,
+        x = 3,
         units = "mm"
       )
     ) +
-    ggplot2::geom_col(
-      width = 360,
+    # Two legend rows keep the four keys within a two-column figure.
+    ggplot2::guides(
+      fill = ggplot2::guide_legend(nrow = 2, byrow = TRUE)
+    ) +
+    ggplot2::geom_rect(
       colour = NA
     )
 

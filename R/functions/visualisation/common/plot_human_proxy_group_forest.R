@@ -16,6 +16,10 @@
 #' @param proxy_labels
 #' Named character vector of displayed proxy names; its names select and
 #' order the proxies (first on top).
+#' @param proxy_shapes
+#' Named numeric vector of point shapes; its names must include every proxy
+#' of `proxy_labels`. Defaults to `shapes_human_proxies` from the project
+#' configuration, so a proxy has the same shape in every figure.
 #' @param group_labels
 #' Named character vector of displayed group names; its names select and
 #' order the facet rows (first on top). The default, `region_labeller`,
@@ -52,7 +56,10 @@
 #' zero) otherwise. Rows without an interval (`interval_status` other than
 #' `"estimated"`) are drawn as hollow points with a text label,
 #' `"n = <n_units>, too few"` for groups too small to resample and
-#' `"not estimated"` otherwise. The point shapes have no legend.
+#' `"not estimated"` otherwise. Each point has the shape of its proxy
+#' (`proxy_shapes`), filled with its colour or white when it has no
+#' interval; the shapes have no legend, and the colour legend shows
+#' interval lines.
 #' @details
 #' Rows of proxies or groups not named in the labels are dropped, and rows
 #' with a non-finite estimate are not drawn. The overall ridgeline of a proxy
@@ -81,6 +88,7 @@ plot_human_proxy_group_forest <- function(
     kk10 = "KK10",
     hyde_3_5_land_use = "HYDE 3.5 land use"
   ),
+  proxy_shapes = shapes_human_proxies,
   group_labels = region_labeller,
   min_ridge_records = 10L,
   balance_limits = c(-1, 1),
@@ -115,6 +123,13 @@ plot_human_proxy_group_forest <- function(
     is.character(x_label),
     length(x_label) == 1L,
     msg = "Group forest plot inputs are not valid."
+  )
+
+  assertthat::assert_that(
+    is.numeric(proxy_shapes),
+    !is.null(names(proxy_shapes)),
+    all(names(proxy_labels) %in% names(proxy_shapes)),
+    msg = "'proxy_shapes' must name a shape for every proxy of 'proxy_labels'."
   )
 
   if (
@@ -198,13 +213,12 @@ plot_human_proxy_group_forest <- function(
       ) |>
         dplyr::coalesce("not_classified") |>
         factor(levels = names(vec_class_colours)),
-      has_interval = factor(
-        dplyr::if_else(
-          .data[["interval_status"]] == "estimated",
-          "With 95 % interval",
-          "Without interval"
-        ),
-        levels = c("With 95 % interval", "Without interval")
+      # Points without an interval are hollow: white inside the shape.
+      point_fill = dplyr::if_else(
+        .data[["interval_status"]] == "estimated",
+        vec_class_colours[base::as.character(.data[["point_role"]])] |>
+          base::unname(),
+        "white"
       ),
       point_label = dplyr::case_when(
         .data[["interval_status"]] == "estimated" ~ NA_character_,
@@ -462,15 +476,20 @@ plot_human_proxy_group_forest <- function(
         y = .data[["proxy_label"]]
       )
     ) +
+    # Group labels sit on the left and proxy labels on the right, as in
+    #    every human-proxy figure.
     ggplot2::facet_grid(
       rows = ggplot2::vars(.data[["group_label"]]),
+      switch = "y",
       drop = FALSE
     ) +
     # The room for ridges above the top proxy is kept without ridges too, so
     #    the rows of a spatial and a temporal panel line up side by side.
+    # Proxy labels on the right leave the left to the group labels.
     ggplot2::scale_y_discrete(
       limits = rev(vec_proxy_levels),
-      expand = ggplot2::expansion(add = c(0.5, 1.1))
+      expand = ggplot2::expansion(add = c(0.5, 1.1)),
+      position = "right"
     ) +
     ggplot2::scale_colour_manual(
       values = vec_class_colours,
@@ -479,12 +498,12 @@ plot_human_proxy_group_forest <- function(
       drop = FALSE,
       guide = text_colour_guide
     ) +
-    # Points without an interval are labelled in the panel instead.
+    # Each proxy has its own shape; the y axis names the proxies.
     ggplot2::scale_shape_manual(
-      values = c(`With 95 % interval` = 16, `Without interval` = 1),
-      drop = FALSE,
+      values = proxy_shapes,
       guide = "none"
     ) +
+    ggplot2::scale_fill_identity() +
     ggplot2::labs(
       x = x_label,
       y = NULL,
@@ -497,10 +516,12 @@ plot_human_proxy_group_forest <- function(
       legend.title = ggplot2::element_text(size = text_size * 0.8),
       legend.text = ggplot2::element_text(size = text_size * 0.75),
       strip.background = ggplot2::element_blank(),
-      strip.text.y = ggplot2::element_text(
+      strip.placement = "outside",
+      strip.text.y.left = ggplot2::element_text(
         size = text_size * 0.85,
         angle = 0,
-        hjust = 0
+        hjust = 1,
+        face = "bold"
       ),
       axis.title.x = ggplot2::element_text(size = text_size * 0.8),
       panel.grid.major.x = ggplot2::element_line(
@@ -524,19 +545,20 @@ plot_human_proxy_group_forest <- function(
         colour = .data[["point_role"]]
       ),
       linewidth = line_size * 5,
-      show.legend = FALSE
+      # The colour legend shows intervals, not points, so its keys do not
+      #    look like the shape of any proxy.
+      show.legend = TRUE
     ) +
     ggplot2::geom_point(
       data = data_points,
       mapping = ggplot2::aes(
         colour = .data[["point_role"]],
-        shape = .data[["has_interval"]]
+        shape = .data[["human_proxy"]],
+        fill = .data[["point_fill"]]
       ),
-      size = point_size * 1.6,
+      size = point_size * 1.8,
       stroke = 0.6,
-      # Every class keeps its key, so legends agree between figures even
-      #    when a class is absent.
-      show.legend = TRUE
+      show.legend = FALSE
     ) +
     ggplot2::geom_text(
       data = data_point_labels,

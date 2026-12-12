@@ -69,8 +69,8 @@ indicate little overall change.
 **Share of positive hierarchical contribution attributed to human predictors
 through time under the two archaeological search radii.** Negative fractions
 were set to zero and the remaining positive human, climate, and spatial
-components were renormalised to sum to one. Circles show estimates based on archaeological
-evidence within 250 km and squares show estimates within 500 km. Continents are
+components were renormalised to sum to one. Filled squares show estimates based on archaeological
+evidence within 250 km and hollow squares show estimates within 500 km. Continents are
 displayed as separate rows and the blue arrow indicates the direction from
 older to younger ages. The close overlap of the two trajectories shows that
 widening the archaeological neighbourhood has little effect on the inferred

@@ -119,9 +119,12 @@ plot_h2_human_proxy_group_balances <- function(
         y = .data[["proxy_label"]]
       )
     ) +
+    # Group labels sit on the left and proxy labels on the right, as in
+    #    every human-proxy figure.
     ggplot2::facet_grid(
       rows = ggplot2::vars(.data[["group_label"]]),
       cols = ggplot2::vars(.data[["window_label"]]),
+      switch = "y",
       drop = FALSE
     ) +
     ggplot2::scale_x_continuous(
@@ -132,7 +135,8 @@ plot_h2_human_proxy_group_balances <- function(
         style_negative = "minus"
       )
     ) +
-    ggplot2::scale_y_discrete(drop = FALSE) +
+    # Proxy labels on the right leave the left to the group labels.
+    ggplot2::scale_y_discrete(drop = FALSE, position = "right") +
     ggplot2::scale_fill_gradient2(
       low = palette_predictors[["climate"]],
       mid = "white",
@@ -159,10 +163,12 @@ plot_h2_human_proxy_group_balances <- function(
         colour = common_gray
       ),
       strip.background = ggplot2::element_blank(),
-      strip.text.y = ggplot2::element_text(
+      strip.placement = "outside",
+      strip.text.y.left = ggplot2::element_text(
         size = text_size * 0.85,
         angle = 0,
-        hjust = 0
+        hjust = 1,
+        face = "bold"
       ),
       axis.title.x = ggplot2::element_text(size = text_size * 0.8),
       panel.grid.major.x = ggplot2::element_line(

@@ -6,6 +6,9 @@
 #' @param data_components Time-controlled hierarchical contributions.
 #' @param data_unique_adjusted_r2 Time-controlled unique fractions.
 #' @param data_geo_koppen Spatial climate-zone data.
+#' @param point_shape Point shape of the pooled region estimates, the shape of
+#' the model's human proxy (`shapes_human_proxies`). Defaults to the SPD
+#' square.
 #' @return Six named spatial component plot results.
 #' @examples
 #' \dontrun{
@@ -20,7 +23,8 @@ build_h1_spatial_control_profiles <- function(
   data_records,
   data_components,
   data_unique_adjusted_r2,
-  data_geo_koppen
+  data_geo_koppen,
+  point_shape = shapes_human_proxies[["spd"]]
 ) {
   assertthat::assert_that(
     is.data.frame(data_records),
@@ -116,7 +120,8 @@ build_h1_spatial_control_profiles <- function(
           value_limits = ..4,
           value_breaks = ..5,
           y_axis_title = ..6,
-          legend_title = ..7
+          legend_title = ..7,
+          point_shape = point_shape
         )
       )
     )

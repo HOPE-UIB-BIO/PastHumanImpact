@@ -11,6 +11,10 @@
 #' @param value_breaks Axis and legend breaks.
 #' @param y_axis_title Two-line vertical axis title.
 #' @param legend_title Component name shown above the continuous legend.
+#' @param point_shape Point shape of the pooled region estimates: the shape of
+#' the human proxy of the model (`shapes_human_proxies`). Filled shapes take
+#' the value colour as fill; the line shapes 7 and 8 are drawn in it. Defaults
+#' to the SPD square.
 #' @return A named list containing the plot and its source data.
 #' @examples
 #' \dontrun{
@@ -31,8 +35,19 @@ plot_h1_spatial_component_distribution <- function(
   value_limits,
   value_breaks,
   y_axis_title,
-  legend_title
+  legend_title,
+  point_shape = shapes_human_proxies[["spd"]]
 ) {
+  assertthat::assert_that(
+    is.numeric(point_shape),
+    length(point_shape) == 1L,
+    point_shape %in% c(7, 8, 22:25),
+    msg = paste(
+      "'point_shape' must be a single proxy point shape",
+      "(7, 8, or 22 to 25)."
+    )
+  )
+
   required_columns <-
     c(
       "dataset_id", "analysis", "region", "climatezone",
@@ -267,6 +282,39 @@ plot_h1_spatial_component_distribution <- function(
       )
     )
 
+  # The pooled region estimates take the shape of the human proxy: a filled
+  #   shape on the value scale of the density, or a line shape (the events
+  #   asterisk) drawn in the value colour.
+  layer_pooled_points <-
+    if (
+      point_shape %in% c(7, 8)
+    ) {
+      ggplot2::geom_point(
+        data = data_climatezone_summary,
+        mapping = ggplot2::aes(
+          x = .data[["panel_x"]],
+          y = .data[["value"]],
+          colour = .data[["summary_colour"]]
+        ),
+        shape = point_shape,
+        stroke = line_size * 8,
+        size = point_size * 3
+      )
+    } else {
+      ggplot2::geom_point(
+        data = data_climatezone_summary,
+        mapping = ggplot2::aes(
+          x = .data[["panel_x"]],
+          y = .data[["value"]],
+          fill = .data[["value"]]
+        ),
+        shape = point_shape,
+        colour = common_gray,
+        stroke = line_size * 2,
+        size = point_size * 3
+      )
+    }
+
   statistical_plot <-
     ggplot2::ggplot() +
     ggplot2::facet_grid(
@@ -319,24 +367,7 @@ plot_h1_spatial_component_distribution <- function(
       ),
       linewidth = line_size * 8
     ) +
-    ggplot2::geom_point(
-      data = data_climatezone_summary,
-      mapping = ggplot2::aes(
-        x = .data[["panel_x"]],
-        y = .data[["value"]]
-      ),
-      colour = common_gray,
-      size = point_size * 3.2
-    ) +
-    ggplot2::geom_point(
-      data = data_climatezone_summary,
-      mapping = ggplot2::aes(
-        x = .data[["panel_x"]],
-        y = .data[["value"]],
-        colour = .data[["summary_colour"]]
-      ),
-      size = point_size * 3
-    ) +
+    layer_pooled_points +
     ggplot2::scale_x_reverse() +
     ggplot2::scale_y_continuous(
       position = "right",

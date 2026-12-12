@@ -12,6 +12,10 @@
 #' @param proxy_labels
 #' Named character vector of displayed proxy names; its names select and
 #' order the proxies (first on top).
+#' @param proxy_shapes
+#' Named numeric vector of point shapes; its names must include every proxy
+#' of `proxy_labels`. Defaults to `shapes_human_proxies` from the project
+#' configuration, so a proxy has the same shape in every figure.
 #' @param analysis_labels
 #' Named character vector of displayed scale names (panel rows).
 #' @param window_labels
@@ -20,10 +24,11 @@
 #' A ggplot object. Points and interval lines are coloured by outcome class
 #' (human: `palette_predictors[["human"]]`, climate:
 #' `palette_predictors[["climate"]]`, no clear dominance: `common_gray`).
-#' Point shape shows the support of the gridded proxies (circle: SPD buffer,
-#' triangle: 50 km) and filling the record set (filled: records shared by the
-#' three proxies, open: all records of the run). An asterisk marks cells
-#' whose class changes between profiles.
+#' Point shape shows the proxy (`proxy_shapes`), filling the record set
+#' (filled: records shared by the three proxies, hollow: all records of the
+#' run), and the interval line type the support of the gridded proxies
+#' (solid: SPD buffer, dashed: 50 km radius). An asterisk marks cells whose
+#' class changes between profiles.
 #' @details
 #' Rows of proxies not named in `proxy_labels` are dropped. Within each proxy
 #' the four support and record-set variants are drawn at fixed vertical
@@ -39,6 +44,7 @@ plot_human_proxy_outcome_table <- function(
     kk10 = "KK10",
     hyde_3_5_land_use = "HYDE 3.5 land use"
   ),
+  proxy_shapes = shapes_human_proxies,
   analysis_labels = c(
     spatial_h1 = "Spatial H1 (among records)",
     temporal_h1 = "Temporal H1 (through time)"
@@ -66,6 +72,13 @@ plot_human_proxy_outcome_table <- function(
     msg = "Outcome-table plot inputs do not satisfy the contract."
   )
 
+  assertthat::assert_that(
+    is.numeric(proxy_shapes),
+    !is.null(names(proxy_shapes)),
+    all(names(proxy_labels) %in% names(proxy_shapes)),
+    msg = "'proxy_shapes' must name a shape for every proxy of 'proxy_labels'."
+  )
+
   # Fixed offsets keep the four support and record-set variants of a proxy
   #    apart even when their estimates are identical.
   data_variants <-
@@ -76,14 +89,10 @@ plot_human_proxy_outcome_table <- function(
       record_set = c(
         "shared_records", "all_records", "shared_records", "all_records"
       ),
-      variant_label = c(
-        "SPD buffer, shared records",
-        "SPD buffer, all records",
-        "50 km radius, shared records",
-        "50 km radius, all records"
+      support_label = c(
+        "SPD buffer", "SPD buffer", "50 km radius", "50 km radius"
       ),
-      variant_offset = c(0.27, 0.09, -0.09, -0.27),
-      variant_shape = c(16, 1, 17, 2)
+      variant_offset = c(0.27, 0.09, -0.09, -0.27)
     )
 
   vec_class_colours <-
@@ -111,9 +120,15 @@ plot_human_proxy_outcome_table <- function(
         unname(window_labels[.data[["age_window"]]]),
         levels = unname(window_labels)
       ),
-      variant_label = factor(
-        .data[["variant_label"]],
-        levels = dplyr::pull(data_variants, "variant_label")
+      support_label = factor(
+        .data[["support_label"]],
+        levels = c("SPD buffer", "50 km radius")
+      ),
+      # All records of a run are hollow, the shared records filled.
+      point_fill = dplyr::if_else(
+        .data[["record_set"]] == "all_records",
+        "white",
+        base::unname(vec_class_colours[.data[["outcome_class"]]])
       ),
       outcome_class = factor(
         .data[["outcome_class"]],
@@ -125,12 +140,6 @@ plot_human_proxy_outcome_table <- function(
     data_plot |>
     dplyr::filter(.data[["class_changes_between_profiles"]] %in% TRUE)
 
-  vec_shapes <-
-    rlang::set_names(
-      dplyr::pull(data_variants, "variant_shape"),
-      dplyr::pull(data_variants, "variant_label")
-    )
-
   res <-
     data_plot |>
     ggplot2::ggplot(
@@ -140,15 +149,19 @@ plot_human_proxy_outcome_table <- function(
         colour = .data[["outcome_class"]]
       )
     ) +
+    # Analysis labels sit on the left and proxy labels on the right, as in
+    #    every human-proxy figure.
     ggplot2::facet_grid(
       rows = ggplot2::vars(.data[["analysis_label"]]),
-      cols = ggplot2::vars(.data[["window_label"]])
+      cols = ggplot2::vars(.data[["window_label"]]),
+      switch = "y"
     ) +
     ggplot2::scale_y_continuous(
       breaks = seq_along(proxy_labels),
       labels = rev(unname(proxy_labels)),
       limits = c(0.5, length(proxy_labels) + 0.5),
-      expand = ggplot2::expansion(add = 0)
+      expand = ggplot2::expansion(add = 0),
+      position = "right"
     ) +
     ggplot2::scale_colour_manual(
       values = vec_class_colours,
@@ -156,7 +169,13 @@ plot_human_proxy_outcome_table <- function(
       labels = c("Human", "No clear dominance", "Climate"),
       drop = FALSE
     ) +
-    ggplot2::scale_shape_manual(values = vec_shapes) +
+    # Each proxy has its own shape; the y axis names the proxies.
+    ggplot2::scale_shape_manual(values = proxy_shapes, guide = "none") +
+    ggplot2::scale_fill_identity() +
+    ggplot2::scale_linetype_manual(
+      values = c(`SPD buffer` = "solid", `50 km radius` = "dashed"),
+      drop = FALSE
+    ) +
     ggplot2::labs(
       x = stringr::str_c(
         "Human-minus-climate balance, zero-truncated, with 95 % interval\n",
@@ -164,9 +183,10 @@ plot_human_proxy_outcome_table <- function(
       ),
       y = NULL,
       colour = "Outcome class",
-      shape = "Support of KK10 and HYDE",
+      linetype = "Support of KK10 and HYDE 3.5",
       caption = stringr::str_c(
-        "Shared records: units estimable for all three proxies. ",
+        "Filled points: units estimable for all three proxies (shared ",
+        "records); hollow points: all records of the run.\n",
         "SPD is always at its buffer.\n",
         "* The class differs in the signed or exclude-negative profile."
       )
@@ -178,7 +198,14 @@ plot_human_proxy_outcome_table <- function(
       legend.title = ggplot2::element_text(size = text_size * 0.8),
       legend.text = ggplot2::element_text(size = text_size * 0.75),
       strip.background = ggplot2::element_blank(),
+      strip.placement = "outside",
       strip.text = ggplot2::element_text(size = text_size * 0.85),
+      strip.text.y.left = ggplot2::element_text(
+        size = text_size * 0.85,
+        angle = 0,
+        hjust = 1,
+        face = "bold"
+      ),
       axis.title.x = ggplot2::element_text(size = text_size * 0.8),
       plot.caption = ggplot2::element_text(
         size = text_size * 0.7,
@@ -192,7 +219,7 @@ plot_human_proxy_outcome_table <- function(
     ) +
     ggplot2::guides(
       colour = ggplot2::guide_legend(order = 1),
-      shape = ggplot2::guide_legend(order = 2, nrow = 2)
+      linetype = ggplot2::guide_legend(order = 2)
     ) +
     ggplot2::geom_hline(
       yintercept = seq_len(length(proxy_labels) - 1L) + 0.5,
@@ -208,14 +235,19 @@ plot_human_proxy_outcome_table <- function(
     ggplot2::geom_linerange(
       mapping = ggplot2::aes(
         xmin = .data[["lwr_95"]],
-        xmax = .data[["upr_95"]]
+        xmax = .data[["upr_95"]],
+        linetype = .data[["support_label"]]
       ),
       linewidth = line_size * 5
     ) +
     ggplot2::geom_point(
-      mapping = ggplot2::aes(shape = .data[["variant_label"]]),
-      size = point_size * 1.6,
-      stroke = 0.6
+      mapping = ggplot2::aes(
+        shape = .data[["human_proxy"]],
+        fill = .data[["point_fill"]]
+      ),
+      size = point_size * 1.8,
+      stroke = 0.6,
+      show.legend = FALSE
     ) +
     ggplot2::geom_text(
       data = data_flags,

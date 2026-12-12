@@ -329,11 +329,11 @@ list_figures <-
         )
 
       # A single facet row needs no row label; the title names it.
-      theme_temporal_strip <-
+      theme_spatial_strip <-
         if (
           identical(scope, "overall")
         ) {
-          ggplot2::theme(strip.text.y = ggplot2::element_blank())
+          ggplot2::theme(strip.text.y.left = ggplot2::element_blank())
         } else {
           NULL
         }
@@ -359,12 +359,14 @@ list_figures <-
         ggplot2::labs(title = "Spatial H1 (among records)") +
         ggplot2::theme(
           plot.title = ggplot2::element_text(size = text_size * 0.9),
-          strip.text.y = ggplot2::element_blank(),
-          # Tight lines keep the two-line proxy labels within their rows.
-          axis.text.y = ggplot2::element_text(lineheight = 0.85),
+          # The right panel carries the proxy labels for both.
+          axis.text.y = ggplot2::element_blank(),
+          axis.ticks.y = ggplot2::element_blank(),
+          axis.line.y = ggplot2::element_blank(),
           # Keeps the last x label clear of the first one of the next panel.
           plot.margin = ggplot2::margin(t = 5.5, r = 14, b = 5.5, l = 5.5)
-        )
+        ) +
+        theme_spatial_strip
 
       plot_temporal <-
         plot_human_proxy_group_forest(
@@ -379,12 +381,13 @@ list_figures <-
           )
         ) +
         ggplot2::labs(title = "Temporal H1 (through time)") +
+        # The left panel carries the group labels for both.
         ggplot2::theme(
           plot.title = ggplot2::element_text(size = text_size * 0.9),
-          axis.text.y = ggplot2::element_blank(),
-          axis.ticks.y = ggplot2::element_blank()
+          strip.text.y.left = ggplot2::element_blank(),
+          # Tight lines keep the two-line proxy labels within their rows.
+          axis.text.y = ggplot2::element_text(lineheight = 0.85)
         ) +
-        theme_temporal_strip +
         # Both panels carry the same legend; one copy is enough.
         ggplot2::guides(colour = "none")
 
@@ -578,16 +581,19 @@ list_scale_figures <-
 
       plot_common <-
         purrr::chuck(list_panels, "common_cohort") +
+        # The right panel carries the proxy labels for both.
         ggplot2::theme(
-          strip.text.y = ggplot2::element_blank(),
+          axis.text.y = ggplot2::element_blank(),
+          axis.ticks.y = ggplot2::element_blank(),
+          axis.line.y = ggplot2::element_blank(),
           plot.margin = ggplot2::margin(t = 5.5, r = 14, b = 5.5, l = 5.5)
         )
 
       plot_native <-
         purrr::chuck(list_panels, "native") +
+        # The left panel carries the group labels for both.
         ggplot2::theme(
-          axis.text.y = ggplot2::element_blank(),
-          axis.ticks.y = ggplot2::element_blank()
+          strip.text.y.left = ggplot2::element_blank()
         ) +
         # Both panels carry the same legend; one copy is enough.
         ggplot2::guides(colour = "none")

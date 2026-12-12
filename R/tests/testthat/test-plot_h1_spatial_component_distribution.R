@@ -56,5 +56,44 @@ testthat::test_that(
         dplyr::pull(.data[["summary_colour"]]),
       "#F2F2F2"
     )
+
+    # The pooled region estimates are summaries of the SPD model: one layer
+    #    of SPD squares filled with the component value.
+    list_point_layers <-
+      result[["statistical_plot"]][["layers"]] |>
+      purrr::keep(~ inherits(.x[["geom"]], "GeomPoint"))
+    testthat::expect_length(list_point_layers, 1L)
+    testthat::expect_identical(
+      list_point_layers[[1]][["aes_params"]][["shape"]],
+      shapes_human_proxies[["spd"]]
+    )
+    testthat::expect_true(
+      "fill" %in% names(list_point_layers[[1]][["mapping"]])
+    )
+
+    # For the events model the pooled points are asterisks in the value
+    #    colour.
+    result_events <-
+      plot_h1_spatial_component_distribution(
+        data_values = values,
+        data_geo_koppen = koppen,
+        component_colour = palette_predictors[["human"]],
+        value_limits = c(-0.2, 0.5),
+        value_breaks = c(-0.2, 0, 0.2, 0.4),
+        y_axis_title = "Relative importance\n(Untruncated)",
+        legend_title = "Human",
+        point_shape = shapes_human_proxies[["events"]]
+      )
+    point_layer_events <-
+      result_events[["statistical_plot"]][["layers"]] |>
+      purrr::keep(~ inherits(.x[["geom"]], "GeomPoint")) |>
+      purrr::pluck(1)
+    testthat::expect_identical(
+      point_layer_events[["aes_params"]][["shape"]],
+      shapes_human_proxies[["events"]]
+    )
+    testthat::expect_true(
+      "colour" %in% names(point_layer_events[["mapping"]])
+    )
   }
 )

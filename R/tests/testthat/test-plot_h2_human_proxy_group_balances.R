@@ -56,6 +56,41 @@ testthat::test_that(
 )
 
 testthat::test_that(
+  "plot_h2_human_proxy_group_balances() puts the group labels on the left",
+  {
+    res <-
+      plot_h2_human_proxy_group_balances(
+        data_group_balances = data_h2_group_balances_fixture
+      )
+
+    list_theme <-
+      ggplot2::theme_get() +
+      res[["theme"]]
+
+    testthat::expect_identical(
+      purrr::pluck(res, "facet", "params", "switch"),
+      "y"
+    )
+
+    testthat::expect_identical(
+      purrr::pluck(list_theme, "strip.placement"),
+      "outside"
+    )
+
+    # The proxy labels are on the right, so the left holds only the groups.
+    testthat::expect_identical(
+      res[["scales"]][["get_scales"]]("y")[["position"]],
+      "right"
+    )
+
+    testthat::expect_equal(
+      purrr::pluck(res[["theme"]], "strip.text.y.left", "angle"),
+      0
+    )
+  }
+)
+
+testthat::test_that(
   "plot_h2_human_proxy_group_balances() maps the balance to fill",
   {
     res <-

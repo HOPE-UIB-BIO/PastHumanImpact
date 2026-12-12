@@ -12,7 +12,8 @@ testthat::test_that(
     data_built <-
       ggplot2::ggplot_build(res)
 
-    testthat::expect_equal(base::nrow(data_built[["layout"]][["layout"]]), 4L)
+    # 3 continental-group rows x 2 scale columns
+    testthat::expect_equal(base::nrow(data_built[["layout"]][["layout"]]), 6L)
 
     data_plot <-
       res[["data"]]
@@ -73,12 +74,14 @@ testthat::test_that(
 
     testthat::expect_false(list_scales[["x"]][["is_discrete"]]())
 
+    # Pairings are on the y axis, the first one on top.
     testthat::expect_equal(
       utils::tail(list_scales[["y"]][["get_limits"]](), 1L),
-      "All continental groups"
+      "SPD + KK10"
     )
 
-    # Pairings are panel rows and scales are panel columns.
+    # Continental groups are panel rows, labelled on the left, the overall
+    #    summary on top; scales are panel columns.
     data_layout <-
       data_built[["layout"]][["layout"]]
 
@@ -86,10 +89,30 @@ testthat::test_that(
       base::as.character(
         dplyr::pull(
           dplyr::filter(data_layout, .data[["ROW"]] == 1L),
-          "pairing_label"
+          "region_label"
         )
       ),
-      base::rep("SPD + KK10", 2L)
+      base::rep("All continental groups", 2L)
+    )
+
+    testthat::expect_identical(
+      purrr::pluck(res, "facet", "params", "switch"),
+      "y"
+    )
+
+    list_theme <-
+      ggplot2::theme_get() +
+      res[["theme"]]
+
+    testthat::expect_identical(
+      purrr::pluck(list_theme, "strip.placement"),
+      "outside"
+    )
+
+    # The proxy labels are on the right, so the left holds only the groups.
+    testthat::expect_identical(
+      res[["scales"]][["get_scales"]]("y")[["position"]],
+      "right"
     )
 
     testthat::expect_equal(

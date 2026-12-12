@@ -232,7 +232,8 @@ data_figure_specs |>
           data_records = data_records_mapped,
           data_estimates = data_estimates_mapped,
           data_geo_koppen = data_geo_koppen,
-          profile = "zero_truncated"
+          profile = "zero_truncated",
+          point_shape = shapes_human_proxies[[human_proxy]]
         )
 
       plot_titled <-

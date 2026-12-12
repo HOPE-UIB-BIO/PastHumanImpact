@@ -34,7 +34,6 @@ testthat::test_that("plot_spd_radius_spatial_comparison() builds panels", {
   scale_delta <- result[[2]]$scales$get_scales("fill")
   scale_y <- result[[1]]$scales$get_scales("y")
   scale_x_delta <- result[[2]]$scales$get_scales("x")
-  scale_shape_values <- result[[1]]$scales$get_scales("shape")
   testthat::expect_s3_class(
     scale_values,
     "ScaleContinuous"
@@ -49,12 +48,34 @@ testthat::test_that("plot_spd_radius_spatial_comparison() builds panels", {
   testthat::expect_equal(scale_delta$breaks, c(-1, 0, 1))
   testthat::expect_equal(scale_y$limits, c(-1, 1))
   testthat::expect_equal(scale_x_delta$limits, c(-1, 1))
-  testthat::expect_identical(scale_shape_values$guide, "none")
-  testthat::expect_equal(
-    unname(scale_shape_values$palette(2)),
-    c(21, 22)
-  )
+  # Both radii are SPD estimates and therefore SPD squares: 250 km, the
+  #    radius of the main SPD definition, is filled with the balance colour
+  #    and 500 km is hollow. The summary of the change is also a square.
+  testthat::expect_null(result[[1]]$scales$get_scales("shape"))
   testthat::expect_null(result[[2]]$scales$get_scales("shape"))
+  list_pairs_points <-
+    ggplot2::ggplot_build(result[[1]])[["data"]] |>
+    purrr::keep(~ "shape" %in% names(.x))
+  testthat::expect_length(list_pairs_points, 2L)
+  testthat::expect_true(
+    purrr::every(
+      list_pairs_points,
+      ~ all(.x[["shape"]] == shapes_human_proxies[["spd"]])
+    )
+  )
+  testthat::expect_false(any(list_pairs_points[[1]][["fill"]] == "white"))
+  testthat::expect_true(all(list_pairs_points[[2]][["fill"]] == "white"))
+  testthat::expect_true(
+    all(list_pairs_points[[1]][["x"]] == 1L) &&
+      all(list_pairs_points[[2]][["x"]] == 2L)
+  )
+  data_summary_points <-
+    ggplot2::ggplot_build(result[[2]])[["data"]] |>
+    purrr::keep(~ "shape" %in% names(.x)) |>
+    purrr::pluck(1)
+  testthat::expect_true(
+    all(data_summary_points[["shape"]] == shapes_human_proxies[["spd"]])
+  )
   testthat::expect_equal(
     result[[1]][["labels"]][["y"]],
     "Zero-truncated human-climate importance balance"

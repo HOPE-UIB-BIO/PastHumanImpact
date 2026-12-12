@@ -73,12 +73,22 @@ testthat::test_that(
       )
     )
 
-    testthat::expect_equal(
-      unname(
-        result[["scales"]]$get_scales("shape")$palette(2)
-      ),
-      c(21, 22)
+    # Both profiles are SPD estimates, so both are SPD squares: the
+    #    zero-truncated main profile filled and the untruncated one hollow.
+    point_layer <-
+      result[["layers"]] |>
+      purrr::keep(~ inherits(.x[["geom"]], "GeomPoint")) |>
+      purrr::pluck(1)
+    testthat::expect_identical(
+      point_layer[["aes_params"]][["shape"]],
+      shapes_human_proxies[["spd"]]
     )
+
+    data_points <-
+      ggplot2::ggplot_build(result)[["data"]] |>
+      purrr::keep(~ "shape" %in% names(.x)) |>
+      purrr::pluck(1)
+    testthat::expect_setequal(data_points[["fill"]], c("white", common_gray))
   }
 )
 

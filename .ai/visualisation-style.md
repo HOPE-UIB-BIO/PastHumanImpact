@@ -1,6 +1,6 @@
 # Visualisation Style Guide
 
-This guide defines the semantic colour system for figures in PastHumanImpact. It applies to new and modified figures, particularly the H1 human--climate analyses. Use it with `.ai/r-coding.md` and `.ai/analysis-structure.md`.
+This guide defines the semantic colour and shape system for figures in PastHumanImpact. It applies to new and modified figures, particularly the H1 human--climate analyses. Use it with `.ai/r-coding.md` and `.ai/analysis-structure.md`.
 
 ## Core principle
 
@@ -30,6 +30,28 @@ Purple is reserved for space. Blue is reserved for time. In particular, do not u
 - For zero-truncated stacked HVarPart compositions, use human, climate, and the relevant structural control in the same order as the legend. The structural group remains a control, not a causal competitor in the figure wording.
 - Keep signed hierarchical contributions, zero-truncated compositions, and unique adjusted R-squared fractions visually distinct. Their colours may be shared; their scale, title, and legend must state the measure.
 
+## Point shapes of the human proxies
+
+Shape identifies the human proxy, because colour is taken by the human--climate roles. A summary estimate of a human-proxy model (an overall, pooled, group, or profile estimate) takes the shape of its proxy in every figure, whether the figure compares proxies or shows one.
+
+| Proxy | Shape | ggplot2 code | Configuration source |
+| --- | --- | --- | --- |
+| SPD | square | 22 | `shapes_human_proxies[["spd"]]` |
+| KK10 land use | diamond | 23 | `shapes_human_proxies[["kk10"]]` |
+| HYDE 3.5 land use | upward triangle | 24 | `shapes_human_proxies[["hyde_3_5_land_use"]]` |
+| HYDE 3.5 population | downward triangle | 25 | `shapes_human_proxies[["hyde_3_5_population"]]` |
+| Expert events | asterisk | 8 | `shapes_human_proxies[["events"]]` |
+| SPD and events combined | square with a cross | 7 | `shapes_human_proxies[["spd_events"]]` |
+
+- Circles mark data units (records, sequences, H2 groups, map points) and never a human proxy.
+- The two HYDE 3.5 variants share the triangle; the combined SPD and events model combines the SPD square and the events asterisk.
+- Variants of one proxy (radius, support, record set, profile) differ by filled versus hollow, never by another shape. The main variant is filled: the zero-truncated profile, the shared records, the 250 km SPD radius (the radius of the main SPD definition). When a second variant must be shown, use the interval line type.
+- A contrast with SPD (for example events minus SPD) takes the shape of the proxy that replaces SPD.
+- When the fill already carries a value that the axis also shows (a balance, a share, an age), the filled square keeps that fill; the asterisk and the hollow variant give it up, and the value is read from the axis.
+- Shapes 22 to 25 take their colour as fill, so a hollow point is white inside. Shapes 7 and 8 are drawn in lines only; a point without an interval is shown by its colour and an in-panel label.
+- A colour legend in a figure with proxy shapes shows interval lines or swatches, not points, so its keys do not look like a proxy.
+- Use `shapes_human_proxies` rather than repeating the codes in figure code.
+
 ## Legends and supporting encodings
 
 - A legend must name the scientific role, not only the variable code.
@@ -43,6 +65,7 @@ Before saving a changed figure, verify that:
 
 1. each substantive role follows the canonical palette;
 2. purple appears only for space and blue only for time;
-3. every map, distribution, stack, and legend agrees on the role-to-colour mapping;
-4. signed scales visibly identify zero and do not assign a substantive hue to negative values of a one-component profile; and
-5. the rendered figure remains interpretable in greyscale through labels, ordering, and non-colour cues.
+3. every summary estimate of a human proxy has the shape of that proxy, and no proxy is drawn as a circle;
+4. every map, distribution, stack, and legend agrees on the role-to-colour mapping;
+5. signed scales visibly identify zero and do not assign a substantive hue to negative values of a one-component profile; and
+6. the rendered figure remains interpretable in greyscale through labels, ordering, and non-colour cues.
