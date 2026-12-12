@@ -400,8 +400,10 @@ image_units <- "mm"
 
 # define output heights of multi-row figures, of the two-column world
 #   map (the height that fits the map's aspect ratio, title, and legend),
-#   and of the human-proxy group forest figures (five continental-group
-#   rows or one overall row, of three or five proxies)
+#   of the human-proxy group forest figures (five continental-group
+#   rows or one overall row, of three or five proxies), and of the temporal
+#   composition figures (five continental-group rows of three or five
+#   proxy bands)
 image_height_vec <-
   setNames(
     c(
@@ -410,7 +412,11 @@ image_height_vec <-
       145,
       240,
       80,
-      95
+      95,
+      70,
+      250,
+      170,
+      250
     ),
     c(
       "2row",
@@ -418,7 +424,11 @@ image_height_vec <-
       "group_forest_continents_3proxies",
       "group_forest_continents_5proxies",
       "group_forest_overall_3proxies",
-      "group_forest_overall_5proxies"
+      "group_forest_overall_5proxies",
+      "agreement_bars_2col",
+      "h2_proxy_balance",
+      "temporal_composition_3proxies",
+      "temporal_composition_5proxies"
     )
   )
 
@@ -461,4 +471,21 @@ paletete_age <-
   c(
     "young" = "#66C3FF",
     "old" = "#1337a3"
+  )
+
+# Point shapes of the human proxies: a summary estimate of a human-proxy
+#   model takes the shape of its proxy in every figure, and variants of one
+#   proxy differ by filled versus hollow. Circles are kept for data units
+#   (records, sequences, H2 groups) and never mark a proxy. The two HYDE 3.5
+#   variants are the two triangles; the combined SPD and events model is a
+#   square with a cross. Shapes 22 to 25 take their colour as fill; 7 and 8
+#   are drawn in lines only. See .ai/visualisation-style.md.
+shapes_human_proxies <-
+  c(
+    spd = 22,
+    kk10 = 23,
+    hyde_3_5_land_use = 24,
+    hyde_3_5_population = 25,
+    events = 8,
+    spd_events = 7
   )

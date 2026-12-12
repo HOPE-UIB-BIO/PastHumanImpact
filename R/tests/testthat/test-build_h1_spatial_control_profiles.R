@@ -63,5 +63,23 @@ testthat::test_that(
     testthat::expect_true(
       purrr::every(result, ~ inherits(.x[["plot"]], "ggplot"))
     )
+
+    # The proxy shape reaches the pooled points of every profile.
+    result_events <-
+      build_h1_spatial_control_profiles(
+        data_records = records,
+        data_components = components,
+        data_unique_adjusted_r2 = fractions,
+        data_geo_koppen = koppen,
+        point_shape = shapes_human_proxies[["events"]]
+      )
+    vec_shapes <-
+      purrr::map_dbl(
+        result_events,
+        ~ .x[["statistical_plot"]][["layers"]] |>
+          purrr::keep(~ inherits(.x[["geom"]], "GeomPoint")) |>
+          purrr::pluck(1, "aes_params", "shape")
+      )
+    testthat::expect_true(all(vec_shapes == shapes_human_proxies[["events"]]))
   }
 )

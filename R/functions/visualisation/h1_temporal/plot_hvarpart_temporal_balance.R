@@ -10,6 +10,8 @@
 #'' @param background_alpha Opacity of the gradient background.
 #'' @param point_outline_multiplier Multiplier applied to `line_size` for point
 #'' outlines.
+#'' @param proxy_shapes Named point shapes of the human proxies; the `spd` and
+#'' `events` elements are used. Defaults to `shapes_human_proxies`.
 #'' @return A ggplot object.
 #'' @examples
 #'' \dontrun{
@@ -19,7 +21,8 @@ plot_hvarpart_temporal_balance <- function(
     data_balance,
     background = c("gradient", "white"),
     background_alpha = 0.25,
-    point_outline_multiplier = 7) {
+    point_outline_multiplier = 7,
+    proxy_shapes = shapes_human_proxies) {
   background <- match.arg(background)
   required <- c("analysis", "region", "age", "importance_balance")
   assertthat::assert_that(
@@ -36,6 +39,19 @@ plot_hvarpart_temporal_balance <- function(
     point_outline_multiplier > 0,
     msg = "Temporal importance-balance columns are missing or invalid."
   )
+  assertthat::assert_that(
+    is.numeric(proxy_shapes),
+    all(c("spd", "events") %in% names(proxy_shapes)),
+    msg = "'proxy_shapes' must name a shape for 'spd' and 'events'."
+  )
+
+  # The SPD square takes the balance colour as fill; the events asterisk is
+  #   drawn in lines only, and its balance is read from the y-axis.
+  vec_shapes <-
+    c(
+      SPD = proxy_shapes[["spd"]],
+      Events = proxy_shapes[["events"]]
+    )
 
   data_plot <-
     data_balance |>
@@ -224,7 +240,7 @@ plot_hvarpart_temporal_balance <- function(
     ) +
     ggplot2::scale_shape_manual(
       "Human-impact proxy",
-      values = c(SPD = 21, Events = 24),
+      values = vec_shapes,
       drop = FALSE,
       guide = "none"
     ) +
@@ -239,7 +255,7 @@ plot_hvarpart_temporal_balance <- function(
         title.position = "top",
         nrow = 1,
         override.aes = list(
-          shape = c(21, 24),
+          shape = unname(vec_shapes),
           fill = "#F2F2F2",
           linetype = c("solid", "dotted"),
           linewidth = 1,

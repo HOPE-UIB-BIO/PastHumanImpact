@@ -191,8 +191,8 @@ knitr::include_graphics(
 
 Figure 2 examines the same question through time.
 It shows the share of positive hierarchical contribution attributed to human
-predictors within each continent, with circles and squares representing the
-250 km and 500 km radii.
+predictors within each continent, with filled and hollow squares representing
+the 250 km and 500 km radii.
 The two trajectories largely overlap through the Holocene.
 This indicates that the timing and relative magnitude of inferred human
 influence are not materially altered by the larger archaeological search area.
@@ -202,7 +202,7 @@ treated as missing.
 
 ```{r}
 #| label: fig-spd-radius-temporal-profiles
-#| fig-cap: "Share of positive hierarchical contribution attributed to human predictors through time under the two archaeological search radii. Negative fractions were set to zero and the remaining positive human, climate, and spatial components were renormalised to sum to one. Circles show estimates based on archaeological evidence within 250 km and squares show estimates within 500 km. Continents are displayed as separate rows and the blue arrow indicates the direction from older to younger ages. The close overlap of the two trajectories shows that widening the archaeological neighbourhood has little effect on the inferred temporal pattern of human influence."
+#| fig-cap: "Share of positive hierarchical contribution attributed to human predictors through time under the two archaeological search radii. Negative fractions were set to zero and the remaining positive human, climate, and spatial components were renormalised to sum to one. Filled squares show estimates based on archaeological evidence within 250 km and hollow squares show estimates within 500 km. Continents are displayed as separate rows and the blue arrow indicates the direction from older to younger ages. The close overlap of the two trajectories shows that widening the archaeological neighbourhood has little effect on the inferred temporal pattern of human influence."
 #| out-width: 100%
 knitr::include_graphics(
   here::here(

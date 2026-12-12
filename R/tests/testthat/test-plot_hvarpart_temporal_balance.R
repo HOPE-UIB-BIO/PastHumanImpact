@@ -140,3 +140,27 @@ testthat::test_that("temporal balance plot enforces its age domain", {
     )
   )
 })
+
+testthat::test_that("temporal balance plot gives each proxy its shape", {
+  data_balance <-
+    tibble::tibble(
+      analysis = c("temporal_spd", "temporal_events"),
+      region = "Europe",
+      age = 2000,
+      importance_balance = c(-0.5, 0.4)
+    )
+
+  result <- plot_hvarpart_temporal_balance(data_balance)
+
+  data_points <-
+    ggplot2::ggplot_build(result)[["data"]] |>
+    purrr::keep(~ "shape" %in% names(.x)) |>
+    purrr::pluck(1)
+
+  # SPD is a square and events an asterisk, as in every human-proxy figure.
+  testthat::expect_setequal(
+    data_points[["shape"]],
+    unname(shapes_human_proxies[c("spd", "events")])
+  )
+  testthat::expect_false(21 %in% data_points[["shape"]])
+})

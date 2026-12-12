@@ -5,9 +5,10 @@
 #' demography but not land use, variation shared by both proxies, variation
 #' explained by land use but not demography, and the remaining explained
 #' variation (climate and the structural control without either proxy).
-#' Continental groups are horizontal rows, the overall summary on top and
-#' the others in the configured order; panel columns are the scales, each
-#' with its own axis, and panel rows are the proxy pairings.
+#' Continental groups are panel rows labelled on the left, the overall
+#' summary on top and the others in the configured order; within each, the
+#' proxy pairings are horizontal bars labelled on the right. Panel columns
+#' are the scales, each with its own axis.
 #' @param data_summary
 #' Long summary of the overlap fractions (from
 #' `summarise_human_overlap_fractions()`) with an added `analysis` column
@@ -19,8 +20,9 @@
 #' Character scalar; the record set to show (`all_estimable` or
 #' `main_shared`).
 #' @param pairing_labels
-#' Named character vector of displayed pairing names (panel rows); its
-#' names select and order the pairings.
+#' Named character vector of displayed pairing names (bars within each
+#' continental group, top to bottom); its names select and order the
+#' pairings.
 #' @param analysis_labels
 #' Named character vector of displayed scale names (panel columns).
 #' @param continental_group_labels
@@ -241,20 +243,25 @@ plot_human_proxy_overlap_fractions <- function(
     ggplot2::ggplot(
       mapping = ggplot2::aes(
         x = .data[["value"]],
-        y = .data[["region_label"]],
+        y = .data[["pairing_label"]],
         fill = .data[["part"]]
       )
     ) +
+    # Group labels sit on the left and pairing labels on the right, as in
+    #    every human-proxy figure.
     ggplot2::facet_grid(
-      rows = ggplot2::vars(.data[["pairing_label"]]),
+      rows = ggplot2::vars(.data[["region_label"]]),
       cols = ggplot2::vars(.data[["analysis_label"]]),
-      scales = "free_x"
+      scales = "free_x",
+      switch = "y"
     ) +
     ggplot2::scale_x_continuous(
-      expand = ggplot2::expansion(mult = c(0.03, 0.4))
+      # Room on the right for the share and unit labels.
+      expand = ggplot2::expansion(mult = c(0.03, 0.7))
     ) +
-    # Reversed limits draw the first continental group on top.
-    ggplot2::scale_y_discrete(limits = rev) +
+    # Reversed limits draw the first pairing on top; pairing labels on the
+    #    right leave the left to the group labels.
+    ggplot2::scale_y_discrete(limits = rev, position = "right") +
     ggplot2::scale_fill_manual(
       values = palette_human_overlap,
       breaks = names(vec_part_labels),
@@ -277,7 +284,14 @@ plot_human_proxy_overlap_fractions <- function(
       legend.position = "bottom",
       legend.text = ggplot2::element_text(size = text_size * 0.75),
       strip.background = ggplot2::element_blank(),
+      strip.placement = "outside",
       strip.text = ggplot2::element_text(size = text_size * 0.85),
+      strip.text.y.left = ggplot2::element_text(
+        size = text_size * 0.85,
+        angle = 0,
+        hjust = 1,
+        face = "bold"
+      ),
       axis.text.y = ggplot2::element_text(size = text_size * 0.75),
       axis.text.x = ggplot2::element_text(size = text_size * 0.7),
       axis.title.x = ggplot2::element_text(size = text_size * 0.8),
@@ -305,7 +319,7 @@ plot_human_proxy_overlap_fractions <- function(
       data = data_labels,
       mapping = ggplot2::aes(
         x = .data[["value_label"]],
-        y = .data[["region_label"]],
+        y = .data[["pairing_label"]],
         label = .data[["label"]]
       ),
       inherit.aes = FALSE,

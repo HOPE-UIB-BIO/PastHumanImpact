@@ -36,6 +36,120 @@ testthat::test_that(
 )
 
 testthat::test_that(
+  "plot_human_proxy_group_forest() puts the group labels on the left",
+  {
+    list_fixture <-
+      build_group_forest_fixture()
+
+    res <-
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]]
+      )
+
+    list_theme <-
+      ggplot2::theme_get() +
+      res[["theme"]]
+
+    testthat::expect_identical(
+      purrr::pluck(res, "facet", "params", "switch"),
+      "y"
+    )
+
+    testthat::expect_identical(
+      purrr::pluck(list_theme, "strip.placement"),
+      "outside"
+    )
+
+    # The proxy labels are on the right, so the left holds only the groups.
+    testthat::expect_identical(
+      res[["scales"]][["get_scales"]]("y")[["position"]],
+      "right"
+    )
+
+    testthat::expect_equal(
+      purrr::pluck(res[["theme"]], "strip.text.y.left", "angle"),
+      0
+    )
+  }
+)
+
+testthat::test_that(
+  "plot_human_proxy_group_forest() gives each proxy its point shape",
+  {
+    list_fixture <-
+      build_group_forest_fixture()
+
+    vec_proxy_labels <-
+      c(
+        spd = "SPD",
+        kk10 = "KK10",
+        hyde_3_5_population = "HYDE 3.5 population"
+      )
+
+    res <-
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]],
+        proxy_labels = vec_proxy_labels,
+        group_labels = list_fixture[["group_labels"]]
+      )
+
+    int_points <-
+      purrr::detect_index(
+        res[["layers"]],
+        ~ base::inherits(.x[["geom"]], "GeomPoint")
+      )
+
+    data_points <-
+      ggplot2::layer_data(res, i = int_points)
+
+    # Square for SPD, diamond for KK10, and the downward triangle for HYDE
+    #    3.5 population; no proxy is drawn as a circle.
+    testthat::expect_setequal(
+      base::unique(dplyr::pull(data_points, "shape")),
+      c(22, 23, 25)
+    )
+
+    testthat::expect_false(
+      base::any(dplyr::pull(data_points, "shape") %in% c(1, 16, 19, 20, 21))
+    )
+
+    # Filled points take the colour of their class as fill.
+    data_filled <-
+      data_points |>
+      dplyr::filter(.data[["fill"]] != "white")
+
+    testthat::expect_equal(
+      base::toupper(dplyr::pull(data_filled, "fill")),
+      base::toupper(dplyr::pull(data_filled, "colour"))
+    )
+
+    res_custom <-
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]],
+        proxy_labels = c(spd = "SPD"),
+        proxy_shapes = c(spd = 24),
+        group_labels = list_fixture[["group_labels"]]
+      )
+
+    testthat::expect_equal(
+      base::unique(
+        dplyr::pull(ggplot2::layer_data(res_custom, i = int_points), "shape")
+      ),
+      24
+    )
+
+    testthat::expect_error(
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]],
+        proxy_labels = c(spd = "SPD", kk10 = "KK10"),
+        proxy_shapes = c(spd = 22)
+      ),
+      regexp = "proxy_shapes"
+    )
+  }
+)
+
+testthat::test_that(
   "plot_human_proxy_group_forest() names the colour legend by its points",
   {
     list_fixture <-
@@ -135,7 +249,17 @@ testthat::test_that(
 
     testthat::expect_equal(base::nrow(data_points), 9L)
 
-    testthat::expect_true(res[["layers"]][[int_points]][["show.legend"]])
+    # The colour legend shows interval lines, so its keys never look like
+    #    the shape of a proxy.
+    int_intervals <-
+      purrr::detect_index(
+        res[["layers"]],
+        ~ base::inherits(.x[["geom"]], "GeomLinerange")
+      )
+
+    testthat::expect_true(res[["layers"]][[int_intervals]][["show.legend"]])
+
+    testthat::expect_false(res[["layers"]][[int_points]][["show.legend"]])
 
     testthat::expect_equal(
       dplyr::pull(data_points, "colour"),
@@ -194,10 +318,19 @@ testthat::test_that(
     data_labels <-
       ggplot2::layer_data(res, i = int_labels)
 
-    testthat::expect_equal(dplyr::pull(data_hollow, "shape"), c(1, 1))
+    # Rows without an interval keep the shape of their proxy, hollow.
+    testthat::expect_equal(
+      dplyr::pull(data_hollow, "shape"),
+      base::unname(shapes_human_proxies[c("spd", "kk10")])
+    )
 
     testthat::expect_equal(
-      base::sum(dplyr::pull(data_points, "shape") == 16),
+      dplyr::pull(data_hollow, "fill"),
+      c("white", "white")
+    )
+
+    testthat::expect_equal(
+      base::sum(dplyr::pull(data_points, "fill") != "white"),
       4L
     )
 

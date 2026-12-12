@@ -56,6 +56,120 @@ testthat::test_that(
       purrr::pluck(1)
 
     testthat::expect_equal(base::nrow(data_flags), 8L)
+
+    # Analyses are labelled on the left and proxies on the right, as in the
+    #    other human-proxy figures.
+    testthat::expect_identical(
+      purrr::pluck(res, "facet", "params", "switch"),
+      "y"
+    )
+
+    list_theme <-
+      ggplot2::theme_get() +
+      res[["theme"]]
+
+    testthat::expect_identical(
+      purrr::pluck(list_theme, "strip.placement"),
+      "outside"
+    )
+
+    testthat::expect_identical(
+      res[["scales"]][["get_scales"]]("y")[["position"]],
+      "right"
+    )
+  }
+)
+
+testthat::test_that(
+  "plot_human_proxy_outcome_table() marks proxy, record set, and support",
+  {
+    data_summary <-
+      tidyr::expand_grid(
+        analysis = "spatial_h1",
+        human_proxy = c("spd", "kk10"),
+        gridded_support = c("spd_buffer", "radius_50km"),
+        age_window = "native",
+        record_set = c("shared_records", "all_records")
+      ) |>
+      dplyr::mutate(
+        estimate = -0.3,
+        lwr_95 = -0.35,
+        upr_95 = -0.25,
+        outcome_class = "climate",
+        class_changes_between_profiles = FALSE
+      )
+
+    res <-
+      plot_human_proxy_outcome_table(data_summary = data_summary)
+
+    int_points <-
+      purrr::detect_index(
+        res[["layers"]],
+        ~ base::inherits(.x[["geom"]], "GeomPoint")
+      )
+
+    int_intervals <-
+      purrr::detect_index(
+        res[["layers"]],
+        ~ base::inherits(.x[["geom"]], "GeomLinerange")
+      )
+
+    data_points <-
+      ggplot2::layer_data(res, i = int_points)
+
+    data_intervals <-
+      ggplot2::layer_data(res, i = int_intervals)
+
+    # The proxy sets the shape; no proxy is drawn as a circle or triangle of
+    #    another meaning.
+    testthat::expect_setequal(
+      base::unique(dplyr::pull(data_points, "shape")),
+      base::unname(shapes_human_proxies[c("spd", "kk10")])
+    )
+
+    # All records of a run are hollow; records shared by the three proxies
+    #    are filled.
+    testthat::expect_equal(
+      base::sum(dplyr::pull(data_points, "fill") == "white"),
+      4L
+    )
+
+    # The 50 km radius support has a dashed interval.
+    testthat::expect_equal(
+      base::sort(base::table(dplyr::pull(data_intervals, "linetype"))),
+      base::sort(
+        base::table(c(base::rep("solid", 4L), base::rep("dashed", 4L)))
+      )
+    )
+
+    data_single <-
+      data_summary |>
+      dplyr::filter(
+        .data[["human_proxy"]] == "kk10",
+        .data[["gridded_support"]] == "radius_50km",
+        .data[["record_set"]] == "all_records"
+      )
+
+    res_single <-
+      plot_human_proxy_outcome_table(data_summary = data_single)
+
+    data_point_single <-
+      ggplot2::layer_data(res_single, i = int_points)
+
+    testthat::expect_equal(
+      dplyr::pull(data_point_single, "shape"),
+      base::unname(shapes_human_proxies[["kk10"]])
+    )
+
+    testthat::expect_equal(dplyr::pull(data_point_single, "fill"), "white")
+
+    data_interval_single <-
+      ggplot2::layer_data(res_single, i = int_intervals)
+
+    testthat::expect_equal(
+      dplyr::pull(data_interval_single, "linetype"),
+      "dashed"
+    )
   }
 )
 

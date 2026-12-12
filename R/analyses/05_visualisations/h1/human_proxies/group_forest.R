@@ -13,8 +13,10 @@
 #   temporal scale side by side. Each comes in two figures: the main window
 #   (common cohort, units shared by SPD, KK10 land use, and HYDE 3.5 land use,
 #   SPD buffer) and the native windows (all units of each run, with expert
-#   events and HYDE 3.5 population added as supplementary proxies). Spatial
-#   rows show ridgelines of the record balances behind each estimate. Reads
+#   events and HYDE 3.5 population added as supplementary proxies). Each
+#   scale also gets a continental figure of the main proxies with the two
+#   windows side by side. Spatial rows show ridgelines of the record
+#   balances behind each estimate. Reads
 #   the public targets table_h1_proxy_group_metrics and
 #   table_h1_proxy_comparison_units of the store
 #   analyses_h1/human_proxy_outcomes, h1_proxy_config of the store
@@ -100,6 +102,14 @@ list_proxy_config <-
     target_name = "h1_proxy_config",
     runner = runner_h1_proxies
   )
+
+# The common-cohort window in the titles comes from the proxy
+#    configuration, so the titles follow it.
+text_common_window <-
+  list_proxy_config |>
+  purrr::chuck("common_window_bp") |>
+  scales::label_number(accuracy = 0.1, scale = 0.001)() |>
+  stringr::str_c(collapse = "\u2013")
 
 # The published shared records are nested back into one row per comparison
 #    set, the form the record-set rule of the outcome pipeline reads.
@@ -249,8 +259,8 @@ data_window_specs <-
     height_proxies = c("3proxies", "5proxies"),
     window_title = c(
       stringr::str_c(
-        "Common cohort, 2.0\u20138.0 ka: units shared by the three main ",
-        "proxies"
+        "Common cohort, ", text_common_window, " ka: units shared by the ",
+        "three main proxies"
       ),
       "Native window of each proxy: all estimable units of each run"
     )
@@ -319,11 +329,11 @@ list_figures <-
         )
 
       # A single facet row needs no row label; the title names it.
-      theme_temporal_strip <-
+      theme_spatial_strip <-
         if (
           identical(scope, "overall")
         ) {
-          ggplot2::theme(strip.text.y = ggplot2::element_blank())
+          ggplot2::theme(strip.text.y.left = ggplot2::element_blank())
         } else {
           NULL
         }
@@ -349,12 +359,14 @@ list_figures <-
         ggplot2::labs(title = "Spatial H1 (among records)") +
         ggplot2::theme(
           plot.title = ggplot2::element_text(size = text_size * 0.9),
-          strip.text.y = ggplot2::element_blank(),
-          # Tight lines keep the two-line proxy labels within their rows.
-          axis.text.y = ggplot2::element_text(lineheight = 0.85),
+          # The right panel carries the proxy labels for both.
+          axis.text.y = ggplot2::element_blank(),
+          axis.ticks.y = ggplot2::element_blank(),
+          axis.line.y = ggplot2::element_blank(),
           # Keeps the last x label clear of the first one of the next panel.
           plot.margin = ggplot2::margin(t = 5.5, r = 14, b = 5.5, l = 5.5)
-        )
+        ) +
+        theme_spatial_strip
 
       plot_temporal <-
         plot_human_proxy_group_forest(
@@ -369,12 +381,13 @@ list_figures <-
           )
         ) +
         ggplot2::labs(title = "Temporal H1 (through time)") +
+        # The left panel carries the group labels for both.
         ggplot2::theme(
           plot.title = ggplot2::element_text(size = text_size * 0.9),
-          axis.text.y = ggplot2::element_blank(),
-          axis.ticks.y = ggplot2::element_blank()
+          strip.text.y.left = ggplot2::element_blank(),
+          # Tight lines keep the two-line proxy labels within their rows.
+          axis.text.y = ggplot2::element_text(lineheight = 0.85)
         ) +
-        theme_temporal_strip +
         # Both panels carry the same legend; one copy is enough.
         ggplot2::guides(colour = "none")
 
@@ -426,7 +439,214 @@ data_figure_specs |>
 
 
 #----------------------------------------------------------#
-# 3. Check the plotted values against the exported tables -----
+# 3. Build and save the figures per scale -----
+#----------------------------------------------------------#
+
+# Each scale also gets its own continental figure with the two windows side
+#    by side, so the main window and the extension of every main proxy are
+#    read together. The supplementary proxies stay in the native-window
+#    figure above.
+data_panel_specs <-
+  data_window_specs |>
+  dplyr::select(dplyr::all_of(c("age_window", "record_set"))) |>
+  dplyr::mutate(
+    panel_title = c(
+      stringr::str_c("Common cohort, ", text_common_window, " ka (main)"),
+      "Native window of each proxy (extension)"
+    )
+  )
+
+data_scale_specs <-
+  tibble::tibble(
+    analysis = c("spatial_h1", "temporal_h1"),
+    scale_title = c(
+      "Spatial H1 (among records), continental groups",
+      "Temporal H1 (through time), continental groups"
+    ),
+    x_label = c(
+      stringr::str_c(
+        "Adjusted mean record balance,\n",
+        "human minus climate, zero-truncated"
+      ),
+      stringr::str_c(
+        "Pooled difference across units,\n",
+        "human minus climate, zero-truncated"
+      )
+    ),
+    caption = c(
+      stringr::str_c(
+        "Points and lines: estimate and 95 % bootstrap interval ",
+        "(records resampled within continental group and region).\n",
+        "Colour: side of zero of the interval, descriptive and not ",
+        "adjusted for multiple groups.\n",
+        "Hollow points: fewer than ", n_min_records,
+        " records, too few for an interval.\n",
+        "Grey ridgelines: unweighted balances of the records of each ",
+        "group, drawn for at least ", n_min_records, " records.\n",
+        "Common cohort: records shared by the three main proxies; native ",
+        "window: all estimable records of each proxy."
+      ),
+      stringr::str_c(
+        "Points and lines: estimate and 95 % bootstrap interval ",
+        "(moving blocks of ", n_block_length, " ages).\n",
+        "Colour: side of zero of the interval, descriptive and not ",
+        "adjusted for multiple groups.\n",
+        "Hollow points: fewer than ", n_min_temporal_units,
+        " units, too few for an interval.\n",
+        "Common cohort: units shared by the three main proxies; native ",
+        "window: all estimable units of each proxy."
+      )
+    )
+  ) |>
+  dplyr::mutate(
+    fig_name = stringr::str_c(
+      "human_proxies",
+      "human_climate_balance",
+      "zero_truncated",
+      "continental_groups",
+      .data[["analysis"]],
+      "by_window",
+      sep = "__"
+    )
+  )
+
+list_scale_figures <-
+  data_scale_specs |>
+  dplyr::select(
+    dplyr::all_of(c("analysis", "scale_title", "x_label", "caption"))
+  ) |>
+  purrr::pmap(
+    .f = ~ {
+      analysis_i <- ..1
+
+      scale_title <- ..2
+
+      x_label_i <- ..3
+
+      caption <- ..4
+
+      # Ridgelines show record balances, which only the spatial scale has.
+      data_balances_scale <-
+        if (
+          identical(analysis_i, "spatial_h1")
+        ) {
+          data_record_balances
+        } else {
+          NULL
+        }
+
+      list_panels <-
+        data_panel_specs |>
+        purrr::pmap(
+          .f = ~ {
+            age_window_j <- ..1
+
+            record_set_j <- ..2
+
+            panel_title <- ..3
+
+            data_balances_panel <-
+              if (
+                is.null(data_balances_scale)
+              ) {
+                NULL
+              } else {
+                data_balances_scale |>
+                  dplyr::filter(
+                    .data[["age_window"]] == age_window_j,
+                    .data[["record_set"]] == record_set_j
+                  )
+              }
+
+            plot_human_proxy_group_forest(
+              data_group_metrics = data_group_metrics |>
+                dplyr::filter(
+                  .data[["analysis"]] == analysis_i,
+                  .data[["age_window"]] == age_window_j,
+                  .data[["record_set"]] == record_set_j
+                ),
+              data_record_balances = data_balances_panel,
+              proxy_labels = vec_main_proxy_labels,
+              group_labels = vec_continent_labels,
+              min_ridge_records = n_min_records,
+              x_label = x_label_i
+            ) +
+              ggplot2::labs(title = panel_title) +
+              ggplot2::theme(
+                plot.title = ggplot2::element_text(size = text_size * 0.9)
+              )
+          }
+        ) |>
+        rlang::set_names(dplyr::pull(data_panel_specs, "age_window"))
+
+      plot_common <-
+        purrr::chuck(list_panels, "common_cohort") +
+        # The right panel carries the proxy labels for both.
+        ggplot2::theme(
+          axis.text.y = ggplot2::element_blank(),
+          axis.ticks.y = ggplot2::element_blank(),
+          axis.line.y = ggplot2::element_blank(),
+          plot.margin = ggplot2::margin(t = 5.5, r = 14, b = 5.5, l = 5.5)
+        )
+
+      plot_native <-
+        purrr::chuck(list_panels, "native") +
+        # The left panel carries the group labels for both.
+        ggplot2::theme(
+          strip.text.y.left = ggplot2::element_blank()
+        ) +
+        # Both panels carry the same legend; one copy is enough.
+        ggplot2::guides(colour = "none")
+
+      res <-
+        patchwork::wrap_plots(plot_common, plot_native, ncol = 2) +
+        patchwork::plot_layout(guides = "collect") +
+        patchwork::plot_annotation(
+          title = scale_title,
+          caption = caption,
+          theme = ggplot2::theme(
+            plot.title = ggplot2::element_text(size = text_size),
+            plot.caption = ggplot2::element_text(
+              size = text_size * 0.7,
+              colour = common_gray,
+              hjust = 0
+            )
+          )
+        ) &
+        ggplot2::theme(legend.position = "bottom")
+
+      list(
+        figure = res,
+        panels = list_panels
+      )
+    }
+  ) |>
+  rlang::set_names(dplyr::pull(data_scale_specs, "fig_name"))
+
+dplyr::pull(data_scale_specs, "fig_name") |>
+  purrr::walk(
+    .f = ~ save_diagnostic_figure_formats(
+      fig_object = purrr::chuck(list_scale_figures, .x, "figure"),
+      fig_name = .x,
+      path_figures = path_figures,
+      width = image_width_vec[["2col"]],
+      height = image_height_vec[["group_forest_continents_3proxies"]],
+      units = image_units
+    )
+  )
+
+# The panels keep the metric columns, so their values enter the check below
+#    together with those of the window figures.
+data_plotted_by_scale <-
+  list_scale_figures |>
+  purrr::map(.f = ~ purrr::chuck(.x, "panels")) |>
+  purrr::list_flatten() |>
+  purrr::map(.f = ~ purrr::chuck(.x, "data")) |>
+  dplyr::bind_rows()
+
+
+#----------------------------------------------------------#
+# 4. Check the plotted values against the exported tables -----
 #----------------------------------------------------------#
 
 # Every drawn estimate and interval must equal the exported group-metric
@@ -450,6 +670,7 @@ data_plotted <-
       dplyr::mutate(age_window = purrr::chuck(.x, "age_window"))
   ) |>
   dplyr::bind_rows() |>
+  dplyr::bind_rows(data_plotted_by_scale) |>
   dplyr::select(
     dplyr::all_of(c(
       vec_check_keys, vec_check_values, "n_units", "interval_status"

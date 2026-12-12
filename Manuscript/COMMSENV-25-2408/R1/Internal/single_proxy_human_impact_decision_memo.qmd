@@ -1,0 +1,2042 @@
+---
+title: "Co-author update: single-proxy human-impact results and the decisions we need"
+subtitle: "An update from Ondřej to Vivian and Suzette"
+date: 2026-12-11
+date-format: "D MMMM YYYY"
+lang: en-GB
+format:
+  pdf:
+    pdf-engine: xelatex
+    fig-pos: H
+    tbl-pos: H
+    papersize: a4
+    documentclass: scrartcl
+    fontsize: 10pt
+    geometry:
+      - top=17mm
+      - bottom=18mm
+      - left=18mm
+      - right=18mm
+    colorlinks: true
+    linkcolor: memoBlue
+    urlcolor: memoBlue
+    number-sections: true
+    toc: false
+    keep-tex: false
+execute:
+  echo: false
+  warning: false
+  message: false
+header-includes:
+  - \usepackage{booktabs}
+  - \usepackage{array}
+  - \usepackage{caption}
+  - \usepackage{microtype}
+  - \usepackage{enumitem}
+  - \usepackage{float}
+  - \floatplacement{table}{H}
+  - \setlist{nosep,leftmargin=*}
+  - \setlength{\parindent}{0pt}
+  - \setlength{\parskip}{4pt}
+  - \definecolor{memoBlue}{HTML}{245A70}
+  - \addtokomafont{section}{\color{memoBlue}}
+  - \addtokomafont{subsection}{\color{memoBlue}}
+---
+
+```{r}
+#| label: memo-setup
+#| include: false
+here::i_am(
+  file.path(
+    "Manuscript", "COMMSENV-25-2408", "R1", "Internal",
+    "single_proxy_human_impact_decision_memo.qmd"
+  )
+)
+
+suppressMessages(
+  suppressWarnings(
+    source(
+      here::here("R/00_Config_file.R")
+    )
+  )
+)
+
+# Every number in the text is read from the claim-evidence registry of the
+#   revision, so each value traces to a registered output of a pipeline.
+data_registry <-
+  readr::read_csv(
+    here::here(
+      "Manuscript", "COMMSENV-25-2408", "R1", "evidence",
+      "claim-evidence-registry.csv"
+    ),
+    show_col_types = FALSE
+  )
+
+vec_evidence_ids <-
+  c(
+    "revision_proxy_h1_windows",
+    "revision_proxy_h1_outcome_summary",
+    "revision_proxy_h1_outcome_table",
+    "revision_proxy_h1_group_metrics",
+    "revision_proxy_h2_outcome_summary",
+    "revision_proxy_h2_outcome_table",
+    "revision_proxy_h2_metrics",
+    "revision_proxy_overlap_summary",
+    "revision_proxy_overlap_correlation",
+    "revision_proxy_robustness_class_changes",
+    "revision_proxy_robustness_comparison",
+    "revision_proxy_design_sensitivity",
+    "revision_proxy_record_loss",
+    "revision_proxy_climate_reduction_spatial",
+    "revision_proxy_climate_reduction_temporal",
+    "revision_proxy_age_detrending",
+    "revision_proxy_pollen_count_outcomes",
+    "revision_proxy_outcome_class_figure",
+    "revision_proxy_overall_forest_figure",
+    "revision_proxy_spatial_continental_figure",
+    "revision_proxy_temporal_continental_figure",
+    "revision_proxy_agreement_bars",
+    "revision_proxy_agreement_summary",
+    "revision_proxy_temporal_composition_figure",
+    "revision_proxy_overlap_figure",
+    "revision_proxy_h2_balance_figure"
+  )
+
+path_evidence <-
+  data_registry |>
+  dplyr::filter(
+    .data[["artifact_id"]] %in% vec_evidence_ids
+  ) |>
+  dplyr::mutate(
+    path = here::here(.data[["path"]])
+  ) |>
+  dplyr::select("artifact_id", "path") |>
+  tibble::deframe()
+
+vec_missing_evidence <-
+  setdiff(
+    vec_evidence_ids,
+    names(path_evidence)[file.exists(path_evidence)]
+  )
+
+if (
+  length(vec_missing_evidence) > 0L
+) {
+  cli::cli_abort(
+    "Registered evidence is missing: {vec_missing_evidence}."
+  )
+}
+
+# The evidence manifest of the reporting pipeline must list every output
+#   the memo reads as available.
+vec_manifest_available <-
+  readr::read_csv(
+    here::here("Outputs", "Tables", "Reporting", "evidence__manifest.csv"),
+    show_col_types = FALSE
+  ) |>
+  dplyr::filter(.data[["file_exists"]]) |>
+  dplyr::pull("artifact_id")
+
+vec_unavailable_evidence <-
+  setdiff(vec_evidence_ids, vec_manifest_available)
+
+if (
+  length(vec_unavailable_evidence) > 0L
+) {
+  cli::cli_abort(
+    "The evidence manifest lacks: {vec_unavailable_evidence}."
+  )
+}
+
+label_balance <-
+  scales::label_number(
+    accuracy = 0.01,
+    style_negative = "minus"
+  )
+
+label_balance_table <-
+  scales::label_number(
+    accuracy = 0.001,
+    style_negative = "minus"
+  )
+
+# Bounds that would round to zero are shown with one more decimal place,
+#   so that their sign stays visible.
+label_balance_small <-
+  scales::label_number(
+    accuracy = 0.0001,
+    style_negative = "minus"
+  )
+
+label_count <-
+  scales::label_comma(accuracy = 1)
+
+label_share <-
+  scales::label_percent(
+    accuracy = 1,
+    suffix = "\u00a0%"
+  )
+
+label_ka <-
+  scales::label_number(
+    accuracy = 0.1,
+    scale = 0.001
+  )
+
+vec_class_labels <-
+  c(
+    human = "Human",
+    climate = "Climate",
+    no_clear_dominance = "No clear dominance"
+  )
+
+vec_proxy_labels <-
+  c(
+    spd = "SPD",
+    kk10 = "KK10",
+    hyde_3_5_land_use = "HYDE 3.5 land use"
+  )
+
+vec_analysis_labels <-
+  c(
+    spatial_h1 = "Spatial H1",
+    temporal_h1 = "Temporal H1",
+    h2 = "H2"
+  )
+
+memo_reply_by <- "Friday 8 January 2027"
+```
+
+```{r}
+#| label: load-windows
+#| include: false
+data_windows <-
+  readr::read_csv(
+    path_evidence[["revision_proxy_h1_windows"]],
+    show_col_types = FALSE
+  ) |>
+  dplyr::mutate(
+    key = stringr::str_c(
+      .data[["human_proxy"]],
+      .data[["age_window"]],
+      sep = "__"
+    ),
+    window_text = stringr::str_glue(
+      "{label_ka(age_max_bp)}\u2013{label_ka(age_min_bp)} cal ka BP"
+    )
+  )
+
+vec_window_text <-
+  data_windows |>
+  dplyr::select("key", "window_text") |>
+  tibble::deframe()
+
+vec_common_window_text <-
+  data_windows |>
+  dplyr::filter(.data[["age_window"]] == "common_cohort") |>
+  dplyr::pull("window_text") |>
+  unique()
+
+assertthat::assert_that(
+  length(vec_common_window_text) == 1L,
+  msg = "All proxies must share one common-cohort window."
+)
+```
+
+```{r}
+#| label: load-outcome-cells
+#| include: false
+data_h1_summary <-
+  readr::read_csv(
+    path_evidence[["revision_proxy_h1_outcome_summary"]],
+    show_col_types = FALSE
+  )
+
+data_h1_cells <-
+  data_h1_summary |>
+  dplyr::filter(
+    .data[["comparison"]] == "main_proxies",
+    .data[["gridded_support"]] == "spd_buffer",
+    (.data[["age_window"]] == "common_cohort" &
+      .data[["record_set"]] == "shared_records") |
+      (.data[["age_window"]] == "native" &
+        .data[["record_set"]] == "all_records")
+  )
+
+data_h2_summary <-
+  readr::read_csv(
+    path_evidence[["revision_proxy_h2_outcome_summary"]],
+    show_col_types = FALSE
+  )
+
+vec_cell_columns <-
+  c(
+    "analysis", "human_proxy", "age_window", "estimate", "lwr_95",
+    "upr_95", "n_units", "n_human_greater", "outcome_class",
+    "class_changes_between_profiles"
+  )
+
+data_cells <-
+  dplyr::bind_rows(
+    dplyr::select(data_h1_cells, dplyr::all_of(vec_cell_columns)),
+    dplyr::select(data_h2_summary, dplyr::all_of(vec_cell_columns))
+  ) |>
+  dplyr::mutate(
+    key = stringr::str_c(
+      .data[["analysis"]],
+      .data[["human_proxy"]],
+      .data[["age_window"]],
+      sep = "__"
+    ),
+    lwr_text = dplyr::if_else(
+      abs(.data[["lwr_95"]]) < 0.005,
+      label_balance_small(.data[["lwr_95"]]),
+      label_balance(.data[["lwr_95"]])
+    ),
+    upr_text = dplyr::if_else(
+      abs(.data[["upr_95"]]) < 0.005,
+      label_balance_small(.data[["upr_95"]]),
+      label_balance(.data[["upr_95"]])
+    ),
+    interval = as.character(
+      stringr::str_glue(
+        "{label_balance(estimate)} [{lwr_text}, {upr_text}]"
+      )
+    ),
+    class_label = unname(vec_class_labels[.data[["outcome_class"]]])
+  )
+
+assertthat::assert_that(
+  nrow(data_cells) == 18L,
+  !anyDuplicated(dplyr::pull(data_cells, "key")),
+  msg = "Expected one outcome cell per analysis, proxy, and window."
+)
+
+# The outcome tables written by the pipelines must give the same classes as
+#   the summaries the memo reads.
+data_h1_table_classes <-
+  readr::read_csv(
+    path_evidence[["revision_proxy_h1_outcome_table"]],
+    show_col_types = FALSE
+  ) |>
+  dplyr::filter(.data[["comparison"]] == "main_proxies") |>
+  dplyr::select(
+    "analysis",
+    "human_proxy",
+    common_cohort = "spd_buffer__common_cohort__shared_records",
+    native = "spd_buffer__native__all_records"
+  )
+
+data_h2_table_classes <-
+  readr::read_csv(
+    path_evidence[["revision_proxy_h2_outcome_table"]],
+    show_col_types = FALSE
+  ) |>
+  dplyr::select("analysis", "human_proxy", "common_cohort", "native")
+
+data_class_check <-
+  dplyr::bind_rows(data_h1_table_classes, data_h2_table_classes) |>
+  tidyr::pivot_longer(
+    cols = c("common_cohort", "native"),
+    names_to = "age_window",
+    values_to = "table_class"
+  ) |>
+  dplyr::inner_join(
+    data_cells,
+    by = dplyr::join_by("analysis", "human_proxy", "age_window")
+  )
+
+assertthat::assert_that(
+  nrow(data_class_check) == 18L,
+  all(
+    dplyr::pull(data_class_check, "table_class") ==
+      dplyr::pull(data_class_check, "outcome_class")
+  ),
+  msg = "Outcome tables and summaries disagree."
+)
+
+vec_cell_interval <-
+  data_cells |>
+  dplyr::select("key", "interval") |>
+  tibble::deframe()
+
+vec_cell_class <-
+  data_cells |>
+  dplyr::select("key", "class_label") |>
+  tibble::deframe()
+
+vec_cell_n <-
+  data_cells |>
+  dplyr::mutate(
+    n_text = label_count(.data[["n_units"]])
+  ) |>
+  dplyr::select("key", "n_text") |>
+  tibble::deframe()
+
+vec_cell_n_human <-
+  data_cells |>
+  dplyr::mutate(
+    n_text = label_count(.data[["n_human_greater"]])
+  ) |>
+  dplyr::select("key", "n_text") |>
+  tibble::deframe()
+
+vec_general_statement <-
+  data_cells |>
+  dplyr::summarise(
+    is_general = dplyr::n_distinct(.data[["outcome_class"]]) == 1L,
+    .by = "analysis"
+  ) |>
+  tibble::deframe()
+
+# The text allows a general statement for temporal H1 only.
+assertthat::assert_that(
+  isTRUE(vec_general_statement[["temporal_h1"]]),
+  isFALSE(vec_general_statement[["spatial_h1"]]),
+  isFALSE(vec_general_statement[["h2"]]),
+  msg = "General statements changed; revise the memo text."
+)
+
+# The prose interprets the classes below. If a rerun changes any class,
+#   the render stops so that the text is revised, not silently outdated.
+vec_expected_classes <-
+  c(
+    spatial_h1__spd__common_cohort = "climate",
+    spatial_h1__spd__native = "climate",
+    spatial_h1__kk10__common_cohort = "human",
+    spatial_h1__kk10__native = "human",
+    spatial_h1__hyde_3_5_land_use__common_cohort = "human",
+    spatial_h1__hyde_3_5_land_use__native = "climate",
+    temporal_h1__spd__common_cohort = "climate",
+    temporal_h1__spd__native = "climate",
+    temporal_h1__kk10__common_cohort = "climate",
+    temporal_h1__kk10__native = "climate",
+    temporal_h1__hyde_3_5_land_use__common_cohort = "climate",
+    temporal_h1__hyde_3_5_land_use__native = "climate",
+    h2__spd__common_cohort = "climate",
+    h2__spd__native = "climate",
+    h2__kk10__common_cohort = "no_clear_dominance",
+    h2__kk10__native = "no_clear_dominance",
+    h2__hyde_3_5_land_use__common_cohort = "no_clear_dominance",
+    h2__hyde_3_5_land_use__native = "climate"
+  )
+
+vec_observed_classes <-
+  data_cells |>
+  dplyr::select("key", "outcome_class") |>
+  tibble::deframe()
+
+assertthat::assert_that(
+  identical(
+    unname(vec_observed_classes[names(vec_expected_classes)]),
+    unname(vec_expected_classes)
+  ),
+  msg = "Outcome classes changed; revise the memo text."
+)
+```
+
+```{r}
+#| label: load-flags
+#| include: false
+data_design <-
+  readr::read_csv(
+    path_evidence[["revision_proxy_design_sensitivity"]],
+    show_col_types = FALSE
+  )
+
+data_design_reported <-
+  data_design |>
+  dplyr::filter(
+    .data[["is_reported"]],
+    .data[["design_variant"]] != "native_window_extension",
+    (.data[["age_window"]] == "common_cohort" &
+      .data[["record_set"]] == "shared_records") |
+      (.data[["age_window"]] == "native" &
+        .data[["record_set"]] == "all_records")
+  )
+
+data_flag_design <-
+  data_design_reported |>
+  dplyr::summarise(
+    flag_design = any(.data[["class_changes"]]),
+    .by = c("analysis", "human_proxy", "age_window")
+  )
+
+data_robustness <-
+  readr::read_csv(
+    path_evidence[["revision_proxy_robustness_comparison"]],
+    show_col_types = FALSE
+  )
+
+data_flag_robustness <-
+  data_robustness |>
+  dplyr::filter(.data[["is_headline_profile"]]) |>
+  dplyr::summarise(
+    flag_robust = any(.data[["class_changed"]]),
+    .by = c("analysis", "human_proxy", "age_window")
+  )
+
+data_h2_metrics <-
+  readr::read_csv(
+    path_evidence[["revision_proxy_h2_metrics"]],
+    show_col_types = FALSE
+  )
+
+data_h2_converged <-
+  data_h2_metrics |>
+  dplyr::filter(
+    .data[["profile"]] == "zero_truncated",
+    (.data[["age_window"]] == "common_cohort" &
+      .data[["group_set"]] == "common_groups_converged") |
+      (.data[["age_window"]] == "native" &
+        .data[["group_set"]] == "all_estimable_groups_converged")
+  ) |>
+  dplyr::mutate(
+    converged_class = dplyr::case_when(
+      .data[["lwr_95"]] > 0 ~ "human",
+      .data[["upr_95"]] < 0 ~ "climate",
+      .default = "no_clear_dominance"
+    ),
+    converged_interval = as.character(
+      stringr::str_glue(
+        "{label_balance_table(estimate)} ",
+        "[{label_balance_table(lwr_95)}, {label_balance_table(upr_95)}]"
+      )
+    )
+  ) |>
+  dplyr::select(
+    "analysis", "human_proxy", "age_window", "converged_class",
+    "converged_interval", n_converged = "n_units"
+  )
+
+data_outcome_display <-
+  data_cells |>
+  dplyr::left_join(
+    data_flag_design,
+    by = dplyr::join_by("analysis", "human_proxy", "age_window")
+  ) |>
+  dplyr::left_join(
+    data_flag_robustness,
+    by = dplyr::join_by("analysis", "human_proxy", "age_window")
+  ) |>
+  dplyr::left_join(
+    data_h2_converged,
+    by = dplyr::join_by("analysis", "human_proxy", "age_window")
+  ) |>
+  dplyr::mutate(
+    flag_profile = .data[["class_changes_between_profiles"]],
+    flag_design = dplyr::coalesce(.data[["flag_design"]], FALSE),
+    flag_robust = dplyr::coalesce(.data[["flag_robust"]], FALSE),
+    flag_converged = dplyr::coalesce(
+      .data[["converged_class"]] != .data[["outcome_class"]],
+      FALSE
+    ),
+    flag_text = stringr::str_c(
+      dplyr::if_else(.data[["flag_profile"]], " P", ""),
+      dplyr::if_else(.data[["flag_design"]], " D", ""),
+      dplyr::if_else(.data[["flag_robust"]], " R", ""),
+      dplyr::if_else(.data[["flag_converged"]], " C", "")
+    ) |>
+      stringr::str_squish() |>
+      stringr::str_replace_all(" ", ", "),
+    class_cell = dplyr::if_else(
+      .data[["flag_text"]] == "",
+      .data[["class_label"]],
+      as.character(
+        stringr::str_glue("{class_label} ({flag_text})")
+      )
+    ),
+    lwr_table = dplyr::if_else(
+      abs(.data[["lwr_95"]]) < 0.0005,
+      label_balance_small(.data[["lwr_95"]]),
+      label_balance_table(.data[["lwr_95"]])
+    ),
+    upr_table = dplyr::if_else(
+      abs(.data[["upr_95"]]) < 0.0005,
+      label_balance_small(.data[["upr_95"]]),
+      label_balance_table(.data[["upr_95"]])
+    ),
+    interval_table = as.character(
+      stringr::str_glue(
+        "{label_balance_table(estimate)} [{lwr_table}, {upr_table}]"
+      )
+    ),
+    table_cell = as.character(
+      stringr::str_glue("{class_cell}\\newline {interval_table}")
+    ),
+    analysis = factor(
+      .data[["analysis"]],
+      levels = names(vec_analysis_labels)
+    ),
+    human_proxy = factor(
+      .data[["human_proxy"]],
+      levels = names(vec_proxy_labels)
+    )
+  ) |>
+  dplyr::arrange(.data[["analysis"]], .data[["human_proxy"]])
+```
+
+Vivian and Suzette,
+
+In November we agreed on the new design for human impact: one human proxy per model, with demography represented by the SPD and land use by KK10 and HYDE 3.5, and with the hypotheses and a rule for headline statements fixed before the confirmatory runs.
+All of those runs are now finished, together with the H2 refit, the robustness checks, and the design sensitivities.
+This memo shows you what they found and asks you to confirm five decisions before I rewrite the manuscript and the reply to the reviewers.
+
+The short version is on this page; the rest of the memo gives the evidence.
+
+**What the results show**
+
+- **Through time (temporal H1), climate leads for every proxy and both windows.**
+  Every overall temporal cell agrees, so this is the one result we can state generally, as agreement between demography and land use.
+- **Among records (spatial H1), the answer depends on how human impact is represented.**
+  With demography (SPD), climate leads.
+  With land use, the human class appears in the common cohort for both KK10 and HYDE 3.5, but the estimates sit close to zero and the class depends on the response profile.
+  For HYDE 3.5 it also depends on Europe and on how climate is represented, whereas KK10 keeps it in every informative robustness check and design sensitivity.
+  Over the native windows, KK10 is human but sensitive to several choices, and HYDE 3.5 is climate.
+- **For PAP interrelationships (H2), climate leads with demography; land use shows no clear dominance** in the common cohort.
+  Over its native window HYDE 3.5 is classed as climate, with an interval that only just excludes zero.
+
+**What I ask you to confirm by `r memo_reply_by`**
+
+1. Keep the single-proxy design (one human proxy per model).
+2. Keep the proxy set: SPD, KK10, and HYDE 3.5 land use as main proxies; HYDE 3.5 population and the expert events as supplementary.
+3. Keep the windows: the common cohort over `r vec_common_window_text` as the main result, each proxy's native window as the extension.
+4. Frame the paper as: climate leads change through time whatever the proxy; among records and in H2, the attribution depends on how human impact is represented, and the land-use signal is weak.
+5. Show the results per continental group in the main-text figures and move the overall figures to the Supplementary Information.
+
+My proposed answer for each is yes, with the reasons in the final section.
+If I do not hear otherwise by that date, I will go ahead on that basis.
+
+\newpage
+
+# What we agreed and how to read the results
+
+In September I showed you a joint model with several human proxies in one block.
+We dropped that design because the records have too few ages for several human predictors at once and because the proxies measure different things.
+Each model now has one human predictor next to the same climate selection, so the proxy is the only thing that changes between models.
+
+The hypotheses are:
+
+- **H1a and H2a:** demography explains more PAP variation than climate.
+- **H1b and H2b:** land use explains more PAP variation than climate.
+
+Each H1 hypothesis is tested at both scales: spatial H1 compares records (one model per record, aggregated with spatial control), and temporal H1 follows change through time (one model per continental group and age, with spatial control).
+
+**The headline rule in plain words.**
+For each analysis we read one outcome per proxy and per window from the human-minus-climate balance and its 95 % bootstrap interval.
+If the interval lies above zero, the class is human; below zero, climate; if it includes zero, no clear dominance.
+We make a general statement only when every proxy and both windows give the same class.
+Otherwise we report the result per construct (demography against land use), and, when KK10 and HYDE 3.5 differ, we say that land use depends on the early land-use scenario.
+A difference between the two windows is not read as a change through time, because the windows also differ in their records.
+
+As an example, temporal H1 gives climate in every cell, so we may write that climate leads change through time for every proxy.
+KK10 and HYDE 3.5 are two reconstructions of land use, so agreement among the three proxies is agreement between two families of evidence, demography and land use, and we describe it as such.
+Spatial H1 gives climate for SPD but human for KK10 and HYDE 3.5 in the common cohort, so we must write it per construct.
+
+**The two windows.**
+The main results use the common cohort: the records (spatial H1) or continental-group-by-age units (temporal H1) that are estimable for all three proxies over `r vec_common_window_text`.
+This is the only comparison in which the proxy alone changes.
+The extension uses each proxy's full data over its native window: `r vec_window_text[["spd__native"]]` for SPD, `r vec_window_text[["kk10__native"]]` for KK10, and `r vec_window_text[["hyde_3_5_land_use__native"]]` for HYDE 3.5 land use.
+HYDE 3.5 over its native window counts as a main result, because HYDE models land use over the whole period and its zero values before farming are estimates of absence, not missing data.
+
+**Who enters each comparison.**
+Spatial H1 in the common cohort uses `r vec_cell_n[["spatial_h1__spd__common_cohort"]]` records shared by the three proxies; over the native windows it uses `r vec_cell_n[["spatial_h1__spd__native"]]` records for SPD, `r vec_cell_n[["spatial_h1__kk10__native"]]` for KK10, and `r vec_cell_n[["spatial_h1__hyde_3_5_land_use__native"]]` for HYDE 3.5.
+Temporal H1 in the common cohort uses `r vec_cell_n[["temporal_h1__spd__common_cohort"]]` continental-group-by-age units.
+H2 uses `r vec_cell_n[["h2__spd__common_cohort"]]` groups shared by the three proxies in the common cohort; each group is one region (a Köppen-derived climate class) within one continental group.
+
+\newpage
+
+# The results at a glance
+
+@fig-overview shows the overall result of every outcome cell: the human-minus-climate balance with its 95 % bootstrap interval, coloured by the outcome class of the headline rule.
+Letters beside an interval flag a class that is not stable: **P**, the class differs in the signed or exclude-negative profile; **D**, a reported design sensitivity changes it; **R**, a robustness check changes it; **C** (H2 only), the class differs when only groups whose temporal models converged without tolerance are used.
+The sections below show the same results per continental group; the appendix gives them as tables with the numbers.
+
+::: {#fig-overview}
+
+```{r}
+#| label: display-overview
+#| fig-width: 6
+#| fig-height: 4
+#| out-width: "92%"
+#| fig-align: center
+plot_human_proxy_outcome_overview(
+  data_outcomes = data_outcome_display,
+  x_label = "Overall balance, human minus climate, zero-truncated"
+)
+```
+
+Overall outcome class of every cell: zero-truncated human-minus-climate balance with 95 % bootstrap interval (records for spatial H1, continental-group-by-age units for temporal H1, H2 groups for H2).
+Letters: flags (P, profile; D, design sensitivity; R, robustness check; C, converged groups).
+
+:::
+
+```{r}
+#| label: build-h1-group-tables
+#| include: false
+# The H1 tables split each outcome cell by continental group. Only the
+#   overall row carries the outcome class and its flags; a continental row
+#   says on which side of zero its interval lies, as a description. The
+#   group names come from the labeller of the figures; the ampersand is
+#   escaped because the table is written as raw LaTeX.
+vec_continent_labels <-
+  c(
+    All = "All groups",
+    region_labeller
+  ) |>
+  stringr::str_replace_all(
+    pattern = stringr::fixed("&"),
+    replacement = "\\&"
+  ) |>
+  rlang::set_names(
+    c("All", names(region_labeller))
+  )
+
+data_overall_cells <-
+  data_outcome_display |>
+  dplyr::filter(.data[["analysis"]] != "h2") |>
+  dplyr::mutate(
+    analysis = as.character(.data[["analysis"]]),
+    human_proxy = as.character(.data[["human_proxy"]])
+  ) |>
+  dplyr::select(
+    "analysis", "human_proxy", "age_window", "class_cell",
+    estimate_cell = "estimate", n_units_cell = "n_units"
+  )
+
+data_group_display <-
+  readr::read_csv(
+    path_evidence[["revision_proxy_h1_group_metrics"]],
+    show_col_types = FALSE
+  ) |>
+  dplyr::filter(
+    .data[["profile"]] == "zero_truncated",
+    .data[["gridded_support"]] == "spd_buffer",
+    .data[["human_proxy"]] %in% names(vec_proxy_labels),
+    (.data[["age_window"]] == "common_cohort" &
+      .data[["record_set"]] == "shared_records") |
+      (.data[["age_window"]] == "native" &
+        .data[["record_set"]] == "all_records")
+  ) |>
+  dplyr::left_join(
+    data_overall_cells,
+    by = dplyr::join_by("analysis", "human_proxy", "age_window")
+  ) |>
+  dplyr::mutate(
+    is_overall = .data[["continental_group"]] == "All",
+    is_estimated = .data[["interval_status"]] == "estimated",
+    side_text = dplyr::case_when(
+      .data[["lwr_95"]] > 0 ~ "Above zero",
+      .data[["upr_95"]] < 0 ~ "Below zero",
+      .default = "Includes zero"
+    ),
+    first_text = dplyr::case_when(
+      .data[["is_overall"]] ~ .data[["class_cell"]],
+      .data[["is_estimated"]] ~ .data[["side_text"]],
+      .default = "Too few units"
+    ),
+    lwr_table = dplyr::if_else(
+      abs(.data[["lwr_95"]]) < 0.0005,
+      label_balance_small(.data[["lwr_95"]]),
+      label_balance_table(.data[["lwr_95"]])
+    ),
+    upr_table = dplyr::if_else(
+      abs(.data[["upr_95"]]) < 0.0005,
+      label_balance_small(.data[["upr_95"]]),
+      label_balance_table(.data[["upr_95"]])
+    ),
+    value_text = dplyr::if_else(
+      .data[["is_estimated"]],
+      as.character(
+        stringr::str_glue(
+          "{label_balance_table(estimate)} [{lwr_table}, {upr_table}]"
+        )
+      ),
+      label_balance_table(.data[["estimate"]])
+    ),
+    table_cell = as.character(
+      stringr::str_glue(
+        "{first_text}, n = {label_count(n_units)}\\newline {value_text}"
+      )
+    )
+  )
+
+data_overall_check <-
+  data_group_display |>
+  dplyr::filter(.data[["is_overall"]])
+
+# The overall rows must repeat the outcome cells of the summary table.
+assertthat::assert_that(
+  nrow(data_overall_check) == 12L,
+  all(
+    abs(
+      dplyr::pull(data_overall_check, "estimate") -
+        dplyr::pull(data_overall_check, "estimate_cell")
+    ) < 1e-9
+  ),
+  all(
+    dplyr::pull(data_overall_check, "n_units") ==
+      dplyr::pull(data_overall_check, "n_units_cell")
+  ),
+  msg = "Overall group metrics and outcome cells disagree."
+)
+
+list_group_tables <-
+  c("spatial_h1", "temporal_h1") |>
+  rlang::set_names() |>
+  purrr::map(
+    .f = ~ data_group_display |>
+      dplyr::filter(.data[["analysis"]] == .x) |>
+      dplyr::mutate(
+        Group = factor(
+          unname(vec_continent_labels[.data[["continental_group"]]]),
+          levels = unname(vec_continent_labels)
+        ),
+        Proxy = factor(
+          unname(vec_proxy_labels[.data[["human_proxy"]]]),
+          levels = unname(vec_proxy_labels)
+        )
+      ) |>
+      dplyr::select("Group", "Proxy", "age_window", "table_cell") |>
+      tidyr::pivot_wider(
+        names_from = "age_window",
+        values_from = "table_cell",
+        values_fill = "Not estimated"
+      ) |>
+      dplyr::arrange(.data[["Group"]], .data[["Proxy"]]) |>
+      dplyr::mutate(
+        Group = dplyr::if_else(
+          duplicated(.data[["Group"]]),
+          "",
+          as.character(.data[["Group"]])
+        ),
+        Proxy = as.character(.data[["Proxy"]])
+      ) |>
+      dplyr::select(
+        "Group",
+        "Proxy",
+        `Common cohort (main)` = "common_cohort",
+        `Native window (extension)` = "native"
+      )
+  )
+
+vec_group_table_align <-
+  c(
+    ">{\\raggedright\\arraybackslash}p{0.17\\linewidth}",
+    ">{\\raggedright\\arraybackslash}p{0.17\\linewidth}",
+    ">{\\raggedright\\arraybackslash}p{0.27\\linewidth}",
+    ">{\\raggedright\\arraybackslash}p{0.27\\linewidth}"
+  )
+```
+
+Reading @fig-overview with the headline rule:
+
+- **Temporal H1** allows a general statement: climate leads in every cell, with balances between `r label_balance(max(dplyr::filter(data_cells, analysis == "temporal_h1")[["estimate"]]))` and `r label_balance(min(dplyr::filter(data_cells, analysis == "temporal_h1")[["estimate"]]))`.
+- **Spatial H1** does not.
+  Demography gives climate in both windows (common cohort `r vec_cell_interval[["spatial_h1__spd__common_cohort"]]`).
+  Land use gives human in the common cohort for KK10 (`r vec_cell_interval[["spatial_h1__kk10__common_cohort"]]`) and HYDE 3.5 (`r vec_cell_interval[["spatial_h1__hyde_3_5_land_use__common_cohort"]]`), but both are flagged.
+  Over the native windows KK10 and HYDE 3.5 disagree, so land use depends on the early land-use scenario there.
+- **H2** does not either (@fig-h2-balance).
+  Demography gives climate (common cohort `r vec_cell_interval[["h2__spd__common_cohort"]]`); land use gives no clear dominance in the common cohort.
+  HYDE 3.5 over its native window is classed as climate (`r vec_cell_interval[["h2__hyde_3_5_land_use__native"]]`), but its interval only just excludes zero, the class changes between profiles, and it becomes no clear dominance on the converged groups.
+
+\newpage
+
+# Spatial H1: demography against land use
+
+```{r}
+#| label: load-groups
+#| include: false
+data_groups <-
+  readr::read_csv(
+    path_evidence[["revision_proxy_h1_group_metrics"]],
+    show_col_types = FALSE
+  ) |>
+  dplyr::filter(
+    .data[["analysis"]] == "spatial_h1",
+    .data[["record_set"]] == "shared_records",
+    .data[["gridded_support"]] == "spd_buffer",
+    .data[["age_window"]] == "common_cohort",
+    .data[["profile"]] == "zero_truncated",
+    .data[["aggregation_level"]] == "continental_group"
+  )
+
+vec_group_labels <-
+  region_labeller
+
+vec_groups_human <-
+  data_groups |>
+  dplyr::filter(
+    .data[["interval_status"]] == "estimated",
+    .data[["lwr_95"]] > 0
+  ) |>
+  dplyr::mutate(
+    group_label = unname(vec_group_labels[.data[["continental_group"]]])
+  ) |>
+  dplyr::summarise(
+    groups = stringr::str_c(.data[["group_label"]], collapse = " and "),
+    .by = "human_proxy"
+  ) |>
+  tibble::deframe()
+
+data_group_counts <-
+  data_groups |>
+  dplyr::filter(.data[["human_proxy"]] == "spd") |>
+  dplyr::select("continental_group", "n_units") |>
+  tibble::deframe()
+
+n_shared_records <-
+  sum(data_group_counts)
+
+assertthat::assert_that(
+  !"spd" %in% names(vec_groups_human),
+  all(c("kk10", "hyde_3_5_land_use") %in% names(vec_groups_human)),
+  msg = "Continental groups above zero changed; revise the memo text."
+)
+
+data_leave_europe <-
+  data_robustness |>
+  dplyr::filter(
+    .data[["check"]] == "leave_region_out",
+    .data[["variant"]] == "Europe",
+    .data[["analysis"]] == "spatial_h1",
+    .data[["is_headline_profile"]]
+  ) |>
+  dplyr::mutate(
+    key = stringr::str_c(
+      .data[["human_proxy"]],
+      .data[["age_window"]],
+      sep = "__"
+    ),
+    text = as.character(
+      stringr::str_glue(
+        "{tolower(vec_class_labels[outcome_class])} ",
+        "({label_balance(estimate)} [{label_balance(lwr_95)}, ",
+        "{label_balance(upr_95)}])"
+      )
+    )
+  )
+
+vec_leave_europe <-
+  data_leave_europe |>
+  dplyr::select("key", "text") |>
+  tibble::deframe()
+
+vec_leave_europe_class <-
+  data_leave_europe |>
+  dplyr::select("key", "outcome_class") |>
+  tibble::deframe()
+
+assertthat::assert_that(
+  identical(
+    unname(vec_leave_europe_class[c(
+      "hyde_3_5_land_use__common_cohort",
+      "kk10__common_cohort",
+      "kk10__native"
+    )]),
+    c("no_clear_dominance", "human", "climate")
+  ),
+  msg = "Leave-Europe-out classes changed; revise the memo text."
+)
+
+data_agreement <-
+  readr::read_csv(
+    path_evidence[["revision_proxy_agreement_summary"]],
+    show_col_types = FALSE
+  )
+
+vec_agreement_all_share <-
+  data_agreement |>
+  dplyr::filter(
+    .data[["continental_group"]] == "All continental groups"
+  ) |>
+  dplyr::mutate(
+    key = stringr::str_c("n", .data[["n_human_dominant"]])
+  ) |>
+  dplyr::select("key", "share_records") |>
+  tibble::deframe()
+
+# The group with the largest share of records without any human-dominant
+#   proxy is named in the text; only groups large enough for an interval
+#   in spatial H1 are compared.
+n_min_records <-
+  readr::read_csv(
+    path_evidence[["revision_proxy_h1_group_metrics"]],
+    show_col_types = FALSE
+  ) |>
+  dplyr::filter(.data[["analysis"]] == "spatial_h1") |>
+  dplyr::pull("min_units") |>
+  unique()
+
+data_agreement_none <-
+  data_agreement |>
+  dplyr::filter(
+    .data[["continental_group"]] != "All continental groups",
+    .data[["n_human_dominant"]] == 0L
+  ) |>
+  dplyr::mutate(
+    n_group = .data[["n_records"]] / .data[["share_records"]]
+  ) |>
+  dplyr::filter(.data[["n_group"]] >= n_min_records) |>
+  dplyr::slice_max(.data[["share_records"]], n = 1L)
+
+assertthat::assert_that(
+  length(n_min_records) == 1L,
+  nrow(data_agreement_none) == 1L,
+  dplyr::pull(data_agreement_none, "continental_group") == "Asia",
+  msg = "Agreement by continental group changed; revise the memo text."
+)
+```
+
+::: {#fig-spatial-groups}
+
+```{r}
+#| label: display-spatial-groups
+#| out-width: "92%"
+#| fig-align: center
+knitr::include_graphics(
+  path_evidence[["revision_proxy_spatial_continental_figure"]]
+)
+```
+
+Spatial H1 per continental group in the common cohort (left) and over the native window of each proxy (right).
+Ages on the figure are labelled ka; all ages are cal ka BP.
+
+:::
+
+Whether the land-use signal among records depends on Europe differs between the proxies and windows.
+Of the `r label_count(n_shared_records)` shared records, `r label_count(data_group_counts[["Europe"]])` are European and only `r label_count(data_group_counts[["North America"]])` are North American (@fig-spatial-groups; numbers in @tbl-spatial).
+In the common cohort, the continental interval lies above zero for KK10 in `r vec_groups_human[["kk10"]]` and for HYDE 3.5 in `r vec_groups_human[["hyde_3_5_land_use"]]`; SPD has no group above zero.
+When Europe is left out, HYDE 3.5 in the common cohort becomes `r vec_leave_europe[["hyde_3_5_land_use__common_cohort"]]`, KK10 in the common cohort stays `r vec_leave_europe[["kk10__common_cohort"]]`, and KK10 over its native window becomes `r vec_leave_europe[["kk10__native"]]`.
+So the human class of KK10 in the common cohort does not rest on Europe, whereas that of HYDE 3.5 in the common cohort and of KK10 over its native window does.
+The colours by group in @fig-spatial-groups are descriptive and not adjusted for multiple groups; the outcome class applies to the overall estimate only.
+
+@fig-agreement-bars counts, per continental group, how many of the three proxies give each shared record a larger human than climate share.
+All three do so for `r label_share(vec_agreement_all_share[["n3"]])` of the shared records, and none does for `r label_share(vec_agreement_all_share[["n0"]])`.
+Asia has the largest share of records without any human-dominant proxy (`r label_share(dplyr::pull(data_agreement_none, "share_records"))`).
+
+::: {#fig-agreement-bars}
+
+```{r}
+#| label: display-agreement-bars
+#| out-width: "92%"
+#| fig-align: center
+knitr::include_graphics(
+  path_evidence[["revision_proxy_agreement_bars"]]
+)
+```
+
+Share of the shared records of the common cohort by the number of main proxies that give the record a larger zero-truncated human than climate share, per continental group.
+
+:::
+
+\newpage
+
+# Temporal H1: climate leads through time
+
+::: {#fig-temporal-groups}
+
+```{r}
+#| label: display-temporal-groups
+#| out-width: "92%"
+#| fig-align: center
+knitr::include_graphics(
+  path_evidence[["revision_proxy_temporal_continental_figure"]]
+)
+```
+
+Temporal H1 per continental group in the common cohort (left) and over the native window of each proxy (right).
+Ages on the figure are labelled ka; all ages are cal ka BP.
+
+:::
+
+In the common cohort, the human share exceeds the climate share in `r vec_cell_n_human[["temporal_h1__spd__common_cohort"]]` of `r vec_cell_n[["temporal_h1__spd__common_cohort"]]` units with SPD, `r vec_cell_n_human[["temporal_h1__kk10__common_cohort"]]` with KK10, and `r vec_cell_n_human[["temporal_h1__hyde_3_5_land_use__common_cohort"]]` with HYDE 3.5 land use.
+Over the native windows the counts are `r vec_cell_n_human[["temporal_h1__spd__native"]]` of `r vec_cell_n[["temporal_h1__spd__native"]]` (SPD), `r vec_cell_n_human[["temporal_h1__kk10__native"]]` of `r vec_cell_n[["temporal_h1__kk10__native"]]` (KK10), and `r vec_cell_n_human[["temporal_h1__hyde_3_5_land_use__native"]]` of `r vec_cell_n[["temporal_h1__hyde_3_5_land_use__native"]]` (HYDE 3.5).
+```{r}
+#| label: load-temporal-groups
+#| include: false
+data_temporal_groups <-
+  data_group_display |>
+  dplyr::filter(
+    .data[["analysis"]] == "temporal_h1",
+    !.data[["is_overall"]],
+    .data[["is_estimated"]]
+  )
+
+n_temporal_groups <-
+  nrow(data_temporal_groups)
+
+n_temporal_groups_below <-
+  sum(dplyr::pull(data_temporal_groups, "upr_95") < 0)
+
+n_temporal_groups_too_few <-
+  data_group_display |>
+  dplyr::filter(
+    .data[["analysis"]] == "temporal_h1",
+    !.data[["is_overall"]],
+    !.data[["is_estimated"]]
+  ) |>
+  nrow()
+
+assertthat::assert_that(
+  n_temporal_groups_below == n_temporal_groups,
+  msg = "A temporal continental interval is no longer below zero; revise."
+)
+
+# North America has the same units in the common cohort for every proxy,
+#   because the common cohort keeps only units estimable for all three.
+n_temporal_north_america <-
+  data_group_display |>
+  dplyr::filter(
+    .data[["analysis"]] == "temporal_h1",
+    .data[["age_window"]] == "common_cohort",
+    .data[["continental_group"]] == "North America"
+  ) |>
+  dplyr::pull("n_units") |>
+  unique()
+
+assertthat::assert_that(
+  length(n_temporal_north_america) == 1L,
+  msg = "North American common-cohort units differ between proxies."
+)
+```
+
+The continental groups tell the same story (@fig-temporal-groups; numbers in @tbl-temporal): all `r label_count(n_temporal_groups)` continental intervals that could be estimated lie below zero, in both windows; `r label_count(n_temporal_groups_too_few)` cells have too few units for an interval.
+
+@fig-temporal shows the shares behind these counts per continental group and age.
+North America enters the common cohort with only `r label_count(n_temporal_north_america)` ages, because its other ages are not estimable for all three proxies.
+
+::: {#fig-temporal}
+
+```{r}
+#| label: display-temporal
+#| out-width: "85%"
+#| fig-align: center
+knitr::include_graphics(
+  path_evidence[["revision_proxy_temporal_composition_figure"]]
+)
+```
+
+Temporal H1 in the common cohort: shares of the positive hierarchical contributions of the human proxy, climate, and space per continental group and age.
+
+:::
+
+\newpage
+
+# H2: PAP interrelationships
+
+```{r}
+#| label: load-h2
+#| include: false
+table_h2_display <-
+  data_outcome_display |>
+  dplyr::filter(.data[["analysis"]] == "h2") |>
+  dplyr::mutate(
+    Proxy = unname(
+      vec_proxy_labels[as.character(.data[["human_proxy"]])]
+    ),
+    all_groups = as.character(
+      stringr::str_glue(
+        "{class_label}\\newline {interval_table}\\newline ",
+        "{label_count(n_units)} groups"
+      )
+    ),
+    converged_groups = as.character(
+      stringr::str_glue(
+        "{vec_class_labels[converged_class]}\\newline ",
+        "{converged_interval}\\newline ",
+        "{label_count(n_converged)} groups"
+      )
+    )
+  ) |>
+  dplyr::select("Proxy", "age_window", "all_groups", "converged_groups") |>
+  tidyr::pivot_wider(
+    names_from = "age_window",
+    values_from = c("all_groups", "converged_groups")
+  ) |>
+  dplyr::select(
+    "Proxy",
+    `Common cohort` = "all_groups_common_cohort",
+    `Common cohort, converged` = "converged_groups_common_cohort",
+    `Native window` = "all_groups_native",
+    `Native window, converged` = "converged_groups_native"
+  )
+
+n_h2_bootstrap <-
+  data_h2_metrics |>
+  dplyr::pull("n_bootstrap") |>
+  unique()
+
+# The text names the only H2 cell whose class depends on the profile or on
+#   the group set, and says that SPD is climate on converged groups too.
+data_h2_flags <-
+  data_outcome_display |>
+  dplyr::filter(.data[["analysis"]] == "h2") |>
+  dplyr::mutate(
+    key = stringr::str_c(
+      as.character(.data[["human_proxy"]]),
+      .data[["age_window"]],
+      sep = "__"
+    )
+  )
+
+vec_h2_flagged <-
+  data_h2_flags |>
+  dplyr::filter(
+    .data[["flag_profile"]] | .data[["flag_converged"]]
+  ) |>
+  dplyr::pull("key")
+
+data_h2_hyde_native <-
+  data_h2_flags |>
+  dplyr::filter(.data[["key"]] == "hyde_3_5_land_use__native")
+
+vec_h2_spd_converged <-
+  data_h2_flags |>
+  dplyr::filter(.data[["human_proxy"]] == "spd") |>
+  dplyr::pull("converged_class")
+
+assertthat::assert_that(
+  identical(vec_h2_flagged, "hyde_3_5_land_use__native"),
+  isTRUE(dplyr::pull(data_h2_hyde_native, "flag_profile")),
+  identical(
+    dplyr::pull(data_h2_hyde_native, "converged_class"),
+    "no_clear_dominance"
+  ),
+  all(vec_h2_spd_converged == "climate"),
+  msg = "H2 flags changed; revise the memo text."
+)
+```
+
+::: {#fig-h2-balance}
+
+```{r}
+#| label: display-h2-balance
+#| out-width: "85%"
+#| fig-align: center
+knitr::include_graphics(
+  path_evidence[["revision_proxy_h2_balance_figure"]]
+)
+```
+
+H2 per proxy: pooled zero-truncated balance with 95 % interval on all and on converged groups (A), and the balance of every H2 group (one region within one continental group) per continental group (B).
+
+:::
+
+H2 was refitted once per proxy, with the human predictor smoothed by the same temporal models as climate.
+The intervals come from `r label_count(n_h2_bootstrap)` bootstrap replicates that resample groups within continental groups.
+For the common cohort, only groups estimable for all three proxies enter; for the native windows, all estimable groups.
+Some temporal models of the human predictors needed tolerance for a few sampler warnings; the converged rows in @fig-h2-balance (and the converged columns of @tbl-h2) repeat the estimate without the groups that rely on those models.
+
+Demography gives climate in both windows and on converged groups.
+Land use gives no clear dominance in the common cohort.
+The HYDE 3.5 native result is the only H2 cell that depends on the profile and the group set, so I would report it as borderline.
+
+The figure shows the pooled estimates (A) and, per continental group, the balance of every H2 group behind the two outcome cells (B).
+A continental group holds too few H2 groups for an interval, so panel B is descriptive: it shows on which side of zero the groups fall and which carry most weight in the pooled estimate.
+
+I propose to drop the exploratory H2 preview that our plan foresaw (proxy means per H2 group fed directly into H2): the proper per-proxy refit above replaces it, and the preview would have mixed smoothed and unsmoothed predictors.
+
+\newpage
+
+# Diagnostics of the design
+
+```{r}
+#| label: load-diagnostics
+#| include: false
+data_record_loss <-
+  readr::read_csv(
+    path_evidence[["revision_proxy_record_loss"]],
+    show_col_types = FALSE
+  ) |>
+  dplyr::filter(
+    .data[["model_id"]] %in% c(
+      "spd__filtered_climate",
+      "kk10__filtered_climate"
+    ),
+    .data[["min_residual_df"]] == 5L
+  )
+
+vec_record_loss <-
+  data_record_loss |>
+  dplyr::select("model_id", "n_lost_relative_to_lowest_threshold") |>
+  tibble::deframe()
+
+n_record_loss_pool <-
+  data_record_loss |>
+  dplyr::pull("n_records") |>
+  unique()
+
+min_residual_df <-
+  data_record_loss |>
+  dplyr::pull("min_residual_df") |>
+  unique()
+
+data_climate_spatial <-
+  readr::read_csv(
+    path_evidence[["revision_proxy_climate_reduction_spatial"]],
+    show_col_types = FALSE
+  ) |>
+  dplyr::filter(
+    .data[["min_residual_df"]] == min_residual_df,
+    .data[["aggregation_level"]] == "overall",
+    .data[["profile"]] == "zero_truncated"
+  )
+
+vec_climate_spatial <-
+  data_climate_spatial |>
+  dplyr::select("model_id", "adjusted_balance") |>
+  tibble::deframe()
+
+data_climate_temporal <-
+  readr::read_csv(
+    path_evidence[["revision_proxy_climate_reduction_temporal"]],
+    show_col_types = FALSE
+  ) |>
+  dplyr::filter(.data[["profile"]] == "zero_truncated")
+
+data_detrending <-
+  readr::read_csv(
+    path_evidence[["revision_proxy_age_detrending"]],
+    show_col_types = FALSE
+  ) |>
+  dplyr::filter(
+    .data[["min_residual_df"]] == min_residual_df,
+    .data[["aggregation_level"]] == "overall",
+    .data[["profile"]] == "zero_truncated"
+  )
+
+vec_detrending <-
+  data_detrending |>
+  dplyr::select("model_id", "adjusted_balance") |>
+  tibble::deframe()
+
+# The text says that the climate selection moves both balances towards
+#   humans and that climate leads with either set.
+assertthat::assert_that(
+  vec_climate_spatial[["spd__filtered_climate"]] >
+    vec_climate_spatial[["spd__full_climate"]],
+  dplyr::pull(data_climate_temporal, "comparison_mean") >
+    dplyr::pull(data_climate_temporal, "reference_mean"),
+  vec_climate_spatial[["spd__filtered_climate"]] < 0,
+  vec_climate_spatial[["spd__full_climate"]] < 0,
+  dplyr::pull(data_climate_temporal, "comparison_mean") < 0,
+  dplyr::pull(data_climate_temporal, "reference_mean") < 0,
+  msg = "The effect of the climate selection changed; revise the memo text."
+)
+```
+
+Two tests, run before the confirmatory models, checked the design itself.
+
+**Reducing the climate predictors.**
+To keep enough residual degrees of freedom, every model uses a shared, response-free selection from the climate variables instead of all of them.
+On the same SPD records, the reduction moves the spatial balance from `r label_balance(vec_climate_spatial[["spd__full_climate"]])` (all variables) to `r label_balance(vec_climate_spatial[["spd__filtered_climate"]])` (selection), and the mean temporal balance from `r label_balance(dplyr::pull(data_climate_temporal, "reference_mean"))` to `r label_balance(dplyr::pull(data_climate_temporal, "comparison_mean"))`, with `r label_count(dplyr::pull(data_climate_temporal, "n_ranking_changed"))` of `r label_count(dplyr::pull(data_climate_temporal, "n_units"))` units changing rank.
+The reduction thus moves the result slightly towards humans, and climate leads with either set.
+Climate principal components remain the only climate sensitivity (see the design sensitivities below).
+
+**Variation shared by the human proxy and time.**
+Within a record, KK10 and HYDE rise smoothly through time, so part of their share may be variation they share with the time trend.
+Refitting with age-detrended proxies moves the spatial balance of SPD from `r label_balance(vec_detrending[["spd__filtered_climate"]])` to `r label_balance(vec_detrending[["spd_age_detrended__filtered_climate"]])` and that of KK10 from `r label_balance(vec_detrending[["kk10__filtered_climate"]])` to `r label_balance(vec_detrending[["kk10_age_detrended__filtered_climate"]])`.
+Detrending leaves the fitted model unchanged; it only moves the variation that the proxy shares with time from the human to the time component.
+It therefore shows how much of the human share overlaps with the time trend, not that this part is non-human, and the main analysis keeps the original proxies.
+
+**Minimum residual degrees of freedom.**
+Every record model keeps at least `r min_residual_df` residual degrees of freedom.
+Compared with a minimum of `r min_residual_df - 1L`, this removes `r label_count(vec_record_loss[["spd__filtered_climate"]])` (SPD) and `r label_count(vec_record_loss[["kk10__filtered_climate"]])` (KK10) further records of `r label_count(n_record_loss_pool)`.
+
+# Overlap between demography and land use
+
+```{r}
+#| label: load-overlap
+#| include: false
+data_overlap <-
+  readr::read_csv(
+    path_evidence[["revision_proxy_overlap_summary"]],
+    show_col_types = FALSE
+  ) |>
+  dplyr::filter(
+    .data[["region"]] == "all",
+    .data[["quantity"]] == "overlap_share",
+    stringr::str_detect(.data[["profile_id"]], "^within_dataset_spd_kk10")
+  ) |>
+  dplyr::mutate(
+    text = as.character(
+      stringr::str_glue(
+        "{label_share(mean)} [{label_share(lwr_95)}, ",
+        "{label_share(upr_95)}]"
+      )
+    )
+  )
+
+vec_overlap_text <-
+  data_overlap |>
+  dplyr::select("record_set", "text") |>
+  tibble::deframe()
+
+vec_overlap_n <-
+  data_overlap |>
+  dplyr::select("record_set", "n_defined") |>
+  tibble::deframe()
+
+# The text says that most of the explained variation is not shared.
+assertthat::assert_that(
+  all(dplyr::pull(data_overlap, "mean") < 0.5),
+  msg = "SPD and KK10 now share most variation; revise the memo text."
+)
+
+proxy_correlation_hyde_kk10 <-
+  readr::read_csv(
+    path_evidence[["revision_proxy_overlap_correlation"]],
+    show_col_types = FALSE
+  ) |>
+  dplyr::filter(
+    .data[["region"]] == "all",
+    stringr::str_detect(
+      .data[["profile_id"]],
+      "^within_dataset_hyde_3_5_population_kk10"
+    )
+  ) |>
+  dplyr::pull("median")
+```
+
+::: {#fig-overlap}
+
+```{r}
+#| label: display-overlap
+#| out-width: "82%"
+#| fig-align: center
+knitr::include_graphics(
+  path_evidence[["revision_proxy_overlap_figure"]]
+)
+```
+
+Human-explained variation split into the parts unique to demography and to land use and the part they share, per continental group.
+
+:::
+
+To check that SPD and KK10 carry different information, I fitted both in one model and split the human-explained variation into a part unique to each and a shared part.
+Within records, SPD and KK10 share `r vec_overlap_text[["all_estimable"]]` of the human-explained variation (`r label_count(vec_overlap_n[["all_estimable"]])` records; mean and 95 % interval), and `r vec_overlap_text[["main_shared"]]` on the `r label_count(vec_overlap_n[["main_shared"]])` shared records of the common cohort (@fig-overlap).
+Most of their explained variation is therefore not shared, which supports fitting them in separate models and reading them as different constructs.
+HYDE 3.5 population and KK10 are a different case: they share their population basis, and their within-record correlation has a median of `r scales::label_number(accuracy = 0.01)(proxy_correlation_hyde_kk10)`.
+HYDE 3.5 population is therefore a check on the method, not independent demographic evidence.
+
+\newpage
+
+# Robustness and design sensitivities
+
+```{r}
+#| label: load-robustness
+#| include: false
+data_class_changes <-
+  readr::read_csv(
+    path_evidence[["revision_proxy_robustness_class_changes"]],
+    show_col_types = FALSE
+  )
+
+vec_check_labels <-
+  c(
+    leave_climatezone_out = "Leave one region out",
+    leave_climatezone_out_fixed_dbmem =
+      "Leave one region out, fixed dbMEMs",
+    leave_region_out = "Leave one continental group out",
+    leave_region_out_fixed_dbmem =
+      "Leave one continental group out, fixed dbMEMs",
+    neighbourhood_size = "Size of the proxy neighbourhood",
+    reduced_paps = "Reduced PAP set (reviewer request)",
+    response_profile = "Response profile",
+    thinning = "Spatial thinning"
+  )
+
+table_robustness_display <-
+  data_class_changes |>
+  dplyr::filter(.data[["analysis"]] == "spatial_h1") |>
+  dplyr::mutate(
+    Check = unname(vec_check_labels[.data[["check"]]]),
+    proxy = unname(vec_proxy_labels[.data[["human_proxy"]]])
+  ) |>
+  dplyr::select("Check", "proxy", "n_headline_class_changed") |>
+  tidyr::pivot_wider(
+    names_from = "proxy",
+    values_from = "n_headline_class_changed"
+  ) |>
+  dplyr::select("Check", dplyr::all_of(unname(vec_proxy_labels)))
+
+n_temporal_class_changes <-
+  data_class_changes |>
+  dplyr::filter(.data[["analysis"]] == "temporal_h1") |>
+  dplyr::pull("n_headline_class_changed") |>
+  sum()
+
+# Every robustness variant that changes a headline class. A change whose
+#   interval reaches beyond the range of the balance (-1 to 1) is called
+#   uninformative in the text; the R flag still counts it.
+data_robust_changes <-
+  data_robustness |>
+  dplyr::filter(
+    .data[["is_headline_profile"]],
+    .data[["class_changed"]]
+  ) |>
+  dplyr::mutate(
+    key = stringr::str_c(
+      .data[["analysis"]],
+      .data[["human_proxy"]],
+      .data[["age_window"]],
+      sep = "__"
+    ),
+    is_uninformative = .data[["lwr_95"]] < -1 | .data[["upr_95"]] > 1,
+    text = as.character(
+      stringr::str_glue(
+        "{label_balance(estimate)} [{label_balance(lwr_95)}, ",
+        "{label_balance(upr_95)}]"
+      )
+    )
+  )
+
+data_robust_by_cell <-
+  data_robust_changes |>
+  dplyr::summarise(
+    n_changes = dplyr::n(),
+    n_uninformative = sum(.data[["is_uninformative"]]),
+    checks = list(unique(.data[["check"]])),
+    variants = list(unique(.data[["variant"]])),
+    .by = "key"
+  )
+
+vec_robust_n <-
+  data_robust_by_cell |>
+  dplyr::select("key", "n_changes") |>
+  tibble::deframe()
+
+vec_robust_uninformative <-
+  data_robust_changes |>
+  dplyr::filter(.data[["is_uninformative"]]) |>
+  dplyr::select("key", "text") |>
+  tibble::deframe()
+
+list_robust_checks <-
+  data_robust_by_cell |>
+  dplyr::select("key", "checks") |>
+  tibble::deframe()
+
+list_robust_variants <-
+  data_robust_by_cell |>
+  dplyr::select("key", "variants") |>
+  tibble::deframe()
+
+vec_cell_spd_cc <- "spatial_h1__spd__common_cohort"
+vec_cell_kk10_cc <- "spatial_h1__kk10__common_cohort"
+vec_cell_hyde_cc <- "spatial_h1__hyde_3_5_land_use__common_cohort"
+vec_cell_kk10_native <- "spatial_h1__kk10__native"
+
+vec_leave_out_checks <-
+  c(
+    "leave_climatezone_out", "leave_climatezone_out_fixed_dbmem",
+    "leave_region_out", "leave_region_out_fixed_dbmem"
+  )
+
+# Europe is the only continental group whose removal changes a class, and
+#   only neighbourhoods smaller than the SPD buffer change one.
+vec_leave_group_variants <-
+  data_robust_changes |>
+  dplyr::filter(
+    stringr::str_starts(.data[["check"]], "leave_region_out")
+  ) |>
+  dplyr::pull("variant") |>
+  unique()
+
+vec_neighbourhood_variants <-
+  data_robust_changes |>
+  dplyr::filter(.data[["check"]] == "neighbourhood_size") |>
+  dplyr::pull("variant") |>
+  unique()
+
+# The robustness text below describes exactly these changes.
+assertthat::assert_that(
+  setequal(
+    names(vec_robust_n),
+    c(
+      vec_cell_spd_cc, vec_cell_kk10_cc, vec_cell_hyde_cc,
+      vec_cell_kk10_native
+    )
+  ),
+  vec_robust_n[[vec_cell_spd_cc]] == 1L,
+  vec_robust_n[[vec_cell_kk10_cc]] == 1L,
+  setequal(
+    names(vec_robust_uninformative),
+    c(vec_cell_spd_cc, vec_cell_kk10_cc)
+  ),
+  all(
+    unlist(list_robust_checks[c(vec_cell_spd_cc, vec_cell_kk10_cc)]) ==
+      "leave_climatezone_out_fixed_dbmem"
+  ),
+  all(list_robust_checks[[vec_cell_hyde_cc]] %in% vec_leave_out_checks),
+  setequal(
+    list_robust_checks[[vec_cell_kk10_native]],
+    c(vec_leave_out_checks, "neighbourhood_size", "thinning")
+  ),
+  identical(vec_leave_group_variants, "Europe"),
+  setequal(
+    vec_neighbourhood_variants,
+    c("cell", "radius_10km", "radius_25km", "radius_50km")
+  ),
+  msg = "Robustness class changes differ from the memo text."
+)
+
+# The flags of the land-use cells that the text describes.
+data_land_use_flags <-
+  data_outcome_display |>
+  dplyr::filter(.data[["analysis"]] == "spatial_h1") |>
+  dplyr::mutate(
+    key = stringr::str_c(
+      .data[["analysis"]],
+      .data[["human_proxy"]],
+      .data[["age_window"]],
+      sep = "__"
+    )
+  )
+
+vec_flag_profile <-
+  data_land_use_flags |>
+  dplyr::select("key", "flag_profile") |>
+  tibble::deframe()
+
+assertthat::assert_that(
+  vec_flag_profile[[vec_cell_kk10_cc]],
+  vec_flag_profile[[vec_cell_hyde_cc]],
+  vec_flag_profile[[vec_cell_kk10_native]],
+  msg = "Profile flags of the land-use cells changed; revise the memo text."
+)
+
+data_pollen_count <-
+  readr::read_csv(
+    path_evidence[["revision_proxy_pollen_count_outcomes"]],
+    show_col_types = FALSE
+  ) |>
+  dplyr::filter(.data[["record_set"]] == "shared_records") |>
+  dplyr::mutate(
+    key = stringr::str_c(
+      .data[["analysis"]],
+      .data[["pollen_count_filter_id"]],
+      sep = "__"
+    ),
+    text = as.character(
+      stringr::str_glue(
+        "{label_balance(estimate)} [{label_balance(lwr_95)}, ",
+        "{label_balance(upr_95)}]"
+      )
+    )
+  )
+
+vec_pollen_count <-
+  data_pollen_count |>
+  dplyr::select("key", "text") |>
+  tibble::deframe()
+
+vec_pollen_filter_numbers <-
+  data_pollen_count |>
+  dplyr::filter(
+    .data[["pollen_count_filter_id"]] != "target_150_min_25"
+  ) |>
+  dplyr::pull("pollen_count_filter_id") |>
+  unique() |>
+  stringr::str_extract_all("[0-9]+") |>
+  unlist()
+
+vec_pollen_count_classes <-
+  readr::read_csv(
+    path_evidence[["revision_proxy_pollen_count_outcomes"]],
+    show_col_types = FALSE
+  ) |>
+  dplyr::pull("outcome_class")
+
+flag_pollen_all_climate <-
+  all(vec_pollen_count_classes == "climate")
+
+n_pollen_shared <-
+  data_pollen_count |>
+  dplyr::filter(.data[["analysis"]] == "spatial_h1") |>
+  dplyr::pull("n_units") |>
+  unique()
+```
+
+**Robustness.**
+@tbl-robustness in the appendix counts, for spatial H1, the variants of each check that change the headline class of a main cell.
+In temporal H1, `r label_count(n_temporal_class_changes)` variants change the class.
+SPD and KK10 in the common cohort each change class in a single variant, in both cases when one region is left out with fixed dbMEMs.
+Both intervals reach beyond the range a balance can take, so these variants are uninformative (SPD `r vec_robust_uninformative[[vec_cell_spd_cc]]`; KK10 `r vec_robust_uninformative[[vec_cell_kk10_cc]]`).
+HYDE 3.5 in the common cohort changes class in `r label_count(vec_robust_n[[vec_cell_hyde_cc]])` variants, when Europe or one region is left out.
+KK10 over its native window changes most often, in `r label_count(vec_robust_n[[vec_cell_kk10_native]])` variants: when Europe or one region is left out, when the proxy neighbourhood is smaller, and under thinning.
+The R flag in @fig-overview counts every change, including the uninformative ones.
+The reduced PAP set is reported in the Supplementary Information only, as the check the reviewers asked for.
+
+**Stricter pollen counts.**
+As one reviewer asked, H1 with SPD was refitted after removing samples below `r vec_pollen_filter_numbers[2]` grains and keeping sequences mostly counted to `r vec_pollen_filter_numbers[1]` grains.
+On the `r label_count(n_pollen_shared)` records kept under both filters, the spatial balance is `r vec_pollen_count[["spatial_h1__target_150_min_25"]]` with the original filter and `r vec_pollen_count[["spatial_h1__target_300_min_150"]]` with the stricter one; the temporal balance is `r vec_pollen_count[["temporal_h1__target_150_min_25"]]` and `r vec_pollen_count[["temporal_h1__target_300_min_150"]]`.
+`r if (flag_pollen_all_climate) "Climate leads in every cell under both filters." else "The class changes in at least one cell."`
+This refit covers demography only.
+
+```{r}
+#| label: load-design
+#| include: false
+radius_km <-
+  data_design_reported |>
+  dplyr::filter(.data[["design_variant"]] == "radius_50km_support") |>
+  dplyr::pull("design_variant") |>
+  unique() |>
+  stringr::str_extract("[0-9]+")
+
+vec_variant_labels <-
+  c(
+    climate_principal_components = "Climate principal components",
+    radius_50km_support = as.character(
+      stringr::str_glue("Proxy averaged within {radius_km} km")
+    ),
+    proxy_log_hyde_fixed_floor = "Log-transformed proxy",
+    proxy_log_half_min_positive = "Log-transformed proxy",
+    proxy_rank_within_unit = "Proxy ranked within the unit",
+    hyde_layer_ages = "Ages of the HYDE layers only"
+  )
+
+table_design_changes <-
+  data_design_reported |>
+  dplyr::filter(.data[["class_changes"]]) |>
+  dplyr::mutate(
+    Variant = unname(vec_variant_labels[.data[["design_variant"]]]),
+    Analysis = unname(vec_analysis_labels[.data[["analysis"]]]),
+    Proxy = unname(vec_proxy_labels[.data[["human_proxy"]]]),
+    Window = dplyr::if_else(
+      .data[["age_window"]] == "common_cohort",
+      "Common cohort",
+      "Native window"
+    ),
+    `Main specification` = as.character(
+      stringr::str_glue(
+        "{label_balance_table(reference_estimate)} ",
+        "[{label_balance_table(reference_lwr_95)}, ",
+        "{label_balance_table(reference_upr_95)}]"
+      )
+    ),
+    Sensitivity = as.character(
+      stringr::str_glue(
+        "{label_balance_table(sensitivity_estimate)} ",
+        "[{label_balance_table(sensitivity_lwr_95)}, ",
+        "{label_balance_table(sensitivity_upr_95)}]"
+      )
+    ),
+    `New class` = unname(
+      vec_class_labels[.data[["sensitivity_outcome_class"]]]
+    )
+  ) |>
+  dplyr::select(
+    "Variant", "Analysis", "Proxy", "Window", "Main specification",
+    "Sensitivity", "New class"
+  )
+
+n_design_reported <-
+  nrow(data_design_reported)
+
+vec_design_unreported <-
+  data_design |>
+  dplyr::filter(!.data[["is_reported"]]) |>
+  dplyr::pull("design_variant") |>
+  unique()
+
+vec_design_change_keys <-
+  data_design_reported |>
+  dplyr::filter(.data[["class_changes"]]) |>
+  dplyr::mutate(
+    key = stringr::str_c(
+      .data[["analysis"]],
+      .data[["human_proxy"]],
+      .data[["age_window"]],
+      .data[["design_variant"]],
+      sep = "__"
+    )
+  ) |>
+  dplyr::pull("key")
+
+# The text names the unreported variants and the reported changes.
+assertthat::assert_that(
+  setequal(
+    vec_design_unreported,
+    c("proxy_rank_within_unit", "proxy_log_half_min_positive")
+  ),
+  setequal(
+    vec_design_change_keys,
+    c(
+      stringr::str_c(
+        vec_cell_hyde_cc,
+        "climate_principal_components",
+        sep = "__"
+      ),
+      stringr::str_c(
+        vec_cell_kk10_native,
+        "radius_50km_support",
+        sep = "__"
+      )
+    )
+  ),
+  msg = "Design sensitivities differ from the memo text."
+)
+```
+
+**Design sensitivities.**
+Each sensitivity changes one design choice and refits the models: climate principal components instead of the climate selection, a log-transformed or ranked proxy, KK10 and HYDE 3.5 averaged within `r radius_km` km of the record instead of the SPD buffer, and only the ages at which HYDE has its own layers.
+Of `r label_count(n_design_reported)` reported comparisons, `r label_count(nrow(table_design_changes))` change the class of a main cell (@tbl-design in the appendix).
+Of the computed variants, `r label_count(length(vec_design_unreported))` are not reported as results: the ranked proxy in spatial H1, which cannot be estimated because the rank of a smoothly rising proxy is collinear with the time control, and a log transformation of HYDE 3.5 with a tiny offset, which gives near-zero values excessive weight and is replaced by a fixed offset.
+
+Together, these checks support one reading: the climate classes of temporal H1 and of SPD are robust, whereas the human class of land use among records is weak.
+For both land-use proxies it depends on the response profile.
+For HYDE 3.5 in the common cohort it also depends on Europe and on how climate is represented, and for KK10 over its native window on Europe, the size of the proxy neighbourhood, and thinning.
+KK10 in the common cohort keeps its class in every informative robustness check and design sensitivity.
+I propose to keep the class given by the main specification in the outcome tables and to describe it in the text in exactly these terms, with the flags shown in @fig-overview.
+
+\newpage
+
+# Decisions I ask you to confirm
+
+```{r}
+#| label: load-supplementary
+#| include: false
+data_supplementary <-
+  data_h1_summary |>
+  dplyr::filter(
+    .data[["comparison"]] == "supplementary",
+    .data[["record_set"]] == "all_records"
+  ) |>
+  dplyr::mutate(
+    key = stringr::str_c(
+      .data[["analysis"]],
+      .data[["human_proxy"]],
+      .data[["age_window"]],
+      sep = "__"
+    ),
+    text = as.character(
+      stringr::str_glue(
+        "{tolower(vec_class_labels[outcome_class])} ",
+        "({label_balance(estimate)} [{label_balance(lwr_95)}, ",
+        "{label_balance(upr_95)}])"
+      )
+    )
+  )
+
+vec_supplementary <-
+  data_supplementary |>
+  dplyr::select("key", "text") |>
+  tibble::deframe()
+```
+
+For each decision I give my proposal and the reason.
+Please reply by `r memo_reply_by`, either to agree or with the change you would like.
+
+1. **Design: one human proxy per model.**
+   Proposal: keep it.
+   The overlap analysis shows that SPD and KK10 explain largely different variation, and a joint block would again cost degrees of freedom that most records do not have.
+2. **Proxy set.**
+   Proposal: SPD (demography), KK10 and HYDE 3.5 land use (land use, high and low early land-use scenarios) as main proxies; HYDE 3.5 population and the expert events as supplementary.
+   HYDE 3.5 population shares its population basis with KK10, so it checks the method rather than adding independent evidence (spatial H1 in the common cohort: `r vec_supplementary[["spatial_h1__hyde_3_5_population__common_cohort"]]`).
+   The expert events describe realised local impact, partly from the same pollen records, so they are circular (spatial H1 in the common cohort: `r vec_supplementary[["spatial_h1__events__common_cohort"]]`; over the native window: `r vec_supplementary[["spatial_h1__events__native"]]`).
+3. **Windows.**
+   Proposal: the common cohort over `r vec_common_window_text` as the main result and each proxy's native window as the extension, with HYDE 3.5 land use over `r vec_window_text[["hyde_3_5_land_use__native"]]` counted as a main result.
+   Only the common cohort isolates the effect of the proxy; the native windows show what each proxy says over its full record.
+4. **Framing.**
+   Proposal: "Climate leads change through time whatever the proxy; among records and in H2, the attribution depends on how human impact is represented, and the land-use signal is weak."
+   This is the representation-dependence framing, combined with the general temporal statement that the headline rule allows.
+   Of the other framings we listed in November, I would not lead with "necessary but not sufficient" (people mattered, but climate remained a major, often leading driver for every proxy), because the outcome tables give a human class only for land use among records, so "people mattered" does not hold for demography.
+   I would also not lead with a contrast between scales ("among records, people; through time, climate"), because the human class among records rests on weak land-use estimates that depend on the response profile, and does not hold for demography or for HYDE 3.5 over its native window.
+5. **Main-text figures.**
+   Proposal: @fig-spatial-groups, @fig-temporal-groups, and @fig-h2-balance in the main text, because the paper reports its results per continental group, and the overall figures (@fig-outcome-classes and @fig-overall-forest in the appendix) in the Supplementary Information.
+   If you agree with this framing and these figures, they replace our scope decision after the design tests in November, which kept the manuscript close to the current R1 with the single-proxy runs as a robustness section: the single-proxy results would become the main results of the paper.
+
+Once you have replied, I will record the decision and start rewriting the Results, Discussion, abstract, and reply to the reviewers around the outcome tables.
+
+Ondřej
+
+```{r}
+#| label: check-literal-numbers
+#| include: false
+# Digits typed in the prose stop the render; only names that contain
+#   digits are allowed.
+data_literal_numbers <-
+  diagnose_qmd_literal_numbers(
+    path_qmd = here::here(
+      "Manuscript", "COMMSENV-25-2408", "R1", "Internal",
+      "single_proxy_human_impact_decision_memo.qmd"
+    ),
+    allowed_patterns = c(
+      "KK10", "HYDE 3\\.5", "\\bH[12][ab]?\\b", "\\bR1\\b",
+      "95\\s?%\\s(bootstrap\\s)?interval",
+      "COMMSENV-25-2408"
+    )
+  )
+
+vec_literal_tokens <-
+  dplyr::pull(data_literal_numbers, "token")
+
+if (
+  length(vec_literal_tokens) > 0L
+) {
+  cli::cli_abort(
+    "Digits typed in the memo text: {vec_literal_tokens}."
+  )
+}
+```
+
+# How this memo was made {.unnumbered}
+
+Every number in this memo that comes from the analyses is computed in the document from output tables registered in the evidence registry of the revision.
+A check run during rendering stops the render if digits appear in the text outside names such as KK10 or H1, and assertions stop it if a statement in words no longer matches the outputs.
+I prepared the memo with the help of Claude (Anthropic), which drafted the text from these outputs; I chose the analyses and the interpretation and checked the text before sending it.
+
+\newpage
+
+# Appendix: outcome tables {.unnumbered}
+
+These tables give the numbers behind the figures.
+In each H1 table the first rows, *All groups*, carry the outcome class of the headline rule and its flags.
+The rows below split the same estimate by continental group; they only say on which side of zero the interval lies, are descriptive, not adjusted for multiple groups, and carry no outcome class.
+Every cell gives the number of units (records for spatial H1, continental-group-by-age units for temporal H1).
+
+::: {#tbl-h2}
+
+```{r}
+#| label: display-h2-table
+knitr::kable(
+  table_h2_display,
+  format = "latex",
+  booktabs = TRUE,
+  escape = FALSE,
+  linesep = "\\addlinespace",
+  align = c(
+    ">{\\raggedright\\arraybackslash}p{0.15\\linewidth}",
+    ">{\\raggedright\\arraybackslash}p{0.17\\linewidth}",
+    ">{\\raggedright\\arraybackslash}p{0.17\\linewidth}",
+    ">{\\raggedright\\arraybackslash}p{0.17\\linewidth}",
+    ">{\\raggedright\\arraybackslash}p{0.17\\linewidth}"
+  )
+)
+```
+
+H2 outcome classes per proxy and window, zero-truncated, with the result on converged groups only.
+
+:::
+
+::: {#tbl-robustness}
+
+```{r}
+#| label: display-robustness-table
+knitr::kable(
+  table_robustness_display,
+  format = "latex",
+  booktabs = TRUE,
+  linesep = "",
+  align = c("l", "r", "r", "r")
+)
+```
+
+Spatial H1: number of variants of each robustness check that change the headline outcome class, summed over the common-cohort and native cells.
+
+:::
+
+::: {#tbl-design}
+
+```{r}
+#| label: display-design-table
+knitr::kable(
+  table_design_changes,
+  format = "latex",
+  booktabs = TRUE,
+  linesep = "",
+  align = c(
+    ">{\\raggedright\\arraybackslash}p{0.19\\linewidth}",
+    ">{\\raggedright\\arraybackslash}p{0.09\\linewidth}",
+    ">{\\raggedright\\arraybackslash}p{0.11\\linewidth}",
+    ">{\\raggedright\\arraybackslash}p{0.10\\linewidth}",
+    ">{\\raggedright\\arraybackslash}p{0.15\\linewidth}",
+    ">{\\raggedright\\arraybackslash}p{0.15\\linewidth}",
+    ">{\\raggedright\\arraybackslash}p{0.10\\linewidth}"
+  )
+)
+```
+
+Reported design sensitivities that change the outcome class of a main cell (zero-truncated balance with 95 % interval).
+
+:::
+
+::: {#tbl-spatial}
+
+```{r}
+#| label: display-spatial-table
+knitr::kable(
+  list_group_tables[["spatial_h1"]],
+  format = "latex",
+  booktabs = TRUE,
+  escape = FALSE,
+  linesep = c("", "", "\\addlinespace"),
+  align = vec_group_table_align
+)
+```
+
+Spatial H1 per continental group: zero-truncated human-minus-climate balance with 95 % bootstrap interval.
+Negative values: climate leads.
+All groups: outcome class with flags; continental groups: side of zero of the interval, descriptive.
+
+:::
+
+::: {#tbl-temporal}
+
+```{r}
+#| label: display-temporal-table
+knitr::kable(
+  list_group_tables[["temporal_h1"]],
+  format = "latex",
+  booktabs = TRUE,
+  escape = FALSE,
+  linesep = c("", "", "\\addlinespace"),
+  align = vec_group_table_align
+)
+```
+
+Temporal H1 per continental group: zero-truncated human-minus-climate balance with 95 % bootstrap interval.
+Negative values: climate leads.
+All groups: outcome class with flags; continental groups: side of zero of the interval, descriptive.
+
+:::
+
+\newpage
+
+# Appendix: overall figures {.unnumbered}
+
+These two figures summarise H1 over all continental groups; I propose them for the Supplementary Information.
+@fig-outcome-classes shows every cell of spatial and temporal H1, including the small-radius support of KK10 and HYDE 3.5 and the all-records sets; @fig-overall-forest shows only the main cells, with the distribution of record balances behind each estimate.
+
+::: {#fig-outcome-classes}
+
+```{r}
+#| label: display-outcome-classes
+#| out-width: "88%"
+#| fig-align: center
+knitr::include_graphics(
+  path_evidence[["revision_proxy_outcome_class_figure"]]
+)
+```
+
+Outcome classes of spatial and temporal H1 for each proxy, window, support, and record set.
+Ages on the figures are labelled ka; all ages are calibrated (cal ka BP).
+
+:::
+
+::: {#fig-overall-forest}
+
+```{r}
+#| label: display-overall-forest
+#| out-width: "88%"
+#| fig-align: center
+knitr::include_graphics(
+  path_evidence[["revision_proxy_overall_forest_figure"]]
+)
+```
+
+Overall spatial and temporal H1 estimates in the common cohort, with the distribution of record balances behind the spatial estimates.
+
+:::

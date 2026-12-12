@@ -14,6 +14,10 @@
 #' @param data_region_summary_override Optional precomputed regional balances.
 #' @param show_intervals Logical. Draw dataset-level climate-zone intervals.
 #' @param y_axis_title Two-line label for the balance axis.
+#' @param point_shape Point shape of the pooled region estimates: the shape of
+#' the human proxy of the model (`shapes_human_proxies`). Filled shapes (22 to
+#' 25) take the region colour as fill with a black outline; the line shapes 7
+#' and 8 are drawn in the region colour. Defaults to the SPD square.
 #' @return
 #' A named list containing the combined plot, statistical panel, and the
 #' record-, climate-zone-, region-, and density-level source data.
@@ -44,8 +48,22 @@ plot_hvarpart_spatial_balance <- function(
   y_axis_title = paste0(
     "Relative importance\n",
     "(Zero-truncated human\u2212climate balance)"
-  )
+  ),
+  point_shape = shapes_human_proxies[["spd"]]
 ) {
+  assertthat::assert_that(
+    is.numeric(point_shape),
+    length(point_shape) == 1L,
+    point_shape %in% c(7, 8, 22:25),
+    msg = paste(
+      "'point_shape' must be a single proxy point shape",
+      "(7, 8, or 22 to 25)."
+    )
+  )
+
+  is_line_shape <-
+    point_shape %in% c(7, 8)
+
   required_importance <-
     c(
       "analysis", "model_id", "dataset_id", "region", "climatezone",
@@ -431,6 +449,42 @@ plot_hvarpart_spatial_balance <- function(
       )
     )
 
+  # The pooled region estimates take the shape of the human proxy, filled
+  #   with the region colour; a second fill scale keeps the balance gradient
+  #   of the density panel. A black outline separates the point from its
+  #   same-coloured interval and from the light background. Line shapes
+  #   (the events asterisk) take no fill and are drawn in the region colour.
+  layer_pooled_points <-
+    if (
+      is_line_shape
+    ) {
+      ggplot2::geom_point(
+        data = data_climatezone_summary,
+        mapping = ggplot2::aes(
+          x = .data[["panel_x"]],
+          y = .data[["importance_balance"]],
+          colour = .data[["climate_colour"]]
+        ),
+        shape = point_shape,
+        stroke = line_size * 8,
+        size = point_size * 3,
+        show.legend = FALSE
+      )
+    } else {
+      ggplot2::geom_point(
+        data = data_climatezone_summary,
+        mapping = ggplot2::aes(
+          x = .data[["panel_x"]],
+          y = .data[["importance_balance"]],
+          fill = .data[["climate_colour"]]
+        ),
+        shape = point_shape,
+        colour = "black",
+        stroke = line_size * 6,
+        size = point_size * 3
+      )
+    }
+
   statistical_plot <-
     ggplot2::ggplot() +
     ggplot2::facet_grid(
@@ -501,15 +555,6 @@ plot_hvarpart_spatial_balance <- function(
       ),
       linewidth = line_size * 8
     ) +
-    ggplot2::geom_point(
-      data = data_climatezone_summary,
-      mapping = ggplot2::aes(
-        x = .data[["panel_x"]],
-        y = .data[["importance_balance"]],
-        colour = .data[["climate_colour"]]
-      ),
-      size = point_size * 3
-    ) +
     ggplot2::scale_x_reverse() +
     ggplot2::scale_y_continuous(
       position = "right",
@@ -542,6 +587,9 @@ plot_hvarpart_spatial_balance <- function(
         override.aes = list(size = point_size * 2)
       )
     ) +
+    ggnewscale::new_scale_fill() +
+    layer_pooled_points +
+    ggplot2::scale_fill_identity(guide = "none") +
     ggplot2::labs(
       x = NULL,
       y = y_axis_title

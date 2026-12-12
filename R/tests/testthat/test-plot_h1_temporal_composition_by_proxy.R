@@ -1,5 +1,5 @@
 testthat::test_that(
-  "plot_h1_temporal_composition_by_proxy() lays out proxy columns",
+  "plot_h1_temporal_composition_by_proxy() lays out proxy bands per group",
   {
     data_stack <-
       build_proxy_composition_fixture()
@@ -37,18 +37,66 @@ testthat::test_that(
     data_layout <-
       ggplot2::ggplot_build(res)[["layout"]][["layout"]]
 
-    testthat::expect_equal(base::nrow(data_layout), 6L)
+    # One panel row per continental group and a single column.
+    testthat::expect_equal(base::nrow(data_layout), 2L)
 
-    testthat::expect_equal(base::max(dplyr::pull(data_layout, "ROW")), 2L)
+    testthat::expect_equal(base::max(dplyr::pull(data_layout, "COL")), 1L)
 
-    testthat::expect_equal(base::max(dplyr::pull(data_layout, "COL")), 3L)
+    testthat::expect_identical(
+      purrr::pluck(res, "facet", "params", "switch"),
+      "y"
+    )
 
-    list_facet_params <-
-      res[["facet"]][["params"]]
+    list_theme <-
+      ggplot2::theme_get() +
+      res[["theme"]]
 
-    testthat::expect_true(list_facet_params[["free"]][["x"]])
+    testthat::expect_identical(
+      purrr::pluck(list_theme, "strip.placement"),
+      "outside"
+    )
 
-    testthat::expect_true(list_facet_params[["space_free"]][["x"]])
+    # The proxy labels are on the right, so the left holds only the groups.
+    testthat::expect_identical(
+      res[["scales"]][["get_scales"]]("y")[["position"]],
+      "right"
+    )
+
+    # The proxies are bands within each group, the first one on top.
+    list_y_scale <-
+      ggplot2::layer_scales(res)[["y"]]
+
+    testthat::expect_equal(
+      list_y_scale[["get_labels"]](),
+      c("Events\n(supplementary)", "SPD", "KK10")
+    )
+
+    data_layer <-
+      ggplot2::layer_data(res, i = 1L)
+
+    data_bands <-
+      res[["data"]] |>
+      dplyr::summarise(
+        y_low = base::min(.data[["ymin"]]),
+        y_high = base::max(.data[["ymax"]]),
+        .by = dplyr::all_of("proxy_label")
+      ) |>
+      dplyr::arrange(.data[["y_low"]])
+
+    testthat::expect_equal(
+      base::as.character(dplyr::pull(data_bands, "proxy_label")),
+      c("Events\n(supplementary)", "SPD", "KK10")
+    )
+
+    # Bands do not overlap.
+    testthat::expect_true(
+      base::all(
+        utils::head(dplyr::pull(data_bands, "y_high"), -1L) <
+          utils::tail(dplyr::pull(data_bands, "y_low"), -1L)
+      )
+    )
+
+    testthat::expect_equal(base::nrow(data_layer), 81L)
   }
 )
 
