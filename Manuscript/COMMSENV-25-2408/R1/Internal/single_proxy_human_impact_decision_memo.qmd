@@ -269,6 +269,71 @@ data_h2_summary <-
     show_col_types = FALSE
   )
 
+# H2 native windows are capped by the H2 response window, so they are read
+#   from the H2 outcome summary, not from the H1 windows.
+data_h2_windows <-
+  data_h2_summary |>
+  dplyr::filter(.data[["age_window"]] == "native") |>
+  dplyr::distinct(.data[["human_proxy"]], .data[["window_id"]]) |>
+  tidyr::separate_wider_delim(
+    cols = "window_id",
+    delim = "_",
+    names = c("age_min_bp", "age_max_bp")
+  ) |>
+  dplyr::mutate(
+    age_min_bp = as.numeric(.data[["age_min_bp"]]),
+    age_max_bp = as.numeric(.data[["age_max_bp"]]),
+    window_text = stringr::str_glue(
+      "{label_ka(age_max_bp)}\u2013{label_ka(age_min_bp)} cal ka BP"
+    )
+  )
+
+assertthat::assert_that(
+  anyDuplicated(dplyr::pull(data_h2_windows, "human_proxy")) == 0L,
+  msg = "Each proxy must have one H2 native window."
+)
+
+vec_h2_window_text <-
+  data_h2_windows |>
+  dplyr::select("human_proxy", "window_text") |>
+  tibble::deframe()
+
+# The text says the H2 native windows lie within the H1 ones and that the
+#   SPD and HYDE 3.5 land-use windows of H2 are shorter.
+data_window_comparison <-
+  data_windows |>
+  dplyr::filter(.data[["age_window"]] == "native") |>
+  dplyr::select("human_proxy", "age_min_bp", "age_max_bp") |>
+  dplyr::inner_join(
+    data_h2_windows,
+    by = "human_proxy",
+    suffix = c("_h1", "_h2")
+  )
+
+assertthat::assert_that(
+  setequal(
+    dplyr::pull(data_window_comparison, "human_proxy"),
+    c("spd", "kk10", "hyde_3_5_land_use")
+  ),
+  all(
+    dplyr::pull(data_window_comparison, "age_max_bp_h2") <=
+      dplyr::pull(data_window_comparison, "age_max_bp_h1")
+  ),
+  all(
+    dplyr::filter(
+      data_window_comparison,
+      .data[["human_proxy"]] %in% c("spd", "hyde_3_5_land_use")
+    ) |>
+      dplyr::pull("age_max_bp_h2") <
+      dplyr::filter(
+        data_window_comparison,
+        .data[["human_proxy"]] %in% c("spd", "hyde_3_5_land_use")
+      ) |>
+        dplyr::pull("age_max_bp_h1")
+  ),
+  msg = "The H2 native windows no longer match the memo text."
+)
+
 vec_cell_columns <-
   c(
     "analysis", "human_proxy", "age_window", "estimate", "lwr_95",
@@ -634,9 +699,11 @@ KK10 and HYDE 3.5 are two reconstructions of land use, so agreement among the th
 Spatial H1 gives climate for SPD but human for KK10 and HYDE 3.5 in the common cohort, so we must write it per construct.
 
 **The two windows.**
+All ages are calibrated ages in cal ka BP (BP = AD 1950): the pollen chronologies come from Bchron age-depth models, and the radiocarbon dates behind SPD were calibrated with IntCal20, SHCal20 or a mixed curve depending on location (Supplementary Methods).
 The main results use the common cohort: the records (spatial H1) or continental-group-by-age units (temporal H1) that are estimable for all three proxies over `r vec_common_window_text`.
 This is the only comparison in which the proxy alone changes.
 The extension uses each proxy's full data over its native window: `r vec_window_text[["spd__native"]]` for SPD, `r vec_window_text[["kk10__native"]]` for KK10, and `r vec_window_text[["hyde_3_5_land_use__native"]]` for HYDE 3.5 land use.
+H2 covers only the ages of its response window, so its native windows are shorter: `r vec_h2_window_text[["spd"]]` for SPD, `r vec_h2_window_text[["kk10"]]` for KK10, and `r vec_h2_window_text[["hyde_3_5_land_use"]]` for HYDE 3.5 land use.
 HYDE 3.5 over its native window counts as a main result, because HYDE models land use over the whole period and its zero values before farming are estimates of absence, not missing data.
 
 **Who enters each comparison.**
@@ -1225,7 +1292,7 @@ H2 per proxy: pooled zero-truncated balance with 95 % interval on all and on con
 
 H2 was refitted once per proxy, with the human predictor smoothed by the same temporal models as climate.
 The intervals come from `r label_count(n_h2_bootstrap)` bootstrap replicates that resample groups within continental groups.
-For the common cohort, only groups estimable for all three proxies enter; for the native windows, all estimable groups.
+For the common cohort, only groups estimable for all three proxies enter; for the native windows, which in H2 end at `r label_ka(max(dplyr::pull(data_h2_windows, "age_max_bp")))` cal ka BP, all estimable groups.
 Some temporal models of the human predictors needed tolerance for a few sampler warnings; the converged rows in @fig-h2-balance (and the converged columns of @tbl-h2) repeat the estimate without the groups that rely on those models.
 
 Demography gives climate in both windows and on converged groups.
@@ -1507,6 +1574,12 @@ vec_robust_n <-
   dplyr::select("key", "n_changes") |>
   tibble::deframe()
 
+# Variants whose point estimate itself lies outside the range of a balance.
+vec_robust_estimate_outside <-
+  data_robust_changes |>
+  dplyr::filter(abs(.data[["estimate"]]) > 1) |>
+  dplyr::pull("key")
+
 vec_robust_uninformative <-
   data_robust_changes |>
   dplyr::filter(.data[["is_uninformative"]]) |>
@@ -1565,6 +1638,7 @@ assertthat::assert_that(
     names(vec_robust_uninformative),
     c(vec_cell_spd_cc, vec_cell_kk10_cc)
   ),
+  identical(vec_robust_estimate_outside, vec_cell_kk10_cc),
   all(
     unlist(list_robust_checks[c(vec_cell_spd_cc, vec_cell_kk10_cc)]) ==
       "leave_climatezone_out_fixed_dbmem"
@@ -1664,6 +1738,7 @@ n_pollen_shared <-
 In temporal H1, `r label_count(n_temporal_class_changes)` variants change the class.
 SPD and KK10 in the common cohort each change class in a single variant, in both cases when one region is left out with fixed dbMEMs.
 Both intervals reach beyond the range a balance can take, so these variants are uninformative (SPD `r vec_robust_uninformative[[vec_cell_spd_cc]]`; KK10 `r vec_robust_uninformative[[vec_cell_kk10_cc]]`).
+For KK10 even the point estimate lies outside that range, which suggests that the aggregation with fixed dbMEMs extrapolates when a region is left out; this variant needs a separate check before we rely on it.
 HYDE 3.5 in the common cohort changes class in `r label_count(vec_robust_n[[vec_cell_hyde_cc]])` variants, when Europe or one region is left out.
 KK10 over its native window changes most often, in `r label_count(vec_robust_n[[vec_cell_kk10_native]])` variants: when Europe or one region is left out, when the proxy neighbourhood is smaller, and under thinning.
 The R flag in @fig-overview counts every change, including the uninformative ones.
@@ -1837,7 +1912,7 @@ Please reply by `r memo_reply_by`, either to agree or with the change you would 
    HYDE 3.5 population shares its population basis with KK10, so it checks the method rather than adding independent evidence (spatial H1 in the common cohort: `r vec_supplementary[["spatial_h1__hyde_3_5_population__common_cohort"]]`).
    The expert events describe realised local impact, partly from the same pollen records, so they are circular (spatial H1 in the common cohort: `r vec_supplementary[["spatial_h1__events__common_cohort"]]`; over the native window: `r vec_supplementary[["spatial_h1__events__native"]]`).
 3. **Windows.**
-   Proposal: the common cohort over `r vec_common_window_text` as the main result and each proxy's native window as the extension, with HYDE 3.5 land use over `r vec_window_text[["hyde_3_5_land_use__native"]]` counted as a main result.
+   Proposal: the common cohort over `r vec_common_window_text` as the main result and each proxy's native window as the extension, with HYDE 3.5 land use over `r vec_window_text[["hyde_3_5_land_use__native"]]` (in H2 over `r vec_h2_window_text[["hyde_3_5_land_use"]]`) counted as a main result.
    Only the common cohort isolates the effect of the proxy; the native windows show what each proxy says over its full record.
 4. **Framing.**
    Proposal: "Climate leads change through time whatever the proxy; among records and in H2, the attribution depends on how human impact is represented, and the land-use signal is weak."
@@ -1866,7 +1941,7 @@ data_literal_numbers <-
     allowed_patterns = c(
       "KK10", "HYDE 3\\.5", "\\bH[12][ab]?\\b", "\\bR1\\b",
       "95\\s?%\\s(bootstrap\\s)?interval",
-      "COMMSENV-25-2408"
+      "COMMSENV-25-2408", "(Int|SH)Cal20", "AD 1950"
     )
   )
 
