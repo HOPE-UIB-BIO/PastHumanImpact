@@ -134,7 +134,7 @@ plot_human_event_spatial_comparison <- function(
       ggplot2::aes(
         shape = .data[["proxy_variant"]],
         fill = .data[[metric_column]],
-        colour = .data[["proxy_variant"]]
+        colour = .data[[metric_column]]
       ),
       alpha = 0.65,
       size = point_size * 1.7,
@@ -156,15 +156,10 @@ plot_human_event_spatial_comparison <- function(
       values = proxy_shapes[c("spd", "spd_events", "events")],
       labels = proxy_labels
     ) +
-    ggplot2::scale_colour_manual(
-      values = c(
-        spd = palette_predictors[["human"]],
-        spd_events = palette_predictors[["human"]],
-        events = event_human_colour
-      ),
-      labels = proxy_labels
-    ) +
+    # The balance colours every proxy: the square as fill and outline, the
+    #    line shapes as line colour.
     ggplot2::scale_fill_gradient2(
+      aesthetics = c("fill", "colour"),
       low = palette_predictors[["climate"]],
       mid = "#F2F2F2",
       high = palette_predictors[["human"]],
@@ -173,17 +168,21 @@ plot_human_event_spatial_comparison <- function(
       breaks = c(-1, 0, 1),
       oob = scales::squish
     ) +
-    # The SPD key is filled like its points, which carry the balance as fill.
+    # The proxy keys are grey, because colour shows the balance; only the
+    #    SPD square is filled.
     ggplot2::guides(
       shape = ggplot2::guide_legend(
-        override.aes = list(fill = c(common_gray, NA, NA))
+        override.aes = list(
+          fill = c(common_gray, NA, NA),
+          colour = common_gray
+        )
       )
     ) +
     ggplot2::labs(
       x = NULL,
       y = balance_label,
       shape = "Human-impact proxy",
-      colour = "Human-impact proxy",
+      colour = balance_label,
       fill = balance_label
     ) +
     ggplot2::theme_classic(base_size = text_size) +

@@ -72,13 +72,35 @@ testthat::test_that(
       unname(shapes_human_proxies[c("spd_events", "events")])
     )
 
+    # The points keep the proxy colour of their line, not the age: SPD
+    #    and combined in the human colour, events in the event colour, and
+    #    the SPD square filled with it.
+    data_points <-
+      ggplot2::ggplot_build(result[["profiles"]])[["data"]] |>
+      purrr::keep(~ all(c("shape", "stroke") %in% names(.x))) |>
+      purrr::pluck(1)
+    is_events <- data_points[["shape"]] == shapes_human_proxies[["events"]]
+    is_spd <- data_points[["shape"]] == shapes_human_proxies[["spd"]]
+    testthat::expect_setequal(
+      data_points[["colour"]][!is_events],
+      palette_predictors[["human"]]
+    )
+    testthat::expect_identical(
+      dplyr::n_distinct(data_points[["colour"]][is_events]),
+      1L
+    )
+    testthat::expect_setequal(
+      data_points[["fill"]][is_spd],
+      palette_predictors[["human"]]
+    )
+
     # The legend key of SPD is filled like its points; the other keys stay
     #    hollow.
     testthat::expect_identical(
       result[["profiles"]][["guides"]][["guides"]][["shape"]][["params"]][[
         "override.aes"
       ]][["fill"]],
-      c(common_gray, NA, NA)
+      c(palette_predictors[["human"]], NA, NA)
     )
   }
 )

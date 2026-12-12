@@ -241,7 +241,7 @@ plot_human_event_temporal_split_comparison <- function(
         x = .data[["age"]] / 1000,
         y = .data[[profile_column]],
         colour = .data[["proxy_variant"]],
-        fill = .data[["age"]],
+        fill = .data[["proxy_variant"]],
         linetype = .data[["proxy_variant"]],
         shape = .data[["proxy_variant"]],
         group = .data[["proxy_variant"]]
@@ -326,15 +326,17 @@ plot_human_event_temporal_split_comparison <- function(
         values = vec_proxy_shapes,
         labels = proxy_labels
       ) +
-      ggplot2::scale_fill_gradientn(
-        colours = unname(paletete_age),
-        limits = c(0, 8500),
+      # The points keep the proxy colour of their line; shapes 7 and 8
+      #    ignore the fill, so only the SPD square is filled.
+      ggplot2::scale_fill_manual(
+        values = proxy_colours,
         guide = "none"
       ) +
-      # The SPD key is filled like its points, which carry age as fill.
       ggplot2::guides(
         shape = ggplot2::guide_legend(
-          override.aes = list(fill = c(common_gray, NA, NA))
+          override.aes = list(
+            fill = c(proxy_colours[["spd"]], NA, NA)
+          )
         )
       ) +
       ggplot2::coord_cartesian(

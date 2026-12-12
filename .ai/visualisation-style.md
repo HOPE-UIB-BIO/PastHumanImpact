@@ -47,7 +47,7 @@ Shape identifies the human proxy, because colour is taken by the human--climate 
 - The two HYDE 3.5 variants share the triangle; the combined SPD and events model combines the SPD square and the events asterisk.
 - Variants of one proxy (radius, support, record set, profile) differ by filled versus hollow, never by another shape. The main variant is filled: the zero-truncated profile, the shared records, the 250 km SPD radius (the radius of the main SPD definition). When a second variant must be shown, use the interval line type.
 - A contrast with SPD (for example events minus SPD) takes the shape of the proxy that replaces SPD.
-- When the fill already carries a value that the axis also shows (a balance, a share, an age), the filled square keeps that fill; the asterisk and the hollow variant give it up, and the value is read from the axis.
+- When the points carry a value as colour (a balance, a share, an age), every proxy shape takes it: shapes 22 to 25 as fill and outline, shapes 7 and 8 as line colour, so no proxy stands out by colour alone. The proxy legend then shows neutral keys, or the line colour where each proxy also has a line.
 - Shapes 22 to 25 take their colour as fill, so a hollow point is white inside. Shapes 7 and 8 are drawn in lines only; a point without an interval is shown by its colour and an in-panel label.
 - A colour legend in a figure with proxy shapes shows interval lines or swatches, not points, so its keys do not look like a proxy.
 - Use `shapes_human_proxies` rather than repeating the codes in figure code.

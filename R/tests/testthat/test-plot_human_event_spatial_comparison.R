@@ -62,13 +62,28 @@ testthat::test_that(
       unname(shapes_human_proxies[c("spd_events", "events")])
     )
 
-    # The legend key of SPD is filled like its points; the other keys stay
-    #    hollow.
-    testthat::expect_identical(
+    # Every proxy takes the balance as colour: the square as fill and
+    #    outline, the line shapes as line colour.
+    data_points <-
+      ggplot2::ggplot_build(result[[1]])[["data"]] |>
+      purrr::keep(~ "shape" %in% names(.x)) |>
+      purrr::pluck(1)
+    testthat::expect_identical(data_points[["colour"]], data_points[["fill"]])
+    testthat::expect_gt(
+      dplyr::n_distinct(
+        data_points[["colour"]][
+          data_points[["shape"]] == shapes_human_proxies[["events"]]
+        ]
+      ),
+      1
+    )
+
+    # The proxy legend shows grey shapes; only the SPD key is filled.
+    list_override <-
       result[[1]][["guides"]][["guides"]][["shape"]][["params"]][[
         "override.aes"
-      ]][["fill"]],
-      c(common_gray, NA, NA)
-    )
+      ]]
+    testthat::expect_identical(list_override[["fill"]], c(common_gray, NA, NA))
+    testthat::expect_identical(list_override[["colour"]], common_gray)
   }
 )
