@@ -126,6 +126,27 @@ if (
   )
 }
 
+# The evidence manifest of the reporting pipeline must list every output
+#   the memo reads as available.
+vec_manifest_available <-
+  readr::read_csv(
+    here::here("Outputs", "Tables", "Reporting", "evidence__manifest.csv"),
+    show_col_types = FALSE
+  ) |>
+  dplyr::filter(.data[["file_exists"]]) |>
+  dplyr::pull("artifact_id")
+
+vec_unavailable_evidence <-
+  setdiff(vec_evidence_ids, vec_manifest_available)
+
+if (
+  length(vec_unavailable_evidence) > 0L
+) {
+  cli::cli_abort(
+    "The evidence manifest lacks: {vec_unavailable_evidence}."
+  )
+}
+
 label_balance <-
   scales::label_number(
     accuracy = 0.01,
@@ -367,6 +388,14 @@ vec_general_statement <-
   ) |>
   tibble::deframe()
 
+# The text allows a general statement for temporal H1 only.
+assertthat::assert_that(
+  isTRUE(vec_general_statement[["temporal_h1"]]),
+  isFALSE(vec_general_statement[["spatial_h1"]]),
+  isFALSE(vec_general_statement[["h2"]]),
+  msg = "General statements changed; revise the memo text."
+)
+
 # The prose interprets the classes below. If a rerun changes any class,
 #   the render stops so that the text is revised, not silently outdated.
 vec_expected_classes <-
@@ -544,7 +573,90 @@ data_outcome_display <-
     )
   ) |>
   dplyr::arrange(.data[["analysis"]], .data[["human_proxy"]])
+```
 
+Vivian and Suzette,
+
+In November we agreed on the new design for human impact: one human proxy per model, with demography represented by the SPD and land use by KK10 and HYDE 3.5, and with the hypotheses and a rule for headline statements fixed before the confirmatory runs.
+All of those runs are now finished, together with the H2 refit, the robustness checks, and the design sensitivities.
+This memo shows you what they found and asks you to confirm five decisions before I rewrite the manuscript and the reply to the reviewers.
+
+The short version is on this page; the rest of the memo gives the evidence.
+
+**What the results show**
+
+- **Through time (temporal H1), climate leads for every proxy and both windows.**
+  Every overall cell of the temporal table agrees, so this is the one result we can state generally, as agreement between demography and land use.
+- **Among records (spatial H1), the answer depends on how human impact is represented.**
+  With demography (SPD), climate leads.
+  With land use, the human class appears in the common cohort for both KK10 and HYDE 3.5, but the estimates sit close to zero and the class depends on the response profile.
+  For HYDE 3.5 it also depends on Europe and on how climate is represented, whereas KK10 keeps it in every informative robustness check and design sensitivity.
+  Over the native windows, KK10 is human but sensitive to several choices, and HYDE 3.5 is climate.
+- **For PAP interrelationships (H2), climate leads with demography; land use shows no clear dominance** in the common cohort.
+  Over its native window HYDE 3.5 is classed as climate, with an interval that only just excludes zero.
+
+**What I ask you to confirm by `r memo_reply_by`**
+
+1. Keep the single-proxy design (one human proxy per model).
+2. Keep the proxy set: SPD, KK10, and HYDE 3.5 land use as main proxies; HYDE 3.5 population and the expert events as supplementary.
+3. Keep the windows: the common cohort over `r vec_common_window_text` as the main result, each proxy's native window as the extension.
+4. Frame the paper as: climate leads change through time whatever the proxy; among records and in H2, the attribution depends on how human impact is represented, and the land-use signal is weak.
+5. Show the results per continental group in the main-text figures and move the overall figures to the Supplementary Information.
+
+My proposed answer for each is yes, with the reasons in the final section.
+If I do not hear otherwise by that date, I will go ahead on that basis.
+
+\newpage
+
+# What we agreed and how to read the results
+
+In September I showed you a joint model with several human proxies in one block.
+We dropped that design because the records have too few ages for several human predictors at once and because the proxies measure different things.
+Each model now has one human predictor next to the same climate selection, so the proxy is the only thing that changes between models.
+
+The hypotheses are:
+
+- **H1a and H2a:** demography explains more PAP variation than climate.
+- **H1b and H2b:** land use explains more PAP variation than climate.
+
+Each H1 hypothesis is tested at both scales: spatial H1 compares records (one model per record, aggregated with spatial control), and temporal H1 follows change through time (one model per continental group and age, with spatial control).
+
+**The headline rule in plain words.**
+For each analysis we read one outcome per proxy and per window from the human-minus-climate balance and its 95 % bootstrap interval.
+If the interval lies above zero, the class is human; below zero, climate; if it includes zero, no clear dominance.
+We make a general statement only when every proxy and both windows give the same class.
+Otherwise we report the result per construct (demography against land use), and, when KK10 and HYDE 3.5 differ, we say that land use depends on the early land-use scenario.
+A difference between the two windows is not read as a change through time, because the windows also differ in their records.
+
+As an example, temporal H1 gives climate in every cell, so we may write that climate leads change through time for every proxy.
+KK10 and HYDE 3.5 are two reconstructions of land use, so agreement among the three proxies is agreement between two families of evidence, demography and land use, and we describe it as such.
+Spatial H1 gives climate for SPD but human for KK10 and HYDE 3.5 in the common cohort, so we must write it per construct.
+
+**The two windows.**
+The main results use the common cohort: the records (spatial H1) or continental-group-by-age units (temporal H1) that are estimable for all three proxies over `r vec_common_window_text`.
+This is the only comparison in which the proxy alone changes.
+The extension uses each proxy's full data over its native window: `r vec_window_text[["spd__native"]]` for SPD, `r vec_window_text[["kk10__native"]]` for KK10, and `r vec_window_text[["hyde_3_5_land_use__native"]]` for HYDE 3.5 land use.
+HYDE 3.5 over its native window counts as a main result, because HYDE models land use over the whole period and its zero values before farming are estimates of absence, not missing data.
+
+**Who enters each comparison.**
+Spatial H1 in the common cohort uses `r vec_cell_n[["spatial_h1__spd__common_cohort"]]` records shared by the three proxies; over the native windows it uses `r vec_cell_n[["spatial_h1__spd__native"]]` records for SPD, `r vec_cell_n[["spatial_h1__kk10__native"]]` for KK10, and `r vec_cell_n[["spatial_h1__hyde_3_5_land_use__native"]]` for HYDE 3.5.
+Temporal H1 in the common cohort uses `r vec_cell_n[["temporal_h1__spd__common_cohort"]]` continental-group-by-age units.
+H2 uses `r vec_cell_n[["h2__spd__common_cohort"]]` groups shared by the three proxies in the common cohort; each group is one region (a Köppen-derived climate class) within one continental group.
+
+\newpage
+
+# The outcome tables
+
+@tbl-spatial and @tbl-temporal are the primary results for H1; @tbl-h2, in the H2 section, gives them for H2.
+In each H1 table the first rows, *All groups*, carry the outcome class of the headline rule.
+The rows below split the same estimate by continental group.
+They only say on which side of zero the interval lies: they are descriptive, not adjusted for multiple groups, and carry no outcome class.
+Letters in brackets flag a class that is not stable: **P**, the class differs in the signed or exclude-negative profile; **D**, a reported design sensitivity changes it; **R**, a robustness check changes it; **C** (H2 only), the class differs when only groups whose temporal models converged without tolerance are used.
+Every cell gives the number of units (records for spatial H1, continental-group-by-age units for temporal H1).
+
+```{r}
+#| label: build-h1-group-tables
+#| include: false
 # The H1 tables split each outcome cell by continental group. Only the
 #   overall row carries the outcome class and its flags; a continental row
 #   says on which side of zero its interval lies, as a description. The
@@ -700,88 +812,10 @@ vec_group_table_align <-
   )
 ```
 
-Vivian and Suzette,
-
-In November we agreed on the new design for human impact: one human proxy per model, with demography represented by the SPD and land use by KK10 and HYDE 3.5, and with the hypotheses and a rule for headline statements fixed before the confirmatory runs.
-All of those runs are now finished, together with the H2 refit, the robustness checks, and the design sensitivities.
-This memo shows you what they found and asks you to confirm five decisions before I rewrite the manuscript and the reply to the reviewers.
-
-The short version is on this page; the rest of the memo gives the evidence.
-
-**What the results show**
-
-- **Through time (temporal H1), climate leads for every proxy and both windows.**
-  All six overall cells of the temporal table agree, so this is the one result we can state generally, as agreement between demography and land use.
-- **Among records (spatial H1), the answer depends on how human impact is represented.**
-  With demography (SPD), climate leads.
-  With land use, the human class appears in the common cohort for both KK10 and HYDE 3.5, but the estimates sit close to zero and the class depends on the response profile.
-  For HYDE 3.5 it also depends on Europe and on how climate is represented, whereas KK10 keeps it in every informative robustness check and design sensitivity.
-  Over the native windows, KK10 is human but sensitive to several choices, and HYDE 3.5 is climate.
-- **For PAP interrelationships (H2), climate leads with demography; land use shows no clear dominance** in the common cohort.
-  Over its native window HYDE 3.5 is classed as climate, with an interval that only just excludes zero.
-
-**What I ask you to confirm by `r memo_reply_by`**
-
-1. Keep the single-proxy design (one human proxy per model).
-2. Keep the proxy set: SPD, KK10, and HYDE 3.5 land use as main proxies; HYDE 3.5 population and the expert events as supplementary.
-3. Keep the windows: the common cohort over `r vec_common_window_text` as the main result, each proxy's native window as the extension.
-4. Frame the paper as: climate leads change through time whatever the proxy; among records and in H2, the attribution depends on how human impact is represented, and the land-use signal is weak.
-5. Show the results per continental group in the main-text figures and move the overall figures to the Supplementary Information.
-
-My proposed answer for each is yes, with the reasons in the final section.
-If I do not hear otherwise by that date, I will go ahead on that basis.
-
-\newpage
-
-# What we agreed and how to read the results
-
-In September I showed you a joint model with several human proxies in one block.
-We dropped that design because the records have too few ages for several human predictors at once and because the proxies measure different things.
-Each model now has one human predictor next to the same climate selection, so the proxy is the only thing that changes between models.
-
-The hypotheses are:
-
-- **H1a and H2a:** demography explains more PAP variation than climate.
-- **H1b and H2b:** land use explains more PAP variation than climate.
-
-Each H1 hypothesis is tested at both scales: spatial H1 compares records (one model per record, aggregated with spatial control), and temporal H1 follows change through time (one model per continental group and age, with spatial control).
-
-**The headline rule in plain words.**
-For each analysis we read one outcome per proxy and per window from the human-minus-climate balance and its 95 % bootstrap interval.
-If the interval lies above zero, the class is human; below zero, climate; if it includes zero, no clear dominance.
-We make a general statement only when every proxy and both windows give the same class.
-Otherwise we report the result per construct (demography against land use), and, when KK10 and HYDE 3.5 differ, we say that land use depends on the early land-use scenario.
-A difference between the two windows is not read as a change through time, because the windows also differ in their records.
-
-As an example, temporal H1 gives climate in all six cells, so we may write that climate leads change through time for every proxy.
-KK10 and HYDE 3.5 are two reconstructions of land use, so agreement among the three proxies is agreement between two families of evidence, demography and land use, and we describe it as such.
-Spatial H1 gives climate for SPD but human for KK10 and HYDE 3.5 in the common cohort, so we must write it per construct.
-
-**The two windows.**
-The main results use the common cohort: the records (spatial H1) or continental-group-by-age units (temporal H1) that are estimable for all three proxies over `r vec_common_window_text`.
-This is the only comparison in which the proxy alone changes.
-The extension uses each proxy's full data over its native window: `r vec_window_text[["spd__native"]]` for SPD, `r vec_window_text[["kk10__native"]]` for KK10, and `r vec_window_text[["hyde_3_5_land_use__native"]]` for HYDE 3.5 land use.
-HYDE 3.5 over its native window counts as a main result, because HYDE models land use over the whole period and its zero values before farming are estimates of absence, not missing data.
-
-**Who enters each comparison.**
-Spatial H1 in the common cohort uses `r vec_cell_n[["spatial_h1__spd__common_cohort"]]` records shared by the three proxies; over the native windows it uses `r vec_cell_n[["spatial_h1__spd__native"]]` records for SPD, `r vec_cell_n[["spatial_h1__kk10__native"]]` for KK10, and `r vec_cell_n[["spatial_h1__hyde_3_5_land_use__native"]]` for HYDE 3.5.
-Temporal H1 in the common cohort uses `r vec_cell_n[["temporal_h1__spd__common_cohort"]]` continental-group-by-age units.
-H2 uses `r vec_cell_n[["h2__spd__common_cohort"]]` groups shared by the three proxies in the common cohort; each group is one region (a Köppen-derived climate class) within one continental group.
-
-\newpage
-
-# The outcome tables
-
-@tbl-spatial and @tbl-temporal are the primary results for H1; @tbl-h2, in the H2 section, gives them for H2.
-In each H1 table the first rows, *All groups*, carry the outcome class of the headline rule.
-The rows below split the same estimate by continental group.
-They only say on which side of zero the interval lies: they are descriptive, not adjusted for multiple groups, and carry no outcome class.
-Letters in brackets flag a class that is not stable: **P**, the class differs in the signed or exclude-negative profile; **D**, a reported design sensitivity changes it; **R**, a robustness check changes it; **C** (H2 only), the class differs when only groups whose temporal models converged without tolerance are used.
-Every cell gives the number of units (records for spatial H1, continental-group-by-age units for temporal H1).
+::: {#tbl-spatial}
 
 ```{r}
-#| label: tbl-spatial
-#| tbl-cap: "Spatial H1 per continental group: zero-truncated human-minus-climate balance with 95 % bootstrap interval. Negative values: climate leads. All groups: outcome class with flags; continental groups: side of zero of the interval, descriptive."
+#| label: display-spatial-table
 knitr::kable(
   list_group_tables[["spatial_h1"]],
   format = "latex",
@@ -792,9 +826,16 @@ knitr::kable(
 )
 ```
 
+Spatial H1 per continental group: zero-truncated human-minus-climate balance with 95 % bootstrap interval.
+Negative values: climate leads.
+All groups: outcome class with flags; continental groups: side of zero of the interval, descriptive.
+
+:::
+
+::: {#tbl-temporal}
+
 ```{r}
-#| label: tbl-temporal
-#| tbl-cap: "Temporal H1 per continental group: zero-truncated human-minus-climate balance with 95 % bootstrap interval. Negative values: climate leads. All groups: outcome class with flags; continental groups: side of zero of the interval, descriptive."
+#| label: display-temporal-table
 knitr::kable(
   list_group_tables[["temporal_h1"]],
   format = "latex",
@@ -804,6 +845,12 @@ knitr::kable(
   align = vec_group_table_align
 )
 ```
+
+Temporal H1 per continental group: zero-truncated human-minus-climate balance with 95 % bootstrap interval.
+Negative values: climate leads.
+All groups: outcome class with flags; continental groups: side of zero of the interval, descriptive.
+
+:::
 
 Reading the overall rows with the headline rule:
 
@@ -982,7 +1029,8 @@ knitr::include_graphics(
 )
 ```
 
-Spatial H1 per continental group in the common cohort (left) and over the native window of each proxy (right). Ages on the figure are labelled ka; all ages are cal ka BP.
+Spatial H1 per continental group in the common cohort (left) and over the native window of each proxy (right).
+Ages on the figure are labelled ka; all ages are cal ka BP.
 
 :::
 
@@ -1073,12 +1121,13 @@ knitr::include_graphics(
 )
 ```
 
-Temporal H1 per continental group in the common cohort (left) and over the native window of each proxy (right). Ages on the figure are labelled ka; all ages are cal ka BP.
+Temporal H1 per continental group in the common cohort (left) and over the native window of each proxy (right).
+Ages on the figure are labelled ka; all ages are cal ka BP.
 
 :::
 
 @fig-temporal shows the shares behind these counts per continental group and age.
-North America enters the common cohort with only its `r label_count(n_temporal_north_america)` youngest ages, because the older ages are not estimable for all three proxies.
+North America enters the common cohort with only `r label_count(n_temporal_north_america)` ages, because its other ages are not estimable for all three proxies.
 
 ::: {#fig-temporal}
 
@@ -1140,6 +1189,46 @@ n_h2_bootstrap <-
   data_h2_metrics |>
   dplyr::pull("n_bootstrap") |>
   unique()
+
+# The text names the only H2 cell whose class depends on the profile or on
+#   the group set, and says that SPD is climate on converged groups too.
+data_h2_flags <-
+  data_outcome_display |>
+  dplyr::filter(.data[["analysis"]] == "h2") |>
+  dplyr::mutate(
+    key = stringr::str_c(
+      as.character(.data[["human_proxy"]]),
+      .data[["age_window"]],
+      sep = "__"
+    )
+  )
+
+vec_h2_flagged <-
+  data_h2_flags |>
+  dplyr::filter(
+    .data[["flag_profile"]] | .data[["flag_converged"]]
+  ) |>
+  dplyr::pull("key")
+
+data_h2_hyde_native <-
+  data_h2_flags |>
+  dplyr::filter(.data[["key"]] == "hyde_3_5_land_use__native")
+
+vec_h2_spd_converged <-
+  data_h2_flags |>
+  dplyr::filter(.data[["human_proxy"]] == "spd") |>
+  dplyr::pull("converged_class")
+
+assertthat::assert_that(
+  identical(vec_h2_flagged, "hyde_3_5_land_use__native"),
+  isTRUE(dplyr::pull(data_h2_hyde_native, "flag_profile")),
+  identical(
+    dplyr::pull(data_h2_hyde_native, "converged_class"),
+    "no_clear_dominance"
+  ),
+  all(vec_h2_spd_converged == "climate"),
+  msg = "H2 flags changed; revise the memo text."
+)
 ```
 
 H2 was refitted once per proxy, with the human predictor smoothed by the same temporal models as climate.
@@ -1147,9 +1236,10 @@ The intervals come from `r label_count(n_h2_bootstrap)` bootstrap replicates tha
 For the common cohort, only groups estimable for all three proxies enter; for the native windows, all estimable groups.
 Some temporal models of the human predictors needed tolerance for a few sampler warnings; the converged columns repeat the estimate without the groups that rely on those models.
 
+::: {#tbl-h2}
+
 ```{r}
-#| label: tbl-h2
-#| tbl-cap: "H2 outcome classes per proxy and window, zero-truncated, with the result on converged groups only."
+#| label: display-h2-table
 knitr::kable(
   table_h2_display,
   format = "latex",
@@ -1165,6 +1255,10 @@ knitr::kable(
   )
 )
 ```
+
+H2 outcome classes per proxy and window, zero-truncated, with the result on converged groups only.
+
+:::
 
 Demography gives climate in both windows and on converged groups.
 Land use gives no clear dominance in the common cohort.
@@ -1487,6 +1581,22 @@ vec_leave_out_checks <-
     "leave_region_out", "leave_region_out_fixed_dbmem"
   )
 
+# Europe is the only continental group whose removal changes a class, and
+#   only neighbourhoods smaller than the SPD buffer change one.
+vec_leave_group_variants <-
+  data_robust_changes |>
+  dplyr::filter(
+    stringr::str_starts(.data[["check"]], "leave_region_out")
+  ) |>
+  dplyr::pull("variant") |>
+  unique()
+
+vec_neighbourhood_variants <-
+  data_robust_changes |>
+  dplyr::filter(.data[["check"]] == "neighbourhood_size") |>
+  dplyr::pull("variant") |>
+  unique()
+
 # The robustness text below describes exactly these changes.
 assertthat::assert_that(
   setequal(
@@ -1507,12 +1617,15 @@ assertthat::assert_that(
       "leave_climatezone_out_fixed_dbmem"
   ),
   all(list_robust_checks[[vec_cell_hyde_cc]] %in% vec_leave_out_checks),
-  "Europe" %in% list_robust_variants[[vec_cell_hyde_cc]],
   setequal(
     list_robust_checks[[vec_cell_kk10_native]],
     c(vec_leave_out_checks, "neighbourhood_size", "thinning")
   ),
-  "Europe" %in% list_robust_variants[[vec_cell_kk10_native]],
+  identical(vec_leave_group_variants, "Europe"),
+  setequal(
+    vec_neighbourhood_variants,
+    c("cell", "radius_10km", "radius_25km", "radius_50km")
+  ),
   msg = "Robustness class changes differ from the memo text."
 )
 
@@ -1603,9 +1716,10 @@ KK10 over its native window changes most often, in `r label_count(vec_robust_n[[
 The R flag in the outcome tables counts every change, including the uninformative ones.
 The reduced PAP set is reported in the Supplementary Information only, as the check the reviewers asked for.
 
+::: {#tbl-robustness}
+
 ```{r}
-#| label: tbl-robustness
-#| tbl-cap: "Spatial H1: number of variants of each robustness check that change the headline outcome class, summed over the common-cohort and native cells."
+#| label: display-robustness-table
 knitr::kable(
   table_robustness_display,
   format = "latex",
@@ -1614,6 +1728,10 @@ knitr::kable(
   align = c("l", "r", "r", "r")
 )
 ```
+
+Spatial H1: number of variants of each robustness check that change the headline outcome class, summed over the common-cohort and native cells.
+
+:::
 
 **Stricter pollen counts.**
 As one reviewer asked, H1 with SPD was refitted after removing samples below `r vec_pollen_filter_numbers[2]` grains and keeping sequences mostly counted to `r vec_pollen_filter_numbers[1]` grains.
@@ -1710,10 +1828,14 @@ assertthat::assert_that(
   setequal(
     vec_design_change_keys,
     c(
-      stringr::str_c(vec_cell_hyde_cc, "climate_principal_components",
+      stringr::str_c(
+        vec_cell_hyde_cc,
+        "climate_principal_components",
         sep = "__"
       ),
-      stringr::str_c(vec_cell_kk10_native, "radius_50km_support",
+      stringr::str_c(
+        vec_cell_kk10_native,
+        "radius_50km_support",
         sep = "__"
       )
     )
@@ -1727,9 +1849,10 @@ Each sensitivity changes one design choice and refits the models: climate princi
 Of `r label_count(n_design_reported)` reported comparisons, `r label_count(nrow(table_design_changes))` change the class of a main cell (@tbl-design).
 Of the computed variants, `r label_count(length(vec_design_unreported))` are not reported as results: the ranked proxy in spatial H1, which cannot be estimated because the rank of a smoothly rising proxy is collinear with the time control, and a log transformation of HYDE 3.5 with a tiny offset, which gives near-zero values excessive weight and is replaced by a fixed offset.
 
+::: {#tbl-design}
+
 ```{r}
-#| label: tbl-design
-#| tbl-cap: "Reported design sensitivities that change the outcome class of a main cell (zero-truncated balance with 95 % interval)."
+#| label: display-design-table
 knitr::kable(
   table_design_changes,
   format = "latex",
@@ -1746,6 +1869,10 @@ knitr::kable(
   )
 )
 ```
+
+Reported design sensitivities that change the outcome class of a main cell (zero-truncated balance with 95 % interval).
+
+:::
 
 Together, these checks support one reading: the climate classes of temporal H1 and of SPD are robust, whereas the human class of land use among records is weak.
 For both land-use proxies it depends on the response profile.
@@ -1804,9 +1931,11 @@ Please reply by `r memo_reply_by`, either to agree or with the change you would 
 4. **Framing.**
    Proposal: "Climate leads change through time whatever the proxy; among records and in H2, the attribution depends on how human impact is represented, and the land-use signal is weak."
    This is the representation-dependence framing, combined with the general temporal statement that the headline rule allows.
-   I would not lead with a contrast between scales ("among records, people; through time, climate"), because the human class among records rests on weak land-use estimates that depend on the response profile, and does not hold for demography or for HYDE 3.5 over its native window.
+   Of the other framings we listed in November, I would not lead with "necessary but not sufficient" (people mattered, but climate remained a major, often leading driver for every proxy), because the outcome tables give a human class only for land use among records, so "people mattered" does not hold for demography.
+   I would also not lead with a contrast between scales ("among records, people; through time, climate"), because the human class among records rests on weak land-use estimates that depend on the response profile, and does not hold for demography or for HYDE 3.5 over its native window.
 5. **Main-text figures.**
    Proposal: @fig-spatial-groups, @fig-temporal-groups, and @fig-h2-balance in the main text, because the paper reports its results per continental group, and the overall figures (@fig-outcome-classes and @fig-overall-forest in the appendix) in the Supplementary Information.
+   If you agree with this framing and these figures, they replace our scope decision after the design tests in November, which kept the manuscript close to the current R1 with the single-proxy runs as a robustness section: the single-proxy results would become the main results of the paper.
 
 Once you have replied, I will record the decision and start rewriting the Results, Discussion, abstract, and reply to the reviewers around the outcome tables.
 
@@ -1825,7 +1954,8 @@ data_literal_numbers <-
     ),
     allowed_patterns = c(
       "KK10", "HYDE 3\\.5", "\\bH[12][ab]?\\b", "\\bR1\\b",
-      "95\\s?%", "COMMSENV-25-2408"
+      "95\\s?%\\s(bootstrap\\s)?interval",
+      "COMMSENV-25-2408"
     )
   )
 
@@ -1865,7 +1995,8 @@ knitr::include_graphics(
 )
 ```
 
-Outcome classes of spatial and temporal H1 for each proxy, window, support, and record set. Ages on the figures are labelled ka; all ages are calibrated (cal ka BP).
+Outcome classes of spatial and temporal H1 for each proxy, window, support, and record set.
+Ages on the figures are labelled ka; all ages are calibrated (cal ka BP).
 
 :::
 
