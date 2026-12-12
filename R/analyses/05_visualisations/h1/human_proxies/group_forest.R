@@ -13,8 +13,10 @@
 #   temporal scale side by side. Each comes in two figures: the main window
 #   (common cohort, units shared by SPD, KK10 land use, and HYDE 3.5 land use,
 #   SPD buffer) and the native windows (all units of each run, with expert
-#   events and HYDE 3.5 population added as supplementary proxies). Spatial
-#   rows show ridgelines of the record balances behind each estimate. Reads
+#   events and HYDE 3.5 population added as supplementary proxies). Each
+#   scale also gets a continental figure of the main proxies with the two
+#   windows side by side. Spatial rows show ridgelines of the record
+#   balances behind each estimate. Reads
 #   the public targets table_h1_proxy_group_metrics and
 #   table_h1_proxy_comparison_units of the store
 #   analyses_h1/human_proxy_outcomes, h1_proxy_config of the store
@@ -100,6 +102,14 @@ list_proxy_config <-
     target_name = "h1_proxy_config",
     runner = runner_h1_proxies
   )
+
+# The common-cohort window in the titles comes from the proxy
+#    configuration, so the titles follow it.
+text_common_window <-
+  list_proxy_config |>
+  purrr::chuck("common_window_bp") |>
+  scales::label_number(accuracy = 0.1, scale = 0.001)() |>
+  stringr::str_c(collapse = "\u2013")
 
 # The published shared records are nested back into one row per comparison
 #    set, the form the record-set rule of the outcome pipeline reads.
@@ -249,8 +259,8 @@ data_window_specs <-
     height_proxies = c("3proxies", "5proxies"),
     window_title = c(
       stringr::str_c(
-        "Common cohort, 2.0\u20138.0 ka: units shared by the three main ",
-        "proxies"
+        "Common cohort, ", text_common_window, " ka: units shared by the ",
+        "three main proxies"
       ),
       "Native window of each proxy: all estimable units of each run"
     )
@@ -438,7 +448,7 @@ data_panel_specs <-
   dplyr::select(dplyr::all_of(c("age_window", "record_set"))) |>
   dplyr::mutate(
     panel_title = c(
-      "Common cohort, 2.0\u20138.0 ka (main)",
+      stringr::str_c("Common cohort, ", text_common_window, " ka (main)"),
       "Native window of each proxy (extension)"
     )
   )

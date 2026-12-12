@@ -13,8 +13,9 @@
 #   land use, and HYDE 3.5 land use give the record a larger zero-truncated
 #   human than climate share, and draws the same counts as one stacked bar
 #   per continental group, because the map overlaps too much in Europe to
-#   be read. Reads the store
-#   analyses_h1/human_proxy_outcomes and the spatial run stores
+#   be read. Reads the stores analyses_h1/human_proxy_outcomes and
+#   analyses_h1/human_proxy_inputs (for the common-cohort window of the
+#   titles) and the spatial run stores
 #   analyses_h1/<profile_id>; checks every plotted value against the
 #   exported record-balance tables of the runs.
 
@@ -34,6 +35,15 @@ store_outcomes <-
     data_storage_path = data_storage_path,
     store_relative_path = "analyses_h1/human_proxy_outcomes"
   )
+
+store_inputs <-
+  resolve_pipeline_store_path(
+    data_storage_path = data_storage_path,
+    store_relative_path = "analyses_h1/human_proxy_inputs"
+  )
+
+# Segments of the bars below this share of a bar carry no count.
+min_label_share <- 0.06
 
 path_figures <-
   here::here("Outputs", "Figures", "H1", "Proxies", "Spatial")
@@ -123,6 +133,18 @@ data_record_balances <-
 data_world <-
   ggplot2::map_data("world")
 
+# The common-cohort window in the titles comes from the proxy
+#    configuration, so the titles follow it.
+text_common_window <-
+  load_target_store_value(
+    store = store_inputs,
+    target_name = "h1_proxy_config",
+    runner = runner_h1_proxies
+  ) |>
+  purrr::chuck("common_window_bp") |>
+  scales::label_number(accuracy = 0.1, scale = 0.001)() |>
+  stringr::str_c(collapse = "\u2013")
+
 
 #----------------------------------------------------------#
 # 2. Count the agreeing proxies -----
@@ -201,7 +223,7 @@ plot_agreement <-
   ) +
   ggplot2::labs(
     title = stringr::str_c(
-      "Common cohort, 2.0\u20138.0 ka: ", nrow(data_agreement),
+      "Common cohort, ", text_common_window, " ka: ", nrow(data_agreement),
       " records shared by ",
       stringr::str_c(vec_proxy_labels, collapse = ", ")
     )
@@ -275,16 +297,18 @@ readr::write_csv(
 #    continental groups only.
 plot_agreement_bars <-
   plot_human_proxy_agreement_bars(
-    data_agreement_summary = table_agreement_summary
+    data_agreement_summary = table_agreement_summary,
+    min_label_share = min_label_share
   ) +
   ggplot2::labs(
     title = stringr::str_c(
-      "Common cohort, 2.0\u20138.0 ka: ", nrow(data_agreement),
+      "Common cohort, ", text_common_window, " ka: ", nrow(data_agreement),
       " records shared by the three main proxies"
     ),
     caption = stringr::str_c(
-      "Numbers in the bars: records per class; segments below 6 % are ",
-      "not labelled."
+      "Numbers in the bars: records per class; segments below ",
+      scales::label_percent(accuracy = 1, suffix = " %")(min_label_share),
+      " are not labelled."
     )
   ) +
   ggplot2::theme(

@@ -187,3 +187,47 @@ testthat::test_that(
     )
   }
 )
+
+testthat::test_that(
+  "plot_human_proxy_agreement_bars() labels segments above the minimum",
+  {
+    res_default <-
+      plot_human_proxy_agreement_bars(
+        data_agreement_summary = data_agreement_summary_fixture
+      )
+
+    res_wide <-
+      plot_human_proxy_agreement_bars(
+        data_agreement_summary = data_agreement_summary_fixture,
+        min_label_share = 0.35
+      )
+
+    # Default 0.06: Europe 4, Asia 3, and Oceania 3 segments are labelled;
+    #   at 0.35 only the Europe 0.4 and the Asia 0.5 segments remain.
+    testthat::expect_equal(
+      base::nrow(ggplot2::layer_data(res_default, i = 2L)),
+      10L
+    )
+
+    testthat::expect_equal(
+      base::nrow(ggplot2::layer_data(res_wide, i = 2L)),
+      2L
+    )
+
+    testthat::expect_error(
+      plot_human_proxy_agreement_bars(
+        data_agreement_summary = data_agreement_summary_fixture,
+        min_label_share = 1.5
+      ),
+      "not valid"
+    )
+
+    testthat::expect_error(
+      plot_human_proxy_agreement_bars(
+        data_agreement_summary = data_agreement_summary_fixture,
+        min_label_share = "0.1"
+      ),
+      "not valid"
+    )
+  }
+)

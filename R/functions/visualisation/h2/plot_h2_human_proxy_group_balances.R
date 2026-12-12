@@ -31,10 +31,10 @@
 #' proportional to `weight`.
 #' @details
 #' Rows of proxies, windows, or groups not named in the labels are dropped.
-#' Points are jittered vertically within their proxy row with a fixed seed,
-#' so the figure is reproducible; their x positions are not moved. The
-#' plot carries no interval: the groups of one continental group are too
-#' few to resample.
+#' Points are jittered vertically within their proxy row with the project
+#' seed `set_seed` from the configuration, so the figure is reproducible;
+#' their x positions are not moved. The plot carries no interval: the
+#' groups of one continental group are too few to resample.
 #' @examples
 #' \dontrun{
 #' plot_h2_human_proxy_group_balances(
@@ -189,7 +189,7 @@ plot_h2_human_proxy_group_balances <- function(
       position = ggplot2::position_jitter(
         width = 0,
         height = 0.2,
-        seed = 1234L
+        seed = set_seed
       )
     )
 

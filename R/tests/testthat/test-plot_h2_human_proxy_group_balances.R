@@ -137,7 +137,7 @@ testthat::test_that(
     testthat::expect_error(
       plot_h2_human_proxy_group_balances(
         data_group_balances = data_h2_group_balances_fixture,
-        group_labels = list(Europe = "Europe")
+        group_labels = base::list(Europe = "Europe")
       ),
       "not valid"
     )

@@ -14,15 +14,18 @@
 #' draw, in order from the top bar down. Groups not in the values, such as
 #' an all-groups row, are dropped, and so are labelled groups absent from
 #' the data. Default: `region_labeller`.
+#' @param min_label_share
+#' One number between 0 and 1: the smallest share of a bar whose segment
+#' carries its record count. Default: 0.06.
 #' @return
 #' A ggplot object with one bar per drawn group. Its data hold
 #' `group_label` (factor, the first labelled group as the last level so it
 #' is drawn on top), `agreement_class` (factor from `"0 of <n>"` to
 #' `"<n> of <n>"`), and `share_records`, the share of the records of the
 #' group, which sums to one per group with records. The fill colours come
-#' from `build_human_proxy_agreement_colours()`. Segments of at least 6 % of
-#' a bar carry their record count, and each bar carries its total number of
-#' records at its right end.
+#' from `build_human_proxy_agreement_colours()`. Segments of at least
+#' `min_label_share` of a bar carry their record count, and each bar carries
+#' its total number of records at its right end.
 #' @details
 #' Shares are computed from `n_records`, not read from the input. A group
 #' without records keeps its row but draws no bar.
@@ -34,7 +37,8 @@
 #' }
 plot_human_proxy_agreement_bars <- function(
   data_agreement_summary,
-  group_labels = region_labeller
+  group_labels = region_labeller,
+  min_label_share = 0.06
 ) {
   vec_required <-
     c("continental_group", "n_human_dominant", "n_proxies", "n_records")
@@ -44,6 +48,9 @@ plot_human_proxy_agreement_bars <- function(
     all(vec_required %in% names(data_agreement_summary)),
     is.character(group_labels),
     length(group_labels) > 0L,
+    is.numeric(min_label_share),
+    length(min_label_share) == 1L,
+    isTRUE(min_label_share >= 0 & min_label_share <= 1),
     any(
       dplyr::pull(data_agreement_summary, "continental_group") %in%
         group_labels
@@ -126,7 +133,7 @@ plot_human_proxy_agreement_bars <- function(
       share_centre = .data[["share_end"]] - .data[["share_records"]] / 2,
       .by = "continental_group"
     ) |>
-    dplyr::filter(.data[["share_records"]] >= 0.06) |>
+    dplyr::filter(.data[["share_records"]] >= min_label_share) |>
     dplyr::mutate(
       label_colour = dplyr::if_else(
         .data[["agreement_class"]] == vec_class_levels[[1]],
