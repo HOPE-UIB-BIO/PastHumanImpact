@@ -25,7 +25,10 @@
 #' targets in parentheses after `]`; cross-reference labels and
 #' references (`{#fig-x}`, `@fig-x`); LaTeX commands starting with a
 #' backslash; then every match of `allowed_patterns`. Line numbers refer
-#' to the original file.
+#' to the original file. Each line is read on its own, so an inline R
+#' expression or an HTML comment that wraps across lines, and a fence
+#' written with tildes, are not removed and can report false or missed
+#' tokens.
 #' @examples
 #' \dontrun{
 #' diagnose_qmd_literal_numbers(

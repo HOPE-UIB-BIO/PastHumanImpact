@@ -16,7 +16,7 @@ base::writeLines(
     "The cohort has `r n_records` records.",
     "The memo lists 42 records by hand.",
     "Use `table_2.csv` and KK10 values.",
-    "See [the issue](https://github.com/x/y/issues/351) and @fig-outcome.",
+    "See [the issue](https://example.org/page) and @fig-outcome.",
     "<!-- note 12 -->",
     "{{< include part_3.qmd >}}",
     "\\newpage",
