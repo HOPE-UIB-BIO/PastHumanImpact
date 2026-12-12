@@ -22,6 +22,7 @@ testthat::test_that(
         status = "estimated",
         zero_balance = c(-0.5, -0.4, -0.3, 0.1, 0.2, 0.3)
       )
+
     data_summary <-
       tibble::tibble(
         cohort = "as_coded",
@@ -77,6 +78,7 @@ testthat::test_that(
       result[[1]][["guides"]][["guides"]][["shape"]][["params"]][[
         "override.aes"
       ]]
+
     testthat::expect_identical(list_override[["fill"]], c(common_gray, NA, NA))
 
     testthat::expect_identical(list_override[["colour"]], common_gray)

@@ -73,13 +73,19 @@ testthat::test_that(
         data_geo_koppen = koppen,
         point_shape = shapes_human_proxies[["events"]]
       )
+
     vec_shapes <-
+      result_events |>
       purrr::map_dbl(
-        result_events,
-        ~ .x[["statistical_plot"]][["layers"]] |>
-          purrr::keep(~ base::inherits(.x[["geom"]], "GeomPoint")) |>
-          purrr::pluck(1, "aes_params", "shape")
+        .f = ~ {
+          profile_i <- .x
+
+          profile_i[["statistical_plot"]][["layers"]] |>
+            purrr::keep(~ base::inherits(.x[["geom"]], "GeomPoint")) |>
+            purrr::pluck(1, "aes_params", "shape")
+        }
       )
+
     testthat::expect_true(
       base::all(vec_shapes == shapes_human_proxies[["events"]])
     )

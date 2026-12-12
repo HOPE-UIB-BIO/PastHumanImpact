@@ -62,6 +62,7 @@ testthat::test_that(
     list_point_layers <-
       result[["statistical_plot"]][["layers"]] |>
       purrr::keep(~ base::inherits(.x[["geom"]], "GeomPoint"))
+
     testthat::expect_length(list_point_layers, 1L)
 
     testthat::expect_identical(
@@ -86,10 +87,12 @@ testthat::test_that(
         legend_title = "Human",
         point_shape = shapes_human_proxies[["events"]]
       )
+
     point_layer_events <-
       result_events[["statistical_plot"]][["layers"]] |>
       purrr::keep(~ base::inherits(.x[["geom"]], "GeomPoint")) |>
       purrr::pluck(1)
+
     testthat::expect_identical(
       point_layer_events[["aes_params"]][["shape"]],
       shapes_human_proxies[["events"]]

@@ -57,6 +57,7 @@ testthat::test_that("plot_spd_radius_temporal_comparison() builds panels", {
   list_profile_points <-
     ggplot2::ggplot_build(result[["profiles"]])[["data"]] |>
     purrr::keep(~ "shape" %in% base::names(.x))
+
   testthat::expect_length(list_profile_points, 2L)
 
   testthat::expect_false(
@@ -71,6 +72,7 @@ testthat::test_that("plot_spd_radius_temporal_comparison() builds panels", {
     ggplot2::ggplot_build(result[["changes"]])[["data"]] |>
     purrr::keep(~ "shape" %in% base::names(.x)) |>
     purrr::pluck(1)
+
   testthat::expect_true(
     base::all(data_change_points[["shape"]] == shapes_human_proxies[["spd"]])
   )

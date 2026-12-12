@@ -26,6 +26,7 @@ testthat::test_that(
         status = "spatial_model_estimated",
         zero_allocation_human = 0.3
       )
+
     data_event_extension <-
       tibble::tibble(
         cohort = "as_coded",
@@ -35,6 +36,7 @@ testthat::test_that(
         status = "spatial_model_estimated",
         zero_allocation_human = 0.4
       )
+
     data_matched <-
       tibble::tibble(
         cohort = "as_coded",

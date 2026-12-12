@@ -59,6 +59,7 @@ testthat::test_that("plot_spd_radius_spatial_comparison() builds panels", {
   list_pairs_points <-
     ggplot2::ggplot_build(result[[1]])[["data"]] |>
     purrr::keep(~ "shape" %in% base::names(.x))
+
   testthat::expect_length(list_pairs_points, 2L)
 
   testthat::expect_true(
@@ -81,6 +82,7 @@ testthat::test_that("plot_spd_radius_spatial_comparison() builds panels", {
     ggplot2::ggplot_build(result[[2]])[["data"]] |>
     purrr::keep(~ "shape" %in% base::names(.x)) |>
     purrr::pluck(1)
+
   testthat::expect_true(
     base::all(data_summary_points[["shape"]] == shapes_human_proxies[["spd"]])
   )

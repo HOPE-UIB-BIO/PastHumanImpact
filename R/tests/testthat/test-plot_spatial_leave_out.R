@@ -79,6 +79,7 @@ testthat::test_that(
       result[["layers"]] |>
       purrr::keep(~ base::inherits(.x[["geom"]], "GeomPoint")) |>
       purrr::pluck(1)
+
     testthat::expect_identical(
       point_layer[["aes_params"]][["shape"]],
       shapes_human_proxies[["spd"]]
@@ -88,6 +89,7 @@ testthat::test_that(
       ggplot2::ggplot_build(result)[["data"]] |>
       purrr::keep(~ "shape" %in% base::names(.x)) |>
       purrr::pluck(1)
+
     testthat::expect_setequal(data_points[["fill"]], c("white", common_gray))
   }
 )

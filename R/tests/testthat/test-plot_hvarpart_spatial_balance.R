@@ -44,7 +44,7 @@ testthat::test_that(
       )
 
     result <-
-      suppressWarnings(
+      base::suppressWarnings(
         plot_hvarpart_spatial_balance(
           data_importance = data_importance,
           data_meta = data_meta,
@@ -137,7 +137,7 @@ testthat::test_that(
     )
 
     result_kk10 <-
-      suppressWarnings(
+      base::suppressWarnings(
         plot_hvarpart_spatial_balance(
           data_importance = data_importance,
           data_meta = data_meta,
@@ -145,10 +145,12 @@ testthat::test_that(
           point_shape = shapes_human_proxies[["kk10"]]
         )
       )
+
     point_layer_kk10 <-
       result_kk10[["statistical_plot"]][["layers"]] |>
       purrr::keep(~ base::inherits(.x[["geom"]], "GeomPoint")) |>
       purrr::pluck(1)
+
     testthat::expect_identical(
       point_layer_kk10[["aes_params"]][["shape"]],
       shapes_human_proxies[["kk10"]]
@@ -156,7 +158,7 @@ testthat::test_that(
 
     # The events asterisk takes no fill: it is drawn in the region colour.
     result_events <-
-      suppressWarnings(
+      base::suppressWarnings(
         plot_hvarpart_spatial_balance(
           data_importance = data_importance,
           data_meta = data_meta,
@@ -164,10 +166,12 @@ testthat::test_that(
           point_shape = shapes_human_proxies[["events"]]
         )
       )
+
     point_layer_events <-
       result_events[["statistical_plot"]][["layers"]] |>
       purrr::keep(~ base::inherits(.x[["geom"]], "GeomPoint")) |>
       purrr::pluck(1)
+
     testthat::expect_identical(
       point_layer_events[["aes_params"]][["shape"]],
       shapes_human_proxies[["events"]]
