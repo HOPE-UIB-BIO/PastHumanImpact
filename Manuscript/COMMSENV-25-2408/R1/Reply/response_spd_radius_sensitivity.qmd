@@ -18,7 +18,7 @@ execute:
 library(here)
 
 here::i_am(
-  "Manuscript/COMMSENV-25-2408/Reply/response_spd_radius_sensitivity.qmd"
+  "Manuscript/COMMSENV-25-2408/R1/Reply/response_spd_radius_sensitivity.qmd"
 )
 
 source(here::here("R/00_Config_file.R"))
@@ -190,10 +190,7 @@ knitr::include_graphics(
 ```
 
 Figure 2 examines the same question through time.
-It shows the share of positive hierarchical contribution attributed to human
-predictors within each continental group, with filled and hollow squares
-representing
-the 250 km and 500 km radii.
+It shows the share of positive hierarchical contribution attributed to human predictors within each continental group, with filled and hollow squares representing the 250 km and 500 km radii.
 The two trajectories largely overlap through the Holocene.
 This indicates that the timing and relative magnitude of inferred human
 influence are not materially altered by the larger archaeological search area.
