@@ -79,7 +79,7 @@ temporal pattern of human influence.
 **Change in the zero-truncated human share after increasing the archaeological
 search radius from 250 km to 500 km.** Positive values indicate a larger human
 share at 500 km, negative values indicate a smaller share, and zero indicates
-no change in the relative composition. Continents are displayed as
+no change in the relative composition. Continental groups are displayed as
 separate rows and the blue arrow indicates the direction from older to younger
 ages. Values clustered around zero show that the temporal pattern is only
 weakly sensitive to search radius.
