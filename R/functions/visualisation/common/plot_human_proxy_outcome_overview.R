@@ -218,38 +218,6 @@ plot_human_proxy_outcome_overview <- function(
       cols = ggplot2::vars(.data[["window_label"]]),
       switch = "y"
     ) +
-    ggplot2::geom_vline(
-      xintercept = 0,
-      colour = common_gray,
-      linetype = "dashed",
-      linewidth = line_size * 3
-    ) +
-    ggplot2::geom_linerange(
-      mapping = ggplot2::aes(
-        xmin = .data[["lwr_95"]],
-        xmax = .data[["upr_95"]]
-      ),
-      linewidth = line_size * 8
-    ) +
-    ggplot2::geom_point(
-      mapping = ggplot2::aes(
-        shape = .data[["human_proxy"]],
-        fill = .data[["outcome_class"]]
-      ),
-      size = point_size * 2.2,
-      show.legend = FALSE
-    ) +
-    ggplot2::geom_text(
-      data = data_flags,
-      mapping = ggplot2::aes(
-        x = .data[["label_x"]],
-        label = .data[["flag_text"]]
-      ),
-      hjust = 0,
-      size = text_size * 0.28,
-      colour = common_gray,
-      show.legend = FALSE
-    ) +
     ggplot2::scale_x_continuous(
       expand = ggplot2::expansion(mult = c(0.05, 0.2))
     ) +
@@ -294,6 +262,38 @@ plot_human_proxy_outcome_overview <- function(
         linewidth = line_size
       ),
       panel.spacing = grid::unit(3, "mm")
+    ) +
+    ggplot2::geom_vline(
+      xintercept = 0,
+      colour = common_gray,
+      linetype = "dashed",
+      linewidth = line_size * 3
+    ) +
+    ggplot2::geom_linerange(
+      mapping = ggplot2::aes(
+        xmin = .data[["lwr_95"]],
+        xmax = .data[["upr_95"]]
+      ),
+      linewidth = line_size * 8
+    ) +
+    ggplot2::geom_point(
+      mapping = ggplot2::aes(
+        shape = .data[["human_proxy"]],
+        fill = .data[["outcome_class"]]
+      ),
+      size = point_size * 2.2,
+      show.legend = FALSE
+    ) +
+    ggplot2::geom_text(
+      data = data_flags,
+      mapping = ggplot2::aes(
+        x = .data[["label_x"]],
+        label = .data[["flag_text"]]
+      ),
+      hjust = 0,
+      size = text_size * 0.28,
+      colour = common_gray,
+      show.legend = FALSE
     )
 
   return(res)

@@ -51,20 +51,28 @@ testthat::test_that("plot_spd_radius_temporal_comparison() builds panels", {
   #    500 km hollow; the radius legend keeps the line type as second cue.
   testthat::expect_equal(
     unname(result[["profiles"]]$scales$get_scales("shape")$palette(2)),
-    rep(shapes_human_proxies[["spd"]], 2)
+    base::rep(shapes_human_proxies[["spd"]], 2)
   )
+
   list_profile_points <-
     ggplot2::ggplot_build(result[["profiles"]])[["data"]] |>
-    purrr::keep(~ "shape" %in% names(.x))
+    purrr::keep(~ "shape" %in% base::names(.x))
   testthat::expect_length(list_profile_points, 2L)
-  testthat::expect_false(any(list_profile_points[[1]][["fill"]] == "white"))
-  testthat::expect_true(all(list_profile_points[[2]][["fill"]] == "white"))
+
+  testthat::expect_false(
+    base::any(list_profile_points[[1]][["fill"]] == "white")
+  )
+
+  testthat::expect_true(
+    base::all(list_profile_points[[2]][["fill"]] == "white")
+  )
+
   data_change_points <-
     ggplot2::ggplot_build(result[["changes"]])[["data"]] |>
-    purrr::keep(~ "shape" %in% names(.x)) |>
+    purrr::keep(~ "shape" %in% base::names(.x)) |>
     purrr::pluck(1)
   testthat::expect_true(
-    all(data_change_points[["shape"]] == shapes_human_proxies[["spd"]])
+    base::all(data_change_points[["shape"]] == shapes_human_proxies[["spd"]])
   )
   testthat::expect_gte(
     result[["profiles"]][["coordinates"]][["limits"]][["y"]][[2]],

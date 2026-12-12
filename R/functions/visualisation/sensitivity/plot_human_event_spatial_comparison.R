@@ -28,9 +28,10 @@ plot_human_event_spatial_comparison <- function(
   assertthat::assert_that(
     is.numeric(proxy_shapes),
     all(c("spd", "spd_events", "events") %in% names(proxy_shapes)),
-    msg = paste(
+    msg = stringr::str_c(
       "'proxy_shapes' must name a shape for 'spd', 'spd_events',",
-      "and 'events'."
+      "and 'events'.",
+      sep = " "
     )
   )
 

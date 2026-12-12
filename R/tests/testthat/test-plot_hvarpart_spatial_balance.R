@@ -120,8 +120,9 @@ testthat::test_that(
       summary_point_layers[[1]][["aes_params"]][["shape"]],
       shapes_human_proxies[["spd"]]
     )
+
     testthat::expect_true(
-      "fill" %in% names(summary_point_layers[[1]][["mapping"]])
+      "fill" %in% base::names(summary_point_layers[[1]][["mapping"]])
     )
 
     # A black outline separates the square from its same-coloured interval
@@ -130,8 +131,9 @@ testthat::test_that(
       summary_point_layers[[1]][["aes_params"]][["colour"]],
       "black"
     )
+
     testthat::expect_false(
-      "colour" %in% names(summary_point_layers[[1]][["mapping"]])
+      "colour" %in% base::names(summary_point_layers[[1]][["mapping"]])
     )
 
     result_kk10 <-
@@ -145,7 +147,7 @@ testthat::test_that(
       )
     point_layer_kk10 <-
       result_kk10[["statistical_plot"]][["layers"]] |>
-      purrr::keep(~ inherits(.x[["geom"]], "GeomPoint")) |>
+      purrr::keep(~ base::inherits(.x[["geom"]], "GeomPoint")) |>
       purrr::pluck(1)
     testthat::expect_identical(
       point_layer_kk10[["aes_params"]][["shape"]],
@@ -164,15 +166,17 @@ testthat::test_that(
       )
     point_layer_events <-
       result_events[["statistical_plot"]][["layers"]] |>
-      purrr::keep(~ inherits(.x[["geom"]], "GeomPoint")) |>
+      purrr::keep(~ base::inherits(.x[["geom"]], "GeomPoint")) |>
       purrr::pluck(1)
     testthat::expect_identical(
       point_layer_events[["aes_params"]][["shape"]],
       shapes_human_proxies[["events"]]
     )
+
     testthat::expect_true(
-      "colour" %in% names(point_layer_events[["mapping"]])
+      "colour" %in% base::names(point_layer_events[["mapping"]])
     )
+
     testthat::expect_identical(point_layer_events[["show.legend"]], FALSE)
 
     testthat::expect_error(
@@ -184,6 +188,7 @@ testthat::test_that(
       ),
       "must be a single proxy point shape"
     )
+
     interval_layers <-
       result[["statistical_plot"]][["layers"]] |>
       purrr::keep(~ inherits(.x[["geom"]], "GeomSegment"))

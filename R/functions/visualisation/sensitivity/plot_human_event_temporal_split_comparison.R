@@ -29,9 +29,10 @@ plot_human_event_temporal_split_comparison <- function(
   assertthat::assert_that(
     is.numeric(proxy_shapes),
     all(c("spd", "spd_events", "events") %in% names(proxy_shapes)),
-    msg = paste(
+    msg = stringr::str_c(
       "'proxy_shapes' must name a shape for 'spd', 'spd_events',",
-      "and 'events'."
+      "and 'events'.",
+      sep = " "
     )
   )
 
@@ -95,7 +96,10 @@ plot_human_event_temporal_split_comparison <- function(
     spd_events = "dashed",
     events = "dotted"
   )
-  vec_proxy_shapes <- proxy_shapes[c("spd", "spd_events", "events")]
+
+  vec_proxy_shapes <-
+    proxy_shapes[c("spd", "spd_events", "events")]
+
   contrast_labels <- c(
     spd_events_minus_spd = "Combined minus SPD",
     events_minus_spd = "Events only minus SPD"
@@ -108,6 +112,7 @@ plot_human_event_temporal_split_comparison <- function(
     spd_events_minus_spd = "dashed",
     events_minus_spd = "dotted"
   )
+
   contrast_shapes <-
     c(
       spd_events_minus_spd = proxy_shapes[["spd_events"]],

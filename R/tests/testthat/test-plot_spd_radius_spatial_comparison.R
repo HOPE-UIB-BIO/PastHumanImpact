@@ -51,31 +51,40 @@ testthat::test_that("plot_spd_radius_spatial_comparison() builds panels", {
   # Both radii are SPD estimates and therefore SPD squares: 250 km, the
   #    radius of the main SPD definition, is filled with the balance colour
   #    and 500 km is hollow. The summary of the change is also a square.
+  #    get_scales() is a ggproto method, which is reached only with `$`.
   testthat::expect_null(result[[1]]$scales$get_scales("shape"))
+
   testthat::expect_null(result[[2]]$scales$get_scales("shape"))
+
   list_pairs_points <-
     ggplot2::ggplot_build(result[[1]])[["data"]] |>
-    purrr::keep(~ "shape" %in% names(.x))
+    purrr::keep(~ "shape" %in% base::names(.x))
   testthat::expect_length(list_pairs_points, 2L)
+
   testthat::expect_true(
     purrr::every(
       list_pairs_points,
-      ~ all(.x[["shape"]] == shapes_human_proxies[["spd"]])
+      ~ base::all(.x[["shape"]] == shapes_human_proxies[["spd"]])
     )
   )
-  testthat::expect_false(any(list_pairs_points[[1]][["fill"]] == "white"))
-  testthat::expect_true(all(list_pairs_points[[2]][["fill"]] == "white"))
+
+  testthat::expect_false(base::any(list_pairs_points[[1]][["fill"]] == "white"))
+
+  testthat::expect_true(base::all(list_pairs_points[[2]][["fill"]] == "white"))
+
   testthat::expect_true(
-    all(list_pairs_points[[1]][["x"]] == 1L) &&
-      all(list_pairs_points[[2]][["x"]] == 2L)
+    base::all(list_pairs_points[[1]][["x"]] == 1L) &&
+      base::all(list_pairs_points[[2]][["x"]] == 2L)
   )
+
   data_summary_points <-
     ggplot2::ggplot_build(result[[2]])[["data"]] |>
-    purrr::keep(~ "shape" %in% names(.x)) |>
+    purrr::keep(~ "shape" %in% base::names(.x)) |>
     purrr::pluck(1)
   testthat::expect_true(
-    all(data_summary_points[["shape"]] == shapes_human_proxies[["spd"]])
+    base::all(data_summary_points[["shape"]] == shapes_human_proxies[["spd"]])
   )
+
   testthat::expect_equal(
     result[[1]][["labels"]][["y"]],
     "Zero-truncated human-climate importance balance"

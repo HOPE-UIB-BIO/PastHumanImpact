@@ -54,15 +54,16 @@ plot_hvarpart_spatial_balance <- function(
   assertthat::assert_that(
     is.numeric(point_shape),
     length(point_shape) == 1L,
-    point_shape %in% c(7, 8, 22:25),
-    msg = paste(
+    point_shape %in% shapes_human_proxies,
+    msg = stringr::str_c(
       "'point_shape' must be a single proxy point shape",
-      "(7, 8, or 22 to 25)."
+      "from 'shapes_human_proxies'.",
+      sep = " "
     )
   )
 
   is_line_shape <-
-    point_shape %in% c(7, 8)
+    point_shape %in% shapes_human_proxies[c("events", "spd_events")]
 
   required_importance <-
     c(
@@ -726,7 +727,8 @@ plot_hvarpart_spatial_balance <- function(
     cli::cli_abort(
       c(
         "The number of map rows must equal the number of statistical rows.",
-        "i" = "Could not match every displayed continental group to a facet row."
+        "i" =
+          "Could not match every displayed continental group to a facet row."
       )
     )
   }

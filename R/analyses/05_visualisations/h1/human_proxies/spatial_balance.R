@@ -65,7 +65,7 @@ data_figure_specs <-
     ),
     window_label = dplyr::if_else(
       .data[["age_window"]] == "common_cohort",
-      "common cohort, 2.0–8.0 ka, records shared by the three proxies",
+      "common cohort, 2.0\u20138.0 ka, records shared by the three proxies",
       "native window, all records of the run"
     ),
     fig_name = stringr::str_c(

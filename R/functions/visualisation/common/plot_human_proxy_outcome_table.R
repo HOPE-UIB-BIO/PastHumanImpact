@@ -50,7 +50,7 @@ plot_human_proxy_outcome_table <- function(
     temporal_h1 = "Temporal H1 (through time)"
   ),
   window_labels = c(
-    common_cohort = "Common cohort, 2.0–8.0 ka",
+    common_cohort = "Common cohort, 2.0\u20138.0 ka",
     native = "Native window of each proxy"
   )
 ) {

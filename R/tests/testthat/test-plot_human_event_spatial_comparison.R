@@ -40,35 +40,29 @@ testthat::test_that(
         data_summary = data_summary
       )
 
-    get_point_shapes <- function(plot) {
-      res <-
-        ggplot2::ggplot_build(plot)[["data"]] |>
-        purrr::keep(~ "shape" %in% names(.x)) |>
-        purrr::pluck(1) |>
-        dplyr::pull("shape")
+    data_points <-
+      select_point_layer_data(result[[1]])
 
-      return(res)
-    }
+    data_contrast_points <-
+      select_point_layer_data(result[[2]])
 
     # Each model is drawn with the shape of its proxy: SPD square, combined
     #    square with a cross, events asterisk. A contrast with SPD takes the
     #    shape of the proxy that replaces SPD.
     testthat::expect_setequal(
-      get_point_shapes(result[[1]]),
-      unname(shapes_human_proxies[c("spd", "spd_events", "events")])
+      dplyr::pull(data_points, "shape"),
+      base::unname(shapes_human_proxies[c("spd", "spd_events", "events")])
     )
+
     testthat::expect_setequal(
-      get_point_shapes(result[[2]]),
-      unname(shapes_human_proxies[c("spd_events", "events")])
+      dplyr::pull(data_contrast_points, "shape"),
+      base::unname(shapes_human_proxies[c("spd_events", "events")])
     )
 
     # Every proxy takes the balance as colour: the square as fill and
     #    outline, the line shapes as line colour.
-    data_points <-
-      ggplot2::ggplot_build(result[[1]])[["data"]] |>
-      purrr::keep(~ "shape" %in% names(.x)) |>
-      purrr::pluck(1)
     testthat::expect_identical(data_points[["colour"]], data_points[["fill"]])
+
     testthat::expect_gt(
       dplyr::n_distinct(
         data_points[["colour"]][
@@ -84,6 +78,7 @@ testthat::test_that(
         "override.aes"
       ]]
     testthat::expect_identical(list_override[["fill"]], c(common_gray, NA, NA))
+
     testthat::expect_identical(list_override[["colour"]], common_gray)
   }
 )

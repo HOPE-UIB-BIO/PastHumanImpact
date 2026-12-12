@@ -41,10 +41,11 @@ plot_h1_spatial_component_distribution <- function(
   assertthat::assert_that(
     is.numeric(point_shape),
     length(point_shape) == 1L,
-    point_shape %in% c(7, 8, 22:25),
-    msg = paste(
+    point_shape %in% shapes_human_proxies,
+    msg = stringr::str_c(
       "'point_shape' must be a single proxy point shape",
-      "(7, 8, or 22 to 25)."
+      "from 'shapes_human_proxies'.",
+      sep = " "
     )
   )
 
@@ -287,7 +288,7 @@ plot_h1_spatial_component_distribution <- function(
   #   asterisk) drawn in the value colour.
   layer_pooled_points <-
     if (
-      point_shape %in% c(7, 8)
+      point_shape %in% shapes_human_proxies[c("events", "spd_events")]
     ) {
       ggplot2::geom_point(
         data = data_climatezone_summary,
@@ -513,7 +514,9 @@ plot_h1_spatial_component_distribution <- function(
     length(map_panel_rows) != length(map_list) ||
       anyNA(map_panel_rows)
   ) {
-    cli::cli_abort("Could not align every component map to a continental-group row.")
+    cli::cli_abort(
+      "Could not align every component map to a continental-group row."
+    )
   }
 
   combined_grob <-

@@ -77,7 +77,7 @@ testthat::test_that(
     #    zero-truncated main profile filled and the untruncated one hollow.
     point_layer <-
       result[["layers"]] |>
-      purrr::keep(~ inherits(.x[["geom"]], "GeomPoint")) |>
+      purrr::keep(~ base::inherits(.x[["geom"]], "GeomPoint")) |>
       purrr::pluck(1)
     testthat::expect_identical(
       point_layer[["aes_params"]][["shape"]],
@@ -86,7 +86,7 @@ testthat::test_that(
 
     data_points <-
       ggplot2::ggplot_build(result)[["data"]] |>
-      purrr::keep(~ "shape" %in% names(.x)) |>
+      purrr::keep(~ "shape" %in% base::names(.x)) |>
       purrr::pluck(1)
     testthat::expect_setequal(data_points[["fill"]], c("white", common_gray))
   }

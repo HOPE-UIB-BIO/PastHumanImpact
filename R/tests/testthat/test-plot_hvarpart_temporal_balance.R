@@ -150,17 +150,19 @@ testthat::test_that("temporal balance plot gives each proxy its shape", {
       importance_balance = c(-0.5, 0.4)
     )
 
-  result <- plot_hvarpart_temporal_balance(data_balance)
+  result <-
+    plot_hvarpart_temporal_balance(data_balance = data_balance)
 
   data_points <-
     ggplot2::ggplot_build(result)[["data"]] |>
-    purrr::keep(~ "shape" %in% names(.x)) |>
+    purrr::keep(~ "shape" %in% base::names(.x)) |>
     purrr::pluck(1)
 
   # SPD is a square and events an asterisk, as in every human-proxy figure.
   testthat::expect_setequal(
     data_points[["shape"]],
-    unname(shapes_human_proxies[c("spd", "events")])
+    base::unname(shapes_human_proxies[c("spd", "events")])
   )
+
   testthat::expect_false(21 %in% data_points[["shape"]])
 })

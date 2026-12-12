@@ -39,6 +39,7 @@ plot_hvarpart_temporal_balance <- function(
     point_outline_multiplier > 0,
     msg = "Temporal importance-balance columns are missing or invalid."
   )
+
   assertthat::assert_that(
     is.numeric(proxy_shapes),
     all(c("spd", "events") %in% names(proxy_shapes)),

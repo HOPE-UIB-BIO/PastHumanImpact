@@ -108,18 +108,23 @@ testthat::test_that(
       function(plot) {
         list_point_layers <-
           plot[["layers"]] |>
-          purrr::keep(~ inherits(.x[["geom"]], "GeomPoint"))
+          purrr::keep(~ base::inherits(.x[["geom"]], "GeomPoint"))
         testthat::expect_false(
-          any(purrr::map_lgl(list_point_layers, ~ isTRUE(.x[["show.legend"]])))
+          base::any(
+            purrr::map_lgl(
+              list_point_layers,
+              ~ base::isTRUE(.x[["show.legend"]])
+            )
+          )
         )
 
         data_points <-
           ggplot2::ggplot_build(plot)[["data"]] |>
-          purrr::keep(~ "shape" %in% names(.x)) |>
+          purrr::keep(~ "shape" %in% base::names(.x)) |>
           purrr::pluck(1)
         testthat::expect_setequal(
           data_points[["shape"]],
-          unname(shapes_human_proxies[c("spd", "events")])
+          base::unname(shapes_human_proxies[c("spd", "events")])
         )
       }
     )

@@ -61,14 +61,16 @@ testthat::test_that(
     #    of SPD squares filled with the component value.
     list_point_layers <-
       result[["statistical_plot"]][["layers"]] |>
-      purrr::keep(~ inherits(.x[["geom"]], "GeomPoint"))
+      purrr::keep(~ base::inherits(.x[["geom"]], "GeomPoint"))
     testthat::expect_length(list_point_layers, 1L)
+
     testthat::expect_identical(
       list_point_layers[[1]][["aes_params"]][["shape"]],
       shapes_human_proxies[["spd"]]
     )
+
     testthat::expect_true(
-      "fill" %in% names(list_point_layers[[1]][["mapping"]])
+      "fill" %in% base::names(list_point_layers[[1]][["mapping"]])
     )
 
     # For the events model the pooled points are asterisks in the value
@@ -86,14 +88,15 @@ testthat::test_that(
       )
     point_layer_events <-
       result_events[["statistical_plot"]][["layers"]] |>
-      purrr::keep(~ inherits(.x[["geom"]], "GeomPoint")) |>
+      purrr::keep(~ base::inherits(.x[["geom"]], "GeomPoint")) |>
       purrr::pluck(1)
     testthat::expect_identical(
       point_layer_events[["aes_params"]][["shape"]],
       shapes_human_proxies[["events"]]
     )
+
     testthat::expect_true(
-      "colour" %in% names(point_layer_events[["mapping"]])
+      "colour" %in% base::names(point_layer_events[["mapping"]])
     )
   }
 )

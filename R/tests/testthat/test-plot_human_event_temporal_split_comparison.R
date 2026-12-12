@@ -11,6 +11,7 @@ testthat::test_that(
     )
   }
 )
+
 testthat::test_that(
   "plot_human_event_temporal_split_comparison() uses the proxy shapes",
   {
@@ -51,44 +52,43 @@ testthat::test_that(
         data_matched = data_matched
       )
 
-    get_point_shapes <- function(plot) {
-      res <-
-        ggplot2::ggplot_build(plot)[["data"]] |>
-        purrr::keep(~ "shape" %in% names(.x)) |>
-        purrr::pluck(1) |>
-        dplyr::pull("shape")
+    data_points <-
+      select_point_layer_data(result[["profiles"]])
 
-      return(res)
-    }
+    data_change_points <-
+      select_point_layer_data(result[["changes"]])
 
     # Each model has the shape of its proxy; a contrast with SPD takes the
     #    shape of the proxy that replaces SPD.
     testthat::expect_setequal(
-      get_point_shapes(result[["profiles"]]),
-      unname(shapes_human_proxies[c("spd", "spd_events", "events")])
+      dplyr::pull(data_points, "shape"),
+      base::unname(shapes_human_proxies[c("spd", "spd_events", "events")])
     )
+
     testthat::expect_setequal(
-      get_point_shapes(result[["changes"]]),
-      unname(shapes_human_proxies[c("spd_events", "events")])
+      dplyr::pull(data_change_points, "shape"),
+      base::unname(shapes_human_proxies[c("spd_events", "events")])
     )
 
     # The points keep the proxy colour of their line, not the age: SPD
     #    and combined in the human colour, events in the event colour, and
     #    the SPD square filled with it.
-    data_points <-
-      ggplot2::ggplot_build(result[["profiles"]])[["data"]] |>
-      purrr::keep(~ all(c("shape", "stroke") %in% names(.x))) |>
-      purrr::pluck(1)
-    is_events <- data_points[["shape"]] == shapes_human_proxies[["events"]]
-    is_spd <- data_points[["shape"]] == shapes_human_proxies[["spd"]]
+    is_events <-
+      data_points[["shape"]] == shapes_human_proxies[["events"]]
+
+    is_spd <-
+      data_points[["shape"]] == shapes_human_proxies[["spd"]]
+
     testthat::expect_setequal(
       data_points[["colour"]][!is_events],
       palette_predictors[["human"]]
     )
+
     testthat::expect_identical(
       dplyr::n_distinct(data_points[["colour"]][is_events]),
       1L
     )
+
     testthat::expect_setequal(
       data_points[["fill"]][is_spd],
       palette_predictors[["human"]]

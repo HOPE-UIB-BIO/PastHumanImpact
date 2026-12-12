@@ -77,9 +77,11 @@ testthat::test_that(
       purrr::map_dbl(
         result_events,
         ~ .x[["statistical_plot"]][["layers"]] |>
-          purrr::keep(~ inherits(.x[["geom"]], "GeomPoint")) |>
+          purrr::keep(~ base::inherits(.x[["geom"]], "GeomPoint")) |>
           purrr::pluck(1, "aes_params", "shape")
       )
-    testthat::expect_true(all(vec_shapes == shapes_human_proxies[["events"]]))
+    testthat::expect_true(
+      base::all(vec_shapes == shapes_human_proxies[["events"]])
+    )
   }
 )

@@ -62,23 +62,27 @@ testthat::test_that("profile plot gives pooled estimates the proxy shape", {
       n_models = 2L
     )
 
-  result <- plot_hvarpart_profile_comparison(data_profiles)
+  result <-
+    plot_hvarpart_profile_comparison(data_profiles = data_profiles)
 
   # Pooled estimates of the SPD model are squares and those of the events
   #    model asterisks; the model-level points stay circles.
-  list_data <- ggplot2::ggplot_build(result)[["data"]]
+  list_data <-
+    ggplot2::ggplot_build(result)[["data"]]
+
   data_pooled_points <-
     list_data |>
-    purrr::keep(~ "shape" %in% names(.x)) |>
+    purrr::keep(~ "shape" %in% base::names(.x)) |>
     purrr::pluck(2)
+
   testthat::expect_setequal(
     data_pooled_points[["shape"]],
-    unname(shapes_human_proxies[c("spd", "events")])
+    base::unname(shapes_human_proxies[c("spd", "events")])
   )
 
   # The predictor legend shows swatches and lines, not point keys.
   testthat::expect_true(
-    is.na(result[["guides"]][["guides"]][["colour"]][["params"]][[
+    base::is.na(result[["guides"]][["guides"]][["colour"]][["params"]][[
       "override.aes"
     ]][["shape"]])
   )
