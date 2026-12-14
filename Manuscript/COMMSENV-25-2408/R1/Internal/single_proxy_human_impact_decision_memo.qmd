@@ -98,6 +98,7 @@ vec_evidence_ids <-
     "revision_proxy_agreement_bars",
     "revision_proxy_agreement_summary",
     "revision_proxy_temporal_composition_figure",
+    "revision_proxy_temporal_composition_native_figure",
     "revision_proxy_overlap_figure",
     "revision_proxy_h2_balance_figure"
   )
@@ -1178,8 +1179,8 @@ assertthat::assert_that(
 
 The continental groups tell the same story (@fig-temporal-groups; numbers in @tbl-temporal): all `r label_count(n_temporal_groups)` continental intervals that could be estimated lie below zero, in both windows; `r label_count(n_temporal_groups_too_few)` cells have too few units for an interval.
 
-@fig-temporal shows the shares behind these counts per continental group and age.
-North America enters the common cohort with only `r label_count(n_temporal_north_america)` ages, because its other ages are not estimable for all three proxies.
+@fig-temporal shows the shares behind these counts per continental group and age over the native window of each proxy, with the two supplementary proxies (expert events and HYDE 3.5 population) below the main ones.
+The common-cohort version is in the appendix (@fig-temporal-common); there North America enters with only `r label_count(n_temporal_north_america)` ages, because its other ages are not estimable for all three proxies.
 
 ::: {#fig-temporal}
 
@@ -1188,11 +1189,11 @@ North America enters the common cohort with only `r label_count(n_temporal_north
 #| out-width: "85%"
 #| fig-align: center
 knitr::include_graphics(
-  path_evidence[["revision_proxy_temporal_composition_figure"]]
+  path_evidence[["revision_proxy_temporal_composition_native_figure"]]
 )
 ```
 
-Temporal H1 in the common cohort: shares of the positive hierarchical contributions of the human proxy, climate, and space per continental group and age.
+Temporal H1 over the native window of each proxy, with all estimable units of each run: shares of the positive hierarchical contributions of the human proxy, climate, and space per continental group and age.
 
 :::
 
@@ -2136,5 +2137,24 @@ knitr::include_graphics(
 ```
 
 Overall spatial and temporal H1 estimates in the common cohort, with the distribution of record balances behind the spatial estimates.
+
+:::
+
+\newpage
+
+# Appendix: temporal H1 in the common cohort {.unnumbered}
+
+::: {#fig-temporal-common}
+
+```{r}
+#| label: display-temporal-common
+#| out-width: "85%"
+#| fig-align: center
+knitr::include_graphics(
+  path_evidence[["revision_proxy_temporal_composition_figure"]]
+)
+```
+
+Temporal H1 in the common cohort: shares of the positive hierarchical contributions of the human proxy, climate, and space per continental group and age, for the units estimable for all three main proxies.
 
 :::
