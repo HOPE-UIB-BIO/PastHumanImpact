@@ -44,13 +44,13 @@
 plot_h2_human_proxy_group_balances <- function(
   data_group_balances,
   proxy_labels = c(
-    spd = "SPD",
-    kk10 = "KK10 land use",
-    hyde_3_5_land_use = "HYDE 3.5 land use"
+    spd = "Human presence (SPD)",
+    kk10 = "Land use (KK10)",
+    hyde_3_5_land_use = "Land use (HYDE)"
   ),
   window_labels = c(
-    common_cohort = "Common cohort",
-    native = "Native window"
+    native = "Native window",
+    common_cohort = "Common cohort"
   ),
   group_labels = region_labeller,
   x_label = "Group balance, human minus climate, zero-truncated"

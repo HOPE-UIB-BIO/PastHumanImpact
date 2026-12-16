@@ -401,7 +401,8 @@ image_units <- "mm"
 # define output heights of multi-row figures, of the two-column world
 #   map (the height that fits the map's aspect ratio, title, and legend),
 #   of the human-proxy group forest figures (five continental-group
-#   rows or one overall row, of three or five proxies), and of the temporal
+#   rows, one overall row, or both, of three or five proxies), of the H2
+#   human-proxy balance figures, and of the temporal
 #   composition figures (five continental-group rows of three or five
 #   proxy bands)
 image_height_vec <-
@@ -414,9 +415,11 @@ image_height_vec <-
       80,
       95,
       70,
-      250,
+      215,
+      120,
       170,
-      250
+      250,
+      170
     ),
     c(
       "2row",
@@ -427,8 +430,10 @@ image_height_vec <-
       "group_forest_overall_5proxies",
       "agreement_bars_2col",
       "h2_proxy_balance",
+      "h2_proxy_balance_converged",
       "temporal_composition_3proxies",
-      "temporal_composition_5proxies"
+      "temporal_composition_5proxies",
+      "group_forest_overall_continents_3proxies"
     )
   )
 

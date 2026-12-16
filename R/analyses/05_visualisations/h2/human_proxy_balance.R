@@ -11,13 +11,16 @@
 # Draws the H2 human-minus-climate balance of every main human proxy (SPD,
 #   KK10 land use, HYDE 3.5 land use) in one figure with two panels. Panel A
 #   shows the pooled zero-truncated balance with its 95 % bootstrap interval
-#   for the common cohort and the native window, each on all groups of the
-#   outcome cell and on the groups whose temporal models converged without
-#   tolerance. Panel B shows the zero-truncated balance of every H2 group
-#   (one region within one continental group) of the outcome cells,
-#   with the area of each point proportional to the weight of the group in
-#   the pooled estimate; continental groups hold too few groups for an
-#   interval. Reads the public targets table_h2_proxy_metrics,
+#   for the native window (main) and the common cohort (check), with the
+#   stability flags of each outcome class. A supplementary figure repeats
+#   panel A on all groups of each outcome cell and on the groups whose
+#   temporal models converged without tolerance. Panel B shows the
+#   zero-truncated balance of every H2 group (the records of one region within one continental group,
+#   with one H2 model each) of the outcome cells, with the area of each point
+#   proportional to the weight of the group in the pooled estimate;
+#   continental groups hold too few groups for an interval. Writes the group
+#   balances to a table, for the overview figure of every outcome cell.
+#   Reads the public targets table_h2_proxy_metrics,
 #   table_h2_proxy_group_contributions, and table_h2_proxy_outcome_summary
 #   of the store analyses_h2/human_proxies. Checks every plotted estimate
 #   against the exported metric table, every group against the exported
@@ -49,15 +52,15 @@ path_tables <-
 
 vec_proxy_labels <-
   c(
-    spd = "SPD",
-    kk10 = "KK10 land use",
-    hyde_3_5_land_use = "HYDE 3.5 land use"
+    spd = "Human presence (SPD)",
+    kk10 = "Land use (KK10)",
+    hyde_3_5_land_use = "Land use (HYDE)"
   )
 
 vec_window_labels <-
   c(
-    common_cohort = "Common cohort",
-    native = "Native window"
+    native = "Native window (main)",
+    common_cohort = "Common cohort (check)"
   )
 
 # The outcome cells: the common cohort on the groups shared by all proxies
@@ -71,12 +74,12 @@ data_cell_specs <-
 # Each outcome cell is also shown on its converged groups only.
 vec_cell_labels <-
   c(
-    common_cohort__common_groups = "Common cohort",
-    common_cohort__common_groups_converged =
-      "Common cohort,\nconverged groups",
-    native__all_estimable_groups = "Native window",
+    native__all_estimable_groups = "Native window\n(main)",
     native__all_estimable_groups_converged =
-      "Native window,\nconverged groups"
+      "Native window,\nconverged groups",
+    common_cohort__common_groups = "Common cohort\n(check)",
+    common_cohort__common_groups_converged =
+      "Common cohort,\nconverged groups"
   )
 
 fig_name <-
@@ -85,6 +88,15 @@ fig_name <-
     "human_climate_balance",
     "zero_truncated",
     "pooled_and_groups",
+    sep = "__"
+  )
+
+fig_name_converged <-
+  stringr::str_c(
+    "h2_human_proxies",
+    "human_climate_balance",
+    "zero_truncated",
+    "pooled__converged_groups",
     sep = "__"
   )
 
@@ -123,6 +135,32 @@ data_outcome_summary <-
     dplyr::all_of(c(
       "human_proxy", "age_window", "group_set", "outcome_class"
     ))
+  )
+
+# The outcome classes are flagged when they change under the other profiles
+#    or on the converged groups only; H2 has no design or robustness runs.
+data_h2_flags <-
+  summarise_human_proxy_outcome_flags(
+    data_cells = load_target_store_value(
+      store = store_h2_proxies,
+      target_name = "table_h2_proxy_outcome_summary",
+      runner = runner_h2_proxies
+    ) |>
+      dplyr::filter(.data[["human_proxy"]] %in% names(vec_proxy_labels)) |>
+      dplyr::mutate(analysis = "h2"),
+    data_h2_metrics = load_target_store_value(
+      store = store_h2_proxies,
+      target_name = "table_h2_proxy_metrics",
+      runner = runner_h2_proxies
+    ) |>
+      dplyr::mutate(analysis = "h2")
+  ) |>
+  dplyr::mutate(
+    continental_group = stringr::str_c(
+      .data[["age_window"]],
+      .data[["group_set"]],
+      sep = "__"
+    )
   )
 
 data_group_contributions <-
@@ -218,12 +256,75 @@ data_group_balances <-
   ) |>
   dplyr::rename(continental_group = "region")
 
+readr::write_csv(
+  x = data_group_balances |>
+    dplyr::select(
+      dplyr::all_of(c(
+        "human_proxy", "age_window", "group_set", "continental_group",
+        "climatezone", "balance", "weight"
+      ))
+    ) |>
+    dplyr::arrange(
+      .data[["human_proxy"]], .data[["age_window"]],
+      .data[["continental_group"]], .data[["climatezone"]]
+    ),
+  file = file.path(path_tables, "h2_human_proxies__group_balances.csv")
+)
+
 
 #----------------------------------------------------------#
 # 3. Build and save the figure -----
 #----------------------------------------------------------#
 
+vec_outcome_cell_keys <-
+  stringr::str_c(
+    dplyr::pull(data_cell_specs, "age_window"),
+    dplyr::pull(data_cell_specs, "group_set"),
+    sep = "__"
+  )
+
 plot_pooled <-
+  plot_human_proxy_group_forest(
+    data_group_metrics = data_pooled |>
+      dplyr::filter(.data[["cell_key"]] %in% vec_outcome_cell_keys),
+    proxy_labels = vec_proxy_labels,
+    group_labels = vec_cell_labels[
+      names(vec_cell_labels) %in% vec_outcome_cell_keys
+    ],
+    label_intervals = TRUE,
+    x_label = stringr::str_c(
+      "Pooled balance across H2 groups,\n",
+      "human minus climate, zero-truncated"
+    ),
+    data_flags = data_h2_flags
+  ) +
+  ggplot2::labs(
+    title = "Pooled H2 balance over all H2 groups, with 95 % interval"
+  ) +
+  ggplot2::theme(
+    plot.title = ggplot2::element_text(size = text_size * 0.9),
+    axis.text.y = ggplot2::element_text(lineheight = 0.85)
+  )
+
+plot_groups <-
+  plot_h2_human_proxy_group_balances(
+    data_group_balances = data_group_balances,
+    proxy_labels = vec_proxy_labels,
+    window_labels = vec_window_labels,
+    x_label = "Balance of one H2 group, human minus climate, zero-truncated"
+  ) +
+  ggplot2::labs(
+    title = stringr::str_c(
+      "Balance of each H2 group (the records of one region within one ",
+      "continental group)"
+    )
+  ) +
+  ggplot2::theme(
+    plot.title = ggplot2::element_text(size = text_size * 0.9)
+  )
+
+# The converged groups are a check of the outcome cells, shown apart.
+plot_pooled_converged <-
   plot_human_proxy_group_forest(
     data_group_metrics = data_pooled,
     proxy_labels = vec_proxy_labels,
@@ -235,44 +336,45 @@ plot_pooled <-
     )
   ) +
   ggplot2::labs(
-    title = "Pooled H2 balance with 95 % bootstrap interval"
-  ) +
-  ggplot2::theme(
-    plot.title = ggplot2::element_text(size = text_size * 0.9),
-    axis.text.y = ggplot2::element_text(lineheight = 0.85)
-  )
-
-plot_groups <-
-  plot_h2_human_proxy_group_balances(
-    data_group_balances = data_group_balances,
-    proxy_labels = vec_proxy_labels,
-    window_labels = vec_window_labels
-  ) +
-  ggplot2::labs(
-    title = stringr::str_c(
-      "H2 groups (one region within one continental group) of the ",
-      "outcome cells"
+    title = "Pooled H2 balance on all and on converged H2 groups",
+    caption = stringr::str_c(
+      "Intervals from groups resampled within continental groups; ",
+      "colour: outcome class, converged rows classed by the same rule.\n",
+      "Converged groups: without the groups whose temporal models of the ",
+      "human predictor needed tolerance for sampler warnings.\n",
+      "Numbers above the intervals: estimate (95 % interval)."
     )
   ) +
   ggplot2::theme(
-    plot.title = ggplot2::element_text(size = text_size * 0.9)
+    plot.title = ggplot2::element_text(size = text_size * 0.9),
+    plot.caption = ggplot2::element_text(
+      size = text_size * 0.7,
+      colour = common_gray,
+      hjust = 0
+    ),
+    axis.text.y = ggplot2::element_text(lineheight = 0.85)
   )
 
 plot_h2_balance <-
   patchwork::wrap_plots(plot_pooled, plot_groups, ncol = 1) +
-  patchwork::plot_layout(heights = c(1.6, 1.9)) +
+  patchwork::plot_layout(heights = c(1, 1.9)) +
   patchwork::plot_annotation(
     tag_levels = "A",
     caption = stringr::str_c(
       "A: intervals from groups resampled within continental groups; ",
-      "colour: outcome class (converged rows classed by the same rule).\n",
+      "colour: outcome class; letters: flags (P, profile; NC, not ",
+      "converged);\nbold outline: stable, no flag. ",
       "Numbers above the intervals: estimate (95 % interval).\n",
-      "B: point fill, balance of the group (teal: climate, gold: human); ",
-      "point area, weight of the group in the pooled estimate\n",
-      "(its zero-truncated human plus climate contribution). Common ",
-      "cohort: groups shared by the three proxies; native window: all\n",
-      "estimable groups of each proxy. No interval per continental group: ",
-      "too few groups."
+      "B: each point is one H2 group, the pollen records of one region ",
+      "(K\u00f6ppen-derived climate class) within one continental group.\n",
+      "H2 fits one model per group, relating change in PAP ",
+      "interrelationships to the human and climate predictors; the\n",
+      "group balance is the human minus the climate share of that model. ",
+      "Fill: balance (teal: climate, gold: human); area: weight\n",
+      "of the group in the pooled estimate (its zero-truncated human plus ",
+      "climate contribution). Native window: all estimable\n",
+      "groups of each proxy; common cohort: groups shared by the three ",
+      "proxies. No interval per continental group: too few groups."
     ),
     theme = ggplot2::theme(
       plot.caption = ggplot2::element_text(
@@ -295,6 +397,15 @@ save_diagnostic_figure_formats(
   path_figures = path_figures,
   width = image_width_vec[["2col"]],
   height = image_height_vec[["h2_proxy_balance"]],
+  units = image_units
+)
+
+save_diagnostic_figure_formats(
+  fig_object = plot_pooled_converged,
+  fig_name = fig_name_converged,
+  path_figures = path_figures,
+  width = image_width_vec[["2col"]],
+  height = image_height_vec[["h2_proxy_balance_converged"]],
   units = image_units
 )
 
@@ -333,7 +444,7 @@ data_metrics_exported <-
   dplyr::rename(n_units_exported = "n_units")
 
 data_pooled_check <-
-  plot_pooled[["data"]] |>
+  plot_pooled_converged[["data"]] |>
   dplyr::select(
     dplyr::all_of(c(
       "human_proxy", "continental_group", vec_check_values, "n_units"

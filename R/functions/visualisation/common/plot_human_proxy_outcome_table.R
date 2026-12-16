@@ -25,7 +25,8 @@
 #' @return
 #' A ggplot object. Points and interval lines are coloured by outcome class
 #' (human: `palette_predictors[["human"]]`, climate:
-#' `palette_predictors[["climate"]]`, no clear dominance: `common_gray`).
+#' `palette_predictors[["climate"]]`, mixed (interval includes zero):
+#' `common_gray`).
 #' Point shape shows the proxy (`proxy_shapes`), filling the record set
 #' (filled: records shared by the three proxies, hollow: all records of the
 #' run), and the interval line type the support of the gridded proxies
@@ -42,9 +43,9 @@
 plot_human_proxy_outcome_table <- function(
   data_summary,
   proxy_labels = c(
-    spd = "SPD",
-    kk10 = "KK10",
-    hyde_3_5_land_use = "HYDE 3.5 land use"
+    spd = "Human presence (SPD)",
+    kk10 = "Land use (KK10)",
+    hyde_3_5_land_use = "Land use (HYDE)"
   ),
   proxy_shapes = shapes_human_proxies,
   analysis_labels = c(
@@ -52,8 +53,8 @@ plot_human_proxy_outcome_table <- function(
     temporal_h1 = "Temporal H1 (through time)"
   ),
   window_labels = c(
-    common_cohort = "Common cohort",
-    native = "Native window of each proxy"
+    native = "Native window of each proxy",
+    common_cohort = "Common cohort"
   )
 ) {
   vec_required <-
@@ -168,7 +169,7 @@ plot_human_proxy_outcome_table <- function(
     ggplot2::scale_colour_manual(
       values = vec_class_colours,
       breaks = names(vec_class_colours),
-      labels = c("Human", "No clear dominance", "Climate"),
+      labels = c("Human", "Mixed", "Climate"),
       drop = FALSE
     ) +
     # Each proxy has its own shape; the y axis names the proxies.

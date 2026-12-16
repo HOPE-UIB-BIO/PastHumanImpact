@@ -43,25 +43,33 @@
 #' behind it.
 #' @param x_label
 #' Character scalar title of the x axis, which names the measure.
+#' @param data_flags
+#' Optional data frame with the columns `human_proxy`, `continental_group`,
+#' and `flag_text` (character, `""` for none), one row per overall row to
+#' mark. Flags are printed right of the interval of the overall row, and
+#' overall rows without flags (stable) get a thick black outline. When
+#' `NULL` (default), nothing is marked.
 #' @return
 #' A ggplot object with one facet row per labelled group, empty when the
 #' group has no row, and one y position per proxy. Overall points and
 #' intervals are coloured by outcome class (human:
 #' `palette_predictors[["human"]]`, climate:
-#' `palette_predictors[["climate"]]`, no clear dominance: `common_gray`);
-#' group points and intervals take the same colours by the side of zero of
-#' their interval, by the rule of `classify_human_climate_outcome()` but as a
-#' description only. Points without an interval or class are black. The
-#' colour legend keeps all three colours and is drawn only when a coloured
-#' point is drawn; it is titled "Outcome class" when every point is an
-#' overall estimate and "95 % interval" (above zero, includes zero, below
-#' zero) otherwise. Rows without an interval (`interval_status` other than
-#' `"estimated"`) are drawn as hollow points with a text label,
+#' `palette_predictors[["climate"]]`, mixed (interval includes zero):
+#' `common_gray`); group points and intervals take the same colours by the
+#' side of zero of their interval, by the rule of
+#' `classify_human_climate_outcome()` but as a description only. Points
+#' without an interval or class are black. The colour legend keeps all three
+#' colours, labelled "Human", "Mixed", and "Climate", and is drawn only when
+#' a coloured point is drawn; it is titled "Outcome class" when every point
+#' is an overall estimate and "95 % interval" otherwise. Rows without an
+#' interval (`interval_status` other than `"estimated"`) are drawn as
+#' hollow points with a text label,
 #' `"n = <n_units>, too few"` for groups too small to resample and
 #' `"not estimated"` otherwise. Each point has the shape of its proxy
 #' (`proxy_shapes`), filled with its colour or white when it has no
 #' interval; the shapes have no legend, and the colour legend shows
-#' interval lines.
+#' interval lines. With `data_flags`, the last two layers are the flag
+#' labels and the outlines of the stable rows.
 #' @details
 #' Rows of proxies or groups not named in the labels are dropped, and rows
 #' with a non-finite estimate are not drawn. The overall ridgeline of a proxy
@@ -86,16 +94,17 @@ plot_human_proxy_group_forest <- function(
   data_group_metrics,
   data_record_balances = NULL,
   proxy_labels = c(
-    spd = "SPD",
-    kk10 = "KK10",
-    hyde_3_5_land_use = "HYDE 3.5 land use"
+    spd = "Human presence (SPD)",
+    kk10 = "Land use (KK10)",
+    hyde_3_5_land_use = "Land use (HYDE)"
   ),
   proxy_shapes = shapes_human_proxies,
   group_labels = region_labeller,
   min_ridge_records = 10L,
   balance_limits = c(-1, 1),
   label_intervals = FALSE,
-  x_label = "Human-minus-climate balance, zero-truncated, with 95 % interval"
+  x_label = "Human-minus-climate balance, zero-truncated, with 95 % interval",
+  data_flags = NULL
 ) {
   vec_required <-
     c(
@@ -133,6 +142,24 @@ plot_human_proxy_group_forest <- function(
     all(names(proxy_labels) %in% names(proxy_shapes)),
     msg = "'proxy_shapes' must name a shape for every proxy of 'proxy_labels'."
   )
+
+  if (
+    !is.null(data_flags)
+  ) {
+    assertthat::assert_that(
+      is.data.frame(data_flags),
+      all(
+        c("human_proxy", "continental_group", "flag_text") %in%
+          names(data_flags)
+      ),
+      is.character(data_flags[["flag_text"]]),
+      !anyNA(data_flags[["flag_text"]]),
+      msg = stringr::str_c(
+        "'data_flags' needs the columns human_proxy, continental_group, ",
+        "and a character flag_text without missing values."
+      )
+    )
+  }
 
   if (
     !is.null(data_record_balances)
@@ -247,13 +274,7 @@ plot_human_proxy_group_forest <- function(
     c("human", "no_clear_dominance", "climate")
 
   vec_colour_labels <-
-    if (
-      isTRUE(is_overall_only)
-    ) {
-      c("Human", "No clear dominance", "Climate")
-    } else {
-      c("Above zero (human)", "Includes zero", "Below zero (climate)")
-    }
+    c("Human", "Mixed", "Climate")
 
   text_colour_title <-
     if (
@@ -428,6 +449,60 @@ plot_human_proxy_group_forest <- function(
       label_hjust = dplyr::if_else(.data[["is_left"]], 0, 1)
     )
 
+  # Flags sit a small, fixed distance right of the upper bound of the
+  #    overall row they mark; unflagged overall rows are stable.
+  data_marked <-
+    if (
+      is.null(data_flags)
+    ) {
+      NULL
+    } else {
+      data_intervals |>
+        dplyr::filter(.data[["aggregation_level"]] == "overall") |>
+        dplyr::inner_join(
+          data_flags |>
+            dplyr::select(
+              dplyr::all_of(c("human_proxy", "continental_group", "flag_text"))
+            ),
+          by = dplyr::join_by("human_proxy", "continental_group")
+        ) |>
+        dplyr::mutate(
+          label_x = .data[["upr_95"]] + 0.03 * value_panel_width
+        )
+    }
+
+  layer_flags <-
+    if (
+      is.null(data_marked)
+    ) {
+      NULL
+    } else {
+      list(
+        ggplot2::geom_text(
+          data = dplyr::filter(data_marked, .data[["flag_text"]] != ""),
+          mapping = ggplot2::aes(
+            x = .data[["label_x"]],
+            label = .data[["flag_text"]]
+          ),
+          hjust = 0,
+          size = text_size * 0.22,
+          colour = common_gray,
+          show.legend = FALSE
+        ),
+        ggplot2::geom_point(
+          data = dplyr::filter(data_marked, .data[["flag_text"]] == ""),
+          mapping = ggplot2::aes(
+            shape = .data[["human_proxy"]],
+            fill = .data[["point_fill"]]
+          ),
+          size = point_size * 1.8,
+          colour = "black",
+          stroke = 1.1,
+          show.legend = FALSE
+        )
+      )
+    }
+
   layer_ridges <-
     if (
       isTRUE(is_ridged)
@@ -584,7 +659,8 @@ plot_human_proxy_group_forest <- function(
       colour = common_gray,
       show.legend = FALSE
     ) +
-    layer_interval_labels
+    layer_interval_labels +
+    layer_flags
 
   return(res)
 }

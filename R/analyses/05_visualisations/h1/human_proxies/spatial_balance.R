@@ -58,9 +58,9 @@ text_common_window <-
 
 vec_proxy_labels <-
   c(
-    spd = "SPD",
-    kk10 = "KK10 land use",
-    hyde_3_5_land_use = "HYDE 3.5 land use"
+    spd = "Human presence (SPD)",
+    kk10 = "Land use (KK10)",
+    hyde_3_5_land_use = "Land use (HYDE)"
   )
 
 data_figure_specs <-

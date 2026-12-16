@@ -8,6 +8,12 @@
 #' @param data_meta Dataset metadata with continental-group and region fields.
 #' @param summary_zero_truncated Zero-truncated H2 pooled allocations.
 #' @param summary_signed Signed H2 pooled allocations.
+#' @param human_predictor Character scalar; the column of the human predictor
+#'   in `data_merge`, whose dbRDA arrow is drawn in the human colour. Every
+#'   other predictor is drawn as climate.
+#' @param empty_positions Integer vector of grid positions (continental group
+#'   by region, filled row by row over the eleven regions) drawn as empty
+#'   panels. The default is the layout of the SPD figure.
 #' @return A named list containing the main and signed supplementary figures.
 #' @examples
 #' \dontrun{
@@ -24,8 +30,25 @@ build_hvarpart_h2_figure <- function(
   output_h2,
   data_meta,
   summary_zero_truncated,
-  summary_signed
+  summary_signed,
+  human_predictor = "spd",
+  empty_positions = c(
+    5, 8, 10, 13:17, 26:28, 30, 32, 37, 43, 45:50, 52:53, 55
+  )
 ) {
+  assertthat::assert_that(
+    assertthat::is.string(human_predictor),
+    msg = "'human_predictor' must be one character string."
+  )
+
+  assertthat::assert_that(
+    is.numeric(empty_positions),
+    all(empty_positions >= 1),
+    all(empty_positions <= length(vec_regions) * 11),
+    all(empty_positions == round(empty_positions)),
+    msg = "'empty_positions' must be whole numbers within the grid."
+  )
+
   assertthat::assert_that(
     is.data.frame(output_h2),
     all(c("region", "climatezone", "data_response_dist", "data_merge") %in%
@@ -168,7 +191,7 @@ build_hvarpart_h2_figure <- function(
       ) |>
       dplyr::mutate(
         predictor_type = dplyr::if_else(
-          .data[["label"]] == "spd",
+          .data[["label"]] == human_predictor,
           "human",
           "climate"
         )
@@ -279,9 +302,6 @@ build_hvarpart_h2_figure <- function(
         )
       )
 
-    empty_positions <- c(
-      5, 8, 10, 13:17, 26:28, 30, 32, 37, 43, 45:50, 52:53, 55
-    )
     grid_data$plot[empty_positions] <-
       purrr::map(empty_positions, ~ get_empty_plot())
 

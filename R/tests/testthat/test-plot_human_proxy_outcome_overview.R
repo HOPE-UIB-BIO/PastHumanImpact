@@ -31,7 +31,7 @@ testthat::test_that(
           "window_label"
         )
       ),
-      c("Common cohort (main)", "Native window (extension)")
+      c("Native window (main)", "Common cohort (check)")
     )
 
     testthat::expect_identical(
@@ -57,7 +57,7 @@ testthat::test_that(
     # The first proxy is drawn on top, so it is the last level.
     testthat::expect_equal(
       base::levels(dplyr::pull(res[["data"]], "proxy_label")),
-      c("HYDE 3.5 land use", "KK10 land use", "SPD")
+      c("Land use (HYDE)", "Land use (KK10)", "Human presence (SPD)")
     )
   }
 )
@@ -90,7 +90,7 @@ testthat::test_that(
 
     testthat::expect_equal(
       res[["scales"]][["get_scales"]]("colour")[["labels"]],
-      c("Human", "No clear dominance", "Climate")
+      c("Human", "Mixed", "Climate")
     )
   }
 )
@@ -160,6 +160,76 @@ testthat::test_that(
         base::sort(dplyr::pull(data_text, "x")) >
           base::sort(dplyr::pull(data_flagged, "upr_95"))
       )
+    )
+  }
+)
+
+testthat::test_that(
+  "plot_human_proxy_outcome_overview() draws the unit balances as ridges",
+  {
+    data_outcomes <-
+      build_outcome_overview_fixture()
+
+    base::set.seed(900723)
+
+    data_unit_balances <-
+      data_outcomes |>
+      dplyr::select(
+        dplyr::all_of(c("analysis", "human_proxy", "age_window"))
+      ) |>
+      tidyr::expand_grid(unit = base::seq_len(20L)) |>
+      dplyr::mutate(
+        balance = stats::runif(n = dplyr::n(), min = -0.8, max = 0.6)
+      )
+
+    res_plain <-
+      plot_human_proxy_outcome_overview(data_outcomes = data_outcomes)
+
+    res <-
+      plot_human_proxy_outcome_overview(
+        data_outcomes = data_outcomes,
+        data_unit_balances = data_unit_balances
+      )
+
+    vec_is_ridge <-
+      purrr::map_lgl(
+        res[["layers"]],
+        ~ base::inherits(.x[["geom"]], "GeomDensityRidges")
+      )
+
+    testthat::expect_equal(base::sum(vec_is_ridge), 1L)
+
+    testthat::expect_false(
+      base::any(
+        purrr::map_lgl(
+          res_plain[["layers"]],
+          ~ base::inherits(.x[["geom"]], "GeomDensityRidges")
+        )
+      )
+    )
+
+    data_ridges <-
+      ggplot2::layer_data(res, i = base::which(vec_is_ridge))
+
+    # One ridge per cell, all within the possible range of a balance.
+    testthat::expect_equal(
+      dplyr::n_distinct(
+        dplyr::select(data_ridges, dplyr::all_of(c("PANEL", "group")))
+      ),
+      18L
+    )
+
+    testthat::expect_true(
+      base::all(dplyr::pull(data_ridges, "x") >= -1) &&
+        base::all(dplyr::pull(data_ridges, "x") <= 1)
+    )
+
+    testthat::expect_error(
+      plot_human_proxy_outcome_overview(
+        data_outcomes = data_outcomes,
+        data_unit_balances = dplyr::mutate(data_unit_balances, balance = 2)
+      ),
+      regexp = "data_unit_balances"
     )
   }
 )
@@ -246,6 +316,48 @@ testthat::test_that(
         x_label = c("a", "b")
       ),
       regexp = "x_label"
+    )
+  }
+)
+
+testthat::test_that(
+  "plot_human_proxy_outcome_overview() outlines the points of stable cells",
+  {
+    data_outcomes <-
+      build_outcome_overview_fixture()
+
+    res <-
+      plot_human_proxy_outcome_overview(data_outcomes = data_outcomes)
+
+    vec_n_layers <-
+      base::length(res[["layers"]])
+
+    data_stable <-
+      ggplot2::layer_data(res, i = vec_n_layers)
+
+    # Only the cells without flags get the bold outline.
+    testthat::expect_equal(
+      base::nrow(data_stable),
+      base::sum(dplyr::pull(data_outcomes, "flag_text") == "")
+    )
+
+    testthat::expect_equal(
+      base::unique(dplyr::pull(data_stable, "colour")),
+      "black"
+    )
+
+    data_points <-
+      ggplot2::layer_data(res, i = 3L)
+
+    testthat::expect_true(
+      base::all(
+        dplyr::pull(data_stable, "stroke") >
+          base::max(dplyr::pull(data_points, "stroke"))
+      )
+    )
+
+    testthat::expect_false(
+      res[["layers"]][[vec_n_layers]][["show.legend"]]
     )
   }
 )

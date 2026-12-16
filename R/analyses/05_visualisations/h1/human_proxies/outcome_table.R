@@ -74,10 +74,10 @@ plot_outcome_table <-
   plot_human_proxy_outcome_table(
     data_summary = data_outcome_summary,
     window_labels = c(
+      native = "Native window of each proxy (main)",
       common_cohort = stringr::str_c(
-        "Common cohort, ", text_common_window, " ka"
-      ),
-      native = "Native window of each proxy"
+        "Common cohort, ", text_common_window, " ka (check)"
+      )
     )
   )
 

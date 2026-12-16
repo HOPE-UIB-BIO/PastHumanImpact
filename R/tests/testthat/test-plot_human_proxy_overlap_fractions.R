@@ -123,9 +123,9 @@ testthat::test_that(
     testthat::expect_equal(
       res[["scales"]][["get_scales"]]("fill")[["labels"]],
       c(
-        "Demography, not land use",
-        "Shared by demography and land use",
-        "Land use, not demography",
+        "Human presence, not land use",
+        "Shared by human presence and land use",
+        "Land use, not human presence",
         "Other explained variation"
       )
     )
@@ -199,6 +199,45 @@ testthat::test_that(
     testthat::expect_equal(
       base::levels(dplyr::pull(data_plot, "region_label")),
       c("All continental groups", "Central & South America", "Europe")
+    )
+  }
+)
+
+testthat::test_that(
+  "plot_human_proxy_overlap_fractions() draws the shared part darkest",
+  {
+    res <-
+      plot_human_proxy_overlap_fractions(
+        data_summary = build_overlap_summary_fixture()
+      )
+
+    data_bars <-
+      ggplot2::layer_data(res, i = 1L) |>
+      dplyr::mutate(
+        part = base::as.character(dplyr::pull(res[["data"]], "part"))
+      ) |>
+      dplyr::distinct(.data[["part"]], .data[["fill"]])
+
+    vec_lightness <-
+      data_bars |>
+      dplyr::mutate(
+        lightness = methods::as(
+          colorspace::hex2RGB(.data[["fill"]]),
+          "polarLUV"
+        )@coords[, "L"]
+      ) |>
+      dplyr::select(dplyr::all_of(c("part", "lightness"))) |>
+      tibble::deframe()
+
+    # The overlap is the darkest human part, land use only the lightest.
+    testthat::expect_lt(
+      vec_lightness[["shared"]],
+      vec_lightness[["demography_only"]]
+    )
+
+    testthat::expect_lt(
+      vec_lightness[["demography_only"]],
+      vec_lightness[["land_use_only"]]
     )
   }
 )

@@ -20,7 +20,11 @@
 #' @param supplementary_proxies
 #' Character vector of proxies (names of `proxy_labels`) to flag as
 #' supplementary; their band label gets a second line
-#' `"(supplementary)"`.
+#' `"(supplementary)"` and their bars are drawn with `supplementary_alpha`.
+#' @param supplementary_alpha
+#' Numeric scalar between 0 and 1; the opacity of the bars of
+#' `supplementary_proxies`, so they recede behind the main proxies. Bars of
+#' other proxies are opaque.
 #' @param event_proxies
 #' Character vector of proxies whose human contribution is drawn in
 #' `event_human_colour` instead of the human colour, because they are expert
@@ -37,8 +41,8 @@
 #' A ggplot object. Its data hold one row per proxy, continental group, age,
 #' and predictor, with the factors `proxy_label` (band), `region` (row),
 #' `predictor` (`space`, `climate`, `human`), and `fill_group` (`space`,
-#' `climate`, `human`, `human_events`), and the bar edges `ymin` and `ymax`
-#' on the band scale.
+#' `climate`, `human`, `human_events`), the bar edges `ymin` and `ymax`
+#' on the band scale, and the bar opacity `alpha`.
 #' @details
 #' Age runs from old (left) to young (right) in cal ka BP, on one axis
 #' shared by all proxies, so proxies with longer series reach further left.
@@ -60,6 +64,7 @@ plot_h1_temporal_composition_by_proxy <- function(
   data_stack,
   proxy_labels,
   supplementary_proxies = base::character(0),
+  supplementary_alpha = 0.5,
   event_proxies = "events",
   continental_group_labels = region_labeller,
   space_colour = "#A79BB8",
@@ -103,6 +108,13 @@ plot_h1_temporal_composition_by_proxy <- function(
     is.character(supplementary_proxies),
     all(supplementary_proxies %in% names(proxy_labels)),
     msg = "'supplementary_proxies' must be names of 'proxy_labels'."
+  )
+
+  assertthat::assert_that(
+    is.numeric(supplementary_alpha),
+    length(supplementary_alpha) == 1L,
+    isTRUE(supplementary_alpha >= 0 && supplementary_alpha <= 1),
+    msg = "'supplementary_alpha' must be one number between 0 and 1."
   )
 
   assertthat::assert_that(
@@ -171,7 +183,12 @@ plot_h1_temporal_composition_by_proxy <- function(
         .data[["predictor"]],
         levels = c("space", "climate", "human")
       ),
-      band_offset = base::unname(vec_band_offset[.data[["human_proxy"]]])
+      band_offset = base::unname(vec_band_offset[.data[["human_proxy"]]]),
+      alpha = dplyr::if_else(
+        .data[["human_proxy"]] %in% supplementary_proxies,
+        supplementary_alpha,
+        1
+      )
     ) |>
     # Human is stacked first, at the bottom of the band, and space last.
     dplyr::arrange(
@@ -256,7 +273,8 @@ plot_h1_temporal_composition_by_proxy <- function(
         xmax = .data[["age"]] + 180,
         ymin = .data[["ymin"]],
         ymax = .data[["ymax"]],
-        fill = .data[["fill_group"]]
+        fill = .data[["fill_group"]],
+        alpha = .data[["alpha"]]
       )
     ) +
     # Group labels sit on the left and proxy labels on the right, as in
@@ -284,6 +302,7 @@ plot_h1_temporal_composition_by_proxy <- function(
       # Proxy labels on the right leave the left to the group labels.
       position = "right"
     ) +
+    ggplot2::scale_alpha_identity() +
     ggplot2::scale_fill_manual(
       values = vec_fill_values,
       breaks = c("human", "human_events", "climate", "space"),

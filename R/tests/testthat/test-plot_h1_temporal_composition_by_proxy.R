@@ -343,3 +343,41 @@ testthat::test_that(
     )
   }
 )
+
+testthat::test_that(
+  "plot_h1_temporal_composition_by_proxy() fades supplementary bands",
+  {
+    data_stack <-
+      build_proxy_composition_fixture()
+
+    res <-
+      plot_h1_temporal_composition_by_proxy(
+        data_stack = data_stack,
+        proxy_labels = c(kk10 = "KK10", spd = "SPD", events = "Events"),
+        supplementary_proxies = "events",
+        supplementary_alpha = 0.5
+      )
+
+    data_alpha <-
+      res[["data"]] |>
+      dplyr::mutate(
+        alpha = dplyr::pull(ggplot2::layer_data(res, i = 1L), "alpha")
+      ) |>
+      dplyr::distinct(.data[["human_proxy"]], .data[["alpha"]]) |>
+      dplyr::arrange(.data[["human_proxy"]])
+
+    testthat::expect_equal(
+      dplyr::pull(data_alpha, "alpha"),
+      c(0.5, 1, 1)
+    )
+
+    testthat::expect_error(
+      plot_h1_temporal_composition_by_proxy(
+        data_stack = data_stack,
+        proxy_labels = c(kk10 = "KK10"),
+        supplementary_alpha = 2
+      ),
+      regexp = "supplementary_alpha"
+    )
+  }
+)

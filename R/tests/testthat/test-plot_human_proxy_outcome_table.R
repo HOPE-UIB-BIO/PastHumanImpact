@@ -200,6 +200,14 @@ testthat::test_that(
       purrr::pluck(1)
 
     testthat::expect_equal(dplyr::pull(data_points, "colour"), common_gray)
+
+    res_scale <-
+      plot_human_proxy_outcome_table(data_summary = data_summary)
+
+    testthat::expect_equal(
+      res_scale[["scales"]][["get_scales"]]("colour")[["labels"]],
+      c("Human", "Mixed", "Climate")
+    )
   }
 )
 
@@ -227,20 +235,20 @@ testthat::test_that(
       plot_human_proxy_outcome_table(
         data_summary = data_summary,
         window_labels = c(
-          common_cohort = "Common cohort, 1.0-9.0 ka",
-          native = "Native window of each proxy"
+          native = "Native window of each proxy",
+          common_cohort = "Common cohort, 1.0-9.0 ka"
         )
       )
 
     # The default names no ages, so that no typed window can go stale.
     testthat::expect_identical(
       base::levels(dplyr::pull(res_default[["data"]], "window_label")),
-      c("Common cohort", "Native window of each proxy")
+      c("Native window of each proxy", "Common cohort")
     )
 
     testthat::expect_identical(
       base::levels(dplyr::pull(res_window[["data"]], "window_label")),
-      c("Common cohort, 1.0-9.0 ka", "Native window of each proxy")
+      c("Native window of each proxy", "Common cohort, 1.0-9.0 ka")
     )
   }
 )

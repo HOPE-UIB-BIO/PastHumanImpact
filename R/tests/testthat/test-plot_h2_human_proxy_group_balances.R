@@ -44,13 +44,13 @@ testthat::test_that(
 
     testthat::expect_equal(
       base::as.character(dplyr::pull(purrr::chuck(data_strips, "cols"), 1)),
-      c("Common cohort", "Native window")
+      c("Native window", "Common cohort")
     )
 
     # The first labelled proxy is drawn on top, so it is the last level.
     testthat::expect_equal(
       base::levels(dplyr::pull(data_plot, "proxy_label")),
-      c("HYDE 3.5 land use", "KK10 land use", "SPD")
+      c("Land use (HYDE)", "Land use (KK10)", "Human presence (SPD)")
     )
   }
 )

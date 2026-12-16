@@ -47,15 +47,15 @@ path_figures <-
 
 vec_main_proxy_labels <-
   c(
-    spd = "SPD",
-    kk10 = "KK10 land use",
-    hyde_3_5_land_use = "HYDE 3.5 land use"
+    spd = "Human presence (SPD)",
+    kk10 = "Land use (KK10)",
+    hyde_3_5_land_use = "Land use (HYDE)"
   )
 
 vec_supplementary_proxy_labels <-
   c(
     events = "Expert events",
-    hyde_3_5_population = "HYDE 3.5 population"
+    hyde_3_5_population = "Human presence (HYDE)"
   )
 
 vec_continental_group_labels <-
@@ -192,8 +192,8 @@ plot_common <-
   ) +
   ggplot2::labs(
     title = stringr::str_c(
-      "Common cohort, ", text_common_window, " ka: ", n_shared_units,
-      " units shared by the three main proxies"
+      "Common cohort, ", text_common_window, " ka (check): ",
+      n_shared_units, " units shared by the three main proxies"
     )
   )
 
@@ -202,12 +202,14 @@ plot_native <-
     data_stack = data_stack_native,
     proxy_labels = c(vec_main_proxy_labels, vec_supplementary_proxy_labels),
     supplementary_proxies = names(vec_supplementary_proxy_labels),
-    event_proxies = "events",
+    # Each band is its own model with one human proxy, named on the right,
+    #    so every human contribution takes the same human colour.
+    event_proxies = character(),
     continental_group_labels = vec_continental_group_labels
   ) +
   ggplot2::labs(
     title = stringr::str_c(
-      "Native window of each proxy: all estimable ",
+      "Native window of each proxy (main): all estimable ",
       "continental-group-by-age units of each run"
     )
   )

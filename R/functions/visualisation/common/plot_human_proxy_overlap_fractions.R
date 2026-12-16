@@ -1,9 +1,10 @@
-#' @title Plot the demography and land-use overlap fractions
+#' @title Plot the human-presence and land-use overlap fractions
 #' @description
 #' Show, per continental group and overall, the mean total adjusted R2 of
 #' the overlap models split into four additive parts: variation explained by
-#' demography but not land use, variation shared by both proxies, variation
-#' explained by land use but not demography, and the remaining explained
+#' human presence (the demography proxy) but not land use, variation shared
+#' by both proxies, variation explained by land use but not human presence,
+#' and the remaining explained
 #' variation (climate and the structural control without either proxy).
 #' Continental groups are panel rows labelled on the left, the overall
 #' summary on top and the others in the configured order; within each, the
@@ -40,14 +41,15 @@
 #' The label at the end of each bar gives the overlap share (pooled common over
 #' joint human fraction) and the number of units.
 #' @details
-#' Demography, not land use, is `demography_marginal - human_common`; land
-#' use, not demography, is `land_use_marginal - human_common`; shared is
-#' `human_common`; and the remaining explained variation is
+#' Human presence, not land use, is `demography_marginal - human_common`;
+#' land use, not human presence, is `land_use_marginal - human_common`;
+#' shared is `human_common`; and the remaining explained variation is
 #' `total_fraction - human_joint`. Because all four are differences of
 #' means, they add up exactly. Every part
 #' includes the variation it shares with climate and the structural control.
 #' The three human parts are shades of the human colour
-#' (`palette_predictors[["human"]]`); the remaining part is neutral grey.
+#' (`palette_predictors[["human"]]`), darkest for the shared part and
+#' lightest for land use only; the remaining part is neutral grey.
 #' @examples
 #' \dontrun{
 #' plot_human_proxy_overlap_fractions(overlap_summary)
@@ -94,15 +96,16 @@ plot_human_proxy_overlap_fractions <- function(
     msg = "The overlap-fraction plot inputs do not satisfy the specification."
   )
 
-  # The human parts are shades of the human colour, darkest for demography,
-  #   so the stack stays readable in greyscale.
+  # The human parts are shades of the human colour, darkest for the part
+  #   shared by both proxies, so the overlap stands out and the stack stays
+  #   readable in greyscale.
   palette_human_overlap <-
     c(
-      demography_only = colorspace::darken(
+      demography_only = palette_predictors[["human"]],
+      shared = colorspace::darken(
         palette_predictors[["human"]],
         amount = 0.4
       ),
-      shared = palette_predictors[["human"]],
       land_use_only = colorspace::lighten(
         palette_predictors[["human"]],
         amount = 0.55
@@ -112,9 +115,9 @@ plot_human_proxy_overlap_fractions <- function(
 
   vec_part_labels <-
     c(
-      demography_only = "Demography, not land use",
-      shared = "Shared by demography and land use",
-      land_use_only = "Land use, not demography",
+      demography_only = "Human presence, not land use",
+      shared = "Shared by human presence and land use",
+      land_use_only = "Land use, not human presence",
       other_explained = "Other explained variation"
     )
 

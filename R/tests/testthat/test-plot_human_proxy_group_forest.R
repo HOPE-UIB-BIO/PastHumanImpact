@@ -173,7 +173,7 @@ testthat::test_that(
       )
 
     vec_side_labels <-
-      c("Above zero (human)", "Includes zero", "Below zero (climate)")
+      c("Human", "Mixed", "Climate")
 
     testthat::expect_equal(
       dplyr::pull(ggplot2::get_guide_data(res_groups, "colour"), ".label"),
@@ -187,7 +187,7 @@ testthat::test_that(
 
     testthat::expect_equal(
       dplyr::pull(ggplot2::get_guide_data(res_overall, "colour"), ".label"),
-      c("Human", "No clear dominance", "Climate")
+      c("Human", "Mixed", "Climate")
     )
 
     testthat::expect_equal(
@@ -923,6 +923,75 @@ testthat::test_that(
     testthat::expect_equal(
       dplyr::pull(data_label_positions, "hjust"),
       c(0, 1)
+    )
+  }
+)
+
+testthat::test_that(
+  "plot_human_proxy_group_forest() prints flags and outlines stable rows",
+  {
+    list_fixture <-
+      build_group_forest_fixture()
+
+    data_flags <-
+      tibble::tibble(
+        human_proxy = c("spd", "kk10", "hyde_3_5_population"),
+        continental_group = "All",
+        flag_text = c("", "P, R", "")
+      )
+
+    vec_proxy_labels <-
+      c(spd = "SPD", kk10 = "KK10", hyde_3_5_population = "HYDE population")
+
+    res_plain <-
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]],
+        group_labels = list_fixture[["group_labels"]],
+        proxy_labels = vec_proxy_labels
+      )
+
+    res <-
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]],
+        group_labels = list_fixture[["group_labels"]],
+        proxy_labels = vec_proxy_labels,
+        data_flags = data_flags
+      )
+
+    int_n_extra <-
+      base::length(res[["layers"]]) - base::length(res_plain[["layers"]])
+
+    testthat::expect_equal(int_n_extra, 2L)
+
+    vec_n_layers <-
+      base::length(res[["layers"]])
+
+    data_flag_text <-
+      ggplot2::layer_data(res, i = vec_n_layers - 1L)
+
+    # Only the flagged overall row gets a label, right of its interval.
+    testthat::expect_equal(dplyr::pull(data_flag_text, "label"), "P, R")
+
+    testthat::expect_gt(dplyr::pull(data_flag_text, "x"), 0.12)
+
+    data_stable <-
+      ggplot2::layer_data(res, i = vec_n_layers)
+
+    # The two unflagged overall rows are outlined in black.
+    testthat::expect_equal(base::nrow(data_stable), 2L)
+
+    testthat::expect_equal(
+      base::unique(dplyr::pull(data_stable, "colour")),
+      "black"
+    )
+
+    testthat::expect_error(
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]],
+        group_labels = list_fixture[["group_labels"]],
+        data_flags = dplyr::select(data_flags, -"flag_text")
+      ),
+      regexp = "data_flags"
     )
   }
 )
