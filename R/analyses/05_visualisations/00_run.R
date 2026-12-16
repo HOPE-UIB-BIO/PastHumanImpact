@@ -26,6 +26,7 @@ vec_visualisation_scripts <-
     "h1/temporal/human_climate_space_composition.R",
     "h1/temporal/pap_trends.R",
     "h1/temporal/predictor_trends.R",
+    "h2/human_proxy_balance.R",
     "h2/predictor_interrelationships.R"
   )
 

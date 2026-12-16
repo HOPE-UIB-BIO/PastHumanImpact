@@ -36,6 +36,120 @@ testthat::test_that(
 )
 
 testthat::test_that(
+  "plot_human_proxy_group_forest() puts the group labels on the left",
+  {
+    list_fixture <-
+      build_group_forest_fixture()
+
+    res <-
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]]
+      )
+
+    list_theme <-
+      ggplot2::theme_get() +
+      res[["theme"]]
+
+    testthat::expect_identical(
+      purrr::pluck(res, "facet", "params", "switch"),
+      "y"
+    )
+
+    testthat::expect_identical(
+      purrr::pluck(list_theme, "strip.placement"),
+      "outside"
+    )
+
+    # The proxy labels are on the right, so the left holds only the groups.
+    testthat::expect_identical(
+      res[["scales"]][["get_scales"]]("y")[["position"]],
+      "right"
+    )
+
+    testthat::expect_equal(
+      purrr::pluck(res[["theme"]], "strip.text.y.left", "angle"),
+      0
+    )
+  }
+)
+
+testthat::test_that(
+  "plot_human_proxy_group_forest() gives each proxy its point shape",
+  {
+    list_fixture <-
+      build_group_forest_fixture()
+
+    vec_proxy_labels <-
+      c(
+        spd = "SPD",
+        kk10 = "KK10",
+        hyde_3_5_population = "HYDE 3.5 population"
+      )
+
+    res <-
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]],
+        proxy_labels = vec_proxy_labels,
+        group_labels = list_fixture[["group_labels"]]
+      )
+
+    int_points <-
+      purrr::detect_index(
+        res[["layers"]],
+        ~ base::inherits(.x[["geom"]], "GeomPoint")
+      )
+
+    data_points <-
+      ggplot2::layer_data(res, i = int_points)
+
+    # Square for SPD, diamond for KK10, and the downward triangle for HYDE
+    #    3.5 population; no proxy is drawn as a circle.
+    testthat::expect_setequal(
+      base::unique(dplyr::pull(data_points, "shape")),
+      c(22, 23, 25)
+    )
+
+    testthat::expect_false(
+      base::any(dplyr::pull(data_points, "shape") %in% c(1, 16, 19, 20, 21))
+    )
+
+    # Filled points take the colour of their class as fill.
+    data_filled <-
+      data_points |>
+      dplyr::filter(.data[["fill"]] != "white")
+
+    testthat::expect_equal(
+      base::toupper(dplyr::pull(data_filled, "fill")),
+      base::toupper(dplyr::pull(data_filled, "colour"))
+    )
+
+    res_custom <-
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]],
+        proxy_labels = c(spd = "SPD"),
+        proxy_shapes = c(spd = 24),
+        group_labels = list_fixture[["group_labels"]]
+      )
+
+    testthat::expect_equal(
+      base::unique(
+        dplyr::pull(ggplot2::layer_data(res_custom, i = int_points), "shape")
+      ),
+      24
+    )
+
+    testthat::expect_error(
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]],
+        proxy_labels = c(spd = "SPD", kk10 = "KK10"),
+        proxy_shapes = c(spd = 22)
+      ),
+      regexp = "proxy_shapes"
+    )
+  }
+)
+
+testthat::test_that(
   "plot_human_proxy_group_forest() names the colour legend by its points",
   {
     list_fixture <-
@@ -59,7 +173,7 @@ testthat::test_that(
       )
 
     vec_side_labels <-
-      c("Above zero (human)", "Includes zero", "Below zero (climate)")
+      c("Human", "Mixed", "Climate")
 
     testthat::expect_equal(
       dplyr::pull(ggplot2::get_guide_data(res_groups, "colour"), ".label"),
@@ -73,7 +187,7 @@ testthat::test_that(
 
     testthat::expect_equal(
       dplyr::pull(ggplot2::get_guide_data(res_overall, "colour"), ".label"),
-      c("Human", "No clear dominance", "Climate")
+      c("Human", "Mixed", "Climate")
     )
 
     testthat::expect_equal(
@@ -135,7 +249,17 @@ testthat::test_that(
 
     testthat::expect_equal(base::nrow(data_points), 9L)
 
-    testthat::expect_true(res[["layers"]][[int_points]][["show.legend"]])
+    # The colour legend shows interval lines, so its keys never look like
+    #    the shape of a proxy.
+    int_intervals <-
+      purrr::detect_index(
+        res[["layers"]],
+        ~ base::inherits(.x[["geom"]], "GeomLinerange")
+      )
+
+    testthat::expect_true(res[["layers"]][[int_intervals]][["show.legend"]])
+
+    testthat::expect_false(res[["layers"]][[int_points]][["show.legend"]])
 
     testthat::expect_equal(
       dplyr::pull(data_points, "colour"),
@@ -194,10 +318,19 @@ testthat::test_that(
     data_labels <-
       ggplot2::layer_data(res, i = int_labels)
 
-    testthat::expect_equal(dplyr::pull(data_hollow, "shape"), c(1, 1))
+    # Rows without an interval keep the shape of their proxy, hollow.
+    testthat::expect_equal(
+      dplyr::pull(data_hollow, "shape"),
+      base::unname(shapes_human_proxies[c("spd", "kk10")])
+    )
 
     testthat::expect_equal(
-      base::sum(dplyr::pull(data_points, "shape") == 16),
+      dplyr::pull(data_hollow, "fill"),
+      c("white", "white")
+    )
+
+    testthat::expect_equal(
+      base::sum(dplyr::pull(data_points, "fill") != "white"),
       4L
     )
 
@@ -675,6 +808,48 @@ testthat::test_that(
 )
 
 testthat::test_that(
+  "plot_human_proxy_group_forest() keeps the sign of bounds near zero",
+  {
+    list_fixture <-
+      build_group_forest_fixture()
+
+    data_group_metrics <-
+      list_fixture[["data_group_metrics"]] |>
+      dplyr::mutate(
+        upr_95 = dplyr::if_else(
+          .data[["human_proxy"]] == "spd" &
+            .data[["continental_group"]] == "All",
+          -0.000277,
+          .data[["upr_95"]]
+        )
+      )
+
+    res <-
+      plot_human_proxy_group_forest(
+        data_group_metrics = data_group_metrics,
+        group_labels = c(All = "Overall"),
+        label_intervals = TRUE
+      )
+
+    vec_label_layers <-
+      purrr::map_lgl(
+        res[["layers"]],
+        ~ base::inherits(.x[["geom"]], "GeomLabel")
+      ) |>
+      base::which()
+
+    data_interval_labels <-
+      ggplot2::layer_data(res, i = vec_label_layers)
+
+    # A bound that would round to zero gets one more decimal place.
+    testthat::expect_true(
+      "-0.30 (-0.35, -0.0003)" %in%
+        dplyr::pull(data_interval_labels, "label")
+    )
+  }
+)
+
+testthat::test_that(
   "plot_human_proxy_group_forest() prints intervals on a white background",
   {
     list_fixture <-
@@ -748,6 +923,75 @@ testthat::test_that(
     testthat::expect_equal(
       dplyr::pull(data_label_positions, "hjust"),
       c(0, 1)
+    )
+  }
+)
+
+testthat::test_that(
+  "plot_human_proxy_group_forest() prints flags and outlines stable rows",
+  {
+    list_fixture <-
+      build_group_forest_fixture()
+
+    data_flags <-
+      tibble::tibble(
+        human_proxy = c("spd", "kk10", "hyde_3_5_population"),
+        continental_group = "All",
+        flag_text = c("", "P, R", "")
+      )
+
+    vec_proxy_labels <-
+      c(spd = "SPD", kk10 = "KK10", hyde_3_5_population = "HYDE population")
+
+    res_plain <-
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]],
+        group_labels = list_fixture[["group_labels"]],
+        proxy_labels = vec_proxy_labels
+      )
+
+    res <-
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]],
+        group_labels = list_fixture[["group_labels"]],
+        proxy_labels = vec_proxy_labels,
+        data_flags = data_flags
+      )
+
+    int_n_extra <-
+      base::length(res[["layers"]]) - base::length(res_plain[["layers"]])
+
+    testthat::expect_equal(int_n_extra, 2L)
+
+    vec_n_layers <-
+      base::length(res[["layers"]])
+
+    data_flag_text <-
+      ggplot2::layer_data(res, i = vec_n_layers - 1L)
+
+    # Only the flagged overall row gets a label, right of its interval.
+    testthat::expect_equal(dplyr::pull(data_flag_text, "label"), "P, R")
+
+    testthat::expect_gt(dplyr::pull(data_flag_text, "x"), 0.12)
+
+    data_stable <-
+      ggplot2::layer_data(res, i = vec_n_layers)
+
+    # The two unflagged overall rows are outlined in black.
+    testthat::expect_equal(base::nrow(data_stable), 2L)
+
+    testthat::expect_equal(
+      base::unique(dplyr::pull(data_stable, "colour")),
+      "black"
+    )
+
+    testthat::expect_error(
+      plot_human_proxy_group_forest(
+        data_group_metrics = list_fixture[["data_group_metrics"]],
+        group_labels = list_fixture[["group_labels"]],
+        data_flags = dplyr::select(data_flags, -"flag_text")
+      ),
+      regexp = "data_flags"
     )
   }
 )

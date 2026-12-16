@@ -4,7 +4,9 @@
 #' paired 500-minus-250 changes. The main profile uses zero-truncated,
 #' renormalised shares; signed adjusted-R-squared fractions remain available
 #' as a supplementary diagnostic. Both figures include the canonical blue
-#' age-direction arrow.
+#' age-direction arrow. Every estimate is an SPD estimate and takes the SPD
+#' square of `shapes_human_proxies`: 250 km, the radius of the main SPD
+#' definition, is filled and 500 km hollow, with the line type as second cue.
 #' @param data_all_available Long region-age radius source table.
 #' @param data_paired Paired region-age comparison table.
 #' @param metric_profile HVAR presentation profile.
@@ -186,7 +188,10 @@ plot_spd_radius_temporal_comparison <- function(
       expand = ggplot2::expansion(mult = 0)
     ) +
     ggplot2::scale_shape_manual(
-      values = c("250 km" = 21, "500 km" = 22)
+      values = c(
+        "250 km" = shapes_human_proxies[["spd"]],
+        "500 km" = shapes_human_proxies[["spd"]]
+      )
     ) +
     ggplot2::scale_linetype_manual(
       values = c("250 km" = "solid", "500 km" = "dashed")
@@ -223,7 +228,10 @@ plot_spd_radius_temporal_comparison <- function(
       fill = "Human importance"
     ) +
     ggplot2::guides(
-      shape = ggplot2::guide_legend(order = 1),
+      shape = ggplot2::guide_legend(
+        order = 1,
+        override.aes = list(fill = c(common_gray, "white"))
+      ),
       linetype = ggplot2::guide_legend(order = 1),
       fill = ggplot2::guide_colourbar(
         order = 2,
@@ -280,10 +288,23 @@ plot_spd_radius_temporal_comparison <- function(
       linewidth = line_size * 8
     ) +
     ggplot2::geom_point(
-      ggplot2::aes(
+      data = function(data) {
+        dplyr::filter(data, .data[["radius"]] == "250 km")
+      },
+      mapping = ggplot2::aes(
         shape = .data[["radius"]],
         fill = .data[[profile_column]]
       ),
+      colour = common_gray,
+      size = point_size * 4,
+      stroke = line_size * 3.5
+    ) +
+    ggplot2::geom_point(
+      data = function(data) {
+        dplyr::filter(data, .data[["radius"]] == "500 km")
+      },
+      mapping = ggplot2::aes(shape = .data[["radius"]]),
+      fill = "white",
       colour = common_gray,
       size = point_size * 4,
       stroke = line_size * 3.5
@@ -483,7 +504,7 @@ plot_spd_radius_temporal_comparison <- function(
       ggplot2::aes(
         fill = .data[[change_column]]
       ),
-      shape = 21,
+      shape = shapes_human_proxies[["spd"]],
       colour = common_gray,
       size = point_size * 4,
       stroke = line_size * 3.5

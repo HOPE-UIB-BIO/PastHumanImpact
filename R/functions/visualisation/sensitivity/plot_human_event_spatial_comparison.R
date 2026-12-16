@@ -7,6 +7,10 @@
 #'   `"zero_truncated"` shows the renormalised balance of positive human and
 #'   climate contributions. `"untruncated_signed"` is a supplementary
 #'   adjusted-R-squared diagnostic.
+#' @param proxy_shapes Named point shapes of the human proxies; the `spd`,
+#'   `spd_events`, and `events` elements are used. A contrast with SPD takes
+#'   the shape of the proxy that replaces SPD. Defaults to
+#'   `shapes_human_proxies`.
 #'
 #' @return A two-panel patchwork figure.
 #'
@@ -15,10 +19,21 @@ plot_human_event_spatial_comparison <- function(
   data_all_available,
   data_summary,
   event_human_colour = "#DC702E",
-  metric_profile = c("zero_truncated", "untruncated_signed")
+  metric_profile = c("zero_truncated", "untruncated_signed"),
+  proxy_shapes = shapes_human_proxies
 ) {
   metric_profile <-
     match.arg(metric_profile)
+
+  assertthat::assert_that(
+    is.numeric(proxy_shapes),
+    all(c("spd", "spd_events", "events") %in% names(proxy_shapes)),
+    msg = stringr::str_c(
+      "'proxy_shapes' must name a shape for 'spd', 'spd_events',",
+      "and 'events'.",
+      sep = " "
+    )
+  )
 
   metric_column <-
     if (metric_profile == "zero_truncated") {
@@ -120,7 +135,7 @@ plot_human_event_spatial_comparison <- function(
       ggplot2::aes(
         shape = .data[["proxy_variant"]],
         fill = .data[[metric_column]],
-        colour = .data[["proxy_variant"]]
+        colour = .data[[metric_column]]
       ),
       alpha = 0.65,
       size = point_size * 1.7,
@@ -139,18 +154,13 @@ plot_human_event_spatial_comparison <- function(
       breaks = c(-1, -0.5, 0, 0.5, 1)
     ) +
     ggplot2::scale_shape_manual(
-      values = c(spd = 21, spd_events = 24, events = 22),
+      values = proxy_shapes[c("spd", "spd_events", "events")],
       labels = proxy_labels
     ) +
-    ggplot2::scale_colour_manual(
-      values = c(
-        spd = palette_predictors[["human"]],
-        spd_events = palette_predictors[["human"]],
-        events = event_human_colour
-      ),
-      labels = proxy_labels
-    ) +
+    # The balance colours every proxy: the square as fill and outline, the
+    #    line shapes as line colour.
     ggplot2::scale_fill_gradient2(
+      aesthetics = c("fill", "colour"),
       low = palette_predictors[["climate"]],
       mid = "#F2F2F2",
       high = palette_predictors[["human"]],
@@ -159,11 +169,21 @@ plot_human_event_spatial_comparison <- function(
       breaks = c(-1, 0, 1),
       oob = scales::squish
     ) +
+    # The proxy keys are grey, because colour shows the balance; only the
+    #    SPD square is filled.
+    ggplot2::guides(
+      shape = ggplot2::guide_legend(
+        override.aes = list(
+          fill = c(common_gray, NA, NA),
+          colour = common_gray
+        )
+      )
+    ) +
     ggplot2::labs(
       x = NULL,
       y = balance_label,
       shape = "Human-impact proxy",
-      colour = "Human-impact proxy",
+      colour = balance_label,
       fill = balance_label
     ) +
     ggplot2::theme_classic(base_size = text_size) +
@@ -235,7 +255,10 @@ plot_human_event_spatial_comparison <- function(
       labels = contrast_labels
     ) +
     ggplot2::scale_shape_manual(
-      values = c(spd_events_minus_spd = 17, events_minus_spd = 15),
+      values = c(
+        spd_events_minus_spd = proxy_shapes[["spd_events"]],
+        events_minus_spd = proxy_shapes[["events"]]
+      ),
       labels = contrast_labels
     ) +
     ggplot2::labs(

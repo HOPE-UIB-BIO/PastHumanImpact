@@ -43,9 +43,9 @@ path_figures <-
 
 vec_proxy_labels <-
   c(
-    spd = "SPD",
-    kk10 = "KK10 land use",
-    hyde_3_5_land_use = "HYDE 3.5 land use"
+    spd = "Human presence (SPD)",
+    kk10 = "Land use (KK10)",
+    hyde_3_5_land_use = "Land use (HYDE)"
   )
 
 #----------------------------------------------------------#
@@ -205,7 +205,7 @@ data_figure_specs |>
             cowplot::draw_label(
               label = stringr::str_c(
                 vec_proxy_labels[[human_proxy]], ": ", window_label, ", ",
-                scales::number(age_min_bp / 1000, accuracy = 0.1), "–",
+                scales::number(age_min_bp / 1000, accuracy = 0.1), "\u2013",
                 scales::number(age_max_bp / 1000, accuracy = 0.1), " ka\n",
                 n_units, " continental-region-by-age units"
               ),

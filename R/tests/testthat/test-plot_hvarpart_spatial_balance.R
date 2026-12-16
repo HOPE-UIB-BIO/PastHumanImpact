@@ -44,7 +44,7 @@ testthat::test_that(
       )
 
     result <-
-      suppressWarnings(
+      base::suppressWarnings(
         plot_hvarpart_spatial_balance(
           data_importance = data_importance,
           data_meta = data_meta,
@@ -113,6 +113,86 @@ testthat::test_that(
       result[["statistical_plot"]][["layers"]] |>
       purrr::keep(~ inherits(.x[["geom"]], "GeomPoint"))
     testthat::expect_length(summary_point_layers, 1)
+
+    # The pooled estimate of a region is a summary of the SPD model, so it
+    #    takes the SPD square, filled with the region colour.
+    testthat::expect_identical(
+      summary_point_layers[[1]][["aes_params"]][["shape"]],
+      shapes_human_proxies[["spd"]]
+    )
+
+    testthat::expect_true(
+      "fill" %in% base::names(summary_point_layers[[1]][["mapping"]])
+    )
+
+    # A black outline separates the square from its same-coloured interval
+    #    and from the light background.
+    testthat::expect_identical(
+      summary_point_layers[[1]][["aes_params"]][["colour"]],
+      "black"
+    )
+
+    testthat::expect_false(
+      "colour" %in% base::names(summary_point_layers[[1]][["mapping"]])
+    )
+
+    result_kk10 <-
+      base::suppressWarnings(
+        plot_hvarpart_spatial_balance(
+          data_importance = data_importance,
+          data_meta = data_meta,
+          data_geo_koppen = data_geo_koppen,
+          point_shape = shapes_human_proxies[["kk10"]]
+        )
+      )
+
+    point_layer_kk10 <-
+      result_kk10[["statistical_plot"]][["layers"]] |>
+      purrr::keep(~ base::inherits(.x[["geom"]], "GeomPoint")) |>
+      purrr::pluck(1)
+
+    testthat::expect_identical(
+      point_layer_kk10[["aes_params"]][["shape"]],
+      shapes_human_proxies[["kk10"]]
+    )
+
+    # The events asterisk takes no fill: it is drawn in the region colour.
+    result_events <-
+      base::suppressWarnings(
+        plot_hvarpart_spatial_balance(
+          data_importance = data_importance,
+          data_meta = data_meta,
+          data_geo_koppen = data_geo_koppen,
+          point_shape = shapes_human_proxies[["events"]]
+        )
+      )
+
+    point_layer_events <-
+      result_events[["statistical_plot"]][["layers"]] |>
+      purrr::keep(~ base::inherits(.x[["geom"]], "GeomPoint")) |>
+      purrr::pluck(1)
+
+    testthat::expect_identical(
+      point_layer_events[["aes_params"]][["shape"]],
+      shapes_human_proxies[["events"]]
+    )
+
+    testthat::expect_true(
+      "colour" %in% base::names(point_layer_events[["mapping"]])
+    )
+
+    testthat::expect_identical(point_layer_events[["show.legend"]], FALSE)
+
+    testthat::expect_error(
+      plot_hvarpart_spatial_balance(
+        data_importance = data_importance,
+        data_meta = data_meta,
+        data_geo_koppen = data_geo_koppen,
+        point_shape = 21
+      ),
+      "must be a single proxy point shape"
+    )
+
     interval_layers <-
       result[["statistical_plot"]][["layers"]] |>
       purrr::keep(~ inherits(.x[["geom"]], "GeomSegment"))

@@ -12,7 +12,8 @@
 #   the two decision-record cells: the main window (common cohort, records
 #   shared by the three main proxies, SPD buffer) and the extension (native
 #   window, all records of the run, SPD buffer). Reads the run stores
-#   analyses_h1/<profile_id> and the store analyses_h1/human_proxy_outcomes.
+#   analyses_h1/<profile_id> and the stores analyses_h1/human_proxy_outcomes
+#   and analyses_h1/human_proxy_inputs.
 
 #----------------------------------------------------------#
 # 0. Setup -----
@@ -25,6 +26,12 @@ source(here::here("R/00_Config_file.R"))
 runner_h1_proxies <-
   "R/analyses/02_h1_spatiotemporal_hvarpart/human_proxies/00_run.R"
 
+store_inputs <-
+  resolve_pipeline_store_path(
+    data_storage_path = data_storage_path,
+    store_relative_path = "analyses_h1/human_proxy_inputs"
+  )
+
 store_outcomes <-
   resolve_pipeline_store_path(
     data_storage_path = data_storage_path,
@@ -34,11 +41,26 @@ store_outcomes <-
 path_figures <-
   here::here("Outputs", "Figures", "H1", "Proxies", "Spatial")
 
+list_proxy_config <-
+  load_target_store_value(
+    store = store_inputs,
+    target_name = "h1_proxy_config",
+    runner = runner_h1_proxies
+  )
+
+# The common-cohort window in the labels comes from the proxy
+#    configuration, so the labels follow it.
+text_common_window <-
+  list_proxy_config |>
+  purrr::chuck("common_window_bp") |>
+  scales::label_number(accuracy = 0.1, scale = 0.001)() |>
+  stringr::str_c(collapse = "\u2013")
+
 vec_proxy_labels <-
   c(
-    spd = "SPD",
-    kk10 = "KK10 land use",
-    hyde_3_5_land_use = "HYDE 3.5 land use"
+    spd = "Human presence (SPD)",
+    kk10 = "Land use (KK10)",
+    hyde_3_5_land_use = "Land use (HYDE)"
   )
 
 data_figure_specs <-
@@ -65,7 +87,10 @@ data_figure_specs <-
     ),
     window_label = dplyr::if_else(
       .data[["age_window"]] == "common_cohort",
-      "common cohort, 2.0–8.0 ka, records shared by the three proxies",
+      stringr::str_c(
+        "common cohort, ", text_common_window,
+        " ka, records shared by the three proxies"
+      ),
       "native window, all records of the run"
     ),
     fig_name = stringr::str_c(
@@ -232,7 +257,8 @@ data_figure_specs |>
           data_records = data_records_mapped,
           data_estimates = data_estimates_mapped,
           data_geo_koppen = data_geo_koppen,
-          profile = "zero_truncated"
+          profile = "zero_truncated",
+          point_shape = shapes_human_proxies[[human_proxy]]
         )
 
       plot_titled <-

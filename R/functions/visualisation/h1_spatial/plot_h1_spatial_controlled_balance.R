@@ -9,6 +9,9 @@
 #' @param profile Balance profile. Use `"zero_truncated"` for the bounded
 #' presentation balance or `"signed"` for the untruncated hierarchical
 #' hierarchical contribution difference on the adjusted-R-squared scale.
+#' @param point_shape Point shape of the pooled region estimates, the shape of
+#' the model's human proxy (`shapes_human_proxies`). Defaults to the SPD
+#' square.
 #' @return A ggplot object containing maps and statistical panels.
 #' @examples
 #' \dontrun{
@@ -18,7 +21,8 @@ plot_h1_spatial_controlled_balance <- function(
   data_records,
   data_estimates,
   data_geo_koppen,
-  profile = c("zero_truncated", "signed")
+  profile = c("zero_truncated", "signed"),
+  point_shape = shapes_human_proxies[["spd"]]
 ) {
   profile <-
     match.arg(profile)
@@ -209,7 +213,8 @@ plot_h1_spatial_controlled_balance <- function(
       data_climatezone_summary_override = data_zone_summary,
       data_region_summary_override = data_region_summary,
       show_intervals = TRUE,
-      y_axis_title = y_axis_title
+      y_axis_title = y_axis_title,
+      point_shape = point_shape
     )
 
   res <-

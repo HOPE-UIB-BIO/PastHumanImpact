@@ -7,6 +7,10 @@
 #' @param metric_profile HVAR presentation profile. The default
 #'   `"zero_truncated"` shows renormalised shares of positive contributions.
 #'   `"untruncated_signed"` is a supplementary adjusted-R-squared diagnostic.
+#' @param proxy_shapes Named point shapes of the human proxies; the `spd`,
+#'   `spd_events`, and `events` elements are used. A contrast with SPD takes
+#'   the shape of the proxy that replaces SPD. Defaults to
+#'   `shapes_human_proxies`.
 #'
 #' @return Two all-data plots named `profiles` and `changes`.
 #'
@@ -16,10 +20,21 @@ plot_human_event_temporal_split_comparison <- function(
   data_event_extension,
   data_matched,
   event_human_colour = "#DC702E",
-  metric_profile = c("zero_truncated", "untruncated_signed")
+  metric_profile = c("zero_truncated", "untruncated_signed"),
+  proxy_shapes = shapes_human_proxies
 ) {
   metric_profile <-
     match.arg(metric_profile)
+
+  assertthat::assert_that(
+    is.numeric(proxy_shapes),
+    all(c("spd", "spd_events", "events") %in% names(proxy_shapes)),
+    msg = stringr::str_c(
+      "'proxy_shapes' must name a shape for 'spd', 'spd_events',",
+      "and 'events'.",
+      sep = " "
+    )
+  )
 
   profile_column <-
     if (metric_profile == "zero_truncated") {
@@ -81,7 +96,10 @@ plot_human_event_temporal_split_comparison <- function(
     spd_events = "dashed",
     events = "dotted"
   )
-  proxy_shapes <- c(spd = 21, spd_events = 24, events = 22)
+
+  vec_proxy_shapes <-
+    proxy_shapes[c("spd", "spd_events", "events")]
+
   contrast_labels <- c(
     spd_events_minus_spd = "Combined minus SPD",
     events_minus_spd = "Events only minus SPD"
@@ -94,7 +112,12 @@ plot_human_event_temporal_split_comparison <- function(
     spd_events_minus_spd = "dashed",
     events_minus_spd = "dotted"
   )
-  contrast_shapes <- c(spd_events_minus_spd = 24, events_minus_spd = 22)
+
+  contrast_shapes <-
+    c(
+      spd_events_minus_spd = proxy_shapes[["spd_events"]],
+      events_minus_spd = proxy_shapes[["events"]]
+    )
 
   valid_statuses <- c(
     "spatial_model_estimated",
@@ -223,7 +246,7 @@ plot_human_event_temporal_split_comparison <- function(
         x = .data[["age"]] / 1000,
         y = .data[[profile_column]],
         colour = .data[["proxy_variant"]],
-        fill = .data[["age"]],
+        fill = .data[["proxy_variant"]],
         linetype = .data[["proxy_variant"]],
         shape = .data[["proxy_variant"]],
         group = .data[["proxy_variant"]]
@@ -305,13 +328,21 @@ plot_human_event_temporal_split_comparison <- function(
         labels = proxy_labels
       ) +
       ggplot2::scale_shape_manual(
-        values = proxy_shapes,
+        values = vec_proxy_shapes,
         labels = proxy_labels
       ) +
-      ggplot2::scale_fill_gradientn(
-        colours = unname(paletete_age),
-        limits = c(0, 8500),
+      # The points keep the proxy colour of their line; shapes 7 and 8
+      #    ignore the fill, so only the SPD square is filled.
+      ggplot2::scale_fill_manual(
+        values = proxy_colours,
         guide = "none"
+      ) +
+      ggplot2::guides(
+        shape = ggplot2::guide_legend(
+          override.aes = list(
+            fill = c(proxy_colours[["spd"]], NA, NA)
+          )
+        )
       ) +
       ggplot2::coord_cartesian(
         ylim = profile_limits,

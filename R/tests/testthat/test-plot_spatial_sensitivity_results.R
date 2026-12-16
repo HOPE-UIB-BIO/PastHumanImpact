@@ -93,12 +93,21 @@ testthat::test_that(
       )
     )
 
-    testthat::expect_equal(
-      unname(
-        result[["human_climate_balance_leave_out"]]$scales$
-          get_scales("shape")$palette(2)
-      ),
-      c(21, 22)
+    # Both profiles are SPD estimates and take the SPD square; the signed
+    #    profile, the only one in this fixture, is hollow (white). The
+    #    filled zero-truncated profile is tested in
+    #    test-plot_spatial_leave_out.R.
+    data_leave_out_points <-
+      select_point_layer_data(result[["human_climate_balance_leave_out"]])
+
+    testthat::expect_true(
+      base::all(
+        data_leave_out_points[["shape"]] == shapes_human_proxies[["spd"]]
+      )
+    )
+
+    testthat::expect_true(
+      base::all(data_leave_out_points[["fill"]] == "white")
     )
   }
 )

@@ -110,39 +110,13 @@ plot_human_proxy_agreement_map <- function(
   n_proxies <-
     base::as.integer(vec_n_proxies[[1]])
 
-  vec_class_levels <-
-    stringr::str_c(
-      base::seq.int(
-        from = 0L,
-        to = n_proxies
-      ),
-      " of ",
-      n_proxies
-    )
-
   # The end classes take the canonical climate and human colours exactly;
-  #    the classes between them are interpolated in CIE Lab space, so
-  #    lightness rises steadily from the dark teal to the light gold.
-  vec_interior_steps <-
-    base::seq(
-      from = 0,
-      to = 1,
-      length.out = n_proxies + 1L
-    )[
-      -c(1L, n_proxies + 1L)
-    ]
-
+  #    the classes between them are interpolated in CIE Lab space.
   vec_class_colours <-
-    c(
-      palette_predictors[["climate"]],
-      scales::seq_gradient_pal(
-        low = palette_predictors[["climate"]],
-        high = palette_predictors[["human"]],
-        space = "Lab"
-      )(vec_interior_steps),
-      palette_predictors[["human"]]
-    ) |>
-    rlang::set_names(vec_class_levels)
+    build_human_proxy_agreement_colours(n_proxies = n_proxies)
+
+  vec_class_levels <-
+    names(vec_class_colours)
 
   # Drawing in dataset_id order favours no class where points overlap.
   data_plot <-

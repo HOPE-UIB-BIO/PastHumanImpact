@@ -9,8 +9,10 @@
 #' @return A `ggplot` object with one panel per omission type.
 #' @details
 #' Only overall rows of the `leave_region_out` and `leave_climatezone_out`
-#' sensitivity types are shown. Point shapes distinguish the untruncated
-#' signed contribution from the zero-truncated importance balance.
+#' sensitivity types are shown. Both profiles are estimates of the SPD model
+#' and take the SPD square of `shapes_human_proxies`: the zero-truncated
+#' importance balance (main profile) is filled, the untruncated signed
+#' contribution hollow.
 #' @examples
 #' \dontrun{
 #' plot_spatial_leave_out(
@@ -91,7 +93,7 @@ plot_spatial_leave_out <- function(data_sensitivity) {
       ggplot2::aes(
         x = .data[["omitted_group_label"]],
         y = .data[["importance_balance"]],
-        shape = .data[["profile_label"]]
+        fill = .data[["profile_label"]]
       )
     ) +
     ggplot2::geom_hline(
@@ -100,8 +102,8 @@ plot_spatial_leave_out <- function(data_sensitivity) {
       linewidth = line_size
     ) +
     ggplot2::geom_point(
+      shape = shapes_human_proxies[["spd"]],
       colour = common_gray,
-      fill = "white",
       size = point_size * 2.5,
       stroke = line_size * 3
     ) +
@@ -110,10 +112,10 @@ plot_spatial_leave_out <- function(data_sensitivity) {
       ggplot2::vars(.data[["sensitivity_label"]]),
       scales = "free_y"
     ) +
-    ggplot2::scale_shape_manual(
+    ggplot2::scale_fill_manual(
       values = c(
-        "Untruncated signed contribution" = 21,
-        "Zero-truncated importance balance" = 22
+        "Untruncated signed contribution" = "white",
+        "Zero-truncated importance balance" = common_gray
       ),
       drop = FALSE
     ) +
@@ -124,7 +126,7 @@ plot_spatial_leave_out <- function(data_sensitivity) {
         "\n",
         "(see calculation profile)"
       ),
-      shape = "Calculation profile"
+      fill = "Calculation profile"
     ) +
     ggplot2::theme_bw(base_size = text_size) +
     ggplot2::theme(

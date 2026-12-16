@@ -1,0 +1,157 @@
+human_proxy,age_window,group_set,continental_group,climatezone,balance,weight
+hyde_3_5_land_use,common_cohort,common_groups,Asia,Arid,-0.05376344086021502,0.6696
+hyde_3_5_land_use,common_cohort,common_groups,Asia,Cold_Dry_Winter,-0.1523981011622196,0.6109
+hyde_3_5_land_use,common_cohort,common_groups,Asia,Cold_Without_dry_season_Cold_Summer,-0.03363914373088685,0.4578
+hyde_3_5_land_use,common_cohort,common_groups,Asia,Cold_Without_dry_season_Warm_Summer,0.6935881627620222,0.3244
+hyde_3_5_land_use,common_cohort,common_groups,Asia,Temperate_Dry_Summer,0.15733866362078816,0.7003999999999999
+hyde_3_5_land_use,common_cohort,common_groups,Asia,Temperate_Dry_Winter,0.28418178271893896,0.5126999999999999
+hyde_3_5_land_use,common_cohort,common_groups,Asia,Temperate_Without_dry_season,-0.2360377660425668,0.6249
+hyde_3_5_land_use,common_cohort,common_groups,Europe,Cold_Without_dry_season_Cold_Summer,-0.2920183265010851,0.41470000000000007
+hyde_3_5_land_use,common_cohort,common_groups,Europe,Cold_Without_dry_season_Warm_Summer,0.40057955015868635,0.7246999999999999
+hyde_3_5_land_use,common_cohort,common_groups,Europe,Polar,0.9734137316705495,0.7297
+hyde_3_5_land_use,common_cohort,common_groups,Europe,Temperate_Dry_Summer,-0.1690140845070422,0.3976
+hyde_3_5_land_use,common_cohort,common_groups,Europe,Temperate_Without_dry_season,0.7346821912578736,0.5239
+hyde_3_5_land_use,common_cohort,common_groups,Latin America,Arid,-0.6144343302990898,0.6152
+hyde_3_5_land_use,common_cohort,common_groups,Latin America,Polar,-0.8961779806046777,0.5259
+hyde_3_5_land_use,common_cohort,common_groups,Latin America,Temperate_Without_dry_season,0.4400959664117558,0.6669
+hyde_3_5_land_use,common_cohort,common_groups,Latin America,Tropical,-0.021276595744680826,0.54990000000000006
+hyde_3_5_land_use,common_cohort,common_groups,North America,Arid,0.2753623188405797,0.2967
+hyde_3_5_land_use,common_cohort,common_groups,North America,Cold_Dry_Summer,0.35727239753355106,0.8271
+hyde_3_5_land_use,common_cohort,common_groups,North America,Cold_Without_dry_season_Cold_Summer,-0.1150652431791222,0.9273
+hyde_3_5_land_use,common_cohort,common_groups,North America,Cold_Without_dry_season_Warm_Summer,-0.5985100439004921,0.7517
+hyde_3_5_land_use,common_cohort,common_groups,North America,Polar,-0.49959481361426256,0.4936
+hyde_3_5_land_use,common_cohort,common_groups,Oceania,Tropical,-0.4660108905673634,0.5693
+hyde_3_5_land_use,native,all_estimable_groups,Asia,Arid,-0.08905534748231372,0.4806
+hyde_3_5_land_use,native,all_estimable_groups,Asia,Cold_Dry_Summer,-0.2231061916291941,0.2891
+hyde_3_5_land_use,native,all_estimable_groups,Asia,Cold_Dry_Winter,-0.22712238147739802,0.3628
+hyde_3_5_land_use,native,all_estimable_groups,Asia,Cold_Without_dry_season_Cold_Summer,-0.22518931845356718,0.5018
+hyde_3_5_land_use,native,all_estimable_groups,Asia,Cold_Without_dry_season_Warm_Summer,0.5079329608938546,0.4475
+hyde_3_5_land_use,native,all_estimable_groups,Asia,Polar,-0.04749596122778672,0.3095
+hyde_3_5_land_use,native,all_estimable_groups,Asia,Temperate_Dry_Summer,0.2911976911976912,0.6930000000000001
+hyde_3_5_land_use,native,all_estimable_groups,Asia,Temperate_Dry_Winter,0.0477496001827736,0.4377
+hyde_3_5_land_use,native,all_estimable_groups,Asia,Temperate_Without_dry_season,-0.4748938296277792,0.4003
+hyde_3_5_land_use,native,all_estimable_groups,Europe,Arid,-0.4984709480122324,0.3597
+hyde_3_5_land_use,native,all_estimable_groups,Europe,Cold_Without_dry_season_Cold_Summer,-0.2364294330518697,0.3316
+hyde_3_5_land_use,native,all_estimable_groups,Europe,Cold_Without_dry_season_Warm_Summer,0.6835482856244102,0.6358
+hyde_3_5_land_use,native,all_estimable_groups,Europe,Polar,0.5516034985422741,0.34299999999999997
+hyde_3_5_land_use,native,all_estimable_groups,Europe,Temperate_Dry_Summer,-0.3925476603119585,0.2308
+hyde_3_5_land_use,native,all_estimable_groups,Europe,Temperate_Without_dry_season,0.5453543885420493,0.5446
+hyde_3_5_land_use,native,all_estimable_groups,Latin America,Arid,-0.3397163120567376,0.5640000000000001
+hyde_3_5_land_use,native,all_estimable_groups,Latin America,Polar,-0.22449963829274178,0.4147
+hyde_3_5_land_use,native,all_estimable_groups,Latin America,Temperate_Dry_Summer,0.39605157131345686,0.49639999999999995
+hyde_3_5_land_use,native,all_estimable_groups,Latin America,Temperate_Dry_Winter,-1,0.077
+hyde_3_5_land_use,native,all_estimable_groups,Latin America,Temperate_Without_dry_season,-0.45336413514293955,0.6926
+hyde_3_5_land_use,native,all_estimable_groups,Latin America,Tropical,-0.6060429982568275,0.34419999999999995
+hyde_3_5_land_use,native,all_estimable_groups,North America,Arid,-1,0.0382
+hyde_3_5_land_use,native,all_estimable_groups,North America,Cold_Dry_Summer,0.16062450383699392,0.3779
+hyde_3_5_land_use,native,all_estimable_groups,North America,Cold_Without_dry_season_Cold_Summer,0.04562737642585549,0.7889999999999999
+hyde_3_5_land_use,native,all_estimable_groups,North America,Cold_Without_dry_season_Hot_Summer,-1,0.4748
+hyde_3_5_land_use,native,all_estimable_groups,North America,Cold_Without_dry_season_Warm_Summer,-0.5122202212503216,0.7774
+hyde_3_5_land_use,native,all_estimable_groups,North America,Polar,-0.8632565206381361,0.39490000000000003
+hyde_3_5_land_use,native,all_estimable_groups,North America,Temperate_Without_dry_season,-0.41486183719193426,0.5356000000000001
+hyde_3_5_land_use,native,all_estimable_groups,Oceania,Temperate_Without_dry_season,-0.13640614562458253,0.7484999999999999
+hyde_3_5_land_use,native,all_estimable_groups,Oceania,Tropical,-0.3444091842449132,0.5357
+kk10,common_cohort,common_groups,Asia,Arid,-0.13454888399874254,0.6362
+kk10,common_cohort,common_groups,Asia,Cold_Dry_Winter,-0.3404818639131586,0.7554
+kk10,common_cohort,common_groups,Asia,Cold_Without_dry_season_Cold_Summer,0.1316970176827659,0.3789
+kk10,common_cohort,common_groups,Asia,Cold_Without_dry_season_Warm_Summer,0.7837253311705867,0.3699
+kk10,common_cohort,common_groups,Asia,Temperate_Dry_Summer,0.048703731455117596,0.6673
+kk10,common_cohort,common_groups,Asia,Temperate_Dry_Winter,0.20308731307284128,0.4146
+kk10,common_cohort,common_groups,Asia,Temperate_Without_dry_season,-0.08927989573150857,0.6138
+kk10,common_cohort,common_groups,Europe,Cold_Without_dry_season_Cold_Summer,0.29698149951314506,0.5135000000000001
+kk10,common_cohort,common_groups,Europe,Cold_Without_dry_season_Warm_Summer,0.5666069706571153,0.7259
+kk10,common_cohort,common_groups,Europe,Polar,1,0.677
+kk10,common_cohort,common_groups,Europe,Temperate_Dry_Summer,-0.06800501882057713,0.39849999999999997
+kk10,common_cohort,common_groups,Europe,Temperate_Without_dry_season,0.6429085673146148,0.5556
+kk10,common_cohort,common_groups,Latin America,Arid,-0.9948248407643312,0.5024
+kk10,common_cohort,common_groups,Latin America,Polar,-0.26921662375873484,0.5438000000000001
+kk10,common_cohort,common_groups,Latin America,Temperate_Without_dry_season,0.5564102564102564,0.702
+kk10,common_cohort,common_groups,Latin America,Tropical,0.23707846127774954,0.5901
+kk10,common_cohort,common_groups,North America,Arid,0.007216103304215667,0.2633
+kk10,common_cohort,common_groups,North America,Cold_Dry_Summer,0.4073081607795372,0.821
+kk10,common_cohort,common_groups,North America,Cold_Without_dry_season_Cold_Summer,-0.043022737405260775,0.8972
+kk10,common_cohort,common_groups,North America,Cold_Without_dry_season_Warm_Summer,-0.5387703889585947,0.7969999999999999
+kk10,common_cohort,common_groups,North America,Polar,0.23284457478005866,0.6819999999999999
+kk10,common_cohort,common_groups,Oceania,Tropical,-0.5565869332381291,0.5602
+kk10,native,all_estimable_groups,Asia,Arid,-0.11384217335058212,0.4638
+kk10,native,all_estimable_groups,Asia,Cold_Dry_Summer,-0.35078053259871445,0.2178
+kk10,native,all_estimable_groups,Asia,Cold_Dry_Winter,-0.08333333333333331,0.5184
+kk10,native,all_estimable_groups,Asia,Cold_Without_dry_season_Cold_Summer,0.010993403957625436,0.5003
+kk10,native,all_estimable_groups,Asia,Cold_Without_dry_season_Warm_Summer,0.19016759776536307,0.4475
+kk10,native,all_estimable_groups,Asia,Polar,0.10791717417783186,0.4105
+kk10,native,all_estimable_groups,Asia,Temperate_Dry_Summer,0.1990357089046256,0.6637
+kk10,native,all_estimable_groups,Asia,Temperate_Dry_Winter,0.0844892812105927,0.39649999999999996
+kk10,native,all_estimable_groups,Asia,Temperate_Without_dry_season,-0.6912850812407682,0.5416
+kk10,native,all_estimable_groups,Europe,Arid,-0.5647530040053406,0.2996
+kk10,native,all_estimable_groups,Europe,Cold_Without_dry_season_Cold_Summer,0.6001069232825448,0.3741
+kk10,native,all_estimable_groups,Europe,Cold_Without_dry_season_Warm_Summer,0.7962459866633737,0.8098
+kk10,native,all_estimable_groups,Europe,Polar,0.7071245312808367,0.5067
+kk10,native,all_estimable_groups,Europe,Temperate_Dry_Summer,-0.5350553505535055,0.271
+kk10,native,all_estimable_groups,Europe,Temperate_Without_dry_season,0.8821966341895482,0.6774
+kk10,native,all_estimable_groups,Latin America,Arid,-0.5885714285714286,0.40249999999999997
+kk10,native,all_estimable_groups,Latin America,Polar,-0.5401459854014599,0.4384
+kk10,native,all_estimable_groups,Latin America,Temperate_Dry_Summer,0.041361567385711465,0.5053
+kk10,native,all_estimable_groups,Latin America,Temperate_Dry_Winter,0.3458646616541353,0.1596
+kk10,native,all_estimable_groups,Latin America,Temperate_Without_dry_season,-0.012847663419455028,0.7083
+kk10,native,all_estimable_groups,Latin America,Tropical,-0.10081173081958629,0.3819
+kk10,native,all_estimable_groups,North America,Arid,-0.6809701492537312,0.2144
+kk10,native,all_estimable_groups,North America,Cold_Dry_Summer,-0.5412748171368861,0.1914
+kk10,native,all_estimable_groups,North America,Cold_Without_dry_season_Cold_Summer,-0.40004687133817673,0.8534
+kk10,native,all_estimable_groups,North America,Cold_Without_dry_season_Hot_Summer,-0.33940182054616386,0.3845
+kk10,native,all_estimable_groups,North America,Cold_Without_dry_season_Warm_Summer,-0.26191811553561417,0.5349
+kk10,native,all_estimable_groups,North America,Polar,-0.5243902439024389,0.3772
+kk10,native,all_estimable_groups,North America,Temperate_Dry_Summer,-0.2634369727645216,0.4149
+kk10,native,all_estimable_groups,North America,Temperate_Without_dry_season,0.09529306143388479,0.7797000000000001
+kk10,native,all_estimable_groups,Oceania,Temperate_Without_dry_season,-0.3554013169603132,0.5619000000000001
+kk10,native,all_estimable_groups,Oceania,Tropical,-0.32718154463390176,0.49849999999999994
+spd,common_cohort,common_groups,Asia,Arid,-0.2977568740955138,0.5528
+spd,common_cohort,common_groups,Asia,Cold_Dry_Winter,-0.15395874916832997,0.7515000000000001
+spd,common_cohort,common_groups,Asia,Cold_Without_dry_season_Cold_Summer,0.08563598995204387,0.43789999999999996
+spd,common_cohort,common_groups,Asia,Cold_Without_dry_season_Warm_Summer,-0.07096774193548391,0.1395
+spd,common_cohort,common_groups,Asia,Temperate_Dry_Summer,-0.06553432413305026,0.7065
+spd,common_cohort,common_groups,Asia,Temperate_Dry_Winter,0.2339632685653447,0.37570000000000003
+spd,common_cohort,common_groups,Asia,Temperate_Without_dry_season,-1,0.6544
+spd,common_cohort,common_groups,Europe,Cold_Without_dry_season_Cold_Summer,-0.4063120723902008,0.4531
+spd,common_cohort,common_groups,Europe,Cold_Without_dry_season_Warm_Summer,-0.5782011519716437,0.6771
+spd,common_cohort,common_groups,Europe,Polar,-0.11713590545707336,0.2877
+spd,common_cohort,common_groups,Europe,Temperate_Dry_Summer,-0.3773962804005723,0.3495
+spd,common_cohort,common_groups,Europe,Temperate_Without_dry_season,-1,0.0196
+spd,common_cohort,common_groups,Latin America,Arid,-0.7310466420900786,0.6239
+spd,common_cohort,common_groups,Latin America,Polar,-0.6726077175982004,0.5779
+spd,common_cohort,common_groups,Latin America,Temperate_Without_dry_season,0.6655645981688709,0.7864
+spd,common_cohort,common_groups,Latin America,Tropical,0.03926337734537865,0.5756
+spd,common_cohort,common_groups,North America,Arid,0.015347577490219661,0.3323
+spd,common_cohort,common_groups,North America,Cold_Dry_Summer,-0.048917877260598916,0.6746
+spd,common_cohort,common_groups,North America,Cold_Without_dry_season_Cold_Summer,-0.12549240292628022,0.8885000000000001
+spd,common_cohort,common_groups,North America,Cold_Without_dry_season_Warm_Summer,-0.6722352616319204,0.7243
+spd,common_cohort,common_groups,North America,Polar,-0.12933847522990213,0.6741999999999999
+spd,common_cohort,common_groups,Oceania,Tropical,-0.6572682762113793,0.5923
+spd,native,all_estimable_groups,Asia,Arid,-0.18015468779475577,0.5301
+spd,native,all_estimable_groups,Asia,Cold_Dry_Winter,0.031868500503186785,0.5962000000000001
+spd,native,all_estimable_groups,Asia,Cold_Without_dry_season_Cold_Summer,0.049636552440290714,0.4815
+spd,native,all_estimable_groups,Asia,Cold_Without_dry_season_Warm_Summer,1,0.0712
+spd,native,all_estimable_groups,Asia,Polar,0.7157546823356593,0.2723
+spd,native,all_estimable_groups,Asia,Temperate_Dry_Summer,-0.06553432413305026,0.7065
+spd,native,all_estimable_groups,Asia,Temperate_Dry_Winter,0.3459491425192194,0.3382
+spd,native,all_estimable_groups,Asia,Temperate_Without_dry_season,-0.7398015435501653,0.3628
+spd,native,all_estimable_groups,Europe,Arid,-1,0.1666
+spd,native,all_estimable_groups,Europe,Cold_Without_dry_season_Cold_Summer,-0.34587929915639193,0.4623
+spd,native,all_estimable_groups,Europe,Cold_Without_dry_season_Warm_Summer,-0.6519048539934248,0.5171
+spd,native,all_estimable_groups,Europe,Polar,-0.28354978354978355,0.1848
+spd,native,all_estimable_groups,Europe,Temperate_Dry_Summer,-0.3604336043360433,0.3321
+spd,native,all_estimable_groups,Europe,Temperate_Without_dry_season,-0.5990675990675991,0.17159999999999997
+spd,native,all_estimable_groups,Latin America,Arid,-0.7310466420900786,0.6239
+spd,native,all_estimable_groups,Latin America,Polar,-0.7030610574562122,0.6109
+spd,native,all_estimable_groups,Latin America,Temperate_Dry_Summer,0.08019639934533554,0.0611
+spd,native,all_estimable_groups,Latin America,Temperate_Without_dry_season,0.03564970291914229,0.7742
+spd,native,all_estimable_groups,Latin America,Tropical,-0.08366533864541834,0.5773
+spd,native,all_estimable_groups,North America,Arid,-0.6819232547387888,0.4326
+spd,native,all_estimable_groups,North America,Cold_Dry_Summer,-0.18375597206909225,0.5442
+spd,native,all_estimable_groups,North America,Cold_Without_dry_season_Cold_Summer,-0.1654985304092245,0.8845999999999999
+spd,native,all_estimable_groups,North America,Cold_Without_dry_season_Hot_Summer,-0.2991495747873937,0.3998
+spd,native,all_estimable_groups,North America,Cold_Without_dry_season_Warm_Summer,-0.706631989596879,0.769
+spd,native,all_estimable_groups,North America,Polar,-0.3608567000140905,0.7097
+spd,native,all_estimable_groups,North America,Temperate_Dry_Summer,-0.03755741691434746,0.3701
+spd,native,all_estimable_groups,North America,Temperate_Without_dry_season,0.3513513513513513,0.4514
+spd,native,all_estimable_groups,Oceania,Temperate_Without_dry_season,-0.5461380724538618,0.7315
+spd,native,all_estimable_groups,Oceania,Tropical,-0.6572682762113793,0.5923

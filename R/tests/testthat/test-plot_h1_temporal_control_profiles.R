@@ -100,6 +100,38 @@ testthat::test_that(
         )
       )
     )
+
+    # Points of the SPD model are squares and points of the events model
+    #    asterisks, in both plots; the colour legends show lines only.
+    res |>
+      purrr::walk(
+        .f = ~ {
+          plot_i <- .x
+
+          list_point_layers <-
+            plot_i[["layers"]] |>
+            purrr::keep(~ base::inherits(.x[["geom"]], "GeomPoint"))
+
+          testthat::expect_false(
+            base::any(
+              purrr::map_lgl(
+                list_point_layers,
+                ~ base::isTRUE(.x[["show.legend"]])
+              )
+            )
+          )
+
+          data_points <-
+            ggplot2::ggplot_build(plot_i)[["data"]] |>
+            purrr::keep(~ "shape" %in% base::names(.x)) |>
+            purrr::pluck(1)
+
+          testthat::expect_setequal(
+            data_points[["shape"]],
+            base::unname(shapes_human_proxies[c("spd", "events")])
+          )
+        }
+      )
   }
 )
 

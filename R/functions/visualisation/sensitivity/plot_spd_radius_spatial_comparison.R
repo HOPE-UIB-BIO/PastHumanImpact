@@ -2,6 +2,9 @@
 #' @description
 #' Show dataset-level 250 km and 500 km human-climate balances and matched
 #' geographic summaries using canonical human-gold and climate-teal semantics.
+#' Every estimate is an SPD estimate and takes the SPD square of
+#' `shapes_human_proxies`: 250 km, the radius of the main SPD definition, is
+#' filled with the balance colour, and 500 km is hollow.
 #' @param data_all_available Long dataset-radius source table.
 #' @param data_summary Matched geographic summary table.
 #' @param metric_profile HVAR presentation profile. The default
@@ -102,10 +105,22 @@ plot_spd_radius_spatial_comparison <- function(
       linewidth = 0.25
     ) +
     ggplot2::geom_point(
-      ggplot2::aes(
-        shape = .data[["radius"]],
-        fill = .data[[metric_column]]
-      ),
+      data = function(data) {
+        dplyr::filter(data, .data[["radius"]] == "250 km")
+      },
+      mapping = ggplot2::aes(fill = .data[[metric_column]]),
+      shape = shapes_human_proxies[["spd"]],
+      colour = "#333333",
+      alpha = 0.70,
+      size = 1.7,
+      stroke = 0.25
+    ) +
+    ggplot2::geom_point(
+      data = function(data) {
+        dplyr::filter(data, .data[["radius"]] == "500 km")
+      },
+      shape = shapes_human_proxies[["spd"]],
+      fill = "white",
       colour = "#333333",
       alpha = 0.70,
       size = 1.7,
@@ -118,10 +133,6 @@ plot_spd_radius_spatial_comparison <- function(
     ) +
     ggplot2::scale_x_discrete(
       labels = c("250 km" = "250", "500 km" = "500")
-    ) +
-    ggplot2::scale_shape_manual(
-      values = c("250 km" = 21, "500 km" = 22),
-      guide = "none"
     ) +
     ggplot2::scale_y_continuous(
       limits = c(-1, 1),
@@ -211,7 +222,7 @@ plot_spd_radius_spatial_comparison <- function(
       ggplot2::aes(
         fill = .data[["median_delta"]]
       ),
-      shape = 21,
+      shape = shapes_human_proxies[["spd"]],
       colour = "#333333",
       size = 2.5
     ) +

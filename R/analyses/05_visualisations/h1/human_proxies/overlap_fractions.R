@@ -2,15 +2,15 @@
 #
 #                     GlobalHumanImpact
 #
-#      Demography and land-use overlap fractions figure
+#    Human-presence and land-use overlap fractions figure
 #
 #                   O. Mottl, V.A. Felde
 #                         2026
 #
 #----------------------------------------------------------#
 # Plots the mean adjusted R2 of the overlap models per continental group
-#   as horizontal bars, split into demography but not land use, shared,
-#   land use but not demography, and other explained variation, for both
+#   as horizontal bars, split into human presence but not land use, shared,
+#   land use but not human presence, and other explained variation, for both
 #   scales and both proxy pairings. Draws one figure for
 #   all estimable units and one for the units shared by the three main
 #   proxies. Reads the store analyses_h1/human_proxy_overlap/summary.

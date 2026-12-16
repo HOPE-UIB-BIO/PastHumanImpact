@@ -9,12 +9,14 @@
 #
 #----------------------------------------------------------#
 # Draws the zero-truncated human, climate, and space composition of every
-#   continental-group-by-age unit with one column per human proxy, in two
+#   continental-group-by-age unit, one row per continental group with one
+#   band per human proxy, in two
 #   figures: the main window (common cohort, units shared by SPD, KK10 land
 #   use, and HYDE 3.5 land use, SPD buffer) and the native windows (all
 #   units of each run, with expert events and HYDE 3.5 population added as
-#   supplementary proxies). Reads the store analyses_h1/human_proxy_outcomes
-#   and the temporal run stores analyses_h1/<profile_id>; checks every
+#   supplementary proxies). Reads the store analyses_h1/human_proxy_outcomes,
+#   h1_proxy_config of the store analyses_h1/human_proxy_inputs, and the
+#   temporal run stores analyses_h1/<profile_id>; checks every
 #   plotted value against the exported composition tables of the runs.
 
 #----------------------------------------------------------#
@@ -34,29 +36,30 @@ store_outcomes <-
     store_relative_path = "analyses_h1/human_proxy_outcomes"
   )
 
+store_inputs <-
+  resolve_pipeline_store_path(
+    data_storage_path = data_storage_path,
+    store_relative_path = "analyses_h1/human_proxy_inputs"
+  )
+
 path_figures <-
   here::here("Outputs", "Figures", "H1", "Proxies", "Temporal")
 
 vec_main_proxy_labels <-
   c(
-    spd = "SPD",
-    kk10 = "KK10 land use",
-    hyde_3_5_land_use = "HYDE 3.5 land use"
+    spd = "Human presence (SPD)",
+    kk10 = "Land use (KK10)",
+    hyde_3_5_land_use = "Land use (HYDE)"
   )
 
 vec_supplementary_proxy_labels <-
   c(
     events = "Expert events",
-    hyde_3_5_population = "HYDE 3.5 population"
+    hyde_3_5_population = "Human presence (HYDE)"
   )
 
-# The longest continental-group name is split so the row labels stay narrow.
 vec_continental_group_labels <-
-  region_labeller |>
-  purrr::modify_at(
-    .at = "Latin America",
-    .f = ~ "Central &\nSouth America"
-  )
+  region_labeller
 
 data_run_specs <-
   dplyr::bind_rows(
@@ -110,6 +113,19 @@ vec_fig_names <-
 #----------------------------------------------------------#
 # 1. Load inputs -----
 #----------------------------------------------------------#
+
+list_proxy_config <-
+  load_target_store_value(
+    store = store_inputs,
+    target_name = "h1_proxy_config",
+    runner = runner_h1_proxies
+  )
+
+text_common_window <-
+  list_proxy_config |>
+  purrr::chuck("common_window_bp") |>
+  scales::label_number(accuracy = 0.1, scale = 0.001)() |>
+  stringr::str_c(collapse = "\u2013")
 
 data_shared_units <-
   load_target_store_value(
@@ -176,8 +192,8 @@ plot_common <-
   ) +
   ggplot2::labs(
     title = stringr::str_c(
-      "Common cohort, 2.0\u20138.0 ka: ", n_shared_units,
-      " units shared by the three main proxies"
+      "Common cohort, ", text_common_window, " ka (check): ",
+      n_shared_units, " units shared by the three main proxies"
     )
   )
 
@@ -186,12 +202,14 @@ plot_native <-
     data_stack = data_stack_native,
     proxy_labels = c(vec_main_proxy_labels, vec_supplementary_proxy_labels),
     supplementary_proxies = names(vec_supplementary_proxy_labels),
-    event_proxies = "events",
+    # Each band is its own model with one human proxy, named on the right,
+    #    so every human contribution takes the same human colour.
+    event_proxies = character(),
     continental_group_labels = vec_continental_group_labels
   ) +
   ggplot2::labs(
     title = stringr::str_c(
-      "Native window of each proxy: all estimable ",
+      "Native window of each proxy (main): all estimable ",
       "continental-group-by-age units of each run"
     )
   )
@@ -207,7 +225,7 @@ save_diagnostic_figure_formats(
   fig_name = vec_fig_names[["common_cohort"]],
   path_figures = path_figures,
   width = image_width_vec[["2col"]],
-  height = image_height_vec[["2row"]],
+  height = image_height_vec[["temporal_composition_3proxies"]],
   units = image_units
 )
 
@@ -215,8 +233,8 @@ save_diagnostic_figure_formats(
   fig_object = plot_native,
   fig_name = vec_fig_names[["native"]],
   path_figures = path_figures,
-  width = image_width_vec[["3col"]],
-  height = image_height_vec[["2row"]],
+  width = image_width_vec[["2col"]],
+  height = image_height_vec[["temporal_composition_5proxies"]],
   units = image_units
 )
 

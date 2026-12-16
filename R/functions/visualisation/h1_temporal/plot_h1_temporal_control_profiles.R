@@ -6,6 +6,9 @@
 #' @param data_unique_adjusted_r2 Extracted pure spatial fraction table.
 #' @param data_status Optional region-age model-status table used to mark
 #' non-estimable slices explicitly.
+#' @param proxy_shapes Named point shapes of the human proxies; the `spd` and
+#' `events` elements mark the points of the two models. Defaults to
+#' `shapes_human_proxies`.
 #' @return A named list containing two explicitly labelled `ggplot` objects.
 #' @examples
 #' \dontrun{
@@ -17,8 +20,23 @@
 plot_h1_temporal_control_profiles <- function(
   data_components,
   data_unique_adjusted_r2,
-  data_status = NULL
+  data_status = NULL,
+  proxy_shapes = shapes_human_proxies
 ) {
+  assertthat::assert_that(
+    is.numeric(proxy_shapes),
+    all(c("spd", "events") %in% names(proxy_shapes)),
+    msg = "'proxy_shapes' must name a shape for 'spd' and 'events'."
+  )
+
+  # Points of the SPD model are squares filled with the series colour, and
+  #   points of the events model asterisks; the colour legend shows lines.
+  vec_shapes <-
+    c(
+      SPD = proxy_shapes[["spd"]],
+      Events = proxy_shapes[["events"]]
+    )
+
   key_columns <-
     c("analysis", "region", "age")
 
@@ -288,7 +306,17 @@ plot_h1_temporal_control_profiles <- function(
       linewidth = line_size
     ) +
     ggplot2::geom_line(linewidth = line_size * 1.5) +
-    ggplot2::geom_point(size = point_size)
+    ggnewscale::new_scale_fill() +
+    ggplot2::geom_point(
+      mapping = ggplot2::aes(
+        shape = .data[["analysis_label"]],
+        fill = .data[["series"]]
+      ),
+      size = point_size,
+      show.legend = FALSE
+    ) +
+    ggplot2::scale_shape_manual(values = vec_shapes, guide = "none") +
+    ggplot2::scale_fill_manual(values = series_colours, guide = "none")
 
   plot_unique <-
     ggplot2::ggplot(
@@ -335,7 +363,16 @@ plot_h1_temporal_control_profiles <- function(
       linewidth = line_size
     ) +
     ggplot2::geom_line(linewidth = line_size * 1.5) +
-    ggplot2::geom_point(size = point_size)
+    ggplot2::geom_point(
+      mapping = ggplot2::aes(
+        shape = .data[["analysis_label"]],
+        fill = .data[["series"]]
+      ),
+      size = point_size,
+      show.legend = FALSE
+    ) +
+    ggplot2::scale_shape_manual(values = vec_shapes, guide = "none") +
+    ggplot2::scale_fill_manual(values = series_colours, guide = "none")
 
   res <-
     list(

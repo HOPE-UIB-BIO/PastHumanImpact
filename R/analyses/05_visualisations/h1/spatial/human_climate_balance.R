@@ -146,7 +146,8 @@ plot_events_zero_truncated_balance <-
     data_records = data_events_records,
     data_estimates = data_events_estimates,
     data_geo_koppen = data_geo_koppen,
-    profile = "zero_truncated"
+    profile = "zero_truncated",
+    point_shape = shapes_human_proxies[["events"]]
   )
 
 plot_events_untruncated_balance <-
@@ -154,7 +155,8 @@ plot_events_untruncated_balance <-
     data_records = data_events_records,
     data_estimates = data_events_estimates,
     data_geo_koppen = data_geo_koppen,
-    profile = "signed"
+    profile = "signed",
+    point_shape = shapes_human_proxies[["events"]]
   )
 
 plots_spd_control_profiles <-
@@ -194,7 +196,8 @@ plots_events_control_profiles <-
     data_records = data_events_records,
     data_components = data_events_contributions,
     data_unique_adjusted_r2 = data_events_unique_adjusted_r2,
-    data_geo_koppen = data_geo_koppen
+    data_geo_koppen = data_geo_koppen,
+    point_shape = shapes_human_proxies[["events"]]
   )
 
 component_output_names <-
